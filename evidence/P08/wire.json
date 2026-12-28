@@ -1,0 +1,65 @@
+{
+  "phase": "P08",
+  "check": "wire",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P08"
+  ],
+  "recorded_utc": "2026-12-28T15:11:18Z",
+  "elapsed_s": 1.32,
+  "source": {
+    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "4408a66346eb22bd6a842eafa73607e5d0219e95b5136b752bffb3cc9b6f0be7"
+  },
+  "unit": {
+    "binaries": 3,
+    "tests": 27,
+    "failed": 0,
+    "checks": 31339
+  },
+  "random_frames": 20000,
+  "lines_compared": 44414,
+  "refusals": {
+    "bad_printable": 378,
+    "bad_side": 790,
+    "bad_status": 226,
+    "bad_system_code": 165,
+    "bad_timestamp": 917,
+    "empty": 469,
+    "price_out_of_range": 1335,
+    "sequence_overflow": 2429,
+    "short_header": 1266,
+    "trailing_bytes": 651,
+    "truncated_block": 4833,
+    "unsupported_type": 21,
+    "wrong_length": 18,
+    "zero_locate": 2131
+  },
+  "accepted_by_type": {
+    "A": 453,
+    "B": 903,
+    "C": 439,
+    "D": 920,
+    "E": 896,
+    "F": 451,
+    "H": 767,
+    "I": 1200,
+    "K": 1123,
+    "L": 1148,
+    "N": 1165,
+    "P": 667,
+    "Q": 957,
+    "R": 909,
+    "S": 992,
+    "U": 635,
+    "V": 1133,
+    "W": 1168,
+    "X": 894,
+    "Y": 1144
+  },
+  "lab_fixture_messages": 100000,
+  "disagreements": 0
+}

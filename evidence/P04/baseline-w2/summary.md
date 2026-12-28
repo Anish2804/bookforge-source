@@ -1,24 +1,24 @@
-# baseline-w2-20261228T141427Z
+# baseline-w2-20261228T150509Z
 
-Synthetic workload `balanced`, seed 73, 1,000,000 timed events after a 50,000-order opening state, 10 randomized paired blocks. 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, one pinned core, pinned to CPU 2 (quietest core in an idle scan), governor powersave. Latency is nanoseconds per L3 mutation on decoded input, including about 12 ns of timer bracket. Parsing, publication and networking are excluded.
+Synthetic workload `balanced`, seed 73, 1,000,000 timed events after a 50,000-order opening state, 10 randomized paired blocks. 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, pinned to CPU 0 (quietest core in an idle scan), governor powersave. Latency is nanoseconds per L3 mutation on decoded input, including the 12.0 ns median empty timer bracket. Parsing, publication and networking are excluded.
 
 | Subject | M events/s | ns/event | p50 | p95 | p99 | p99.9 | p99.99 | max | Book MiB | Time vs B2 (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| B0 | 5.75 | 173.95 | 159 | 362 | 514 | 854 | 14277 | 298570 | 4.9 | 5.41 (5.20–5.62) |
-| B1 | 9.98 | 100.15 | 109 | 248 | 400 | 680 | 10392 | 3009082 | 10.5 | 3.08 (2.97–3.20) |
-| B2 | 31.13 | 32.12 | 50 | 81 | 147 | 382 | 2681 | 243670 | 7.0 | 1.00 (1.00–1.00) |
+| B0 | 6.57 | 152.28 | 151 | 303 | 398 | 660 | 3167 | 237995 | 4.9 | 4.80 (4.71–4.90) |
+| B1 | 11.16 | 89.6 | 101 | 193 | 246 | 477 | 2283 | 199955 | 10.5 | 2.83 (2.76–2.91) |
+| B2 | 31.78 | 31.47 | 50 | 76 | 111 | 284 | 529 | 200220 | 7.0 | 1.00 (1.00–1.00) |
 
 ## Open-loop load, B2
 
-Capacity with per-event timing enabled: 15.8 M/s. Latency runs from intended arrival, 5 repeats pooled. Stolen time is when interrupts or preemption kept the pinned thread off its core; it is included in every latency.
+Capacity with per-event timing enabled: 17.0 M/s. Latency runs from intended arrival, 5 repeats pooled. Stolen time is when interrupts or preemption kept the pinned thread off its core; it is included in every latency.
 
 | Load | Stable | p50 | p99 | p99.9 | max | Stolen | Longest stall |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 10% | yes | 103 | 9,786 | 136,296 | 382,993 | 2.175% | 382.8 µs |
-| 25% | yes | 86 | 8,435 | 158,730 | 329,500 | 1.239% | 329.2 µs |
-| 50% | yes | 82 | 21,002 | 152,804 | 233,557 | 2.134% | 222.0 µs |
-| 75% | yes | 115 | 95,873 | 187,513 | 267,776 | 3.438% | 256.0 µs |
-| 90% | yes | 185 | 168,465 | 223,492 | 235,200 | 2.443% | 220.4 µs |
-| 100% | no | 48,465 | 3,013,756 | 3,061,163 | 3,063,541 | 2.85% | 498.5 µs |
-| 120% | no | 5,201,269 | 14,249,311 | 14,899,470 | 14,934,286 | 2.589% | 204.6 µs |
-| 150% | no | 11,025,607 | 23,405,712 | 24,489,310 | 24,566,039 | 3.094% | 274.5 µs |
+| 10% | yes | 100 | 838 | 15,545 | 223,260 | 0.257% | 223.6 µs |
+| 25% | yes | 85 | 2,108 | 105,820 | 226,090 | 0.269% | 225.6 µs |
+| 50% | yes | 79 | 6,986 | 45,079 | 101,814 | 0.345% | 40.8 µs |
+| 75% | yes | 89 | 17,796 | 41,269 | 56,057 | 0.227% | 55.9 µs |
+| 90% | yes | 144 | 238,730 | 457,142 | 480,768 | 0.513% | 226.8 µs |
+| 100% | yes | 52,804 | 336,084 | 363,174 | 374,055 | 0.174% | 102.3 µs |
+| 120% | no | 5,052,275 | 12,109,205 | 12,678,094 | 12,715,851 | 0.121% | 18.2 µs |
+| 150% | no | 9,996,189 | 21,021,797 | 21,997,035 | 22,082,128 | 0.364% | 233.8 µs |

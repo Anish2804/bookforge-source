@@ -3,36 +3,34 @@
   "check": "baseline",
   "command": [
     "tools/bf",
-    "bench",
-    "baseline",
-    "--workload",
-    "W2"
+    "verify",
+    "P07"
   ],
-  "recorded_utc": "2026-12-28T14:15:15Z",
-  "elapsed_s": 48.07,
+  "recorded_utc": "2026-12-28T15:05:52Z",
+  "elapsed_s": 43.15,
   "source": {
-    "commit": "8b83bad2f5a6a278cfa546815dd6d0110752bb0e",
+    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "aebc8b410d79b84ae3a87e8a04eac44c2c4d9b7fcb555fb7170c378d4afa76d9"
+    "diff_sha256": "591c948b0672f6af4da8a87f0be0c7d140a8d3e0994d0745c1068a49764202aa"
   },
-  "campaign": "baseline-w2-20261228T141427Z",
+  "campaign": "baseline-w2-20261228T150509Z",
   "report": "$REPO/evidence/P04/baseline-w2/summary.md",
   "stats": {
     "B0": {
       "throughput_ns_per_event": {
-        "median": 173.95,
-        "min": 166.615,
-        "max": 190.915
+        "median": 152.28,
+        "min": 151.754,
+        "max": 154.929
       },
-      "throughput_m_per_s": 5.75,
+      "throughput_m_per_s": 6.57,
       "latency_ns": {
-        "p50": 158.7,
-        "p95": 362.1,
-        "p99": 513.8,
-        "p99.9": 853.6,
-        "p99.99": 14276.6,
-        "max": 298570.2
+        "p50": 151.3,
+        "p95": 302.6,
+        "p99": 398.5,
+        "p99.9": 660.1,
+        "p99.99": 3167.2,
+        "max": 237994.8
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -40,18 +38,18 @@
       "allocations": 1080579,
       "vs_B2": {
         "throughput_time": {
-          "ratio": 5.4062,
+          "ratio": 4.8022,
           "ci95": [
-            5.2048,
-            5.6154
+            4.7091,
+            4.8971
           ],
           "n": 10
         },
         "p99": {
-          "ratio": 3.6813,
+          "ratio": 3.5802,
           "ci95": [
-            3.0674,
-            4.418
+            3.4932,
+            3.6693
           ],
           "n": 10
         }
@@ -59,18 +57,18 @@
     },
     "B1": {
       "throughput_ns_per_event": {
-        "median": 100.15,
-        "min": 91.023,
-        "max": 105.835
+        "median": 89.6,
+        "min": 89.083,
+        "max": 91.373
       },
-      "throughput_m_per_s": 9.98,
+      "throughput_m_per_s": 11.16,
       "latency_ns": {
-        "p50": 108.7,
-        "p95": 247.6,
-        "p99": 400.5,
-        "p99.9": 680.4,
-        "p99.99": 10391.5,
-        "max": 3009081.7
+        "p50": 101.3,
+        "p95": 193.0,
+        "p99": 245.9,
+        "p99.9": 476.6,
+        "p99.99": 2282.6,
+        "max": 199955.3
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -78,18 +76,18 @@
       "allocations": 0,
       "vs_B2": {
         "throughput_time": {
-          "ratio": 3.085,
+          "ratio": 2.831,
           "ci95": [
-            2.9728,
-            3.2015
+            2.7583,
+            2.9056
           ],
           "n": 10
         },
         "p99": {
-          "ratio": 2.4023,
+          "ratio": 2.2053,
           "ci95": [
-            1.9021,
-            3.0342
+            2.1507,
+            2.2612
           ],
           "n": 10
         }
@@ -97,18 +95,18 @@
     },
     "B2": {
       "throughput_ns_per_event": {
-        "median": 32.12,
-        "min": 31.192,
-        "max": 33.79
+        "median": 31.47,
+        "min": 31.159,
+        "max": 34.719
       },
-      "throughput_m_per_s": 31.13,
+      "throughput_m_per_s": 31.78,
       "latency_ns": {
-        "p50": 50.4,
-        "p95": 81.4,
-        "p99": 146.7,
-        "p99.9": 381.5,
-        "p99.99": 2680.6,
-        "max": 243670.2
+        "p50": 49.6,
+        "p95": 76.5,
+        "p99": 111.2,
+        "p99.9": 284.0,
+        "p99.99": 529.1,
+        "max": 200219.9
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -135,7 +133,7 @@
     }
   },
   "load": {
-    "instrumented_capacity_per_s": 15819628,
-    "highest_stable_load_percent": 90
+    "instrumented_capacity_per_s": 17027246,
+    "highest_stable_load_percent": 100
   }
 }

@@ -3,17 +3,16 @@
   "check": "enumerate",
   "command": [
     "tools/bf",
-    "forge",
-    "enumerate",
-    "--all"
+    "verify",
+    "P07"
   ],
-  "recorded_utc": "2026-12-28T14:05:02Z",
-  "elapsed_s": 0.06,
+  "recorded_utc": "2026-12-28T15:05:52Z",
+  "elapsed_s": 0.05,
   "source": {
-    "commit": "659194e65b9cbb8333454a0c7c8ac8e03617a70c",
+    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f3ff53a4dc5d242db1c1849123564830a56aaa36f57c6025766ac38f392162f4"
+    "diff_sha256": "8f62aa5d451e9a9f7b27f721c4a6a840187eb560609402b74be8aa5e8afaedea"
   },
   "raw": 864,
   "structurally_rejected": {

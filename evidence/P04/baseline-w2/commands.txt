@@ -1,73 +1,73 @@
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode throughput --cpu 2
-$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode latency --cpu 2
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 1581962 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 3954907 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 7909814 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 11864721 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 14237666 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 15819628 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 18983554 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-3f36779b845beafc.bfev --mode openloop --cpu 2 --rate 23729443 --reps 5
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b0_reference run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode throughput --cpu 0
+$REPO/build/forge/b1_sorted run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode latency --cpu 0
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1000000000
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1000000000
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1000000000
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1000000000
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1000000000
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 1702724 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 4256811 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 8513623 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 12770434 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 15324521 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 17027246 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 20432695 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-bd77dc3288bef6cc.bfev --mode openloop --cpu 0 --rate 25540869 --reps 5

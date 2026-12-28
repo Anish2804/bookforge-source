@@ -3,18 +3,16 @@
   "check": "verify-initial-eight",
   "command": [
     "tools/bf",
-    "forge",
     "verify",
-    "--set",
-    "initial-eight"
+    "P07"
   ],
-  "recorded_utc": "2026-12-28T14:20:35Z",
-  "elapsed_s": 18.71,
+  "recorded_utc": "2026-12-28T15:06:08Z",
+  "elapsed_s": 15.98,
   "source": {
-    "commit": "78b7579d4acf132c7ef252c0553ae5f07fa970bc",
+    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "d4d66499c046f6eddbfacda366ae3ae29f7d98824bf2831873a6d353939c71ac"
+    "diff_sha256": "71891df4e0fa4d861da1082f5d4908995a9a63b565e5ebffebd874f5be287595"
   },
   "set": "initial-eight",
   "layouts": [
