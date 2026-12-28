@@ -59,4 +59,17 @@ KernelRun run_kernel(const EventFile& f, std::uint32_t repetitions) {
     return out;
 }
 
+// Applies the events before `at` and then observes the one there.
+template <class B>
+MemoryUpdate observe_kernel(const EventFile& f, std::size_t at) {
+    B book(f.config);
+    for (std::size_t i = 0; i < at; ++i) book.apply(f.events[i]);
+    const auto arena = book.arena().bytes();
+    MemoryObserver observer(arena);
+    book.regions([&](const char* name, const auto* first, std::uint64_t count, const char* fields) { observer.region(name, first, sizeof *first, count, fields); });
+    book.lookups(f.events[at], [&](const char* role, const auto* element) { observer.lookup(role, element); });
+    const Outcome outcome = book.apply(f.events[at]);
+    return observer.finish(outcome);
+}
+
 }  // namespace bf::portable

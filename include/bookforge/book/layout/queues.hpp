@@ -11,6 +11,8 @@ public:
     static constexpr bool kOrdered = true;
     static std::uint64_t bytes(const BookConfig&) noexcept { return 0; }
     LinkedQueue(Arena&, const BookConfig&) {}
+    template <class F>
+    void regions(F&&) const {}  // links live in the order records
 
     template <class S>
     void push(S& slots, Level& level, std::uint32_t i) noexcept {
@@ -57,7 +59,11 @@ class ChunkedQueue {
 public:
     static constexpr bool kOrdered = true;
     static std::uint64_t bytes(const BookConfig& c) noexcept { return array_bytes<Chunk>(c.max_orders); }
-    ChunkedQueue(Arena& a, const BookConfig& c) : chunks_(a.take<Chunk>(c.max_orders)) {}
+    ChunkedQueue(Arena& a, const BookConfig& c) : chunks_(a.take<Chunk>(c.max_orders)), capacity_(c.max_orders) {}
+    template <class F>
+    void regions(F&& f) const {
+        f("queue chunks", chunks_, capacity_, "next:4 previous:4 live:2 used:2 slot 0:4 slot 1:4 slot 2:4 slot 3:4 slot 4:4 slot 5:4 slot 6:4 slot 7:4 slot 8:4 slot 9:4 slot 10:4 slot 11:4 slot 12:4");
+    }
 
     template <class S>
     void push(S& slots, Level& level, std::uint32_t i) noexcept {
@@ -108,6 +114,7 @@ private:
     Chunk* chunks_;
     std::uint32_t free_ = kNil;
     std::uint32_t fresh_ = 0;
+    std::uint32_t capacity_;
 };
 
 class TotalsOnly {
@@ -115,6 +122,8 @@ public:
     static constexpr bool kOrdered = false;
     static std::uint64_t bytes(const BookConfig&) noexcept { return 0; }
     TotalsOnly(Arena&, const BookConfig&) {}
+    template <class F>
+    void regions(F&&) const {}
     template <class S>
     void push(S&, Level&, std::uint32_t) noexcept {}
     template <class S>

@@ -35,6 +35,11 @@ public:
     [[nodiscard]] Cold& cold(std::uint32_t i) noexcept { return slots_[i].cold; }
     [[nodiscard]] const Cold& cold(std::uint32_t i) const noexcept { return slots_[i].cold; }
 
+    template <class F>
+    void regions(std::uint32_t n, F&& f) const {
+        f("order records", slots_, n, "price and side:4 quantity:4 next:4 previous:4 order id:8 added seq:8 added ns:8 original:4 generation:4 unused:16");
+    }
+
 private:
     JoinedSlot* slots_;
 };
@@ -47,6 +52,12 @@ public:
     [[nodiscard]] const Hot& hot(std::uint32_t i) const noexcept { return hot_[i]; }
     [[nodiscard]] Cold& cold(std::uint32_t i) noexcept { return cold_[i]; }
     [[nodiscard]] const Cold& cold(std::uint32_t i) const noexcept { return cold_[i]; }
+
+    template <class F>
+    void regions(std::uint32_t n, F&& f) const {
+        f("hot order records", hot_, n, "price and side:4 quantity:4 next:4 previous:4");
+        f("cold order records", cold_, n, "order id:8 added seq:8 added ns:8 original:4 generation:4");
+    }
 
 private:
     Hot* hot_;
@@ -79,6 +90,8 @@ public:
         this->hot(i).link_a = free_;
         free_ = i;
     }
+    template <class F>
+    void regions(F&& f) const { Records::regions(capacity_, f); }
     [[nodiscard]] std::uint32_t high_water() const noexcept { return fresh_; }
     [[nodiscard]] std::uint32_t retired() const noexcept { return retired_; }
     [[nodiscard]] std::uint32_t free_count() const noexcept {

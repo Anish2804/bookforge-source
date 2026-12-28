@@ -1,6 +1,8 @@
 // Book assembled from compile-time layout policies. No virtual dispatch and no allocation after
 // construction. One book holds one instrument and has a single writer.
 #pragma once
+#include <array>
+
 #include "bookforge/book/layout/ids.hpp"
 #include "bookforge/book/layout/prices.hpp"
 #include "bookforge/book/layout/queues.hpp"
@@ -21,8 +23,11 @@ class Book {
 public:
     static constexpr bool kOrdered = Queue::kOrdered;
 
+    // Ids, prices, queue and records, in that order.
+    static std::array<std::uint64_t, 4> component_bytes(const BookConfig& c) noexcept { return {Ids::bytes(c), Prices::bytes(c), Queue::bytes(c), SlotPool::bytes(c)}; }
     static std::uint64_t required_bytes(const BookConfig& c) noexcept {
-        return Ids::bytes(c) + Prices::bytes(c) + Queue::bytes(c) + SlotPool::bytes(c);
+        const auto b = component_bytes(c);
+        return b[0] + b[1] + b[2] + b[3];
     }
     explicit Book(const BookConfig& c, PagePolicy pages = PagePolicy::Ordinary)
         : config_(c), span_(c.price_span()), arena_(required_bytes(c), pages), ids_(arena_, c), prices_(arena_, c), queue_(arena_, c), slots_(arena_, c) {}
@@ -87,6 +92,31 @@ public:
     [[nodiscard]] std::uint32_t live_orders() const noexcept { return live_; }
     [[nodiscard]] std::size_t bytes_used() const noexcept { return arena_.size(); }
     [[nodiscard]] const Arena& arena() const noexcept { return arena_; }
+    // Diagnostic only: every array in the arena as (name, first element, count, "field:bytes ...").
+    template <class F>
+    void regions(F&& f) const {
+        ids_.regions(f);
+        prices_.regions(f);
+        queue_.regions(f);
+        slots_.regions(f);
+    }
+    // Diagnostic only: addresses an update resolves before it changes anything, as (role, element).
+    // Searches among prices, and for the next best level, are not included.
+    template <class F>
+    void lookups(const Event& e, F&& f) const {
+        ids_.probe(e.order_id.v, [&](const auto* p) { f("order id lookup", p); });
+        if (e.kind == EventKind::Replace) ids_.probe(e.new_order_id.v, [&](const auto* p) { f("new order id lookup", p); });
+        const auto level = [&](const char* role, Side s, std::uint32_t off) {
+            if (off < span_)
+                if (const Level* l = prices_.find(s, off); l != nullptr) f(role, l);
+        };
+        if (e.kind == EventKind::Add) level("price level", e.side, offset(e.price));
+        const std::uint32_t i = e.kind == EventKind::Add ? kNil : ids_.find(e.order_id.v);
+        if (i == kNil) return;
+        f("order record", &slots_.hot(i));
+        level("price level", side_of(slots_.hot(i)), slots_.hot(i).key >> 1U);
+        if (e.kind == EventKind::Replace) level("new price level", side_of(slots_.hot(i)), offset(e.price));
+    }
     [[nodiscard]] std::uint32_t retired_slots() const noexcept { return slots_.retired(); }
     [[nodiscard]] std::uint64_t recentres() const noexcept {
         if constexpr (requires { prices_.recentres(); }) return prices_.recentres();

@@ -152,9 +152,9 @@ def _workloads(cwd: Path) -> dict:
     return {"generated_files": len(commands)}
 
 
-def _small(workload: str) -> str:
+def _small(workload: str, live: int = 3000) -> str:
     """The workload's flow over a book small enough to audit all kernels completely."""
-    small = {"live": 3000, "max_orders": 4096}
+    small = {"live": live, "max_orders": 4096}
     if workload == "sparse_ids":
         small["id_stride"] = 1024  # a direct id table must still fit the 1 GiB a page may use
     args = dict(a.split("=") for a in workload_args(workload))
@@ -169,7 +169,64 @@ def _kernels(cwd: Path, workload: str, names: list[str]) -> dict:
     _accepted(f"kernels on {workload}", answers)
     if len({json.loads(a)["outcomes_crc32"] for a in answers[1:]}) != 1:
         raise BfError(f"{workload}: kernels disagree on outcomes")
-    return {"kernel_runs": len(names)}
+    # An empty book, its first orders, then the busy part of the trace.
+    layouts_ = [n for n in names if n.startswith("cand_")]
+    observed = [commands[0], *(f"memory name={n} trace=k.bfev at={at}" for n in layouts_ for at in (0, 4, 8, 1000, 3500, *([] if workload == "empty_transitions" else [6500])))]
+    _accepted(f"memory on {workload}", _compare(f"memory on {workload}", observed, cwd))
+    return {"kernel_runs": len(names), "memory_updates": len(observed) - 1}
+
+
+def _views(cwd: Path, workload: str) -> dict:
+    """What a page shows of a trace. The book must hold the state the reference export has."""
+    events = 1503 if workload == "empty_transitions" else 1600
+    rng = random.Random(workload)
+    walk = [f"book trace=v.bfev at={at} depth=200 tape=50" for at in (0, events, *(rng.randrange(events) for _ in range(12)), 5)]
+    commands = [f"generate out=v.bfev seed=3 events=1500 {_small(workload, live=100)}", "states trace=v.bfev every=1", "profile trace=v.bfev", *walk, "heatmap trace=v.bfev from=10 to=1500 columns=60 depth=30",
+                "events trace=v.bfev from=1490 count=40", walk[1]]
+    answers = _compare(f"views of {workload}", commands, cwd)
+    _accepted(f"views of {workload}", answers)
+    states = answers[1].splitlines()
+    for command, answer in zip(commands, answers):
+        if not command.startswith("book") or (at := (shown := json.loads(answer))["at"]) == 0:
+            continue
+        state = json.loads(states[at - 1])
+        for side in ("bids", "asks"):
+            expected = [(int(x["price"]), int(x["quantity"]), [(o[0], int(o[1])) for o in x["orders"]]) for x in state["book"][side]][:200]
+            if [(x["price"], x["total"], [(o[0], o[1]) for o in x["orders"]]) for x in shown[side]] != expected:
+                raise BfError(f"views of {workload}: the book at {at} is not the reference state")
+    return {"trace_views": len(walk) + 4}
+
+
+def _footprints(cwd: Path) -> dict:
+    """The C++ memory model against the independent one in the registry."""
+    profiles = [{"max_orders": o, "price_span": s, "id_span": i} for o, s, i in ((1, 1, 1), (256, 4096, 8192), (65536, 65536, 1 << 17), (65536, 1048576, 1 << 38), (4096, 63, 64), (524288, 65536, 1 << 41))]
+    answers = _compare("footprints", [f"footprints max_orders={p['max_orders']} price_lo=1 price_hi={p['price_span']} id_hi={p['id_span']}" for p in profiles], cwd)
+    _accepted("footprints", answers)
+    supported = {x.code_key: x.cpp for x in registry.enumerate_all() if not x.browser_rejection}
+    for p, answer in zip(profiles, answers, strict=True):
+        shown = json.loads(answer)
+        for key, cpp in supported.items():
+            parts = registry.component_bytes(cpp, p)
+            expected = None if max(parts.values()) >= registry.IMPOSSIBLE else list(parts.values())
+            if shown[key] != expected:
+                raise BfError(f"footprint of {key} for {p}: C++ says {shown[key]}, the registry {expected}")
+    return {"footprints": len(profiles) * len(supported)}
+
+
+def _check_decisions(name: str, answer: str) -> None:
+    """The readiness rules, restated: which strategies may act on this state."""
+    d = json.loads(answer)
+    for s in d["strategies"]:
+        used = [d["partitions"][i["partition"]] for i in s["inputs"]]
+        ready = all(p["state"] == "READY" for p in used)
+        fresh = all(d["at_ns"] - p["heard_ns"] <= 3_000_000 for p in used)
+        aligned = len(used) < 2 or max(p["exchange_ns"] for p in used) - min(p["exchange_ns"] for p in used) <= 200_000
+        complete = all(p["exchange_ns"] - i["window_ns"] >= p["history_from_ns"] for p, i in zip(used, s["inputs"]) if i["window_ns"])
+        trading = all(p["trading"][i["instrument"]] for p, i in zip(used, s["inputs"]))
+        for policy, refusal in s["refusal"].items():
+            allowed = ready and trading and fresh and aligned and (complete or not policy.endswith("history")) and (not policy.startswith("global") or all(p["state"] == "READY" for p in d["partitions"]))
+            if allowed != (refusal == "none"):
+                raise BfError(f"{name}: at {d['position']} {s['name']} under {policy} is {refusal}, expected {'none' if allowed else 'a refusal'}")
 
 
 def _scenario(cwd: Path, name: str) -> dict:
@@ -189,19 +246,26 @@ def _scenario(cwd: Path, name: str) -> dict:
                                           ("step count=100000 until=change", None), ("state books=1", None), ("seek position=0", 0), ("step count=100000", inputs)]
     for _ in range(12):
         at = rng.randrange(inputs + 1)
-        walk += [(f"seek position={at}", at), ("digest", at), ("step count=5", min(inputs, at + 5)), ("state books=1", None)]
+        walk += [(f"seek position={at}", at), ("digest", at), ("decide", at), (f"input at={min(at, inputs - 1)}", None), ("step count=5", min(inputs, at + 5)), ("state books=1", None)]
     walk += [(f"seek time={rng.randrange(1_000_000, 20_000_000)}", None), ("digest", None), (f"seek position={inputs}", inputs), ("state books=1", inputs), ("digest", inputs), ("close", None)]
     answers = _compare(name, [record, *(c for c, _ in walk), "state"], cwd, copied=tuple(files), written=("j",))[1:]
     _accepted(name, answers[:-1])
     if '"nothing_open"' not in answers[-1]:
         raise BfError(f"{name}: a closed journal still answers")
+    # Decisions are most interesting around a fault, so follow every change up to the last one.
+    around = [json.loads(line)["position"] for line in answers[6].splitlines()[:-1]]
+    follow = ["open journal=j", *(c for at in sorted({p + d for p in around for d in (-1, 0, 3) if 0 <= p + d <= inputs}) for c in (f"seek position={at}", "decide"))]
+    decisions = _compare(f"{name} decisions", [record.replace("journal=j", "journal=k"), "open journal=k", *follow[1:]], cwd, copied=tuple(files))[2:]
+    for command, answer in [*zip([c for c, _ in walk], answers), *zip(follow[1:], decisions)]:
+        if command == "decide":
+            _check_decisions(name, answer)
     for (command, position), answer in zip(walk, answers):
         if position is not None and json.loads(answer.splitlines()[-1])["position"] != position:
             raise BfError(f"{name}: `{command}` did not end at {position}")
     first, everything = answers[3].splitlines()[:-1], answers[6].splitlines()[:-1]
     if not first or first != everything[:len(first)] or len(first) == len(everything):
         raise BfError(f"{name}: stepping to the first change and stepping to the end disagree")
-    return {"scenarios": 1, "states": 28}
+    return {"scenarios": 1, "states": 28, "decisions": 12 + (len(follow) - 1) // 2}
 
 
 def _refusals(cwd: Path) -> dict:
@@ -209,7 +273,8 @@ def _refusals(cwd: Path) -> dict:
     (cwd / "bad.bfev").write_bytes(b"BFEV0001" + bytes(100))
     commands = ["", "nonsense", "kernel name=none trace=bad.bfev", "states", "states trace=absent.bfev", "states trace=bad.bfev", "states trace=bad.bfev every=2", "generate out=x seed=1 events=0",
                 "generate out=x seed=-1 events=5", "generate out=x seed=1 seed=2 events=5", "generate out=x seed=1 events=5 nope=1", "open journal=absent", "open", "seek position=1", "inputs from=0", "step",
-                "state extra=1", "state books", "lab", "lab trace=bad.bfev"]
+                "decide", "input at=0", "memory name=B2 trace=bad.bfev at=0", "memory name=none trace=bad.bfev at=0", "book trace=bad.bfev at=0", "heatmap trace=absent.bfev from=0 to=1", "footprints max_orders=0 price_lo=1 price_hi=2 id_hi=3",
+                "footprints max_orders=1 price_lo=2 price_hi=1 id_hi=3", "profile trace=absent.bfev", "events trace=bad.bfev from=0", "state extra=1", "state books", "lab", "lab trace=bad.bfev"]
     answers = _compare("refusals", [*commands, "describe extra=1"], cwd, copied=("bad.bfev",))
     if accepted := [c for c, a in zip(commands, answers) if not a.startswith('{"error"')]:
         raise BfError(f"accepted without an error: {accepted}")
@@ -225,9 +290,10 @@ def _parity() -> dict:
     if set(kernels) != supported | {"B0", "B2"}:
         raise BfError(f"kernels and registry disagree: {sorted(set(kernels) ^ (supported | {'B0', 'B2'}))[:5]}")
     traces(1)  # generated once, before the scenarios share them
-    work: list[tuple[Callable[..., dict], tuple]] = [(_golden, ()), (_workloads, ()), (_refusals, ())]
+    work: list[tuple[Callable[..., dict], tuple]] = [(_golden, ()), (_workloads, ()), (_refusals, ()), (_footprints, ())]
     work += [(_random, (range(i, min(i + 25, SEEDS + 1)),)) for i in range(1, SEEDS + 1, 25)]
     work += [(_kernels, (w, kernels)) for w in ("balanced", "distant", "sparse_ids", "replace_heavy", "empty_transitions")]
+    work += [(_views, (w,)) for w in ("balanced", "distant", "replace_heavy", "execution_heavy", "empty_transitions")]
     work += [(_scenario, (name,)) for name in SCENARIOS]
     total: dict[str, int] = {}
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp, ThreadPoolExecutor(jobs()) as pool:

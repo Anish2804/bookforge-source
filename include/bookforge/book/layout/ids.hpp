@@ -22,6 +22,12 @@ public:
     void prefetch_id(std::uint64_t id) const noexcept {
         if (id - lo_ <= last_) prefetch(&slots_[id - lo_]);
     }
+    template <class F>
+    void regions(F&& f) const { f("order id table", slots_, last_ + 1, "slot+1:4"); }
+    template <class F>
+    void probe(std::uint64_t id, F&& f) const {
+        if (id - lo_ <= last_) f(&slots_[id - lo_]);
+    }
 
 private:
     std::uint32_t* slots_;
@@ -69,6 +75,15 @@ public:
         table_[hole].slot_plus_one = 0;
     }
     void prefetch_id(std::uint64_t id) const noexcept { prefetch(&table_[home(id)]); }
+    template <class F>
+    void regions(F&& f) const { f("order id hash table", table_, mask_ + 1, "order id:8 slot+1:4 unused:4"); }
+    template <class F>
+    void probe(std::uint64_t id, F&& f) const {
+        for (std::size_t i = home(id);; i = (i + 1) & mask_) {
+            f(&table_[i]);
+            if (table_[i].slot_plus_one == 0 || table_[i].id == id) return;
+        }
+    }
 
 private:
     [[nodiscard]] std::size_t home(std::uint64_t id) const noexcept { return static_cast<std::size_t>((id * 0x9E3779B97F4A7C15ULL) >> shift_); }
@@ -94,7 +109,7 @@ public:
     }
     PagedIds(Arena& a, const BookConfig& c)
         : directory_(a.take<std::uint32_t>(directory(c))), pages_(a.take<Page>(pool(c))), live_(a.take<std::uint32_t>(pool(c))),
-          free_(a.take<std::uint32_t>(pool(c))), lo_(c.id_lo.v), last_(c.id_hi.v - c.id_lo.v), free_count_(static_cast<std::uint32_t>(pool(c))) {
+          free_(a.take<std::uint32_t>(pool(c))), lo_(c.id_lo.v), last_(c.id_hi.v - c.id_lo.v), free_count_(static_cast<std::uint32_t>(pool(c))), pool_(free_count_) {
         for (std::uint32_t i = 0; i < free_count_; ++i) free_[i] = free_count_ - 1 - i;
     }
     [[nodiscard]] std::uint32_t find(std::uint64_t id) const noexcept {
@@ -123,6 +138,21 @@ public:
     void prefetch_id(std::uint64_t id) const noexcept {
         if (id - lo_ <= last_) prefetch(&directory_[(id - lo_) >> kBits]);
     }
+    template <class F>
+    void regions(F&& f) const {
+        const std::uint64_t pages = std::min<std::uint64_t>(pool_, (last_ >> kBits) + 1);
+        f("id page directory", directory_, (last_ >> kBits) + 1, "page+1:4");
+        f("id pages", pages_[0].slot_plus_one, pages << kBits, "slot+1:4");
+        f("live ids per page", live_, pages, "count:4");
+        f("free id pages", free_, pages, "page:4");
+    }
+    template <class F>
+    void probe(std::uint64_t id, F&& f) const {
+        const std::uint64_t i = id - lo_;
+        if (i > last_) return;
+        f(&directory_[i >> kBits]);
+        if (const std::uint32_t page = directory_[i >> kBits]; page != 0) f(&pages_[page - 1].slot_plus_one[i & 63U]);
+    }
 
 private:
     std::uint32_t* directory_;
@@ -131,6 +161,7 @@ private:
     std::uint32_t* free_;
     std::uint64_t lo_, last_;
     std::uint32_t free_count_;
+    std::uint32_t pool_;
 };
 
 }  // namespace bf::layout

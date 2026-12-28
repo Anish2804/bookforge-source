@@ -1,22 +1,29 @@
 #include "bookforge/portable/session.hpp"
 
 #include <algorithm>
+#include <array>
 #include <new>
 #include <ostream>
 #include <stdexcept>
 #include <streambuf>
 
+#include "bookforge/book/layout/common.hpp"
 #include "bookforge/domain/decimal.hpp"
 #include "bookforge/lab/generator.hpp"
+#include "bookforge/lab/profile.hpp"
 #include "bookforge/lab/recovery_lab.hpp"
+#include "bookforge/lab/strategies.hpp"
 #include "bookforge/lab/trace.hpp"
 #include "bookforge/replay/timeline_json.hpp"
+#include "bookforge/wire/itch.hpp"
 
 namespace bf::portable {
 namespace {
 
 constexpr std::uint64_t kMaxInputsListed = 500;
 constexpr std::uint64_t kMaxSteps = 100'000;
+constexpr std::uint64_t kMaxColumns = 400;
+constexpr std::uint64_t kMaxDepth = 200;
 
 struct Refused : std::runtime_error {
     Refused(const char* what, const std::string& detail) : std::runtime_error(detail), code(what) {}
@@ -176,6 +183,48 @@ void kernel(std::ostream& out, Words& w, const std::vector<Kernel>& kernels) {
     out << "]}";
 }
 
+const Kernel& layout_named(Words& w, const std::vector<Kernel>& kernels) {
+    const auto name = w.text("name");
+    const auto k = std::ranges::find_if(kernels, [&](const Kernel& x) { return name == x.name; });
+    if (k == kernels.end()) refuse("no kernel " + name);
+    if (k->observe == nullptr) refuse(name + " is not built from layout policies");
+    return *k;
+}
+
+void memory(std::ostream& out, Words& w, const std::vector<Kernel>& kernels) {
+    const Kernel& k = layout_named(w, kernels);
+    const auto file = must(lab::load_trace(w.text("trace")));
+    const auto at = w.number("at", std::nullopt);
+    w.finish();
+    if (at >= file.events.size()) refuse("at must be below " + std::to_string(file.events.size()));
+    out << "{\"event\":";
+    write_event(out, file.events[static_cast<std::size_t>(at)]);
+    out << ",\"update\":";
+    write_memory(out, k.observe(file, static_cast<std::size_t>(at)));
+    out << '}';
+}
+
+void footprints(std::ostream& out, Words& w, const std::vector<Kernel>& kernels) {
+    constexpr std::uint64_t kInt = 0x7FFFFFFF;
+    const auto orders = w.number("max_orders", std::nullopt, kInt);
+    const auto lo = w.number("price_lo", std::nullopt, kInt);
+    const auto hi = w.number("price_hi", std::nullopt, kInt);
+    const BookConfig c{static_cast<std::uint32_t>(orders), {static_cast<std::int32_t>(lo)}, {static_cast<std::int32_t>(hi)}, {1}, {w.number("id_hi", std::nullopt)}};
+    w.finish();
+    if (const char* problem = c.problem()) refuse(problem);
+    out << '{';
+    const char* sep = "";
+    for (const auto& k : kernels) {
+        if (k.footprint == nullptr) continue;
+        const auto bytes = k.footprint(c);
+        out << sep << '"' << k.name << "\":";
+        sep = ",";
+        if (std::ranges::any_of(bytes, [](std::uint64_t b) { return b >= layout::kImpossible; })) out << "null";
+        else out << '[' << bytes[0] << ',' << bytes[1] << ',' << bytes[2] << ',' << bytes[3] << ']';
+    }
+    out << '}';
+}
+
 void lab_run(std::ostream& out, Words& w) {
     std::vector<EventFile> files;
     for (const auto& path : w.all("trace")) files.push_back(must(read_event_file(path)));
@@ -243,6 +292,17 @@ void step(std::ostream& out, Words& w, replay::Timeline& t) {
     write_state(out, t, false);
 }
 
+void frame_header(std::ostream& out, wire::Bytes bytes) {
+    wire::Frame f;
+    if (const auto e = wire::parse_frame(bytes, f); e != wire::FrameError::None) {
+        out << ",\"refused\":\"" << to_string(e) << '"';
+        return;
+    }
+    static constexpr std::array kKinds{"data", "heartbeat", "end"};
+    const std::string session(f.session.begin(), std::ranges::find(f.session, '\0'));
+    out << ",\"frame\":\"" << kKinds[static_cast<std::size_t>(f.kind)] << "\",\"session\":" << json_text(session) << ",\"first\":" << f.first << ",\"count\":" << f.count;
+}
+
 void inputs(std::ostream& out, Words& w, replay::Timeline& t) {
     const auto from = w.number("from", std::nullopt);
     const auto count = w.number("count", 100, kMaxInputsListed);
@@ -251,12 +311,86 @@ void inputs(std::ostream& out, Words& w, replay::Timeline& t) {
     for (std::uint64_t i = from; i < t.size() && i - from < count; ++i) {
         const auto x = must(t.input(i));
         out << (i == from ? "" : ",") << "{\"ordinal\":" << i << ",\"at_ns\":" << x.at_ns << ",\"kind\":\"" << kind_name(x.kind) << "\",\"partition\":" << static_cast<int>(x.partition)
-            << ",\"line\":" << static_cast<int>(x.line) << ",\"bytes\":" << x.bytes.size() << '}';
+            << ",\"line\":" << static_cast<int>(x.line) << ",\"bytes\":" << x.bytes.size();
+        if (x.kind == replay::InputKind::Datagram || x.kind == replay::InputKind::Retransmit) frame_header(out, x.bytes);
+        out << '}';
+    }
+    out << "]}";
+}
+
+void input(std::ostream& out, Words& w, replay::Timeline& t) {
+    const auto at = w.number("at", std::nullopt);
+    w.finish();
+    if (at >= t.size()) refuse("at must be below " + std::to_string(t.size()));
+    const auto x = must(t.input(at));
+    out << "{\"ordinal\":" << at << ",\"at_ns\":" << x.at_ns << ",\"kind\":\"" << kind_name(x.kind) << "\",\"partition\":" << static_cast<int>(x.partition) << ",\"line\":" << static_cast<int>(x.line)
+        << ",\"bytes\":" << x.bytes.size();
+    wire::Frame f;
+    if ((x.kind == replay::InputKind::Datagram || x.kind == replay::InputKind::Retransmit) && wire::parse_frame(x.bytes, f) == wire::FrameError::None) {
+        frame_header(out, x.bytes);
+        out << ",\"messages\":[";
+        const char* sep = "";
+        f.for_each([&](std::uint64_t seq, wire::Bytes bytes) {
+            wire::ItchMessage m;
+            const auto error = wire::decode_itch(bytes, seq, m);
+            out << sep << "{\"seq\":" << seq;
+            sep = ",";
+            if (error != wire::ItchError::None) out << ",\"refused\":\"" << to_string(error) << '"';
+            else {
+                out << ",\"type\":\"" << m.type << "\",\"locate\":" << m.locate;
+                if (m.effect == wire::Effect::Book || m.effect == wire::Effect::Trade) {
+                    out << ",\"event\":";
+                    write_event(out, m.event);
+                }
+            }
+            out << '}';
+        });
+        out << ']';
+    }
+    out << '}';
+}
+
+void decide(std::ostream& out, const replay::Timeline& t) {
+    std::vector<const recovery::PartitionView*> views;
+    out << "{\"position\":" << t.position() << ",\"at_ns\":" << t.now_ns() << ",\"partitions\":[";
+    for (std::size_t p = 0; p < t.partitions(); ++p) {
+        const auto& v = t.partition(p).view();
+        const auto gap = t.partition(p).gap();
+        views.push_back(&v);
+        out << (p == 0 ? "" : ",") << "{\"state\":\"" << to_string(v.state) << "\",\"cause\":\"" << to_string(v.cause) << "\",\"next\":" << v.next << ",\"gap_first\":" << gap.first
+            << ",\"gap_count\":" << gap.count << ",\"heard_ns\":" << v.heard_ns << ",\"exchange_ns\":" << v.exchange_ns << ",\"history_from_ns\":" << v.history_from_ns << ",\"trading\":[";
+        for (std::size_t i = 0; i < v.status.size(); ++i) out << (i == 0 ? "" : ",") << (v.status[i] == TradingStatus::Trading ? "true" : "false");
+        out << "]}";
+    }
+    out << "],\"strategies\":[";
+    const auto& strategies = lab::strategies();
+    for (std::size_t s = 0; s < strategies.size(); ++s) {
+        out << (s == 0 ? "" : ",") << "{\"name\":\"" << strategies[s].name << "\",\"inputs\":[";
+        for (std::size_t i = 0; i < strategies[s].inputs.size(); ++i) {
+            const auto& d = strategies[s].inputs[i];
+            out << (i == 0 ? "" : ",") << "{\"partition\":" << d.partition << ",\"instrument\":" << d.instrument << ",\"window_ns\":" << d.window_ns << '}';
+        }
+        out << "],\"refusal\":{";
+        const char* sep = "";
+        for (const auto& [name, policy] : lab::kPolicies) {
+            auto gate = must(recovery::ReadinessGate::create(views, strategies, policy));
+            out << sep << '"' << name << "\":\"" << to_string(gate.decide(static_cast<std::uint32_t>(s), t.now_ns()).refusal) << '"';
+            sep = ",";
+        }
+        out << "}}";
     }
     out << "]}";
 }
 
 }  // namespace
+
+TraceView& Session::view(const std::string& path) {
+    if (!view_ || view_->name() != path) {
+        auto file = must(lab::load_trace(path));
+        view_.emplace(path, std::move(file));
+    }
+    return *view_;
+}
 
 std::string Session::call(std::string_view command) {
     Answer answer;
@@ -270,7 +404,36 @@ std::string Session::call(std::string_view command) {
             return *timeline_;
         };
         if (w.operation == "describe") w.finish(), describe(out, kernels_);
-        else if (w.operation == "generate") generate(out, w);
+        else if (w.operation == "generate") view_.reset(), generate(out, w);
+        else if (w.operation == "profile") {
+            const auto file = must(lab::load_trace(w.text("trace")));
+            w.finish();
+            lab::write_profile(out, file);
+        } else if (w.operation == "events" || w.operation == "book" || w.operation == "heatmap") {
+            TraceView& v = view(w.text("trace"));
+            const auto last = v.file().events.size();
+            if (w.operation == "events") {
+                const auto from = w.number("from", std::nullopt, last);
+                const auto count = w.number("count", 100, kMaxInputsListed);
+                w.finish();
+                v.write_events(out, static_cast<std::size_t>(from), static_cast<std::size_t>(count));
+            } else if (w.operation == "book") {
+                const auto at = w.number("at", std::nullopt, last);
+                const auto depth = w.number("depth", 20, kMaxDepth);
+                const auto tape = w.number("tape", 20, kMaxInputsListed);
+                w.finish();
+                v.write_book(out, static_cast<std::size_t>(at), static_cast<std::size_t>(depth), static_cast<std::size_t>(tape));
+            } else {
+                const auto from = w.number("from", std::nullopt, last);
+                const auto to = w.number("to", std::nullopt, last);
+                const auto columns = w.number("columns", 100, kMaxColumns);
+                const auto depth = w.number("depth", 20, kMaxDepth);
+                w.finish();
+                if (from > to || columns == 0) refuse("a heatmap needs from <= to and at least one column");
+                v.write_heatmap(out, static_cast<std::size_t>(from), static_cast<std::size_t>(to), static_cast<std::size_t>(columns), static_cast<std::size_t>(depth));
+            }
+        } else if (w.operation == "memory") memory(out, w, kernels_);
+        else if (w.operation == "footprints") footprints(out, w, kernels_);
         else if (w.operation == "kernel") kernel(out, w, kernels_);
         else if (w.operation == "lab") lab_run(out, w);
         else if (w.operation == "states") {
@@ -292,6 +455,8 @@ std::string Session::call(std::string_view command) {
         else if (w.operation == "seek") seek(out, w, opened());
         else if (w.operation == "step") step(out, w, opened());
         else if (w.operation == "inputs") inputs(out, w, opened());
+        else if (w.operation == "input") input(out, w, opened());
+        else if (w.operation == "decide") w.finish(), decide(out, opened());
         else if (w.operation == "state") {
             const bool books = w.number("books", 0, 1) == 1;
             w.finish();

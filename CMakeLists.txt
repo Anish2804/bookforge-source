@@ -34,10 +34,10 @@ target_include_directories(bf_core PUBLIC include)
 target_link_libraries(bf_core PUBLIC bf_options)
 
 # Workloads and the recovery laboratory, shared by the command line tools and the browser module.
-add_library(bf_lab STATIC src/lab/generator.cpp src/lab/recovery_lab.cpp src/lab/trace.cpp)
+add_library(bf_lab STATIC src/lab/generator.cpp src/lab/profile.cpp src/lab/recovery_lab.cpp src/lab/trace.cpp)
 target_link_libraries(bf_lab PUBLIC bf_core)
 
-add_library(bf_portable_session STATIC src/portable/session.cpp src/portable/kernels.cpp)
+add_library(bf_portable_session STATIC src/portable/session.cpp src/portable/kernels.cpp src/portable/memory.cpp src/portable/trace_view.cpp)
 target_link_libraries(bf_portable_session PUBLIC bf_lab)
 foreach(ids DirectIds OpenIds PagedIds)
     add_library(bf_kernels_${ids} OBJECT src/portable/layout_kernels.cpp)
@@ -66,6 +66,7 @@ foreach(app bf_profile bf_primitives bf_corescan bf_wire bf_feedlab bf_recoveryl
 endforeach()
 
 target_link_libraries(bf_recoverylab PRIVATE bf_lab)
+target_link_libraries(bf_profile PRIVATE bf_lab)
 add_executable(bf_portable apps/bf_portable.cpp)
 target_link_libraries(bf_portable PRIVATE bf_portable_session)
 

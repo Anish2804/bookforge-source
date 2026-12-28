@@ -25,7 +25,11 @@ tools/bf export demo.bfa          # the burst demonstration; --journal DIR and -
 | Generated files for all ten workloads | |
 | 110 kernels on five workloads, every outcome | the reference book, inside each build |
 | 19 recovery scenarios: report, journal files, seeks, states | |
-| 21 refused commands, with their messages | |
+| 95 views of a trace: book, trade tape, heatmap, profile | the reference state export |
+| 3,132 storage updates of single events in all 108 layouts | the arena before and after, compared byte by byte |
+| Memory of all 108 layouts under six configurations | the Python registry's model |
+| 617 readiness decisions, each under four pause policies | the rules restated in Python |
+| 31 refused commands, with their messages | |
 
 The C++ unit tests also run as WebAssembly, except those for sockets, threads and measurement.
 

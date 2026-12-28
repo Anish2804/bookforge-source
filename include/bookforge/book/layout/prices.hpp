@@ -19,6 +19,8 @@ class LevelScan {
 public:
     static std::uint64_t bytes(std::uint64_t) noexcept { return 0; }
     LevelScan(Arena&, std::size_t span) : span_(static_cast<std::uint32_t>(span)) {}
+    template <class F>
+    void regions(const char* const*, F&&) const {}
     void set(std::uint32_t) noexcept {}
     void clear(std::uint32_t) noexcept {}
     [[nodiscard]] std::uint32_t above(const Level* levels, std::uint32_t off) const noexcept {
@@ -41,6 +43,8 @@ class FlatBits {
 public:
     static std::uint64_t bytes(std::uint64_t span) noexcept { return array_bytes<std::uint64_t>((span + 63) / 64); }
     FlatBits(Arena& a, std::size_t span) : words_(a.take<std::uint64_t>((span + 63) / 64)), count_(static_cast<std::uint32_t>((span + 63) / 64)) {}
+    template <class F>
+    void regions(const char* const* names, F&& f) const { f(names[0], words_, count_, "bits:8"); }
     void set(std::uint32_t off) noexcept { words_[off / 64] |= std::uint64_t{1} << (off % 64); }
     void clear(std::uint32_t off) noexcept { words_[off / 64] &= ~(std::uint64_t{1} << (off % 64)); }
     [[nodiscard]] std::uint32_t above(const Level*, std::uint32_t off) const noexcept {
@@ -81,8 +85,13 @@ public:
     TreeBits(Arena& a, std::size_t span) {
         for (std::size_t n = span; n > 1 || tiers_ == 0;) {
             n = (n + 63) / 64;
+            size_[tiers_] = static_cast<std::uint32_t>(n);
             tier_[tiers_++] = a.take<std::uint64_t>(n);
         }
+    }
+    template <class F>
+    void regions(const char* const* names, F&& f) const {
+        for (int t = 0; t < tiers_; ++t) f(names[t], tier_[t], size_[t], "bits:8");
     }
     void set(std::uint32_t off) noexcept {
         for (int t = 0; t < tiers_; ++t, off /= 64) {
@@ -122,8 +131,13 @@ public:
 
 private:
     std::uint64_t* tier_[kMaxTiers] = {};
+    std::uint32_t size_[kMaxTiers] = {};
     int tiers_ = 0;
 };
+
+inline constexpr const char* kOccupancyNames[2][6] = {
+    {"bid occupancy", "bid summary 1", "bid summary 2", "bid summary 3", "bid summary 4", "bid summary 5"},
+    {"ask occupancy", "ask summary 1", "ask summary 2", "ask summary 3", "ask summary 4", "ask summary 5"}};
 
 // ---- Price indices ----
 
@@ -133,7 +147,13 @@ class LadderPrices {
 public:
     static std::uint64_t bytes(const BookConfig& c) noexcept { return 2 * (array_bytes<Level>(c.price_span()) + Occupancy::bytes(c.price_span())); }
     LadderPrices(Arena& a, const BookConfig& c)
-        : levels_{a.take<Level>(c.price_span()), a.take<Level>(c.price_span())}, occupancy_{{a, c.price_span()}, {a, c.price_span()}} {}
+        : levels_{a.take<Level>(c.price_span()), a.take<Level>(c.price_span())}, occupancy_{{a, c.price_span()}, {a, c.price_span()}}, span_(c.price_span()) {}
+    template <class F>
+    void regions(F&& f) const {
+        f("bid levels", levels_[0], span_, kLevelFields);
+        f("ask levels", levels_[1], span_, kLevelFields);
+        for (std::size_t k = 0; k < 2; ++k) occupancy_[k].regions(kOccupancyNames[k], f);
+    }
 
     [[nodiscard]] Level* find(Side s, std::uint32_t off) const noexcept { return &levels_[index_of(s)][off]; }
     [[nodiscard]] Level& open(Side s, std::uint32_t off) noexcept { return levels_[index_of(s)][off]; }
@@ -161,6 +181,7 @@ private:
     Occupancy occupancy_[2];
     std::uint32_t best_[2] = {kNil, kNil};
     std::uint32_t count_[2] = {0, 0};
+    std::uint32_t span_;  // diagnostics only, so it stays behind the hot fields
 };
 
 // Sorted contiguous price keys with the best price at the back, so touch activity moves little
@@ -172,7 +193,17 @@ public:
     static std::uint64_t bytes(const BookConfig& c) noexcept {
         return 2 * (2 * array_bytes<std::uint32_t>(capacity(c)) + array_bytes<Level>(capacity(c)) + array_bytes<std::uint32_t>(capacity(c)));
     }
-    SortedPrices(Arena& a, const BookConfig& c) {
+    template <class F>
+    void regions(F&& f) const {
+        static constexpr const char* kNames[2][4] = {{"bid price keys", "bid level positions", "bid levels", "free bid levels"}, {"ask price keys", "ask level positions", "ask levels", "free ask levels"}};
+        for (std::size_t k = 0; k < 2; ++k) {
+            f(kNames[k][0], sides_[k].rank, capacity_, "price key:4");
+            f(kNames[k][1], sides_[k].where, capacity_, "level:4");
+            f(kNames[k][2], sides_[k].pool, capacity_, kLevelFields);
+            f(kNames[k][3], sides_[k].free, capacity_, "level:4");
+        }
+    }
+    SortedPrices(Arena& a, const BookConfig& c) : capacity_(capacity(c)) {
         for (auto& side : sides_) {
             side.rank = a.take<std::uint32_t>(capacity(c));
             side.where = a.take<std::uint32_t>(capacity(c));
@@ -240,6 +271,7 @@ private:
         return static_cast<std::uint32_t>(std::lower_bound(h.rank, h.rank + i, r) - h.rank);
     }
     Half sides_[2];
+    std::size_t capacity_;
 };
 
 // A directly indexed window around the touch plus sorted tails for every other legal price.
@@ -261,6 +293,14 @@ public:
     CentredPrices(Arena& a, const BookConfig& c)
         : centre_{a.take<Level>(kWindow), a.take<Level>(kWindow)}, occupancy_{{a, kWindow}, {a, kWindow}}, tails_(a, c),
           parked_(a.take<Parked>(2 * kWindow)), span_(c.price_span()) {}
+    template <class F>
+    void regions(F&& f) const {
+        f("central bid levels", centre_[0], kWindow, kLevelFields);
+        f("central ask levels", centre_[1], kWindow, kLevelFields);
+        for (std::size_t k = 0; k < 2; ++k) occupancy_[k].regions(kOccupancyNames[k], f);
+        tails_.regions([&](const char* name, const auto* first, std::uint64_t n, const char* fields) { f(name, first, n, fields); });
+        f("levels being moved", parked_, 2 * kWindow, "total:8 head:4 tail:4 orders:4 unused:4 price:4 side:4");
+    }
 
     [[nodiscard]] Level* find(Side s, std::uint32_t off) const noexcept {
         return central(off) ? &centre_[index_of(s)][off - base_] : tails_.find(s, off);

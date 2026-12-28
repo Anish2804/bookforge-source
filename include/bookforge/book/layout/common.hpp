@@ -25,6 +25,8 @@ static_assert(sizeof(Level) == 24);
 // True when offset a is a better price than b for the side.
 constexpr bool better(Side s, std::uint32_t a, std::uint32_t b) noexcept { return s == Side::Bid ? a > b : a < b; }
 
+inline constexpr const char* kLevelFields = "total:8 head:4 tail:4 orders:4 unused:4";
+
 inline void prefetch(const void* p) noexcept { __builtin_prefetch(p, 1, 3); }
 
 inline constexpr std::uint64_t kImpossible = std::uint64_t{1} << 60U;  // saturating "cannot be built" size

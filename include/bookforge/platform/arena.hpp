@@ -3,6 +3,7 @@
 #pragma once
 #include <cstddef>
 #include <cstdint>
+#include <span>
 #include <type_traits>
 
 namespace bf {
@@ -29,6 +30,7 @@ public:
     }
     [[nodiscard]] std::size_t size() const noexcept { return size_; }
     [[nodiscard]] std::size_t used() const noexcept { return used_; }
+    [[nodiscard]] std::span<const std::byte> bytes() const noexcept { return {base_, used_}; }
     // Bytes the kernel reports as backed by huge pages right now. A hint alone proves nothing.
     [[nodiscard]] std::size_t huge_backed_bytes() const;
 

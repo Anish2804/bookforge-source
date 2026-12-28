@@ -1,4 +1,5 @@
 #include "bookforge/lab/recovery_lab.hpp"
+#include "bookforge/lab/strategies.hpp"
 
 #include <algorithm>
 #include <array>
@@ -30,7 +31,7 @@ constexpr std::array<std::uint64_t, 2> kMessageGap{2 * kUs, 4 * kUs};
 constexpr std::uint64_t kHeartbeat = kMs;
 constexpr std::uint64_t kTick = 100 * kUs;
 constexpr std::uint64_t kGatewayDelay = 50 * kUs;
-constexpr std::uint64_t kWindow = 2 * kMs;
+constexpr std::uint64_t kWindow = kStrategyWindow;
 constexpr std::uint64_t kRetransmitLatency = 150 * kUs;
 constexpr std::uint64_t kSnapshotLatency = kMs;
 constexpr std::uint64_t kTrustDelay = 300 * kUs;            // until the operator confirms a new session
@@ -157,12 +158,8 @@ public:
             if (!writer) throw std::runtime_error(writer.error().detail);
             journal_.emplace(std::move(*writer));
         }
-        const std::vector<Strategy> strategies{{"alfa_top", {{0, 0, 0}}, 3 * kMs, 0, 500 * kUs},
-                                               {"gamma_top", {{1, 0, 0}}, 3 * kMs, 0, 500 * kUs},
-                                               {"alfa_gamma_spread", {{0, 0, 0}, {1, 0, 0}}, 3 * kMs, 200 * kUs, 500 * kUs},
-                                               {"alfa_executions", {{0, 0, kWindow}}, 3 * kMs, 0, 500 * kUs}};
         for (const auto& [label, policy] : kPolicies) {
-            auto gate = ReadinessGate::create(views, strategies, policy);
+            auto gate = ReadinessGate::create(views, strategies(), policy);
             if (!gate) throw std::runtime_error(gate.error().detail);
             runs_.push_back({label, std::move(*gate), {}, {}});
         }
@@ -233,10 +230,6 @@ public:
     }
 
 private:
-    static constexpr std::array<std::pair<const char*, PausePolicy>, 4> kPolicies{{{"global", {.global = true, .history = false}},
-                                                                                   {"dependent", {.global = false, .history = false}},
-                                                                                   {"dependent_history", {.global = false, .history = true}},
-                                                                                   {"global_history", {.global = true, .history = true}}}};
     static constexpr std::size_t kStrict = 2;
     struct PolicyRun {
         const char* label;
@@ -515,6 +508,14 @@ private:
     std::map<Refusal, std::uint64_t> gateway_refused_;
 };
 }  // namespace
+
+const std::vector<Strategy>& strategies() {
+    static const std::vector<Strategy> kStrategies{{"alfa_top", {{0, 0, 0}}, 3 * kMs, 0, 500 * kUs},
+                                                   {"gamma_top", {{1, 0, 0}}, 3 * kMs, 0, 500 * kUs},
+                                                   {"alfa_gamma_spread", {{0, 0, 0}, {1, 0, 0}}, 3 * kMs, 200 * kUs, 500 * kUs},
+                                                   {"alfa_executions", {{0, 0, kStrategyWindow}}, 3 * kMs, 0, 500 * kUs}};
+    return kStrategies;
+}
 
 Result<bool> run_recovery_lab(const std::vector<EventFile>& files, const RecoveryLabOptions& o, std::ostream& report) {
     if (files.size() != kSymbols.size()) return fail(ErrorCode::InvalidConfig, "expected three event files");
