@@ -30,6 +30,7 @@ build/debug/bf_replay tests/golden/traces/fifo_demo.jsonl --states every
 - [Design decisions](docs/adr/)
 - [Recovery and readiness](docs/recovery.md)
 - [Journal and time travel](docs/replay.md)
+- [Engine, threads and measurement](docs/engine.md)
 - [Wire profile: supported messages and merge rules](docs/wire-profile.md)
 - [Contributing: gates and invariants](CONTRIBUTING.md)
 

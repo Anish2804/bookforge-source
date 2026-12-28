@@ -3,7 +3,7 @@
 #include <string>
 
 #include "bftest.hpp"
-#include "bookforge/book/hand_ladder.hpp"
+#include "bookforge/engine/engine_book.hpp"
 #include "bookforge/book/reference_book.hpp"
 #include "bookforge/domain/event_file.hpp"
 #include "bookforge/recovery/partition.hpp"
@@ -77,11 +77,11 @@ static Feed sample() {
     f.event(2, make_reduce(0, 12, 5, ReduceReason::Execute));
     return f;
 }
-using Engine = Partition<HandLadder>;
+using Engine = Partition<bf::engine::EngineBook>;
 static RecoveryLimits limits() {
     return {.window = 16, .line_wait_ns = 10, .retransmit_timeout_ns = 100, .snapshot_timeout_ns = 1000, .silence_ns = 5000, .retransmit_attempts = 2, .snapshot_attempts = 2};
 }
-static Engine engine(RecoveryLimits l = limits()) { return Engine(7, kDay1, 1, {{kAlfa, kBook}, {kBeta, kBook}}, l); }
+static Engine make_engine(RecoveryLimits l = limits()) { return Engine(7, kDay1, 1, {{kAlfa, kBook}, {kBeta, kBook}}, l); }
 static bool matches(const Engine& e, const Feed& f) {
     const auto s = f.snapshot(e.view().next);
     return e.book(0).export_canonical() == s.instruments[0].book && e.book(1).export_canonical() == s.instruments[1].book;
@@ -95,7 +95,7 @@ static std::string path(const Engine& e) {
 
 TEST(first_frame_warms_and_completes) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     STATE(e, "COLD");
     e.on_datagram(0, 1, f.frame(1, 16));
     CHECK_EQ(path(e), std::string("WARMING:first_frame READY:complete"));
@@ -103,9 +103,34 @@ TEST(first_frame_warms_and_completes) {
     CHECK_EQ(e.view().history_from_ns, 0U);
     CHECK(e.executions(0, 1'000'000) == (ExecutionHistory::Sum{1, 4}));
 }
+TEST(next_timer_names_the_first_moment_a_timer_acts) {
+    const Feed f = sample();
+    Engine e = make_engine();
+    CHECK_EQ(e.next_timer(), 0U);
+    e.on_datagram(0, 1, f.frame(1, 9));
+    const auto acts_exactly_at_next_timer = [&] {
+        const auto at = e.next_timer();
+        const auto generation = e.view().generation;
+        REQUIRE(at > 1);
+        e.on_timer(at - 1);
+        CHECK_EQ(e.view().generation, generation);
+        e.on_timer(at);
+        CHECK_EQ(e.view().generation, generation + 1);
+    };
+    acts_exactly_at_next_timer();  // silence
+    STATE(e, "SUSPECT");
+    CHECK_EQ(e.next_timer(), 0U);  // nothing is known to be missing, so there is nothing to ask for
+    e.on_datagram(0, e.view().heard_ns + limits().silence_ns + 2, f.frame(12, 16));
+    while (e.view().state != FeedState::Failed) {  // every request and escalation up to giving up
+        const auto before = bftest::failures();
+        acts_exactly_at_next_timer();
+        if (bftest::failures() != before) return;
+    }
+    CHECK_EQ(e.next_timer(), 0U);
+}
 TEST(the_other_line_repairs_a_hole_without_a_request) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 2, f.frame(11, 16));
     STATE(e, "SUSPECT");
@@ -119,7 +144,7 @@ TEST(the_other_line_repairs_a_hole_without_a_request) {
 }
 TEST(retransmission_repairs_a_loss_on_both_lines) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(1, 2, f.frame(12, 16));
     e.on_timer(11);
@@ -139,7 +164,7 @@ TEST(retransmission_repairs_a_loss_on_both_lines) {
 }
 TEST(a_second_hole_gets_its_own_request) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 5));
     e.on_datagram(0, 1, f.frame(7, 9));
     e.on_datagram(0, 1, f.frame(12, 16));
@@ -154,7 +179,7 @@ TEST(a_second_hole_gets_its_own_request) {
 }
 TEST(silent_server_escalates_to_a_snapshot) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 1, f.frame(11, 14));
     e.on_timer(11);
@@ -175,7 +200,7 @@ TEST(silent_server_escalates_to_a_snapshot) {
 }
 TEST(a_snapshot_below_a_newer_hole_stays_uncertain) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 5));
     e.on_datagram(0, 1, f.frame(7, 9));
     e.on_datagram(0, 1, f.frame(12, 16));
@@ -192,7 +217,7 @@ TEST(a_snapshot_below_a_newer_hole_stays_uncertain) {
 }
 TEST(bad_snapshots_leave_the_old_book_alone) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 1, f.frame(11, 16));
     e.on_timer(11);
@@ -229,7 +254,7 @@ TEST(bad_snapshots_leave_the_old_book_alone) {
 }
 TEST(recovery_gives_up_and_an_operator_can_restart_it) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 1, f.frame(11, 16));
     for (const std::uint64_t t : {11U, 111U, 211U, 1211U, 2211U}) e.on_timer(t);
@@ -247,7 +272,7 @@ TEST(recovery_gives_up_and_an_operator_can_restart_it) {
 TEST(a_gap_wider_than_the_window_goes_straight_to_a_snapshot) {
     Feed f = sample();
     for (std::uint32_t i = 0; i < 20; ++i) f.event(1, make_add(0, 100 + i, Side::Bid, 90, 1));
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 2, f.frame(30, 36));
     STATE(e, "REBUILDING");
@@ -258,7 +283,7 @@ TEST(a_gap_wider_than_the_window_goes_straight_to_a_snapshot) {
 }
 TEST(heartbeat_reveals_a_lost_tail) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 14));
     e.on_datagram(0, 2, Feed::control(wire::FrameKind::Heartbeat, 17));
     STATE(e, "SUSPECT");
@@ -268,7 +293,7 @@ TEST(heartbeat_reveals_a_lost_tail) {
 }
 TEST(silence_is_suspicious_but_proves_no_loss) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 16));
     e.on_timer(5001);
     STATE(e, "READY");
@@ -285,7 +310,7 @@ TEST(conflicting_copies_need_a_trusted_source) {
     auto wrong = f.frame(10, 10);
     wrong.back() ^= std::byte{1};  // the last price byte
     {
-        Engine e = engine();  // disagreement seen before delivery: the retransmitted copy decides
+        Engine e = make_engine();  // disagreement seen before delivery: the retransmitted copy decides
         e.on_datagram(0, 1, f.frame(1, 8));
         e.on_datagram(0, 2, wrong);
         e.on_datagram(1, 3, f.frame(10, 16));
@@ -298,7 +323,7 @@ TEST(conflicting_copies_need_a_trusted_source) {
         STATE(e, "READY");
         CHECK(matches(e, f));
     }
-    Engine e = engine();  // seen after delivery: the book may already be wrong, so only a snapshot will do
+    Engine e = make_engine();  // seen after delivery: the book may already be wrong, so only a snapshot will do
     e.on_datagram(0, 1, f.frame(1, 9));
     e.on_datagram(0, 2, wrong);
     e.on_datagram(0, 3, f.frame(11, 16));
@@ -315,7 +340,7 @@ TEST(impossible_messages_stop_the_book_and_force_a_rebuild) {
     const auto poisoned = [](Feed f, Buffer bad, Cause cause) {
         const auto good = f.frame(1, 16);
         f.messages[11] = std::move(bad);
-        Engine e = engine();
+        Engine e = make_engine();
         e.on_datagram(0, 1, f.frame(1, 16));
         STATE(e, "REBUILDING");
         CHECK(e.view().cause == cause);
@@ -332,7 +357,7 @@ TEST(impossible_messages_stop_the_book_and_force_a_rebuild) {
 }
 TEST(a_new_session_needs_a_trusted_transition) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 16));
     const auto before = e.view().generation;
     e.on_datagram(0, 2, f.frame(1, 5, kDay2));
@@ -353,7 +378,7 @@ TEST(a_new_session_needs_a_trusted_transition) {
 }
 TEST(a_complete_session_stops) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     e.on_datagram(0, 1, f.frame(1, 15));
     e.on_datagram(0, 2, Feed::control(wire::FrameKind::EndOfSession, 17));
     STATE(e, "SUSPECT");
@@ -363,7 +388,7 @@ TEST(a_complete_session_stops) {
 }
 TEST(generations_never_repeat) {
     const Feed f = sample();
-    Engine e = engine();
+    Engine e = make_engine();
     for (std::uint64_t s = 1; s <= 16; s += 2) e.on_datagram(0, s, f.frame(s + 1, s + 1));
     for (std::uint64_t s = 1; s <= 16; s += 2) e.on_datagram(1, 20 + s, f.frame(s, s));
     REQUIRE(e.transitions.size() > 2);

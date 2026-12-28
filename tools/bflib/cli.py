@@ -22,7 +22,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
@@ -37,8 +37,10 @@ def main(argv: list[str]) -> int:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix"))
     n.add_argument("--workload", default="W2")
+    n.add_argument("--profile", choices=("native",), default="native")
+    n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
     f = sub.add_parser("forge", help="layout registry, builds and search")
     f.add_argument("action", choices=("enumerate", "verify", "train", "race", "freeze", "evaluate"))
     f.add_argument("--split", choices=("train", "validation", "holdout"))
@@ -70,7 +72,11 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     if args.command == "bench":
         from . import bench
-        bench.calibrate() if args.action == "calibrate" else bench.baseline(args.workload)
+        if args.action == "matrix":
+            from . import matrix
+            matrix.bench_matrix(args.profile, args.resume)
+        else:
+            bench.calibrate() if args.action == "calibrate" else bench.baseline(args.workload)
         return 0
     if args.command == "forge":
         if args.action in ("enumerate", "verify"):
@@ -110,6 +116,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "journal-faults":
             from . import replay
             replay.journal_faults()
+        elif args.suite == "concurrency":
+            from . import matrix
+            matrix.concurrency()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

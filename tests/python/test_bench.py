@@ -3,7 +3,10 @@ import random
 
 import pytest
 
+from bflib import bench
 from bflib.bench import paired_ratio, quantile
+from bflib.common import BfError
+from bflib.matrix import verdict
 
 
 def test_nearest_rank_quantiles():
@@ -27,3 +30,16 @@ def test_single_block_has_no_finite_interval():
 def test_unpaired_input_is_rejected():
     with pytest.raises(ValueError):
         paired_ratio([1.0, 2.0], [1.0])
+
+
+def test_nothing_is_timed_on_battery(monkeypatch):
+    monkeypatch.setattr(bench, "on_mains", lambda: False)
+    with pytest.raises(BfError, match="battery"), bench.machine(exclusive=True):
+        pass
+    with bench.machine(exclusive=False):
+        pass
+
+
+@pytest.mark.parametrize(("interval", "expected"), [([0.99, 1.02], "MET"), ([1.01, 1.03], "INCONCLUSIVE"), ([1.021, 1.05], "MISSED")])
+def test_a_limit_is_judged_by_the_whole_interval(interval, expected):
+    assert verdict({"ci95": interval}, 2) == expected

@@ -7,12 +7,12 @@
 #pragma once
 #include <optional>
 
-#include "bookforge/book/hand_ladder.hpp"
+#include "bookforge/engine/engine_book.hpp"
 #include "bookforge/replay/journal.hpp"
 
 namespace bf::replay {
 
-using Engine = recovery::Partition<HandLadder>;
+using Engine = recovery::Partition<engine::EngineBook>;
 
 struct Cursor {
     wire::Session session{};

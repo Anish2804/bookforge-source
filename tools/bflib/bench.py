@@ -22,9 +22,16 @@ QUANTILES = {"p50": 50_000, "p95": 95_000, "p99": 99_000, "p99.9": 99_900, "p99.
 T975 = [0, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093]
 
 
+def on_mains() -> bool:
+    supplies = [p for p in Path("/sys/class/power_supply").glob("*") if (p / "type").read_text().strip() == "Mains"]
+    return not supplies or any((p / "online").read_text().strip() == "1" for p in supplies)
+
+
 @contextlib.contextmanager
 def machine(exclusive: bool):
     """Timing takes the machine exclusively; builds and correctness sweeps share it."""
+    if exclusive and not on_mains():
+        raise BfError("running on battery: the CPU is power-limited, so nothing is timed. Connect mains power and run this again")
     ARTIFACTS.mkdir(exist_ok=True)
     with open(ARTIFACTS / ".machine.lock", "w") as f:
         fcntl.flock(f, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)

@@ -22,7 +22,7 @@
 #include <queue>
 #include <random>
 
-#include "bookforge/book/hand_ladder.hpp"
+#include "bookforge/engine/engine_book.hpp"
 #include "bookforge/book/reference_book.hpp"
 #include "bookforge/domain/decimal.hpp"
 #include "bookforge/domain/event_file.hpp"
@@ -165,7 +165,7 @@ public:
         for (std::size_t p = 0; p < 2; ++p) {
             std::vector<InstrumentConfig> instruments;
             for (const std::size_t i : publishers_[p].instruments) instruments.push_back({kSymbols[i], files[i].config});
-            partitions_.push_back(std::make_unique<Partition<HandLadder>>(static_cast<std::uint16_t>(p), publishers_[p].sessions[0].id, 1, instruments, RecoveryLimits{}));
+            partitions_.push_back(std::make_unique<Partition<engine::EngineBook>>(static_cast<std::uint16_t>(p), publishers_[p].sessions[0].id, 1, instruments, RecoveryLimits{}));
             views.push_back(&partitions_.back()->view());
             recorded.partitions.push_back({publishers_[p].sessions[0].id, 1, instruments});
         }
@@ -521,7 +521,7 @@ private:
     std::ostream* log_;
     std::optional<replay::JournalWriter> journal_;
     std::array<Publisher, 2> publishers_;
-    std::vector<std::unique_ptr<Partition<HandLadder>>> partitions_;
+    std::vector<std::unique_ptr<Partition<engine::EngineBook>>> partitions_;
     std::vector<PolicyRun> runs_;
     std::priority_queue<Arrival, std::vector<Arrival>, Later> queue_;
     std::uint64_t order_ = 0;

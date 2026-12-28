@@ -9,7 +9,7 @@
 #include <iostream>
 #include <random>
 
-#include "bookforge/book/hand_ladder.hpp"
+#include "bookforge/engine/engine_book.hpp"
 #include "bookforge/domain/decimal.hpp"
 #include "bookforge/domain/event_file.hpp"
 #include "bookforge/recovery/partition.hpp"
@@ -63,7 +63,7 @@ int run(int argc, char** argv) {
     }
     RecoveryLimits limits;
     limits.line_wait_ns = 1;
-    Partition<HandLadder> partition(0, kSession, 1, {{kSymbol, file->config}}, limits);
+    Partition<engine::EngineBook> partition(0, kSession, 1, {{kSymbol, file->config}}, limits);
     std::vector<std::uint64_t> samples;
     samples.reserve(trials);
     const auto took = [](Clock::time_point from) { return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - from).count()); };

@@ -1,0 +1,40 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "matrix-v1",
+  "frozen": "2026-12-28",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "blocks": 10,
+  "order_seed": 20261229,
+  "order": "independent random permutation of subjects within each block, one process per subject; a group is resumed whole or not at all, so paired values always come from one session",
+  "capacity": "median closed-loop rate of the engine book with per-datagram timing enabled, one message per datagram; stable means the run took at most 1% longer than its schedule",
+  "half_load_percent": 50,
+  "load_points_percent": [10, 25, 50, 75, 90, 100, 120, 150],
+  "load_repeats": 3,
+  "batches": [1, 16],
+  "view_target_ns": {"p50": 500, "p95": 1500, "p99": 3000, "p99.9": 10000},
+  "observer": {
+    "blocks": 30,
+    "subjects": ["counters", "sampled", "stalled"],
+    "conditions": "open loop at half load, and closed loop so that queueing cannot amplify a stall that has nothing to do with the observer",
+    "sample_every": 16,
+    "ring": 4096,
+    "limits_percent": {"p99": 2, "p99.9": 5},
+    "rule": "MET when the upper end of the paired 95% interval is within the limit, MISSED when the lower end is beyond it, otherwise INCONCLUSIVE",
+    "not_covered": "an active user interface, which does not exist yet"
+  },
+  "scaling": {"workers": [1, 2, 4], "batch": 16, "targets": {"2": 1.6, "4": 2.5}},
+  "udp": {
+    "ramp_per_s": [100000, 200000, 300000, 400000, 500000, 600000, 800000],
+    "sustainable": "highest ramp rate at and below which nothing was lost and the sender kept its schedule: the run took at most 1% longer than planned",
+    "repeats": 5,
+    "target_p99_ns": 100000
+  },
+  "journal": {"repeats": 5, "configured_messages_per_s": 1000000, "target_ratio": 1.25},
+  "memory": {"target_bytes_per_live_order": 128, "occupancy": "the opening state of the workload"},
+  "idle": {"target_cpu_percent": 2, "traffic": "none"},
+  "isa": {"workloads": ["balanced", "distant"], "subjects": ["scan_scalar", "scan_avx2"], "adopt_if": "the upper end of the paired 95% interval of the time ratio is below 0.95 on a workload whose selected layout scans a flat bitmap"},
+  "exclusions": "none: every sample is kept; a run whose final book is wrong fails the campaign",
+  "power": "mains only, checked before and after every group"
+}

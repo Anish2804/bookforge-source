@@ -219,6 +219,13 @@ public:
         }
     }
 
+    // Earliest time at which on_timer() would do anything; 0 when only new input can matter. Lets an
+    // event loop sleep instead of polling.
+    [[nodiscard]] std::uint64_t next_timer() const noexcept {
+        if (view_.state == FeedState::Ready) return view_.heard_ns + limits_.silence_ns + 1;
+        return deadline_;
+    }
+
     // A trusted session transition. Packets of every earlier session are ignored from here on.
     void begin_session(const wire::Session& session, std::uint64_t first, std::uint64_t now) {
         retired_.push_back(merger_.session());
