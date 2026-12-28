@@ -1,0 +1,2380 @@
+{
+  "schema": "bf.run.v1",
+  "campaign": "page-observer-20261228T212637Z",
+  "source": {
+    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "a34e45465732252ef20bc132a5ab8b3898225c144bcda229ad626ff199dc613e"
+  },
+  "builds": {
+    "B0": {
+      "binary_sha256": "1d7c9b14da5dc0ad9bc8010767ba925c88696eb63349d3ba340cb96374ccac44",
+      "binary_bytes": 130568,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": null
+    },
+    "B1": {
+      "binary_sha256": "fac7079e9ca72936b6f5c00da7f63fb0ac8d8861fa2edb34fe06f3f748016eb5",
+      "binary_bytes": 153360,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": null
+    },
+    "B2": {
+      "binary_sha256": "94bdecb66c9f0f8977530074afd009482df09be6c2b0dc0b30ac87af813723ed",
+      "binary_bytes": 153176,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": null
+    },
+    "cand_DirectIds_DenseScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "3a6b126c7623798d5fa1044366fb453417572ce4aeb7f57f941210a1bc727031",
+      "binary_bytes": 145160,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_DenseScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "ec462cbe0e7528209d595a496d58c84a9c54167ad2d6fe8c31998d8520541756",
+      "binary_bytes": 145152,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_DenseScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "36e70e536f92ff8477e3c3c43bac368048a1c708823c75dbe162d254d6217b26",
+      "binary_bytes": 145176,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_DenseScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "e8a886c88181e9b1ae03f12fddc2e816c69854f4af83036a9945dc5a430f6027",
+      "binary_bytes": 149256,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "6211f14698ddbc67c72d48f7cda9ccf8840363076955a1fa55c55dffb2f4e1fe",
+      "binary_bytes": 153344,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "c5eba6d55b0a733b27903666903ca496c446721fc8afa5e36097d1f39a816345",
+      "binary_bytes": 153336,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "fa216abe82e89429c173ab87117ba8680005cdecdf84b28823179b894a644124",
+      "binary_bytes": 153360,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "fcb3cf4a134b420677c0294e9f103f960d107bcdd36e30672b4e97b671ed4808",
+      "binary_bytes": 153344,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "b9abad8ea7969b72322383209bb87b028dc4a532ae56e6b18d5db85968692836",
+      "binary_bytes": 153432,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_LinkedQueue_SplitRecords": {
+      "binary_sha256": "e04149d715a71942b93d713e9f539570f68b0e135ade0fdd72c51c7c9f837101",
+      "binary_bytes": 153416,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "117748b52f7cab9ae0552466b1a12af1b52c571d92c57c4c87f619b726d387e4",
+      "binary_bytes": 153592,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "f35e747820ac7bebdc73f8bd22b17816945ec2875d1541936a670d4a53df1e29",
+      "binary_bytes": 153576,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "3f546b023b10c2812d2a023dcaf9a5b214b1a2ccd78d1e868f69b0f839e6c6d4",
+      "binary_bytes": 145152,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "94b4fd420b24d0e5aa8237748a8bb6658460d52263f8cdb865bdcfb4bd9182f4",
+      "binary_bytes": 149240,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "1d557b08a177e5eaa157f4f55771b824ee0e817ac9de71e5a344a0e8286409ca",
+      "binary_bytes": 149264,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "058ebfc75363601d61bac9b99bb4003d2d7666cf6914d7215b78edbc30f8e119",
+      "binary_bytes": 149248,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "120a17f48795fa436f730691bde6bb0e45f016939c2f23295bcd2bf025909b83",
+      "binary_bytes": 162088,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "664ed07e58e30cd5a2d04f545f950ff8d7643c790bc65f18f9bd6bdd2beacf58",
+      "binary_bytes": 174768,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "669bd734669d4253124ad5d04f37f09be05e6f36fccfc80f7bcada8161a769b4",
+      "binary_bytes": 166200,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "977fe9154065079e97a2cf6cb9908fb2da8496be5a3aa6c0cb04a1c387767685",
+      "binary_bytes": 174856,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "5ef06ab1fbea696f85745c9484abc244be89cfab7e641b41f9651dd4e6ba275e",
+      "binary_bytes": 170704,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "1b0550d1008ab2cce7ec3d87a315598606b4029576418561f35041edc5b822c8",
+      "binary_bytes": 170688,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "a640cc2f7de126f5ef341152639edcf1beedf041b3ba8d57ceb188002819062a",
+      "binary_bytes": 170720,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "9bdf8fd8b6a279298cd1566e9fa2f9a0077d5eaa307dd507ff3ac29f282d40b9",
+      "binary_bytes": 170704,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "b820549a6fd7eebb584ba4745f84b786846904aeca6e600fd8ae76ab7cae8bc2",
+      "binary_bytes": 149232,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "34b411666baf50a35329de7085d98a537e939557f5c3a838bed392cf3a267235",
+      "binary_bytes": 149224,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "c2a3bdd0526873b94269aba61ac91ca10234802b337191ad42330a0d3c2bd86a",
+      "binary_bytes": 149248,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "f3967d5959ee07c2cad911b3dd7627898529999532a8cec364e0aca85ce407c5",
+      "binary_bytes": 149232,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "c9fcbbe3a84ea44d764b16cd34d209df540873bf693e8624f749eb4e2f10bd6b",
+      "binary_bytes": 153320,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "650dd8afd0a8d9fa77c7f64b8c2a8b7fbc73db743a8dd05f460623a0d5a11c1b",
+      "binary_bytes": 153312,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "3bd4cc92d1d0c97c8fa305df7a118ab488bb4d92c036a0d70e807e0dfc143ee1",
+      "binary_bytes": 157576,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "1a483500c33ddaad6787fc6a196f1e5602698a1c0aee6df4962bafb3caa09eaa",
+      "binary_bytes": 157568,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "b9a073b6bde6e5aba6bb6fcac56bc7d07c2f9601649cc2dff7bfb6cb0d2a526c",
+      "binary_bytes": 153400,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_LinkedQueue_SplitRecords": {
+      "binary_sha256": "d6711ad7caf3f68d296dc9021e3aaef781a3279da36827a24d72149705086008",
+      "binary_bytes": 153392,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "15a45b264339e0a04f7f308b7c87d2fd42f86dda7fbb4f6cf60019b1c1369dcd",
+      "binary_bytes": 153560,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "0bf46c8253a2615cfa2285e272ed7fe5ee351cc42baf2b56b58d81e2bd9478e3",
+      "binary_bytes": 153848,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "f02c8351e87ef2d17b93d2a1151840d36f1428400373e367a9598ed5fdc8a6f1",
+      "binary_bytes": 149224,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "da388b703ec7bd22c1f704a458f96098a37dcdeaba49fbdfdeb42538acd7be31",
+      "binary_bytes": 149216,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "4839446a674f27f1ecfcbfc71d252ee00d9ed40b10bdd13b265472518bcc8d3d",
+      "binary_bytes": 149240,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "b0a7ef384c2775b6a00b5fca2a09d58929d06de4004d5a6c1f0504c1b05dddaa",
+      "binary_bytes": 149224,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "5033e2b2badefd911a4e374726d4a70c3fbef2370fbaef4b5d017fde0febdaa9",
+      "binary_bytes": 162392,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "1de6847cea0abb90eaa5a354f616363bfbeaa48179d70e2d174f9d2907b7983f",
+      "binary_bytes": 162376,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "4feda5a4264918b4ecfaf5026f246547f543ac9e0ba7d99a12d49ee432a302cf",
+      "binary_bytes": 162408,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "4d18ce8a0104ac062ac8d523da8d862d2320242103aec0cd09d9b417b809d832",
+      "binary_bytes": 166488,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "9ff2249bdb42559bd4e4e127b76a6e1b3d2744563f6edb216f807afc284f3024",
+      "binary_bytes": 166576,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "4e3f561ee7dd288f30a49e1c36ddd5ec6a3c1a082610fd1d3797bca2739d54cb",
+      "binary_bytes": 166560,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "54b2a6754677e81c8d744fd6cc47ae58499013412af8c525e90bbad8717bfe6a",
+      "binary_bytes": 166592,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "76f084ece6ba5c1605e19f31131c82422cbf31c4ea5cbc5fe3fcff4f032d1d70",
+      "binary_bytes": 166576,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "915560be4b4e5a9a04f60d149eac8a6ab8447ba2ffa156fbe65a3904bf9ed979",
+      "binary_bytes": 149248,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "8a8a9a2437414f3b9dc1568df1cecc09c925d85728be51cd75ca0b812bae34e7",
+      "binary_bytes": 149232,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "c5d6d02dfab774705caa6789e2aa5efb10e226cef19b18e40955c52e9c267f93",
+      "binary_bytes": 149256,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "59377ad9ffd57c633d4d5c3fc3f3e8a3043f6d1eb2be7508cee39c6d5759792b",
+      "binary_bytes": 149584,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "6ebdfba288a82ae9708cd1169fb424618c7fe997b284aa971e52aa8f9a5c8091",
+      "binary_bytes": 161864,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "a29d66879c6142d9f75892ad5fc7c91a5b625e5b72c95c048359a2d406515e41",
+      "binary_bytes": 161848,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "145916220a5d40e874b8ac9327d02f81b86f86c75b50bdec6605daa49332912a",
+      "binary_bytes": 153688,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "ab2bdb752f2c34d6fa8bd8381daa26f87965470cbe2468e7e3535a6f064ff344",
+      "binary_bytes": 153672,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "a39ecfe5baa8dede6e8643496e9752b9b3da1e3431118f7bc641c7aef1a9fbc6",
+      "binary_bytes": 157816,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_LinkedQueue_SplitRecords": {
+      "binary_sha256": "f525f9e024e9be7fcf9ed7f5bc9be14b19d13114685cb6431723df61e8debf86",
+      "binary_bytes": 157800,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "88c451766f92d5d05bfcb5a2bedf923b6feb30c0e75e7654d7c07cbe94b865a0",
+      "binary_bytes": 153888,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "fd859b08507b76fc7921519fa6507ac79e7a5908f159b2fe708db32c6789b4a0",
+      "binary_bytes": 153864,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "3828031d75a35b71b7c6314631753808c70de11fc2960c65a12bfb1c2d548854",
+      "binary_bytes": 145480,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "62d4c4dc3ccdb74d59548c899578c0699709b95d71fef60abc0320046be84e56",
+      "binary_bytes": 153656,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "3974de4c01b9ef040ecea9a13c63e2d9d1b620d01d123c2aeddc215e72330efa",
+      "binary_bytes": 149592,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "cb13cf7e0dba19eee75caa8180030cf9a52eb28dae05d7e3a7787809825b0d98",
+      "binary_bytes": 149576,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "7ba88d55af185e8b3b7cd0311f8e3c5c1da86e9d3766f1a229e9a8188a4b5632",
+      "binary_bytes": 166504,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_LinkedQueue_SplitRecords": {
+      "binary_sha256": "4ef63223123c238240b85e79ac443e0bf627e4f31ca5144ed0c3ab2fed26a5e3",
+      "binary_bytes": 170584,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "721bccc3d39673dfe1414e28aef368f7010e3f00c1b41840a64638fbde361bff",
+      "binary_bytes": 170616,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "a76a728cdbf0e81cd22f9f29500499bbfff919b57618b2481b4bd03110eb6352",
+      "binary_bytes": 174696,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_LinkedQueue_JoinedRecords": {
+      "binary_sha256": "d9a2ce2f2ef5a8541fce75351155966cb39116e75231118f436b7fea709dfe78",
+      "binary_bytes": 170688,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_LinkedQueue_SplitRecords": {
+      "binary_sha256": "1e61912830d1a4431321ad4e8082f3285b5c38a93c3dcf41f2c9235b66eb15ab",
+      "binary_bytes": 174768,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "LinkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_ChunkedQueue_JoinedRecords": {
+      "binary_sha256": "8dc3cc393f2b5cc7a8918a8b1b70926bc30db1f5d22d5a847d492dcf1b0d0bda",
+      "binary_bytes": 174800,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_ChunkedQueue_SplitRecords": {
+      "binary_sha256": "acbe435e7a9ea8df8fd45059b07a14e7235f771d1193f999ca6b3fe450090fc0",
+      "binary_bytes": 174784,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "ChunkedQueue",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_DenseScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "837a719c31cc5a3171cfd865c8a3340c60b11c81f4f39651b9e968962fad8e6c",
+      "binary_bytes": 165984,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_DenseScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "e9d2c0bb161bd7e547aa02da96ba037db489c371a4c6747170e207aca312d695",
+      "binary_bytes": 165976,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "9f6953fdb192062b8c6c8a835eace17cfa288f3b89eb149ea3f9cfa9338a4a97",
+      "binary_bytes": 170224,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "cf8a03d261fe29246bef3bc00af7c93b871469323cc28e0a1e401883260a4915",
+      "binary_bytes": 170216,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "d4b6f6cefd7297c4e4070b39fea0b09852178e96db3e8bcc9f969ec77756c982",
+      "binary_bytes": 170224,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_SortedPrices_TotalsOnly_SplitRecords": {
+      "binary_sha256": "5500750abd525af26ef8097385905f3e8dd6ddfc1cae1ed48a4c94eb1e3df9d2",
+      "binary_bytes": 170208,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "e871a9b439139fc01d75eb582ba7a67ceb89899ee320bda55cbe889afee13f7f",
+      "binary_bytes": 166128,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_BitmapScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "ef154d90b923558b354a03905f96ee831d1a41645df71ce963e8843f2f7def92",
+      "binary_bytes": 166120,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "f788404a1d2b04f25ef1fba3d14cf93292b87d930021062fe279f198008a324d",
+      "binary_bytes": 179000,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "49aea1ccb6a716352f5fff35351a0ee50961a0615aebc30b0fac5404f80095db",
+      "binary_bytes": 179328,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "9cc5d1c3be2022103ec3e4966806dcc14df29ce6bc7ce8302b7ed3f4e2327bc0",
+      "binary_bytes": 179424,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_DirectIds_CentredTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "9bf70f0a3fda42494ec7e7bae80c502b07f3e087e7a04d9843ace4e9fe0c2b3f",
+      "binary_bytes": 183504,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "DirectIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "06a83d79b0140de466fa9d0cbddd28778d5df96add876cbff9ee25d5f340f7fd",
+      "binary_bytes": 165960,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_DenseScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "dcde3f34659a7c33b03a0d4c7a9cb47301757ddda202139f44296da53c2d0ad0",
+      "binary_bytes": 165952,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "4072738d9319b2e10c60dd3f78c2e592f67b2f45acc60e67a0415f53894f66f3",
+      "binary_bytes": 170200,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "88b77e2babebca27547efaaaa14661f3dee2307dcdb0d7985be2144d6b779fa0",
+      "binary_bytes": 174288,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "16b95296da26577ff65cd0c57fd30535b813bcde861c6c66baec5211a2fee4cf",
+      "binary_bytes": 170320,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_SortedPrices_TotalsOnly_SplitRecords": {
+      "binary_sha256": "427c1e52363076f36719e22bf0482311254ba0645e8c1389e5d9164842c77943",
+      "binary_bytes": 170304,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "ef6c67545610874dd7aa1bbf122f1f2a3167d59a952c4700dafd48f3b744a460",
+      "binary_bytes": 166104,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_BitmapScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "3067c4afaf5d64e98e9b4cee572bf5ae6d3ed6039276a7935298e296d2d8b59e",
+      "binary_bytes": 166096,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "c7c9b767311b0dc55def4d38ae0b378ff5690230b4f778f0dd79964c06ff0f5d",
+      "binary_bytes": 179304,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "8d12f94e5be7df4e0041733e6afc991be60baa9495e4d7264dd933284809da22",
+      "binary_bytes": 179288,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "b6a3fcb6d013eb9f5d3afdd64b5513e530ddac7e69f95e924e224cd24b82fcca",
+      "binary_bytes": 183488,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_OpenIds_CentredTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "64c9455f9ace90402846796c012d8d299ab7db36e9b490adbbd25fd395671a32",
+      "binary_bytes": 183472,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "OpenIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "a2eb5ba21a9a441129bd1d0261b2cbd83ec39b7444f1ee831abfd00af6e79ee3",
+      "binary_bytes": 165976,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_DenseScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "5f8fea564e4e75f547f42a2b41f999f8fb3c4e475241680b1e3f78dcb6e99682",
+      "binary_bytes": 170056,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "DenseScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "376cc32eb7ccca5d6010bcaaff517ec413ac6f92fa37fde5e1c2dd738976cd5c",
+      "binary_bytes": 170552,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "2b5f31938dd901369d4db7321ce57b734a6969ca20574ea504b6cbe7ed2fc589",
+      "binary_bytes": 170536,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "6ea5f2a0407850afb22c879fb05a01c614482a8c966f326ca7a7c62caf568a34",
+      "binary_bytes": 174736,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_SortedPrices_TotalsOnly_SplitRecords": {
+      "binary_sha256": "16aa8603645d82ec82a115b870e739db9873a8971bd5d71649e7a6d4788e09ce",
+      "binary_bytes": 174720,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "SortedPrices",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "e17887238b75e6824156ec054e446cde6c25853627ef4e004e31e438e7dc18bb",
+      "binary_bytes": 166456,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_BitmapScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "021209800b65a8accaeec1545e4f514f4b9ecd8d55626a4ea2f1b3110c5e6cea",
+      "binary_bytes": 166440,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "BitmapScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "8aac34db68f4d09bc3b8e7299ab29bbb22b1dd74b94954e06a23a786eb3a092f",
+      "binary_bytes": 179328,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredScan_TotalsOnly_SplitRecords": {
+      "binary_sha256": "056ce653c61a78486fcc95d322196d231ac3209da655bdf841a894b1ce9d3903",
+      "binary_bytes": 183400,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredScan",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_TotalsOnly_JoinedRecords": {
+      "binary_sha256": "11aae4012733404af27677e217ce878b599f25b570bcfcb613936caef39d1bcf",
+      "binary_bytes": 183504,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "JoinedRecords"
+      }
+    },
+    "cand_PagedIds_CentredTree_TotalsOnly_SplitRecords": {
+      "binary_sha256": "0231a0907492fe4fc786cc2a84de1f0e92c500ef782859d592dbbd91c5f98e1f",
+      "binary_bytes": 183488,
+      "source_digest": "73f3e965ba15df027ddf33f739213f175e956c539ee395bce54ffdf68b51c018",
+      "toolchain": {
+        "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "build_type": "Release",
+        "flags": "-O3 -DNDEBUG",
+        "march": "x86-64-v3"
+      },
+      "policy": {
+        "ids": "PagedIds",
+        "prices": "CentredTree",
+        "queue": "TotalsOnly",
+        "records": "SplitRecords"
+      }
+    }
+  },
+  "started_unix": 1798493197,
+  "elapsed_s": 496.4,
+  "summary": {
+    "median_of_blocks_ns": {
+      "half load": {
+        "off": {
+          "p50": 136,
+          "p95": 189,
+          "p99": 1200,
+          "p99.9": 21702,
+          "p99.99": 110052,
+          "max": 122490
+        },
+        "blank": {
+          "p50": 136,
+          "p95": 184,
+          "p99": 788,
+          "p99.9": 14993,
+          "p99.99": 25790,
+          "max": 33284
+        },
+        "paused": {
+          "p50": 137,
+          "p95": 203,
+          "p99": 1471,
+          "p99.9": 23870,
+          "p99.99": 37672,
+          "max": 42663
+        },
+        "playing": {
+          "p50": 151,
+          "p95": 15953,
+          "p99": 31640,
+          "p99.9": 61269,
+          "p99.99": 72592,
+          "max": 78775
+        },
+        "playing apart": {
+          "p50": 149,
+          "p95": 5101,
+          "p99": 18191,
+          "p99.9": 40635,
+          "p99.99": 125502,
+          "max": 135503
+        }
+      },
+      "closed loop": {
+        "off": {
+          "p50": 113,
+          "p95": 143,
+          "p99": 216,
+          "p99.9": 445,
+          "p99.99": 1823,
+          "max": 17926
+        },
+        "blank": {
+          "p50": 113,
+          "p95": 142,
+          "p99": 215,
+          "p99.9": 444,
+          "p99.99": 1887,
+          "max": 25027
+        },
+        "paused": {
+          "p50": 113,
+          "p95": 144,
+          "p99": 217,
+          "p99.9": 457,
+          "p99.99": 1946,
+          "max": 18579
+        },
+        "playing": {
+          "p50": 117,
+          "p95": 256,
+          "p99": 380,
+          "p99.9": 643,
+          "p99.99": 8724,
+          "max": 26568
+        },
+        "playing apart": {
+          "p50": 116,
+          "p95": 231,
+          "p99": 348,
+          "p99.9": 612,
+          "p99.99": 8247,
+          "max": 125715
+        }
+      }
+    },
+    "against_off": {
+      "half load": {
+        "blank": {
+          "p50": {
+            "ratio": 0.9994,
+            "ci95": [
+              0.9956,
+              1.0033
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 0.6764,
+            "ci95": [
+              0.3954,
+              1.157
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          },
+          "p99.9": {
+            "ratio": 0.6776,
+            "ci95": [
+              0.4122,
+              1.114
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "paused": {
+          "p50": {
+            "ratio": 1.0026,
+            "ci95": [
+              0.9984,
+              1.0069
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.5461,
+            "ci95": [
+              0.6826,
+              3.5019
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          },
+          "p99.9": {
+            "ratio": 0.8902,
+            "ci95": [
+              0.5064,
+              1.5649
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "playing": {
+          "p50": {
+            "ratio": 1.1225,
+            "ci95": [
+              1.1027,
+              1.1427
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 19.6127,
+            "ci95": [
+              12.2955,
+              31.2845
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.9146,
+            "ci95": [
+              1.2922,
+              2.8368
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        },
+        "playing apart": {
+          "p50": {
+            "ratio": 1.0867,
+            "ci95": [
+              1.0819,
+              1.0916
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 12.3104,
+            "ci95": [
+              7.6533,
+              19.8016
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.72,
+            "ci95": [
+              1.0587,
+              2.7945
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        }
+      },
+      "closed loop": {
+        "blank": {
+          "p50": {
+            "ratio": 0.9969,
+            "ci95": [
+              0.9937,
+              1.0001
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 0.9898,
+            "ci95": [
+              0.9661,
+              1.0141
+            ],
+            "n": 30,
+            "verdict": "MET"
+          },
+          "p99.9": {
+            "ratio": 0.9906,
+            "ci95": [
+              0.9627,
+              1.0194
+            ],
+            "n": 30,
+            "verdict": "MET"
+          }
+        },
+        "paused": {
+          "p50": {
+            "ratio": 0.9993,
+            "ci95": [
+              0.9946,
+              1.004
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.0258,
+            "ci95": [
+              0.9734,
+              1.081
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          },
+          "p99.9": {
+            "ratio": 1.0346,
+            "ci95": [
+              0.9809,
+              1.0913
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "playing": {
+          "p50": {
+            "ratio": 1.034,
+            "ci95": [
+              1.0262,
+              1.0419
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.7511,
+            "ci95": [
+              1.6926,
+              1.8117
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.4516,
+            "ci95": [
+              1.394,
+              1.5115
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        },
+        "playing apart": {
+          "p50": {
+            "ratio": 1.0201,
+            "ci95": [
+              1.0166,
+              1.0237
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.5953,
+            "ci95": [
+              1.5585,
+              1.633
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.3552,
+            "ci95": [
+              1.3222,
+              1.3891
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        }
+      }
+    },
+    "attribution": {
+      "half load": {
+        "paused vs blank": {
+          "p50": {
+            "ratio": 1.0032,
+            "ci95": [
+              0.9996,
+              1.0068
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 2.2859,
+            "ci95": [
+              1.1397,
+              4.5848
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.3137,
+            "ci95": [
+              0.7902,
+              2.1839
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "playing vs blank": {
+          "p50": {
+            "ratio": 1.1232,
+            "ci95": [
+              1.101,
+              1.1457
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 28.9968,
+            "ci95": [
+              19.4886,
+              43.1437
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 2.8255,
+            "ci95": [
+              1.8109,
+              4.4085
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        },
+        "playing apart vs playing": {
+          "p50": {
+            "ratio": 0.9681,
+            "ci95": [
+              0.949,
+              0.9876
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 0.6277,
+            "ci95": [
+              0.5293,
+              0.7444
+            ],
+            "n": 30,
+            "verdict": "MET"
+          },
+          "p99.9": {
+            "ratio": 0.8984,
+            "ci95": [
+              0.6147,
+              1.3131
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        }
+      },
+      "closed loop": {
+        "paused vs blank": {
+          "p50": {
+            "ratio": 1.0024,
+            "ci95": [
+              0.9994,
+              1.0054
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.0363,
+            "ci95": [
+              0.9883,
+              1.0867
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          },
+          "p99.9": {
+            "ratio": 1.0444,
+            "ci95": [
+              0.9944,
+              1.097
+            ],
+            "n": 30,
+            "verdict": "INCONCLUSIVE"
+          }
+        },
+        "playing vs blank": {
+          "p50": {
+            "ratio": 1.0373,
+            "ci95": [
+              1.0306,
+              1.044
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 1.7691,
+            "ci95": [
+              1.7193,
+              1.8204
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          },
+          "p99.9": {
+            "ratio": 1.4653,
+            "ci95": [
+              1.4105,
+              1.5223
+            ],
+            "n": 30,
+            "verdict": "MISSED"
+          }
+        },
+        "playing apart vs playing": {
+          "p50": {
+            "ratio": 0.9865,
+            "ci95": [
+              0.9802,
+              0.9929
+            ],
+            "n": 30
+          },
+          "p99": {
+            "ratio": 0.911,
+            "ci95": [
+              0.8858,
+              0.937
+            ],
+            "n": 30,
+            "verdict": "MET"
+          },
+          "p99.9": {
+            "ratio": 0.9336,
+            "ci95": [
+              0.9,
+              0.9685
+            ],
+            "n": 30,
+            "verdict": "MET"
+          }
+        }
+      }
+    },
+    "browser_cpus_when_apart": "1,2,3,5,6,7",
+    "engine_cpu": 0
+  }
+}

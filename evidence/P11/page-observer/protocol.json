@@ -1,0 +1,43 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "page-observer-v1",
+  "frozen": "2026-12-29",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "blocks": 30,
+  "order_seed": 20261230,
+  "order": "independent random permutation of subjects within each block; both conditions run back to back within one visit, in random order",
+  "rate_per_s": 3750000,
+  "conditions": {
+    "half load": "open loop at rate_per_s, half of the engine's capacity",
+    "closed loop": "back to back, so that queueing cannot amplify a stall"
+  },
+  "subjects": {
+    "off": "no browser",
+    "blank": "a browser with an empty page",
+    "paused": "the recovery screen, open and still",
+    "playing": "the recovery screen playing its recording, scheduled freely by the system",
+    "playing apart": "the same, with the browser kept off the engine's physical core"
+  },
+  "attribution": {
+    "blank": [
+      "paused",
+      "playing"
+    ],
+    "playing": [
+      "playing apart"
+    ]
+  },
+  "settle_ms": 1500,
+  "speed": "1,000 inputs per second",
+  "limits_percent": {
+    "p99": 2,
+    "p99.9": 5
+  },
+  "rule": "the target compares every subject with off. MET when the upper end of the paired 95% interval is within the limit, MISSED when the lower end is beyond it, otherwise INCONCLUSIVE. Attribution decides nothing about the target",
+  "browser": "headless Chromium with software rendering, which costs more processor time than a graphics card would leave",
+  "not_covered": "a page streaming a native run through the local service, other browsers, a visible window",
+  "exclusions": "none; a run whose final book is wrong, or a page that stopped playing before the engine finished, fails the campaign",
+  "power": "mains only, checked before and after"
+}

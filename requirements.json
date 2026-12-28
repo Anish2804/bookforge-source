@@ -285,16 +285,17 @@
     "SEL-02",
     "RPL-01"
    ],
-   "module": "include/bookforge/engine, include/bookforge/concurrent, apps/bf_enginebench.cpp",
+   "module": "include/bookforge/engine, include/bookforge/concurrent, apps/bf_enginebench.cpp, tools/bflib/page_bench.py",
    "tests": [
-    "unit_concurrency"
+    "unit_concurrency",
+    "bench page"
    ],
    "command": "tools/bf verify P11",
    "evidence": "evidence/P11/verify.json",
    "measured": null,
    "status": "PARTIAL",
-   "limitation": "An active second core raises p99 at half load on this machine, observer or not; no counter profile; an active user interface is not measured yet",
-   "next": "Measure the interface after P14"
+   "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load, and a playing page raises it about 20 times. No counter profile. A page streaming a native run was not measured",
+   "next": "Measure a page that streams a native run"
   },
   {
    "id": "PRF-02",
@@ -376,7 +377,7 @@
    "evidence": "evidence/P14/verify.json",
    "measured": null,
    "status": "VERIFIED",
-   "limitation": "Headless desktop engines only: no screen reader and no phone was used. Desktop frame time p95 was 16.8 ms against a target of 16.7, with no missed frame; the audit accepts 16.8",
+   "limitation": "Headless desktop engines only: no screen reader and no phone was used. Desktop frame time p95 was 16.8 ms in the first gate run and 16.7 in the second against a target of 16.7, with no missed frame; the audit accepts 16.8",
    "next": ""
   },
   {
@@ -471,28 +472,28 @@
    "scope": "L3 mutation latency (warm W2)",
    "target": "p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs",
    "result": "MET",
-   "measured": "B2: p50 48.8, p95 75.6, p99 111.6, p99.9 289.8, p99.99 562.6 ns, 10M samples",
+   "measured": "B2: p50 49.6, p95 76.5, p99 110.8, p99.9 287.3, p99.99 510.9 ns, 10M samples",
    "evidence": "evidence/P04/baseline.json"
   },
   {
    "scope": "Sustained mutation throughput (W2)",
    "target": "≥5M/s per physical core",
    "result": "MET",
-   "measured": "B2: 31.8M/s",
+   "measured": "B2: 32.03M/s",
    "evidence": "evidence/P04/baseline.json"
   },
   {
    "scope": "Decode to published view",
    "target": "p50 ≤0.5 µs, p99 ≤3 µs at 50% load",
    "result": "MISSED",
-   "measured": "p50 137 ns, p95 185 ns, p99 1.1 µs, p99.9 19.0 µs against a 10 µs limit, at 50% of 7.5 M messages/s",
+   "measured": "p50 137 ns, p95 212 ns, p99 7.3 µs, p99.9 135 µs against a 10 µs limit, at 50% of 7.5 M messages/s; the previous run had p99 1.1 µs and p99.9 19.0 µs",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Local UDP end to end",
    "target": "p99 ≤100 µs at 50% load",
    "result": "MET",
-   "measured": "p99 4.7 µs at 250,000 datagrams/s, 0 of 5,000,000 lost",
+   "measured": "p99 4.6 µs at 250,000 datagrams/s, 0 of 5,000,000 lost",
    "evidence": "evidence/P11/matrix.json"
   },
   {
@@ -527,21 +528,21 @@
    "scope": "Parallel scaling",
    "target": "≥1.6x on two cores, ≥2.5x on four",
    "result": "MET",
-   "measured": "1.82x on two cores, 2.84x on four",
+   "measured": "1.82x on two cores, 2.82x on four",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Observer isolation",
    "target": "≤+2% p99, ≤+5% p99.9",
    "result": "MISSED",
-   "measured": "sampled observer at half load: p99 6.60x (95% interval 3.86 to 11.28) against an idle machine, 1.26x (0.89 to 1.79) against a thread that only wakes up",
+   "measured": "at half load, p99 against an idle machine: sampled observer 3.88x (95% interval 2.12 to 7.11), playing page 19.6x (12.3 to 31.3); sampled observer against a thread that only wakes up 0.98x (0.87 to 1.11)",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Recovery",
    "target": "p99 ≤1 ms after repair, gaps ≤64",
    "result": "MET",
-   "measured": "p99 70.0 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.4 ms",
+   "measured": "p99 65.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms",
    "evidence": "evidence/P09/recovery.json"
   },
   {
@@ -555,14 +556,14 @@
    "scope": "Journal drain",
    "target": "≥1.25x input rate",
    "result": "MET",
-   "measured": "worst run 1.63x a configured 1 M messages/s (51.8 MB/s)",
+   "measured": "worst run 1.74x a configured 1 M messages/s (51.8 MB/s)",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "API",
    "target": "p95 <100 ms, p99 <250 ms at 20 clients",
    "result": "MET",
-   "measured": "20 saturated readers: p95 28.9 ms, p99 37.0 ms; 20 readers at 10 requests/s each: p95 13.9 ms, p99 20.5 ms; catalog of 2,000 runs, load generator on the same machine",
+   "measured": "20 saturated readers: p95 29.3 ms, p99 37.0 ms; 20 readers at 10 requests/s each: p95 13.7 ms, p99 21.6 ms; catalog of 2,000 runs, load generator on the same machine",
    "evidence": "evidence/P12/load.json"
   },
   {

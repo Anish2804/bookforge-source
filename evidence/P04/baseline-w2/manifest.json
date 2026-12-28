@@ -1,11 +1,11 @@
 {
   "schema": "bf.run.v1",
-  "campaign": "baseline-w2-20261228T205506Z",
+  "campaign": "baseline-w2-20261228T211734Z",
   "source": {
-    "commit": "378eb8ab364fde3db56b75840a0a5d140de46e93",
+    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "6e213f2bb5ddf96d1abf4fabe32da30482b6f6c3350a01e0c95210bbedbd6b3c"
+    "diff_sha256": "ce4db8975741e2a08fec55ce5e558cdeff1a9cdbb253a87b095e42d6ce646441"
   },
   "builds": {
     "B0": {
@@ -45,24 +45,24 @@
       "policy": null
     }
   },
-  "started_unix": 1798491306,
-  "elapsed_s": 37.5,
+  "started_unix": 1798492654,
+  "elapsed_s": 37.6,
   "summary": {
     "stats": {
       "B0": {
         "throughput_ns_per_event": {
-          "median": 151.57,
-          "min": 150.262,
-          "max": 154.453
+          "median": 151.83,
+          "min": 150.757,
+          "max": 154.23
         },
-        "throughput_m_per_s": 6.6,
+        "throughput_m_per_s": 6.59,
         "latency_ns": {
-          "p50": 152.5,
-          "p95": 310.8,
-          "p99": 423.3,
-          "p99.9": 684.5,
-          "p99.99": 3139.5,
-          "max": 132985.7
+          "p50": 152.9,
+          "p95": 309.2,
+          "p99": 415.0,
+          "p99.9": 678.7,
+          "p99.99": 3032.8,
+          "max": 132923.3
         },
         "latency_samples": 10000000,
         "samples_beyond_p99.99": 1000,
@@ -70,18 +70,18 @@
         "allocations": 1080579,
         "vs_B2": {
           "throughput_time": {
-            "ratio": 4.8577,
+            "ratio": 4.8613,
             "ci95": [
-              4.829,
-              4.8866
+              4.8324,
+              4.8903
             ],
             "n": 10
           },
           "p99": {
-            "ratio": 3.6784,
+            "ratio": 3.7111,
             "ci95": [
-              3.485,
-              3.8826
+              3.4987,
+              3.9364
             ],
             "n": 10
           }
@@ -89,18 +89,18 @@
       },
       "B1": {
         "throughput_ns_per_event": {
-          "median": 90.43,
-          "min": 89.676,
-          "max": 92.118
+          "median": 90.37,
+          "min": 89.957,
+          "max": 91.591
         },
-        "throughput_m_per_s": 11.06,
+        "throughput_m_per_s": 11.07,
         "latency_ns": {
           "p50": 102.1,
-          "p95": 193.0,
-          "p99": 248.0,
-          "p99.9": 482.8,
-          "p99.99": 2385.5,
-          "max": 130119.0
+          "p95": 191.4,
+          "p99": 241.8,
+          "p99.9": 469.6,
+          "p99.99": 2244.5,
+          "max": 134601.1
         },
         "latency_samples": 10000000,
         "samples_beyond_p99.99": 1000,
@@ -108,18 +108,18 @@
         "allocations": 0,
         "vs_B2": {
           "throughput_time": {
-            "ratio": 2.9014,
+            "ratio": 2.8903,
             "ci95": [
-              2.8793,
-              2.9237
+              2.8778,
+              2.9029
             ],
             "n": 10
           },
           "p99": {
-            "ratio": 2.1854,
+            "ratio": 2.1723,
             "ci95": [
-              2.0755,
-              2.3011
+              2.1073,
+              2.2394
             ],
             "n": 10
           }
@@ -127,18 +127,18 @@
       },
       "B2": {
         "throughput_ns_per_event": {
-          "median": 31.27,
-          "min": 31.067,
-          "max": 31.414
+          "median": 31.22,
+          "min": 31.082,
+          "max": 31.523
         },
-        "throughput_m_per_s": 31.98,
+        "throughput_m_per_s": 32.03,
         "latency_ns": {
-          "p50": 49.2,
-          "p95": 76.1,
-          "p99": 112.8,
-          "p99.9": 288.9,
-          "p99.99": 536.1,
-          "max": 18655.8
+          "p50": 49.6,
+          "p95": 76.5,
+          "p99": 110.8,
+          "p99.9": 287.3,
+          "p99.99": 510.9,
+          "max": 131670.0
         },
         "latency_samples": 10000000,
         "samples_beyond_p99.99": 1000,
@@ -166,152 +166,152 @@
     },
     "timer_bracket_ns": 12.0,
     "load": {
-      "instrumented_capacity_per_s": 17068846,
+      "instrumented_capacity_per_s": 17031858,
       "highest_stable_load_percent": 100
     },
     "load_curve": [
       {
         "load_percent": 10,
-        "offered_per_s": 1706884,
-        "completed_per_s": 1706885,
+        "offered_per_s": 1703185,
+        "completed_per_s": 1703186,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.159,
-        "longest_stall_us": 123.9,
+        "stolen_percent": 0.203,
+        "longest_stall_us": 50.5,
         "latency_from_intended_arrival_ns": {
           "p50": 99,
-          "p95": 163,
-          "p99": 587,
-          "p99.9": 6469,
-          "p99.99": 34709,
-          "max": 123950
+          "p95": 165,
+          "p99": 713,
+          "p99.9": 7348,
+          "p99.99": 13292,
+          "max": 50514
         }
       },
       {
         "load_percent": 25,
-        "offered_per_s": 4267211,
-        "completed_per_s": 4267213,
+        "offered_per_s": 4257964,
+        "completed_per_s": 4257965,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.182,
-        "longest_stall_us": 129.8,
+        "stolen_percent": 0.222,
+        "longest_stall_us": 124.0,
         "latency_from_intended_arrival_ns": {
-          "p50": 85,
-          "p95": 164,
-          "p99": 2171,
-          "p99.9": 9182,
-          "p99.99": 92486,
-          "max": 132661
+          "p50": 86,
+          "p95": 167,
+          "p99": 2297,
+          "p99.9": 9872,
+          "p99.99": 35238,
+          "max": 124464
         }
       },
       {
         "load_percent": 50,
-        "offered_per_s": 8534423,
-        "completed_per_s": 8534424,
+        "offered_per_s": 8515929,
+        "completed_per_s": 8515930,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.284,
-        "longest_stall_us": 26.9,
+        "stolen_percent": 0.218,
+        "longest_stall_us": 22.7,
         "latency_from_intended_arrival_ns": {
           "p50": 78,
-          "p95": 175,
-          "p99": 3712,
-          "p99.9": 20863,
-          "p99.99": 33650,
-          "max": 44349
+          "p95": 170,
+          "p99": 2009,
+          "p99.9": 16854,
+          "p99.99": 26910,
+          "max": 37673
         }
       },
       {
         "load_percent": 75,
-        "offered_per_s": 12801635,
-        "completed_per_s": 12801629,
+        "offered_per_s": 12773894,
+        "completed_per_s": 12773887,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.273,
-        "longest_stall_us": 16.6,
+        "stolen_percent": 0.208,
+        "longest_stall_us": 27.3,
         "latency_from_intended_arrival_ns": {
           "p50": 86,
-          "p95": 382,
-          "p99": 16802,
-          "p99.9": 30687,
-          "p99.99": 39894,
-          "max": 43819
+          "p95": 296,
+          "p99": 13469,
+          "p99.9": 26963,
+          "p99.99": 36402,
+          "max": 40854
         }
       },
       {
         "load_percent": 90,
-        "offered_per_s": 15361962,
-        "completed_per_s": 15353778,
+        "offered_per_s": 15328672,
+        "completed_per_s": 15328660,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.223,
-        "longest_stall_us": 51.6,
+        "stolen_percent": 0.125,
+        "longest_stall_us": 125.0,
         "latency_from_intended_arrival_ns": {
-          "p50": 119,
-          "p95": 7803,
-          "p99": 29629,
-          "p99.9": 73015,
-          "p99.99": 174391,
-          "max": 177116
+          "p50": 118,
+          "p95": 2123,
+          "p99": 26632,
+          "p99.9": 93121,
+          "p99.99": 122328,
+          "max": 125604
         }
       },
       {
         "load_percent": 100,
-        "offered_per_s": 17068846,
-        "completed_per_s": 17042495,
+        "offered_per_s": 17031858,
+        "completed_per_s": 17001037,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": true,
-        "stolen_percent": 0.213,
-        "longest_stall_us": 24.9,
+        "stolen_percent": 0.272,
+        "longest_stall_us": 16.1,
         "latency_from_intended_arrival_ns": {
-          "p50": 9033,
-          "p95": 121481,
-          "p99": 463915,
-          "p99.9": 477460,
-          "p99.99": 479153,
-          "max": 479330
+          "p50": 23067,
+          "p95": 234497,
+          "p99": 275978,
+          "p99.9": 329312,
+          "p99.99": 333545,
+          "max": 334080
         }
       },
       {
         "load_percent": 120,
-        "offered_per_s": 20482616,
-        "completed_per_s": 17002118,
+        "offered_per_s": 20438230,
+        "completed_per_s": 16971922,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": false,
-        "stolen_percent": 0.136,
-        "longest_stall_us": 25.2,
+        "stolen_percent": 0.127,
+        "longest_stall_us": 16.2,
         "latency_from_intended_arrival_ns": {
-          "p50": 4862645,
-          "p95": 9427301,
-          "p99": 11946665,
-          "p99.9": 12515554,
-          "p99.99": 12553208,
-          "max": 12553208
+          "p50": 4903280,
+          "p95": 9535660,
+          "p99": 11757036,
+          "p99.9": 12325925,
+          "p99.99": 12370030,
+          "max": 12370030
         }
       },
       {
         "load_percent": 150,
-        "offered_per_s": 25603270,
-        "completed_per_s": 17011380,
+        "offered_per_s": 25547788,
+        "completed_per_s": 16976227,
         "offered": 5000000,
         "processed": 5000000,
         "backlog_stable": false,
-        "stolen_percent": 0.241,
-        "longest_stall_us": 124.9,
+        "stolen_percent": 0.135,
+        "longest_stall_us": 15.8,
         "latency_from_intended_arrival_ns": {
-          "p50": 9833650,
-          "p95": 18692062,
-          "p99": 20913437,
-          "p99.9": 21888675,
-          "p99.99": 21954982,
-          "max": 21954982
+          "p50": 9806560,
+          "p95": 18746242,
+          "p99": 21238517,
+          "p99.9": 22267935,
+          "p99.99": 22322115,
+          "max": 22326128
         }
       }
     ]

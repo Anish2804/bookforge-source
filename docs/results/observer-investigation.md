@@ -34,6 +34,10 @@ With another core active, timer interrupts on the engine's core last longer and 
 
 The gate run with protocol v2 reproduced the main effect: the control alone raises p99 5.24 times (3.45–7.97), a sampling observer 6.60 times (3.86–11.3). Compared directly with the control, the sampling observer is inconclusive at p99, 1.26 (0.89–1.79), and higher at p99.9, 1.64 (1.05–2.56). That interval barely excludes no effect and is one of eight such comparisons, so it is a possible cost of the observer's own work, not an established one.
 
+## Second run
+
+The next gate run, on 29 December 2026, gave 3.96 (2.13–7.36) for the control and 3.88 (2.12–7.11) for the sampling observer against an idle machine. Against the control the sampling observer had 0.98 (0.87–1.11) at p99 and 0.93 (0.69–1.24) at p99.9, so the possible cost at p99.9 did not reappear.
+
 ## Consequences
 
 - The target compares with an idle machine and stays missed: with an observer running, updates really are slower on this laptop.
