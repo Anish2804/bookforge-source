@@ -49,7 +49,7 @@ def main(argv: list[str]) -> int:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "service"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "page", "service"))
     n.add_argument("--workload", default="W2")
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
@@ -87,6 +87,9 @@ def dispatch(args: argparse.Namespace) -> int:
         if args.action == "matrix":
             from . import matrix
             matrix.bench_matrix(args.profile, args.resume)
+        elif args.action == "page":
+            from .page_bench import bench_page
+            bench_page()
         elif args.action == "service":
             from .service import bench_service
             bench_service()
