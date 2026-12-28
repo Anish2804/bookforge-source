@@ -25,6 +25,7 @@ A directory of numbered segments of up to 8 MiB. Each holds a header with the fu
 | Unreadable bytes with no marker behind them | An interrupted write. Dropped and reported |
 | Unreadable bytes before a marker, or inside a completed segment | Corruption. Reading stops |
 | Missing segment, other configuration, damaged header | Error |
+| A configuration whose books need more than 2 GiB | Refused before anything is allocated |
 
 Existing bytes are never changed. A restarted writer syncs the old tail and opens a new segment.
 

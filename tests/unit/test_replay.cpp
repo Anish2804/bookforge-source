@@ -364,6 +364,24 @@ static void reseal(Buffer& b, std::size_t end) { wire::store<4>(b, end - 4, crc3
 template <class R>
 static std::string failure(const R& r) { return r ? "none" : to_string(r.error().code); }
 
+TEST(missing_privileges_are_reported_and_change_nothing) {
+    if (::geteuid() == 0) return;  // root ignores file modes
+    const Scratch dir;
+    record_session(dir.path);
+    const auto segment = dir.path / "segment-00000000.bfj";
+    const auto before = get_file(segment);
+    fs::permissions(segment, fs::perms::none);
+    CHECK_EQ(failure(Journal::open(dir.path)), std::string("io_error"));
+    CHECK_EQ(failure(JournalWriter::resume(dir.path)), std::string("io_error"));
+    fs::permissions(segment, fs::perms::owner_read);
+    fs::permissions(dir.path, fs::perms::owner_read | fs::perms::owner_exec);
+    const auto files = std::distance(fs::directory_iterator(dir.path), fs::directory_iterator{});
+    CHECK(Journal::open(dir.path).has_value());  // reading needs no right to write
+    CHECK_EQ(failure(JournalWriter::resume(dir.path)), std::string("io_error"));
+    CHECK_EQ(std::distance(fs::directory_iterator(dir.path), fs::directory_iterator{}), files);
+    fs::permissions(dir.path, fs::perms::owner_all);
+    CHECK(get_file(segment) == before);
+}
 TEST(a_directory_in_place_of_a_file_is_an_error) {
     const Scratch dir;
     fs::create_directory(dir.path / "segment-00000000.bfj");

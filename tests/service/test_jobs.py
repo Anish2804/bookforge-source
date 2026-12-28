@@ -1,4 +1,5 @@
 import json
+import os
 import resource
 import signal
 import subprocess
@@ -101,6 +102,15 @@ def test_a_second_instance_neither_starts_nor_disturbs_the_first(server):
     assert r.returncode == 1 and "owns this data directory" in r.stderr
     assert json.loads(server.session_file.read_text())["token"] == server.token
     assert server.http.get("/api/v1/datasets").status_code == 200
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root ignores file modes")
+def test_a_directory_it_may_not_write_stops_the_start_with_a_reason(tmp_path):
+    data, session = tmp_path / "data", tmp_path / "session"
+    data.mkdir(mode=0o500)
+    r = subprocess.run([sys.executable, "-m", "service", "--data", str(data), "run", "--port", "0", "--session-file", str(session)], cwd=ROOT, capture_output=True, text=True, timeout=20)
+    assert r.returncode == 1 and str(data) in r.stderr and "Traceback" not in r.stderr
+    assert not session.exists() and not list(data.iterdir())
 
 
 def test_the_session_file_is_private_and_the_service_is_local(server):
