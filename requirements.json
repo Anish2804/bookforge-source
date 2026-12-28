@@ -244,13 +244,17 @@
    "depends": [
     "NET-01"
    ],
-   "module": "",
-   "tests": [],
-   "command": "",
-   "evidence": "",
+   "module": "include/bookforge/recovery, src/recovery, reference/recovery.py",
+   "tests": [
+    "unit_recovery",
+    "unit_merger",
+    "tests/python/test_recovery_judge.py"
+   ],
+   "command": "tools/bf verify P09",
+   "evidence": "evidence/P09/verify.json",
    "measured": null,
-   "status": "NOT_STARTED",
-   "limitation": "",
+   "status": "VERIFIED",
+   "limitation": "Fault timing is simulated; trade history is not repaired from late originals",
    "next": ""
   },
   {
@@ -519,9 +523,9 @@
   {
    "scope": "Recovery",
    "target": "p99 ≤1 ms after repair, gaps ≤64",
-   "result": "UNMEASURED",
-   "measured": null,
-   "evidence": null
+   "result": "MET",
+   "measured": "p99 80.0 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 6.2 ms",
+   "evidence": "evidence/P09/recovery.json"
   },
   {
    "scope": "Seek",
