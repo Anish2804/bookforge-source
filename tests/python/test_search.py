@@ -79,3 +79,28 @@ def test_ties_go_to_the_smaller_book():
     shuffled = [{"ns_per_event": [100 * f]} for f in (1.04, 0.98, 1.03, 0.97, 1.01)]
     d = search._decide({"L001": noisy(100), "L002": shuffled, "L003": noisy(150)}, search.time_of, {"L001": 9, "L002": 5, "L003": 1}.get)
     assert d["winner"] == "L002" and "L003" not in d["tied"]
+
+
+def _bare_racer():
+    racer = search.Racer.__new__(search.Racer)
+    racer.drift, racer.unsettled = {}, []
+    return racer
+
+
+def test_a_drifting_stage_is_measured_again_and_reported():
+    racer, offsets = _bare_racer(), []
+
+    def measure(offset):
+        offsets.append(offset)
+        racer.drift["final/balanced"] = [30.0, 40.0] if len(offsets) == 1 else [30.0, 31.0]
+        return len(offsets)
+
+    assert racer.settled("final", "balanced", measure) == 2
+    assert offsets == [0, 100]
+    assert racer.drift_report(15)["discarded_attempts"] == [{"stage": "final/balanced", "attempt": 1, "b2_spread_percent": 33.3}]
+
+
+def test_a_race_that_never_settles_fails():
+    racer = _bare_racer()
+    with pytest.raises(BfError, match="never settled"):
+        racer.settled("final", "balanced", lambda _: racer.drift.update({"final/balanced": [30.0, 40.0]}))

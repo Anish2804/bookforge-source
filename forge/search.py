@@ -11,7 +11,7 @@ import statistics
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Any, Callable, Iterable
 
 import numpy as np
 
@@ -29,7 +29,7 @@ B2_VARIANTS = [f"{pages}:{prefetch}" for pages in ("ordinary", "huge") for prefe
 
 
 def protocol() -> dict:
-    return json.loads((ROOT / "configs/protocols/race-v2.json").read_text())
+    return json.loads((ROOT / "configs/protocols/race-v3.json").read_text())
 
 
 def splits() -> dict:
@@ -109,6 +109,7 @@ class Racer:
         # Conditions that change timing. The pinned core is recorded but may differ between sessions.
         self.env = {k: env[k] for k in ("cpu_model", "microcode", "kernel", "governor", "transparent_hugepage", "on_ac_power")}
         self.drift: dict[str, list[float]] = {}
+        self.unsettled: list[dict] = []
 
     def screen(self, code: str, variants: list[str], data: tuple[str, int, int], reps: int, trial: int, stage: str) -> dict[str, dict]:
         trace, meta = generate(*data)
@@ -146,9 +147,24 @@ class Racer:
                 out[x.id] = v
         return out
 
+    def settled(self, stage: str, regime: str, measure: Callable[[int], Any]) -> Any:
+        """Repeats a stage while B2 says the machine was not steady. The argument offsets trial numbers."""
+        rules, where = protocol(), f"{stage}/{regime}"
+        for attempt in range(rules["drift_attempts"]):
+            self.drift.pop(where, None)
+            result = measure(attempt * 100)
+            seen = self.drift.get(where, [])
+            spread = 100 * (max(seen) / min(seen) - 1) if seen else 0.0
+            if spread <= rules["drift_limit_percent"]:
+                return result
+            self.unsettled.append({"stage": where, "attempt": attempt + 1, "b2_spread_percent": round(spread, 1)})
+            print(f"race {where}: B2 drifted {spread:.1f}%, measuring again", flush=True)
+        raise BfError(f"{where}: the machine never settled within {rules['drift_limit_percent']}% drift; rerun when idle")
+
     def drift_report(self, limit: float) -> dict:
         spread = {k: round(100 * (max(v) / min(v) - 1), 1) for k, v in self.drift.items() if len(v) > 1}
-        return {"b2_spread_percent": spread, "limit_percent": limit, "exceeded": sorted(k for k, v in spread.items() if v > limit)}
+        return {"b2_spread_percent": spread, "limit_percent": limit, "exceeded": sorted(k for k, v in spread.items() if v > limit),
+                "discarded_attempts": self.unsettled}
 
 
 time_of = lambda v: min(v["ns_per_event"])  # interference only ever adds time to a short pass
@@ -228,14 +244,14 @@ def _decide(finals: dict[str, list[dict]], metric: Callable[[dict], float], byte
             "geometric_mean_ns": {i: round(math.exp(statistics.fmean(map(math.log, s))), 2) for i, s in series.items()}}
 
 
-def _final(racer: Racer, finalists: list[str], data: tuple[str, int, int], blocks: int, rng: Callable[[str], random.Random]) -> tuple[dict, dict]:
+def _final(racer: Racer, finalists: list[str], data: tuple[str, int, int], blocks: int, offset: int, rng: Callable[[str], random.Random]) -> tuple[dict, dict]:
     """Paired blocks of every finalist and every B2 variant."""
     finals: dict[str, list[dict]] = {i: [] for i in finalists}
     b2: dict[str, list[dict]] = {v: [] for v in B2_VARIANTS}
     for block in range(blocks):
-        got = racer.round([LAYOUTS[i] for i in finalists], data, 1, block, "final", rng(f"final/{block}"))
+        got = racer.round([LAYOUTS[i] for i in finalists], data, 1, offset + block, "final", rng(f"final/{block}"))
         order = rng(f"final/B2/{block}").sample(B2_VARIANTS, len(B2_VARIANTS))
-        for variant, result in racer.screen("B2", order, data, 1, block, "final/B2").items():
+        for variant, result in racer.screen("B2", order, data, 1, offset + block, "final/B2").items():
             b2[variant].append(result)
         for i in finalists:
             finals[i].append(got[i])
@@ -281,7 +297,8 @@ def race(split: str, resume: bool) -> dict:
                 if why[x.id]:
                     rejected[why[x.id]["code"]] = rejected.get(why[x.id]["code"], 0) + 1
             with machine(exclusive=True):
-                results = racer.round(fit, s_data, spec["screen"]["reps"], 0, "screen", rng("screen/" + league))
+                stage = "screen/" + league
+                results = racer.settled(stage, regime, lambda t: racer.round(fit, s_data, spec["screen"]["reps"], t, stage, rng(stage)))
             entry["accounting"][league] = {"valid": len(members), "eligible": len(fit), "ineligible": rejected, "screened": len(results)}
             if len(results) != len(fit):
                 raise BfError(f"{regime}/{league}: {len(fit)} eligible but {len(results)} screened")
@@ -295,9 +312,9 @@ def race(split: str, resume: bool) -> dict:
             keep = math.ceil(len(results) * spec["screen"]["promote_fraction_per_objective"])
             semis = _promote(results, keep)
         with machine(exclusive=True):
-            semi = racer.round([LAYOUTS[i] for i in semis], m_data, spec["semifinal"]["reps"], 0, "semifinal", rng("semifinal"))
+            semi = racer.settled("semifinal", regime, lambda t: racer.round([LAYOUTS[i] for i in semis], m_data, spec["semifinal"]["reps"], t, "semifinal", rng("semifinal")))
             finalists = _promote(semi, spec["semifinal"]["finalists_per_objective"])
-            finals, b2 = _final(racer, finalists, f_data, spec["final"]["blocks"], rng)
+            finals, b2 = racer.settled("final", regime, lambda t: _final(racer, finalists, f_data, spec["final"]["blocks"], t, rng))
         size = lambda i: semi[i]["book_bytes"]
         entry["accounting"]["level3"] |= {"semifinalists": len(semis), "finalists": len(finalists)}
         entry["semifinalists"], entry["finalists"] = sorted(semis), {i: LAYOUTS[i].policy | {"book_bytes": size(i)} for i in finalists}

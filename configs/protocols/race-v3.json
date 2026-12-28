@@ -1,0 +1,46 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "race-v3",
+  "frozen": "2026-12-28",
+  "leagues": [
+    "level3",
+    "aggregate"
+  ],
+  "objectives": {
+    "throughput": "mean ns per event, throughput pass",
+    "p99": "p99 ns per event, latency pass"
+  },
+  "screen": {
+    "events": 100000,
+    "reps": 2,
+    "seed_index": 0,
+    "promote_fraction_per_objective": 0.25
+  },
+  "semifinal": {
+    "events": 300000,
+    "reps": 3,
+    "seed_index": 1,
+    "finalists_per_objective": 4
+  },
+  "final": {
+    "events": 500000,
+    "blocks": 5,
+    "seed_index": 1
+  },
+  "challenger": "best remaining layout whose (id, price) family is not already promoted advances at every cut",
+  "drift_check_every": 12,
+  "drift_limit_percent": 15,
+  "tie_rule": "if a finalist's paired 95% interval against the leader includes 1, the one with fewer bytes wins",
+  "order_seed": 4242,
+  "training_sample": {
+    "layouts": 60,
+    "seed": 7,
+    "events": 100000,
+    "reps": 2
+  },
+  "supersedes": "race-v2",
+  "baseline_variants": "B2 runs in all six page and prefetch variants; comparisons use its best variant",
+  "amendment": "v2 recorded excessive drift but still passed. The race behind the frozen selection had no excess, so that selection is unaffected.",
+  "drift_attempts": 3,
+  "drift_rule": "B2 is interleaved with every stage. A stage whose B2 spread exceeds the limit is measured again, up to drift_attempts times, and every discarded attempt is reported. If none settles, the race fails. Candidate results play no part in the decision."
+}
