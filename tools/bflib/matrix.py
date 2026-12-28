@@ -100,7 +100,7 @@ def bench_matrix(profile: str, resume: bool) -> dict:
 
     if profile != "native":
         raise BfError("only the native profile exists", 2)
-    path = ROOT / "configs/protocols/matrix-v1.json"
+    path = ROOT / "configs/protocols/matrix-v2.json"
     p = json.loads(path.read_text())
     build("release")
     build("forge")
@@ -151,12 +151,14 @@ def _measure(m: Matrix, p: dict, isa_traces: dict[str, Path]) -> dict:
         out["view"] = {"rate": half, "median_of_blocks_ns": {s: {q: _median(r, q) for q in labels} for s, r in view.items()},
                        "queue_wait_ns": {q: round(statistics.median(_ns(r, q, "queue_wait") for r in view["ring"])) for q in labels},
                        "target": "MET" if all(_median(view["off"], q) <= t for q, t in p["view_target_ns"].items()) else "MISSED"}
-        out["observer"] = {}
+        out["observer"], out["observer_attribution"] = {}, {}
         for condition, rate in (("half load", half), ("closed loop", 0)):
             runs = m.paired(f"observer-{condition.replace(' ', '-')}", {o: ["load", "--rate", rate, "--observer", o] for o in ("off", *p["observer"]["subjects"])}, p["observer"]["blocks"])
-            out["observer"][condition] = {s: {q: (r := paired_ratio([_ns(x, q) for x in runs[s]], [_ns(x, q) for x in runs["off"]])) | {"verdict": verdict(r, limit)}
-                                              for q, limit in p["observer"]["limits_percent"].items()}
+            against = lambda s, base: {q: (r := paired_ratio([_ns(x, q) for x in runs[s]], [_ns(x, q) for x in runs[base]])) | {"verdict": verdict(r, limit)}
+                                       for q, limit in p["observer"]["limits_percent"].items()}
+            out["observer"][condition] = {s: against(s, "off")
                                           | {k: sum(x[k] for y in runs[s] for x in y["reps"]) for k in ("samples_dropped", "samples_offered")} for s in p["observer"]["subjects"]}
+            out["observer_attribution"][condition] = {f"{s} vs {base}": against(s, base) for base, names in p["observer"]["attribution"].items() for s in names}
 
         curve = m.group("load-curve", lambda: [m.once("load-curve", f"{n}%", 0, "load", "--rate", int(capacity * n / 100), "--reps", p["load_repeats"]) for n in p["load_points_percent"]])
         points = []
@@ -275,6 +277,8 @@ def _report(c: Campaign, p: dict, s: dict) -> str:
              *(f"| {x['load_percent']}% | {'yes' if x['stable'] else 'no'} | " + " | ".join(f"{x['ns'][k]:,}" for k in (*QUANTILES, "max")) + " |" for x in s["load_curve"]), "",
              "## Observers", "", "| Condition | Observer | p99 ratio | | p99.9 ratio | | Samples dropped |", "|---|---|---|---|---|---|---:|",
              *(f"| {w} | {k} | {ci(v['p99'])} | {v['p99']['verdict']} | {ci(v['p99.9'])} | {v['p99.9']['verdict']} | {v['samples_dropped']:,} of {v['samples_offered']:,} |" for w, x in s["observer"].items() for k, v in x.items()), "",
+             f"The control is {p['observer']['control']}. Observers against it:", "", "| Condition | Comparison | p99 ratio | | p99.9 ratio | |", "|---|---|---|---|---|---|",
+             *(f"| {w} | {k} | {ci(v['p99'])} | {v['p99']['verdict']} | {ci(v['p99.9'])} | {v['p99.9']['verdict']} |" for w, x in s["observer_attribution"].items() for k, v in x.items()), "",
              "## Partitions in parallel", "", "| Workers | M messages/s | Speedup | Efficiency | Slowest / fastest worker | Target |", "|---:|---:|---|---:|---:|---|",
              *(f"| {n} | {v['messages_per_s'] / 1e6:.2f} | {ci(v['speedup'])} | {v['efficiency']:.2f} | {v['worker_skew']:.3f} | {v.get('verdict', '')} |" for n, v in s["scaling"].items()), "",
              "## Loopback UDP", "", f"Lossless up to {udp['sustainable_per_s']:,} datagrams/s in the ramp. At {udp['rate']:,}/s, {udp['lost']} of {udp['offered']:,} lost. Target {udp['verdict']}.", "",

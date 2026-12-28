@@ -27,7 +27,7 @@ tools/bf test concurrency
 tools/bf bench matrix --profile native --resume
 ```
 
-The protocol is `configs/protocols/matrix-v1.json`. Results are in `evidence/P11/engine-matrix/summary.md`. `--resume` reuses groups that an interrupted run completed on the same source. Every timing command refuses to run on battery.
+The protocol is `configs/protocols/matrix-v2.json`. Results are in `evidence/P11/engine-matrix/summary.md`. `--resume` reuses groups that an interrupted run completed on the same source. Every timing command refuses to run on battery.
 
 Arrivals follow a schedule that never waits for the engine, so queueing is part of every latency. A datagram is published once, after its last message.
 

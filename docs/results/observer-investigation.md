@@ -1,0 +1,37 @@
+# Why an observer raised p99 at half load
+
+The first engine matrix reported p99 4.4 times higher with an observer running. It compared an observer with an otherwise idle machine, so it could not separate the observer's work from the effect of a second active core.
+
+## Interventions
+
+30 randomized blocks at 3.75 M messages/s, one message per datagram, medians in ns. One-off experiment on 2026-12-28 with a modified benchmark driver; the thread-only case is now a permanent control (`--observer wake`).
+
+| Beside the engine | p50 | p99 | p99 against nothing (95%) |
+|---|---:|---:|---|
+| Nothing | 136 | 1,714 | |
+| Samples written, no second thread | 138 | 1,815 | 1.33 (0.67–2.65) |
+| Thread waking every 100 ms | 136 | 1,991 | 1.55 (0.93–2.58) |
+| Thread waking every 1 ms, no samples | 137 | 7,704 | 4.22 (2.53–7.04) |
+| Thread waking every 1 ms, with samples | 138 | 7,380 | 5.03 (2.80–9.05) |
+| Thread spinning, no samples | 138 | 8,039 | 4.74 (2.88–7.80) |
+| Unrelated process waking every 1 ms | 137 | 7,995 | 7.47 (3.41–16.3) |
+
+An unrelated process shares neither memory nor code with the engine and has the same effect. The ring and the publisher are not the cause.
+
+## Mechanism
+
+A spinning loop without any book code, 12 blocks, medians:
+
+| Other core | Pause per timer interrupt | Effective clock |
+|---|---:|---:|
+| Idle | 1.07 µs | 4.18 GHz |
+| Waking every 1 ms | 1.54 µs | 4.13 GHz |
+| Spinning | 1.23 µs | 4.12 GHz |
+
+With another core active, timer interrupts on the engine's core last longer and its clock is slightly lower. Messages that arrive during a pause wait for it. This explains the direction of the effect but not all of its size: the pauses grow by about half a microsecond, p99 by about six. What else happens after a pause was not measured, because hardware counters are blocked.
+
+## Consequences
+
+- The target compares with an idle machine and stays missed: with an observer running, updates really are slower on this laptop.
+- The benchmark now also compares observers with the control, which shows what their own work costs.
+- A core without timer interrupts would need a kernel boot option. That is a system change and was not made.

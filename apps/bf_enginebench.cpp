@@ -1,6 +1,6 @@
 // bf_enginebench: the engine as deployed, from datagram bytes to published view.
 //
-//   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|counters|sampled|stalled]
+//   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|wake|counters|sampled|stalled]
 //   bf_enginebench TRACE.bfev udp     --rate N
 //   bf_enginebench TRACE.bfev scale   --cpus A,B,...        one partition and one thread per CPU
 //   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY   record every input, committing at intervals
@@ -162,17 +162,18 @@ struct Rep {
     std::uint64_t ticks = 0, allocations = 0, offered = 0, dropped = 0, received = 0;
 };
 
-// Drains samples the way a viewer does: wake, take what is there, sleep.
+// Drains samples the way a viewer does: wake, take what is there, sleep. Without a feed it only
+// wakes, which shows what a second active core costs by itself.
 class Observer {
 public:
-    Observer(engine::ObserverFeed& feed, bool stalled, int cpu)
-        : thread_([&feed, stalled, cpu, this](const std::stop_token& stop) {
+    Observer(engine::ObserverFeed* feed, bool stalled, int cpu)
+        : thread_([feed, stalled, cpu, this](const std::stop_token& stop) {
               pin(cpu);
               while (!stop.stop_requested()) {
-                  if (!stalled) drain(feed);
+                  if (feed != nullptr && !stalled) drain(*feed);
                   std::this_thread::sleep_for(std::chrono::milliseconds(1));
               }
-              drain(feed);
+              if (feed != nullptr) drain(*feed);
           }) {}
     std::uint64_t finish() {
         thread_.request_stop();
@@ -205,10 +206,10 @@ template <class Book>
 Rep load(const Input& in, const Options& o, double ticks_per_message, Histogram& latency, Histogram& wait) {
     std::optional<engine::ObserverFeed> feed;
     // `counters` never reaches a sample: it pays for the bookkeeping only.
-    if (o.observer != "off") feed.emplace(4096, o.observer == "counters" ? std::numeric_limits<std::uint32_t>::max() : 16);
+    if (o.observer != "off" && o.observer != "wake") feed.emplace(4096, o.observer == "counters" ? std::numeric_limits<std::uint32_t>::max() : 16);
     Engine<Book> engine(in, feed ? &*feed : nullptr);
     std::optional<Observer> observer;
-    if (feed && (o.observer == "sampled" || o.observer == "stalled")) observer.emplace(*feed, o.observer == "stalled", cpu_at(o, 2));
+    if (o.observer != "off" && o.observer != "counters") observer.emplace(feed ? &*feed : nullptr, o.observer == "stalled", cpu_at(o, 2));
     const std::size_t n = in.timed.count();
     const double interval = ticks_per_message * static_cast<double>(o.batch);
     const auto due_at = [&](std::uint64_t start, std::size_t i) { return start + static_cast<std::uint64_t>(interval * static_cast<double>(i)); };
@@ -523,7 +524,7 @@ int main_checked(int argc, char** argv) {
         else if (name == "--batch" && n && *n > 0) o.batch = *n;
         else if (name == "--reps" && n && *n > 0) o.reps = *n;
         else if (name == "--path" && one_of(value, {"direct", "ring"})) o.path = value;
-        else if (name == "--observer" && one_of(value, {"off", "counters", "sampled", "stalled"})) o.observer = value;
+        else if (name == "--observer" && one_of(value, {"off", "wake", "counters", "sampled", "stalled"})) o.observer = value;
         else if (name == "--book" && one_of(value, {"engine", "hand"})) o.book = value;
         else if (name == "--histogram") o.histogram = value;
         else if (name == "--dir") o.dir = value;
