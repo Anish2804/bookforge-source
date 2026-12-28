@@ -58,10 +58,22 @@ def unit() -> dict:
 
 
 def sanitize() -> dict:
-    """The full C++ suite under AddressSanitizer and UndefinedBehaviorSanitizer; any report aborts."""
+    """The C++ suite under AddressSanitizer and UndefinedBehaviorSanitizer, then the threaded feed lab under ThreadSanitizer."""
+    from .data import generate
+
     started = time.time()
     total = ctest("asan", "^unit_")
-    evidence("P01", "sanitize", {"sanitizers": ["address", "undefined"], **total}, started)
+    build("tsan")
+    build("release")  # provides the generator
+    trace, _ = generate("balanced", 73, 50_000)
+    for transport in ("unicast", "multicast"):
+        # This kernel's address randomization exceeds what GCC 13's runtime can map, so it is off for this process only.
+        done = run(["setarch", "-R", BUILD / "tsan/bf_feedlab", trace, "--transport", transport, "--rate", "100000", "--loss-a", "50000", "--reorder", "50000"],
+                   capture=True, check=False, timeout=120)
+        if done.returncode != 0 or "ThreadSanitizer" in done.stderr:
+            raise BfError(f"ThreadSanitizer, {transport}:\n{done.stderr[:4000]}")
+    evidence("P01", "sanitize", {"sanitizers": ["address", "undefined"], "thread_sanitizer": "bf_feedlab, unicast and multicast", **total}, started)
+    print("tsan feedlab: no reports")
     return total
 
 

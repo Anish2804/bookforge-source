@@ -1,5 +1,5 @@
 // Result<T>: std::expected where the standard library offers it, otherwise a minimal equivalent.
-// Clang 18 with libstdc++ 13 does not expose std::expected, so the fallback is exercised in CI.
+// Clang 18 with libstdc++ 13 does not expose std::expected, so that build uses the fallback.
 #pragma once
 #include <string>
 #include <utility>

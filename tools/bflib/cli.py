@@ -6,7 +6,7 @@ import sys
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
 # Planned commands without an implementation. They fail loudly instead of pretending.
-PENDING = {"lab", "replay", "web", "package", "docs", "publish", "evidence"}
+PENDING = {"replay", "web", "package", "docs", "publish", "evidence"}
 
 
 def main(argv: list[str]) -> int:
@@ -22,13 +22,16 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
     a.add_argument("action", choices=("audit", "verify"))
     a.add_argument("--profile", default="lab", choices=("lab",))
     a.add_argument("--seed", type=int, default=73)
+    w = sub.add_parser("lab", help="local network laboratory over real loopback sockets")
+    w.add_argument("action", choices=("network",))
+    w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
     n.add_argument("action", choices=("calibrate", "baseline"))
     n.add_argument("--workload", default="W2")
@@ -78,13 +81,19 @@ def dispatch(args: argparse.Namespace) -> int:
         search.train(args.split) if args.action == "train" else search.race(args.split, args.resume)
         return 0
     from . import testing
-    if args.command == "lint":
+    if args.command == "lab":
+        from . import feed
+        feed.network(args.scenario)
+    elif args.command == "lint":
         testing.lint()
     elif args.command == "build":
         testing.build(args.preset)
     elif args.command == "test":
         if args.suite == "differential":
             testing.differential(args.seeds)
+        elif args.suite == "wire":
+            from . import feed
+            feed.wire()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":
