@@ -1,0 +1,21 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "holdout-v1",
+  "frozen": "2026-12-28",
+  "events": 500000,
+  "blocks_per_seed": 5,
+  "trials_per_regime": 10,
+  "subset_blocks_per_seed": 3,
+  "order_seed": 9001,
+  "decision_rule": "a regime seen in validation uses its frozen winner; a reserved regime uses the first eligible entry of the frozen fallback list",
+  "baseline_rule": "the strongest baseline is chosen with hindsight on the holdout itself, separately per objective, among B0, B1 and all six page and prefetch variants of B2 whose two-book footprint fits the same memory budget; this favours the baseline",
+  "predeclared_improvement_regime": "distant",
+  "predeclared_reason": "a wide legal price range makes a full-range ladder exceed the budget, which is where layout choice should matter most",
+  "targets": {
+    "within_percent_of_strongest_baseline_p99": 5,
+    "improvement_percent_in_predeclared_regime": 15,
+    "median_subset_regret_percent": 5
+  },
+  "statistics": "paired log-ratio 95% t interval over trials; per-trial quantiles are compared pairwise and never averaged into a pooled quantile",
+  "exclusions": "none"
+}

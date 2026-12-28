@@ -109,8 +109,9 @@ Sample timed_pass(B& book, const Event* events, std::size_t n, const Options& o,
         }
     } else if (o.mode == "latency") {
         for (std::size_t i = 0; i < n; ++i) {
-            hint<P>(book, events, i, n);
+            // Hints are work this design needs, so their cost belongs inside the measured interval.
             const std::uint64_t t = tsc_begin();
+            hint<P>(book, events, i, n);
             const Outcome out = book.apply(events[i]);
             hist.record(tsc_end() - t);
             consume(out);

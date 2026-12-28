@@ -8,13 +8,13 @@
     "--set",
     "initial-eight"
   ],
-  "recorded_utc": "2026-12-28T14:07:55Z",
-  "elapsed_s": 18.43,
+  "recorded_utc": "2026-12-28T14:20:35Z",
+  "elapsed_s": 18.71,
   "source": {
-    "commit": "659194e65b9cbb8333454a0c7c8ac8e03617a70c",
+    "commit": "78b7579d4acf132c7ef252c0553ae5f07fa970bc",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f3ff53a4dc5d242db1c1849123564830a56aaa36f57c6025766ac38f392162f4"
+    "diff_sha256": "d4d66499c046f6eddbfacda366ae3ae29f7d98824bf2831873a6d353939c71ac"
   },
   "set": "initial-eight",
   "layouts": [

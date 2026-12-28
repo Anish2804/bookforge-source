@@ -16,6 +16,15 @@ public:
 
     void reset() noexcept;
     inline Outcome apply(const Event& e) noexcept;
+    // Same batch hints the generated layouts offer, so the baseline is not denied an option.
+    void prefetch_id(const Event& e) const noexcept { __builtin_prefetch(&table_[home(tag_of(e.order_id.v))], 1, 3); }
+    void prefetch_order(const Event& e) const noexcept {
+        if (e.kind == EventKind::Add) {
+            if (const std::uint32_t p = offset(e.price); p < span_) __builtin_prefetch(&levels_[index_of(e.side)][p], 1, 3);
+        } else if (const std::uint32_t o = find(e.order_id.v); o != kNone) {
+            __builtin_prefetch(&orders_[o], 1, 3);
+        }
+    }
     [[nodiscard]] std::optional<LevelView> top(Side s) const noexcept;
     std::size_t depth(Side s, std::span<LevelView> out) const noexcept;
     [[nodiscard]] TotalQuantity quantity_at(Side s, PriceTicks price) const noexcept;

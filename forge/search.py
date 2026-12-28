@@ -25,10 +25,11 @@ from .registry import Layout
 
 LAYOUTS = {x.id: x for x in registry.enumerate_all()}
 WORK = ARTIFACTS / "forge"
+B2_VARIANTS = [f"{pages}:{prefetch}" for pages in ("ordinary", "huge") for prefetch in ("none", "next", "window")]
 
 
 def protocol() -> dict:
-    return json.loads((ROOT / "configs/protocols/race-v1.json").read_text())
+    return json.loads((ROOT / "configs/protocols/race-v2.json").read_text())
 
 
 def splits() -> dict:
@@ -264,7 +265,7 @@ def race(split: str, resume: bool) -> dict:
             if len(results) != len(fit):
                 raise BfError(f"{regime}/{league}: {len(fit)} eligible but {len(results)} screened")
             best = min(results, key=lambda i: time_of(results[i]))
-            entry.setdefault("screen", {})[league] = {i: [round(time_of(v), 2), v["p99"], v["book_bytes"]] for i, v in sorted(results.items())}
+            entry.setdefault("screen", {})[league] = {i: [round(time_of(v), 2), v["p99"], v["book_bytes"], v["p99.9"]] for i, v in sorted(results.items())}
             if league == "aggregate":
                 entry["aggregate_best"] = {"layout": best, "ns_per_event": time_of(results[best]), "note": "no queue identity; never compared for selection"}
                 continue
@@ -276,10 +277,11 @@ def race(split: str, resume: bool) -> dict:
             semi = racer.round([LAYOUTS[i] for i in semis], m_data, spec["semifinal"]["reps"], 0, "semifinal", rng("semifinal"))
             finalists = _promote(semi, rules["semifinal"]["finalists_per_objective"])
             finals: dict[str, list[dict]] = {i: [] for i in finalists}
-            b2: list[dict] = []
+            b2: dict[str, list[dict]] = {v: [] for v in B2_VARIANTS}
             for block in range(spec["final"]["blocks"]):
                 got = racer.round([LAYOUTS[i] for i in finalists], f_data, 1, block, "final", rng(f"final/{block}"))
-                b2.append(racer.screen("B2", ["ordinary:none"], f_data, 1, block, "final/B2")["ordinary:none"])
+                for v, got_b2 in racer.screen("B2", rng(f"final/B2/{block}").sample(B2_VARIANTS, 6), f_data, 1, block, "final/B2").items():
+                    b2[v].append(got_b2)
                 for i in finalists:
                     finals[i].append(got[i])
         size = lambda i: semi[i]["book_bytes"]
@@ -288,13 +290,16 @@ def race(split: str, resume: bool) -> dict:
         entry["selected"] = {"throughput": _decide(finals, time_of, size), "p99": _decide(finals, p99_of, size)}
         for objective, metric in (("throughput", time_of), ("p99", p99_of)):
             w = entry["selected"][objective]["winner"]
-            entry["selected"][objective]["vs_B2"] = paired_ratio([metric(v) for v in finals[w]], [metric(v) for v in b2])
+            mine = [metric(v) for v in finals[w]]
+            tuned = min(b2, key=lambda k: statistics.fmean(math.log(metric(v)) for v in b2[k]))
+            entry["selected"][objective] |= {"vs_B2": paired_ratio(mine, [metric(v) for v in b2["ordinary:none"]]), "tuned_B2": tuned,
+                                             "vs_tuned_B2": paired_ratio(mine, [metric(v) for v in b2[tuned]])}
         entry["wall_s"] = round(time.time() - t0, 1)
         regimes[regime] = entry
         s = entry["selected"]
         print(f"race {regime}: {entry['accounting']['level3']['screened']} screened, {len(semis)} semifinal, {len(finalists)} final -> "
-              f"throughput {s['throughput']['winner']} ({s['throughput']['vs_B2']['ratio']}x B2), p99 {s['p99']['winner']} "
-              f"({s['p99']['vs_B2']['ratio']}x B2) in {entry['wall_s']}s", flush=True)
+              f"throughput {s['throughput']['winner']} ({s['throughput']['vs_B2']['ratio']}x B2, {s['throughput']['vs_tuned_B2']['ratio']}x tuned B2), p99 {s['p99']['winner']} "
+              f"({s['p99']['vs_B2']['ratio']}x B2, {s['p99']['vs_tuned_B2']['ratio']}x tuned B2) in {entry['wall_s']}s", flush=True)
     report = {"protocol": spec, "regimes": regimes, "drift": racer.drift_report(spec["drift_limit_percent"]),
               "runs": {"executed": racer.journal.runs, "reused": racer.journal.hits}, "search_wall_s": round(time.time() - started, 1), "environment": environment()}
     write_json(WORK / "race.json", report)

@@ -32,7 +32,7 @@ def main(argv: list[str]) -> int:
     n.add_argument("action", choices=("calibrate", "baseline"))
     n.add_argument("--workload", default="W2")
     f = sub.add_parser("forge", help="layout registry, builds and search")
-    f.add_argument("action", choices=("enumerate", "verify", "train", "race"))
+    f.add_argument("action", choices=("enumerate", "verify", "train", "race", "freeze", "evaluate"))
     f.add_argument("--split", choices=("train", "validation", "holdout"))
     f.add_argument("--resume", action="store_true", help="reuse completed work from an interrupted race")
     f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
@@ -68,6 +68,10 @@ def dispatch(args: argparse.Namespace) -> int:
         if args.action in ("enumerate", "verify"):
             from forge import verify as gates
             gates.enumerate_registry() if args.action == "enumerate" else gates.verify(args.which)
+            return 0
+        if args.action in ("freeze", "evaluate"):
+            from forge import select
+            select.freeze() if args.action == "freeze" else select.evaluate(args.split)
             return 0
         from forge import search
         search.train(args.split) if args.action == "train" else search.race(args.split, args.resume)
