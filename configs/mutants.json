@@ -1,0 +1,210 @@
+{
+ "schema": "bf.mutants.v1",
+ "note": "Each entry is one defect. `old` occurs exactly once in `file`; unit_<test> must fail after the replacement.",
+ "mutants": [
+  {
+   "name": "poisoned-book-keeps-applying",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "if (poisoned_) return;  // the books stay at the last verified prefix",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "old-snapshot-accepted",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "if (s.next < snapshot_floor()) return SnapshotError::TooOld;",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "obsolete-snapshot-reply-accepted",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "if (attempt != attempt_ || view_.state != FeedState::Rebuilding) {",
+   "new": "if (view_.state != FeedState::Rebuilding) {",
+   "test": "recovery"
+  },
+  {
+   "name": "retired-session-forgotten",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "retired_.push_back(merger_.session());",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "silence-tolerated",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "if (view_.state == FeedState::Ready && now - view_.heard_ns > limits_.silence_ns) {",
+   "new": "if (false) {",
+   "test": "recovery"
+  },
+  {
+   "name": "history-claimed-after-a-snapshot",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "view_.exchange_ns = view_.history_from_ns = s.exchange_ns;",
+   "new": "view_.exchange_ns = s.exchange_ns; view_.history_from_ns = 0;",
+   "test": "recovery"
+  },
+  {
+   "name": "late-conflict-ignored",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "if (delivered && seq >= books_from_) poison(seq, Cause::ConflictingCopies);",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "partial-order-size-lost-in-a-checkpoint",
+   "file": "include/bookforge/recovery/partition.hpp",
+   "old": "w.put<4>(info.original.v);",
+   "new": "w.put<4>(o.remaining.v);",
+   "test": "recovery"
+  },
+  {
+   "name": "disputed-copy-delivered",
+   "file": "include/bookforge/feed/line_merger.hpp",
+   "old": "if (s.state == State::Pending) s.state = State::Disputed;",
+   "new": "",
+   "test": "merger"
+  },
+  {
+   "name": "ring-alias-taken-for-a-duplicate",
+   "file": "include/bookforge/feed/line_merger.hpp",
+   "old": "if (s.state != State::Empty && s.seq == seq) {",
+   "new": "if (s.state != State::Empty) {",
+   "test": "merger"
+  },
+  {
+   "name": "window-off-by-one",
+   "file": "include/bookforge/feed/line_merger.hpp",
+   "old": "if (seq >= next_ && seq - next_ >= ring_.size()) {",
+   "new": "if (seq >= next_ && seq - next_ > ring_.size()) {",
+   "test": "merger"
+  },
+  {
+   "name": "skew-limit-exclusive",
+   "file": "src/recovery/readiness.cpp",
+   "old": "newest - oldest > s.max_skew_ns",
+   "new": "newest - oldest >= s.max_skew_ns",
+   "test": "recovery"
+  },
+  {
+   "name": "decision-outlives-its-inputs",
+   "file": "src/recovery/readiness.cpp",
+   "old": "if (partitions_[s.inputs[i].partition]->generation != d.generations[i]) return Refusal::Superseded;",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "expiry-off-by-one",
+   "file": "src/recovery/readiness.cpp",
+   "old": "if (now >= d.expires_ns)",
+   "new": "if (now > d.expires_ns)",
+   "test": "recovery"
+  },
+  {
+   "name": "snapshot-total-unchecked",
+   "file": "src/recovery/snapshot.cpp",
+   "old": "if (total != level.quantity.v) return false;",
+   "new": "",
+   "test": "recovery"
+  },
+  {
+   "name": "journal-record-unchecked",
+   "file": "src/replay/journal.cpp",
+   "old": "if (crc32(b.data() + at + 4, out.size - 8) != out.crc) return false;",
+   "new": "",
+   "test": "replay"
+  },
+  {
+   "name": "damage-before-a-commit-accepted",
+   "file": "src/replay/journal.cpp",
+   "old": "s.corruption = \"committed data at byte \" + std::to_string(at) + \" is damaged\";",
+   "new": "",
+   "test": "replay"
+  },
+  {
+   "name": "failed-writer-goes-on",
+   "file": "src/replay/journal.cpp",
+   "old": "    failed_ = true;\n    return fail(",
+   "new": "    return fail(",
+   "test": "replay"
+  },
+  {
+   "name": "checkpoint-of-other-inputs-used",
+   "file": "src/replay/timeline.cpp",
+   "old": "if (*last != h.last_crc) return refuse(\"was taken from different inputs\");",
+   "new": "",
+   "test": "replay"
+  },
+  {
+   "name": "declared-memory-unchecked",
+   "file": "src/replay/timeline.cpp",
+   "old": "if (!fits(journal->config(), memory_limit))",
+   "new": "if (false)",
+   "test": "replay"
+  },
+  {
+   "name": "price-limit-off-by-one",
+   "file": "src/wire/itch.cpp",
+   "old": "raw <= kMaxItchPrice;",
+   "new": "raw <= kMaxItchPrice + 1;",
+   "test": "wire"
+  },
+  {
+   "name": "end-of-session-count-sent-as-data",
+   "file": "src/wire/mold.cpp",
+   "old": "count_ == kEndOfSession - 1 || ",
+   "new": "",
+   "test": "wire"
+  },
+  {
+   "name": "tick-bound-off-by-one",
+   "file": "src/domain/decimal.cpp",
+   "old": "if (ticks > limit)",
+   "new": "if (ticks > limit + 1)",
+   "test": "decimal"
+  },
+  {
+   "name": "event-checksum-ignored",
+   "file": "src/domain/event_file.cpp",
+   "old": "if (crc32(out.events.data(), out.events.size() * sizeof(Event)) != h.payload_crc32)",
+   "new": "if (false)",
+   "test": "event"
+  },
+  {
+   "name": "replace-ignores-a-duplicate",
+   "file": "include/bookforge/book/layout/book.hpp",
+   "old": "if (e.new_order_id != e.order_id && ids_.find(e.new_order_id.v) != kNil) return {OutcomeCode::DuplicateOrderId, 0};",
+   "new": "",
+   "test": "layouts",
+   "defines": [
+    "BF_IDS=DirectIds",
+    "BF_QUEUE=LinkedQueue"
+   ]
+  },
+  {
+   "name": "best-level-change-unreported",
+   "file": "include/bookforge/book/layout/book.hpp",
+   "old": "return prices_.best(s) == before ? changed : static_cast<std::uint8_t>(changed | kBestChanged);",
+   "new": "return changed;",
+   "test": "layouts",
+   "defines": [
+    "BF_IDS=DirectIds",
+    "BF_QUEUE=LinkedQueue"
+   ]
+  },
+  {
+   "name": "torn-view-accepted",
+   "file": "include/bookforge/concurrent/published.hpp",
+   "old": "if (version_.load(std::memory_order_relaxed) != before) return false;",
+   "new": "",
+   "test": "concurrency"
+  },
+  {
+   "name": "full-ring-overwrites",
+   "file": "include/bookforge/concurrent/spsc_ring.hpp",
+   "old": "            if (at - seen_head_ == slots_.size()) return nullptr;\n",
+   "new": "",
+   "test": "concurrency"
+  }
+ ]
+}

@@ -26,7 +26,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants"))
     t.add_argument("--seeds", type=int, default=100)
     t.add_argument("--profile", choices=("smoke", "release"), default="smoke", help="fuzz: 60 s or 30 min per target")
     t.add_argument("--resume", action="store_true", help="fuzz: count shards already run on the same source")
@@ -53,7 +53,7 @@ def main(argv: list[str]) -> int:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "page", "service"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "page", "service", "overload", "stream"))
     n.add_argument("--workload", default="W2")
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
@@ -94,6 +94,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.action == "page":
             from .page_bench import bench_page
             bench_page()
+        elif args.action in ("overload", "stream"):
+            from . import overload
+            overload.bench_overload() if args.action == "overload" else overload.bench_stream()
         elif args.action == "service":
             from .service import bench_service
             bench_service()
@@ -162,6 +165,12 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "soak":
             from . import soak
             soak.soak(args.duration)
+        elif args.suite == "security":
+            from . import security
+            security.security()
+        elif args.suite == "mutants":
+            from . import mutants
+            mutants.mutants()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

@@ -4,6 +4,8 @@
 //   bf_enginebench TRACE.bfev udp     --rate N
 //   bf_enginebench TRACE.bfev scale   --cpus A,B,...        one partition and one thread per CPU
 //   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY   record every input, committing at intervals
+//   bf_enginebench TRACE.bfev burst   --rate N --burst-rate N --burst-messages N --burst-every N [--virtual 1]
+//   bf_enginebench A.bfev,B.bfev,... stream [--laps N] [--rate N]   one trace in memory at a time
 //   bf_enginebench TRACE.bfev memory
 //   bf_enginebench TRACE.bfev idle                          event-driven wait with no traffic
 // Options: --book engine|hand, --batch MESSAGES_PER_DATAGRAM, --reps N, --cpus LIST, --histogram FILE
@@ -11,6 +13,8 @@
 // Rates are messages per second. Arrivals follow a fixed schedule that never waits for completions,
 // and latency runs from the scheduled arrival of a datagram to the return of publish(). A datagram
 // is published once, after its last message, so all its messages share one latency.
+// `burst` raises the arrival rate for the first messages of every --burst-every. With --virtual the
+// arrivals are not offered: measured service times are queued against the schedule by arithmetic.
 // --cpus gives the engine's CPU first, then the producer's, then the observer's.
 // Prints one JSON object. A run whose final book differs from the reference reports nothing.
 #include <pthread.h>
@@ -54,7 +58,8 @@ constexpr std::size_t kMaxDatagram = 1400;
 
 struct Options {
     std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir;
-    std::uint64_t rate = 0, batch = 1, reps = 1;
+    std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, burst_rate = 0, burst_messages = 0, burst_every = 0;
+    bool simulated = false;
     std::vector<int> cpus;
 };
 struct Failure : std::runtime_error {
@@ -94,7 +99,7 @@ struct Input {
     CanonicalBook expected;
     std::uint32_t opening_orders = 0;
 };
-Input prepare(const std::string& path, std::uint64_t batch) {
+Input prepare(const std::string& path, std::uint64_t batch, const wire::Session& session = kSession) {
     const auto file = read_event_file(path);
     if (!file) throw Failure(file.error().detail);
     Input in;
@@ -102,7 +107,7 @@ Input prepare(const std::string& path, std::uint64_t batch) {
     ReferenceBook reference(file->config);
     std::array<std::byte, wire::kMaxItchMessage> m{};
     std::array<std::byte, kMaxDatagram> scratch{};
-    wire::FrameWriter w(scratch, kSession);
+    wire::FrameWriter w(scratch, session);
     w.begin(1);
     if (!w.append(wire::encode_directory(1, kSymbol, 1, m))) throw Failure("the directory message does not fit");
     in.opening.add(w.finish());
@@ -426,6 +431,132 @@ void run_scale(const std::string& trace, const Options& o, const TscCalibration&
     std::printf("]");
 }
 
+// Times in ticks from the start. A datagram is waiting from its scheduled arrival until it is taken.
+struct Bursts {
+    std::uint64_t length, every;  // datagrams
+    double fast, slow;            // ticks between arrivals
+    [[nodiscard]] std::vector<std::uint64_t> arrivals(std::size_t n) const {
+        std::vector<std::uint64_t> due(n);
+        double at = 0;
+        for (std::size_t i = 0; i < n; ++i) {
+            due[i] = static_cast<std::uint64_t>(at);
+            at += i % every < length ? fast : slow;
+        }
+        return due;
+    }
+};
+void print_bursts(const Bursts& b, const std::vector<std::uint64_t>& due, const std::vector<std::uint64_t>& done, double ns_per_tick, bool& first) {
+    std::size_t arrived = 0;
+    for (std::size_t from = 0; from + b.every <= due.size(); from += b.every) {
+        const std::size_t last = from + b.length - 1;
+        std::size_t peak = 0;
+        std::uint64_t worst = 0, drained = 0;
+        for (std::size_t i = from; i < from + b.every; ++i) {
+            while (arrived < due.size() && due[arrived] <= done[i]) ++arrived;
+            peak = std::max(peak, arrived - i - 1);
+            worst = std::max(worst, done[i] - due[i]);
+            if (i >= last && arrived == i + 1 && drained == 0) drained = std::max(done[i], due[last] + 1) - due[last];
+        }
+        std::printf("%s{\"peak_backlog\":%zu,\"longest_wait_ns\":%.0f,\"drain_ns\":", first ? "" : ",", peak, static_cast<double>(worst) * ns_per_tick);
+        if (drained == 0) std::printf("null}");  // still behind when the next burst began
+        else std::printf("%.0f}", static_cast<double>(drained) * ns_per_tick);
+        first = false;
+    }
+}
+template <class Book>
+void run_burst(const Input& in, const Options& o, const TscCalibration& cal) {
+    const std::size_t n = in.timed.count();
+    const auto ticks = [&](std::uint64_t rate) { return 1e9 / static_cast<double>(rate) / cal.ns_per_tick * static_cast<double>(o.batch); };
+    if (o.rate == 0 || o.burst_rate < o.rate) throw Failure("burst needs --rate and a higher --burst-rate");
+    const Bursts b{o.burst_messages / o.batch, o.burst_every / o.batch, ticks(o.burst_rate), ticks(o.rate)};
+    if (b.length == 0 || b.every <= b.length || b.every > n) throw Failure("the bursts do not fit the trace");
+    const auto due = b.arrivals(n);
+    std::vector<std::uint64_t> done(n);
+    pin(cpu_at(o, 0));
+    bool first = true;
+    std::printf("\"datagrams\":%zu,\"simulated\":%s,\"bursts\":[", n, o.simulated ? "true" : "false");
+    for (std::uint64_t rep = 0; rep < o.reps; ++rep) {
+        Engine<Book> engine(in, nullptr);
+        const std::uint64_t start = tsc_begin() + (o.simulated ? 0 : 10'000);
+        for (std::size_t i = 0; i < n; ++i) {
+            if (!o.simulated) while (__rdtsc() < start + due[i]) _mm_pause();
+            engine.take(i + 2, in.timed[i]);
+            done[i] = tsc_end() - start;
+        }
+        engine.check(in);
+        if (o.simulated) {
+            std::uint64_t before = 0, clock = 0;
+            for (std::size_t i = 0; i < n; ++i) {
+                const std::uint64_t service = done[i] - std::exchange(before, done[i]);
+                done[i] = clock = std::max(clock, due[i]) + service;
+            }
+        }
+        print_bursts(b, due, done, cal.ns_per_tick, first);
+    }
+    std::printf("]");
+}
+
+// One engine lives through every segment. Each is a session of its own, so the change of session is
+// the cost of cutting a long trace up; it is timed apart from the messages.
+template <class Book>
+void run_stream(const std::string& traces, const Options& o, const TscCalibration& cal) {
+    std::vector<std::string> paths;
+    std::stringstream list(traces);
+    for (std::string item; std::getline(list, item, ',');) paths.push_back(item);
+    BookConfig all;
+    for (std::size_t i = 0; i < paths.size(); ++i) {
+        const auto file = read_event_file(paths[i]);
+        if (!file) throw Failure(file.error().detail);
+        const BookConfig& c = file->config;
+        if (i == 0) all = c;
+        all.max_orders = std::max(all.max_orders, c.max_orders);
+        all.price_lo = std::min(all.price_lo, c.price_lo), all.price_hi = std::max(all.price_hi, c.price_hi);
+        all.id_lo = std::min(all.id_lo, c.id_lo), all.id_hi = std::max(all.id_hi, c.id_hi);
+    }
+    pin(cpu_at(o, 0));
+    recovery::Partition<Book> partition(0, kSession, 1, {{kSymbol, all}}, {});
+    engine::Publisher publisher(1);
+    Histogram latency;
+    const double interval = o.rate == 0 ? 0 : 1e9 / static_cast<double>(o.rate) / cal.ns_per_tick * static_cast<double>(o.batch);
+    std::uint64_t messages = 0, segment = 0, counted = 0;
+    double ns = 0;
+    std::printf("\"segments\":[");
+    for (std::uint64_t lap = 0; lap < o.laps; ++lap)
+        for (const auto& path : paths) {
+            wire::Session session = kSession;
+            const std::string digits = std::to_string(++segment);
+            std::ranges::copy(digits, session.end() - static_cast<std::ptrdiff_t>(digits.size()));
+            const Input in = prepare(path, o.batch, session);
+            std::uint64_t now = segment << 32U;  // later than anything the previous segment used
+            const std::uint64_t change = tsc_begin();
+            partition.begin_session(session, 1, now);
+            for (std::size_t i = 0; i < in.opening.count(); ++i) partition.on_datagram(0, ++now, in.opening[i]);
+            publisher.publish(partition);
+            partition.transitions.clear();
+            const std::uint64_t before = allocations;
+            const std::uint64_t start = tsc_end();
+            for (std::size_t i = 0; i < in.timed.count(); ++i) {
+                const std::uint64_t due = start + static_cast<std::uint64_t>(interval * static_cast<double>(i));
+                if (interval != 0) while (__rdtsc() < due) _mm_pause();
+                partition.on_datagram(0, ++now, in.timed[i]);
+                publisher.publish(partition);
+                if (interval != 0) latency.record(tsc_end() - due);
+            }
+            const double took = static_cast<double>(tsc_end() - start) * cal.ns_per_tick;
+            counted += allocations - before;
+            engine::InstrumentView v;
+            if (partition.view().state != recovery::FeedState::Ready || partition.view().next != in.next || partition.book(0).export_canonical() != in.expected || !publisher.view(0).try_load(v) || v.next != in.next)
+                throw Failure("segment " + digits + " ends in another state than the reference; timing discarded");
+            std::printf("%s{\"messages\":%llu,\"ns\":%.0f,\"change_ns\":%.0f,\"opening_orders\":%u}", segment == 1 ? "" : ",", static_cast<unsigned long long>(in.messages), took,
+                        static_cast<double>(start - change) * cal.ns_per_tick, in.opening_orders);
+            messages += in.messages;
+            ns += took;
+        }
+    std::printf("],\"messages\":%llu,\"ns\":%.0f,\"allocations\":%llu", static_cast<unsigned long long>(messages), ns, static_cast<unsigned long long>(counted));
+    if (latency.count() != 0) print_quantiles("latency", latency);
+    write_histogram(o, latency);
+}
+
 void run_journal(const Input& in, const Options& o, const TscCalibration& cal) {
     if (o.dir.empty()) throw Failure("journal needs --dir");
     constexpr std::size_t kCommitEvery = 20'000;  // datagrams at risk between commits
@@ -501,10 +632,12 @@ void run_idle(const Input& in, const Options& o) {
 template <class Book>
 void run(const std::string& trace, const Options& o, const TscCalibration& cal) {
     if (o.mode == "scale") return run_scale<Book>(trace, o, cal);
+    if (o.mode == "stream") return run_stream<Book>(trace, o, cal);
     const Input in = prepare(trace, o.batch);
     std::printf("\"messages\":%llu,", static_cast<unsigned long long>(in.messages));
     if (o.mode == "load") run_load<Book>(in, o, cal);
     else if (o.mode == "udp") run_udp<Book>(in, o, cal);
+    else if (o.mode == "burst") run_burst<Book>(in, o, cal);
     else if (o.mode == "journal") run_journal(in, o, cal);
     else if (o.mode == "memory") run_memory<Book>(in);
     else run_idle(in, o);
@@ -512,17 +645,22 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
 
 int main_checked(int argc, char** argv) {
     const auto usage = [](const char* problem) { return std::fprintf(stderr, "bf_enginebench: %s\n", problem), 2; };
-    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|udp|scale|journal|memory|idle [--option value]...");
+    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|udp|scale|burst|stream|journal|memory|idle [--option value]...");
     Options o;
     o.mode = argv[2];
     const auto one_of = [](const std::string& v, std::initializer_list<const char*> allowed) { return std::ranges::find(allowed, v) != allowed.end(); };
-    if (!one_of(o.mode, {"load", "udp", "scale", "journal", "memory", "idle"})) return usage("unknown mode");
+    if (!one_of(o.mode, {"load", "udp", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
     for (int i = 3; i < argc; i += 2) {
         const std::string name = argv[i], value = argv[i + 1];
         const auto n = parse_u64(value);
         if (name == "--rate" && n) o.rate = *n;
         else if (name == "--batch" && n && *n > 0) o.batch = *n;
         else if (name == "--reps" && n && *n > 0) o.reps = *n;
+        else if (name == "--laps" && n && *n > 0) o.laps = *n;
+        else if (name == "--burst-rate" && n) o.burst_rate = *n;
+        else if (name == "--burst-messages" && n) o.burst_messages = *n;
+        else if (name == "--burst-every" && n) o.burst_every = *n;
+        else if (name == "--virtual" && n && *n < 2) o.simulated = *n == 1;
         else if (name == "--path" && one_of(value, {"direct", "ring"})) o.path = value;
         else if (name == "--observer" && one_of(value, {"off", "wake", "counters", "sampled", "stalled"})) o.observer = value;
         else if (name == "--book" && one_of(value, {"engine", "hand"})) o.book = value;

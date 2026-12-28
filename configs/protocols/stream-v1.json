@@ -1,0 +1,17 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "stream-v1",
+  "frozen": "2026-12-29",
+  "workload": "balanced",
+  "seeds": [7301, 7302, 7303, 7304, 7305, 7306, 7307, 7308, 7309, 7310],
+  "events": 1000000,
+  "W3": {"laps": 1, "repetitions": 5, "meaning": "10M messages per measured repetition, ten independent segments"},
+  "W4": {"laps": 10, "repetitions": 1, "meaning": "100M messages through one engine, the ten segments ten times"},
+  "latency": {"load": 0.5, "repetitions": 2, "meaning": "every datagram timed from its scheduled arrival, 20M observations"},
+  "segments": "one trace is in memory at a time. Reading and encoding it is not timed. The engine lives on; each segment is a new session that opens with 50,000 orders",
+  "boundary": "begin_session, the directory message and the opening orders, timed apart from the messages",
+  "rule": "the final book of every segment equals the reference. W4 is stable when the last lap takes at most 5 percent longer than the first",
+  "stable_percent": 5,
+  "why_segments": "an unsegmented trace of 100M events needs about 5.6 GB as events and 6 GB as datagrams, more than this machine can hold",
+  "power": "mains only, checked before and after"
+}

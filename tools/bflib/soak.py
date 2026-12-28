@@ -13,7 +13,7 @@ import threading
 import time
 from pathlib import Path
 
-from .bench import on_mains
+from .bench import machine, on_mains
 from .common import ARTIFACTS, BUILD, ROOT, BfError, evidence, guard
 from .testing import build
 
@@ -107,6 +107,11 @@ def _asleep_s() -> float:
 
 
 def soak(duration: str) -> dict:
+    with machine(exclusive=False):  # a timing campaign would otherwise starve the service's jobs
+        return _soak(duration)
+
+
+def _soak(duration: str) -> dict:
     wanted, started = seconds(duration), time.time()
     guard(need_disk=2 << 30, need_mem=1 << 30)
     build("release")

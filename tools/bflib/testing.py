@@ -74,14 +74,21 @@ def sanitizers() -> dict:
                    capture=True, check=False, timeout=120)
         if done.returncode != 0 or "ThreadSanitizer" in done.stderr:
             raise BfError(f"ThreadSanitizer, {transport}:\n{done.stderr[:4000]}")
+    build("debug")
+    checked = ("unit_decimal", "unit_event", "unit_wire", "unit_merger", "unit_reference")  # small enough for a machine simulated in software
+    with ThreadPoolExecutor(jobs()) as pool:
+        memcheck = lambda t: run(["valgrind", "--quiet", "--error-exitcode=9", "--leak-check=full", "--show-leak-kinds=definite,indirect", "--errors-for-leak-kinds=definite,indirect", BUILD / "debug/tests" / t], capture=True, check=False, timeout=300)
+        for name, done in zip(checked, pool.map(memcheck, checked), strict=True):
+            if done.returncode != 0:
+                raise BfError(f"valgrind, {name}:\n{done.stderr[:4000]}")
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:  # every fault of the soak, slower and in short sessions
         soaks = [([BUILD / "asan/bf_soak", "--rate", "40000", "--session-messages", "20000"], "address"), (["setarch", "-R", BUILD / "tsan/bf_soak", "--rate", "20000", "--session-messages", "10000"], "thread")]
         with ThreadPoolExecutor(2) as pool:
             for name, done in pool.map(lambda x: (x[1], run([*x[0], "--seconds", "45", "--dir", Path(tmp) / x[1]], capture=True, check=False, timeout=180)), soaks):
                 if done.returncode != 0 or "Sanitizer" in done.stderr:
                     raise BfError(f"soak under the {name} sanitizer:\n{done.stderr[:4000]}")
-    evidence("P15", "sanitizers", {"sanitizers": ["address", "undefined"], "thread_sanitizer": "bf_feedlab, unicast and multicast", "soak_s": {"address": 45, "thread": 45}, **total}, started)
-    print("tsan feedlab: no reports")
+    evidence("P15", "sanitizers", {"sanitizers": ["address", "undefined"], "thread_sanitizer": "bf_feedlab, unicast and multicast", "soak_s": {"address": 45, "thread": 45}, "valgrind": list(checked), **total}, started)
+    print("tsan feedlab, soak under both, valgrind: no reports")
     return total
 
 

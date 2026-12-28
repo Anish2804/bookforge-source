@@ -24,6 +24,8 @@ PHASES: dict[str, dict] = {
     "P12": {"needs": ["P10"], "commands": [["test", "api"], ["test", "storage-restore"], ["bench", "service"]]},
     "P13": {"needs": ["P07", "P10"], "commands": [["build", "--preset", "wasm"], ["test", "wasm-parity"]]},
     "P14": {"needs": ["P12", "P13"], "commands": [["web", "build"], ["test", "browser"], ["web", "audit"]]},
+    "P15": {"needs": ["P11", "P14"], "commands": [["test", "coverage"], ["test", "mutants"], ["bench", "overload"], ["bench", "stream"], ["test", "sanitizers"],
+                                                  ["test", "fuzz", "--profile", "release", "--resume"], ["test", "soak", "--duration", "2h"], ["test", "security"]]},
 }
 
 

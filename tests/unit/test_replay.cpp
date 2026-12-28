@@ -610,6 +610,21 @@ TEST(a_full_disk_stops_checkpoints_and_rotation_but_not_reading) {
     for (std::uint64_t i = 2; healthy && i < 20; ++i) healthy = w->append(timer(i)).has_value();
     CHECK(!healthy);
     fs::rename(other.path.string() + "-gone", other.path);
+    CHECK(!w->append(timer(50)).has_value());
+    const Scratch full;
+    auto stopped = JournalWriter::create(full.path, config());
+    REQUIRE(stopped.has_value());
+    CHECK(stopped->append(timer(1)).has_value());
+    {
+        const FullDisk now(100);
+        CHECK(!stopped->commit().has_value());
+    }
+    // Space is back, but part of a record may be on disk. Only resume() may continue from there.
+    CHECK(!stopped->append(timer(2)).has_value() && !stopped->commit().has_value());
+    auto resumed = JournalWriter::resume(full.path);
+    REQUIRE(resumed.has_value());
+    CHECK(resumed->append(timer(3)).has_value() && resumed->close().has_value());
+    CHECK_EQ(Journal::open(full.path)->size(), 1U);
     CHECK(Journal::open(other.path)->size() >= 1);
     CHECK_EQ(failure(JournalWriter::create("/proc/bookforge", config())), std::string("io_error"));
 }

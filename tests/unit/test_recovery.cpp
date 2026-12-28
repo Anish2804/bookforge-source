@@ -519,6 +519,8 @@ TEST(status_age_and_skew_are_checked) {
     PartitionView q = ready_view();
     auto g = gate({&p, &q}, {});
     CHECK_EQ(refusals(g, 11'001), std::string("input_stale input_stale input_stale input_stale"));
+    q.exchange_ns = 9500;
+    CHECK_EQ(refusals(g), std::string("none none none none"));  // exactly the permitted skew
     q.exchange_ns = 9501;
     CHECK_EQ(refusals(g), std::string("none none clock_skew none"));
     p.status[0] = TradingStatus::Halted;
@@ -607,6 +609,20 @@ TEST(damaged_partition_state_is_refused_or_reproduced) {
         }
     CHECK(refused > 100);
     CHECK(load(w.out, other));  // a refusal does not spoil the partition for good
+}
+TEST(a_loaded_partition_reports_orders_as_before) {
+    const Feed f = sample();
+    Engine e = make_engine();
+    e.on_datagram(0, 1, f.frame(1, 16));
+    wire::ByteWriter w;
+    e.save(w);
+    Engine other = make_engine();
+    wire::ByteReader r(w.out);
+    REQUIRE(other.load(r));
+    REQUIRE(e.book(0).order({11}).has_value());
+    CHECK_EQ(e.book(0).order({11})->original.v, 10U);  // four of ten have been executed
+    for (std::uint64_t id = 11; id < 21; ++id)
+        for (std::size_t k = 0; k < 2; ++k) CHECK(other.book(k).order({id}) == e.book(k).order({id}));
 }
 TEST(garbage_is_counted_and_changes_nothing) {
     const Feed f = sample();
