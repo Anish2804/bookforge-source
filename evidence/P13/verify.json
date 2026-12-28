@@ -1,0 +1,41 @@
+{
+  "phase": "P13",
+  "check": "verify",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P13"
+  ],
+  "recorded_utc": "2026-12-28T19:31:10Z",
+  "elapsed_s": 136.24,
+  "source": {
+    "commit": "f3cbc22753cbcca219306f66e783453c68cdcad4",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "7e6be1c55072eb8420d13f76285876b3e5464f06a08b937ceb68508b1b8dde8c"
+  },
+  "profile": "local",
+  "source_digest": "0398aabefa1c129acb92ec796fe615cff5fbc683578a7a573e7abbdc9bcaf1bd",
+  "steps": [
+    {
+      "command": [
+        "tools/bf",
+        "build",
+        "--preset",
+        "wasm"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 7.28
+    },
+    {
+      "command": [
+        "tools/bf",
+        "test",
+        "wasm-parity"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 128.95
+    }
+  ],
+  "verdict": "PASS"
+}

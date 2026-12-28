@@ -1,0 +1,292 @@
+{
+  "phase": "P13",
+  "check": "wasm-parity",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P13"
+  ],
+  "recorded_utc": "2026-12-28T19:31:10Z",
+  "elapsed_s": 128.89,
+  "source": {
+    "commit": "f3cbc22753cbcca219306f66e783453c68cdcad4",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "7e6be1c55072eb8420d13f76285876b3e5464f06a08b937ceb68508b1b8dde8c"
+  },
+  "unit_tests_as_wasm": {
+    "binaries": 16,
+    "tests": 125,
+    "failed": 0,
+    "checks": 1921401
+  },
+  "parity": {
+    "golden_traces": 3,
+    "generated_files": 19,
+    "refusals": 21,
+    "random_traces": 100,
+    "states": 40632,
+    "kernel_runs": 550,
+    "scenarios": 19,
+    "kernels": 110
+  },
+  "archive_tests": 8,
+  "sizes": {
+    "bookforge.wasm": {
+      "bytes": 1623177,
+      "gzip": 401665
+    },
+    "bookforge.mjs": {
+      "bytes": 60760,
+      "gzip": 16859
+    },
+    "archive.mjs": {
+      "bytes": 2536,
+      "gzip": 1121
+    },
+    "runtime.mjs": {
+      "bytes": 2344,
+      "gzip": 1063
+    },
+    "worker.mjs": {
+      "bytes": 1487,
+      "gzip": 737
+    },
+    "client.mjs": {
+      "bytes": 2207,
+      "gzip": 939
+    }
+  },
+  "module_gzip_bytes": 422384,
+  "browsers": [
+    {
+      "browser": "chromium",
+      "status": "PASS",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+      "checks": 10,
+      "answers_equal_native": 80,
+      "timer_resolution_ms": 0.09999999776482582,
+      "transferred_bytes": {
+        "/": 112,
+        "/absent.mjs": 20,
+        "/archive": 1157653,
+        "/archive.mjs": 1121,
+        "/bookforge.mjs": 16859,
+        "/bookforge.wasm": 401665,
+        "/client.mjs": 939,
+        "/large": 8530112,
+        "/page.mjs": 1693,
+        "/plan": 3327,
+        "/runtime.mjs": 1063,
+        "/worker.mjs": 737
+      },
+      "latency_ms": {
+        "module_load": 11.099999997764826,
+        "start_to_archive_received": 31.900000002235174,
+        "archive_check_and_unpack": 7.899999998509884,
+        "journal_open": 10.900000002235174,
+        "start_to_first_state": 57.600000001490116,
+        "round_trip": {
+          "samples": 1000,
+          "p50": 0.5,
+          "p99": 0.7000000029802322,
+          "max": 0.8000000007450581
+        },
+        "seek": {
+          "samples": 500,
+          "p50": 1,
+          "p99": 1.6000000014901161,
+          "max": 1.699999999254942
+        },
+        "step_one": {
+          "samples": 500,
+          "p50": 0,
+          "p99": 0.10000000149011612,
+          "max": 0.5999999977648258
+        },
+        "large_archive_check_and_unpack": 35.70000000298023,
+        "large_seek": {
+          "samples": 500,
+          "p50": 1.4000000022351742,
+          "p99": 9.899999998509884,
+          "max": 11.800000000745058
+        },
+        "longest_page_pause_while_worker_busy": 4.200000002980232,
+        "worker_busy": 1022.5
+      },
+      "browser_kernel_median_of_5_passes": [
+        {
+          "kernel": "B0",
+          "ns_per_event": 177.0
+        },
+        {
+          "kernel": "B2",
+          "ns_per_event": 38.5
+        },
+        {
+          "kernel": "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords",
+          "ns_per_event": 75.5
+        },
+        {
+          "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
+          "ns_per_event": 31.5
+        }
+      ],
+      "first_view_bytes": 1580169,
+      "first_view_target_met": true
+    },
+    {
+      "browser": "firefox",
+      "status": "PASS",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0",
+      "checks": 10,
+      "answers_equal_native": 80,
+      "timer_resolution_ms": 1,
+      "transferred_bytes": {
+        "/": 112,
+        "/absent.mjs": 20,
+        "/archive": 1157653,
+        "/archive.mjs": 1121,
+        "/bookforge.mjs": 16859,
+        "/bookforge.wasm": 401665,
+        "/client.mjs": 939,
+        "/large": 8530112,
+        "/page.mjs": 1693,
+        "/plan": 3327,
+        "/runtime.mjs": 1063,
+        "/worker.mjs": 737
+      },
+      "latency_ms": {
+        "module_load": 62,
+        "start_to_archive_received": 130,
+        "archive_check_and_unpack": 10,
+        "journal_open": 11,
+        "start_to_first_state": 156,
+        "round_trip": {
+          "samples": 1000,
+          "p50": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "seek": {
+          "samples": 500,
+          "p50": 1,
+          "p99": 3,
+          "max": 3
+        },
+        "step_one": {
+          "samples": 500,
+          "p50": 0,
+          "p99": 1,
+          "max": 1
+        },
+        "large_archive_check_and_unpack": 41,
+        "large_seek": {
+          "samples": 500,
+          "p50": 2,
+          "p99": 10,
+          "max": 10
+        },
+        "longest_page_pause_while_worker_busy": 5,
+        "worker_busy": 1084
+      },
+      "browser_kernel_median_of_5_passes": [
+        {
+          "kernel": "B0",
+          "ns_per_event": 185.0
+        },
+        {
+          "kernel": "B2",
+          "ns_per_event": 35.0
+        },
+        {
+          "kernel": "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords",
+          "ns_per_event": 80.0
+        },
+        {
+          "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
+          "ns_per_event": 35.0
+        }
+      ],
+      "first_view_bytes": 1580169,
+      "first_view_target_met": true
+    },
+    {
+      "browser": "webkit",
+      "status": "PASS",
+      "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+      "checks": 10,
+      "answers_equal_native": 80,
+      "timer_resolution_ms": 1,
+      "transferred_bytes": {
+        "/": 112,
+        "/absent.mjs": 20,
+        "/archive": 1157653,
+        "/archive.mjs": 1121,
+        "/bookforge.mjs": 16859,
+        "/bookforge.wasm": 401665,
+        "/client.mjs": 939,
+        "/large": 8530112,
+        "/page.mjs": 1693,
+        "/plan": 3327,
+        "/runtime.mjs": 1063,
+        "/worker.mjs": 737
+      },
+      "latency_ms": {
+        "module_load": 28,
+        "start_to_archive_received": 81,
+        "archive_check_and_unpack": 16,
+        "journal_open": 13,
+        "start_to_first_state": 121,
+        "round_trip": {
+          "samples": 1000,
+          "p50": 1,
+          "p99": 1,
+          "max": 2
+        },
+        "seek": {
+          "samples": 500,
+          "p50": 1,
+          "p99": 2,
+          "max": 2
+        },
+        "step_one": {
+          "samples": 500,
+          "p50": 0,
+          "p99": 1,
+          "max": 1
+        },
+        "large_archive_check_and_unpack": 43,
+        "large_seek": {
+          "samples": 500,
+          "p50": 2,
+          "p99": 8,
+          "max": 10
+        },
+        "longest_page_pause_while_worker_busy": 8,
+        "worker_busy": 996
+      },
+      "browser_kernel_median_of_5_passes": [
+        {
+          "kernel": "B0",
+          "ns_per_event": 175.0
+        },
+        {
+          "kernel": "B2",
+          "ns_per_event": 35.0
+        },
+        {
+          "kernel": "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords",
+          "ns_per_event": 75.0
+        },
+        {
+          "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
+          "ns_per_event": 25.0
+        }
+      ],
+      "first_view_bytes": 1580169,
+      "first_view_target_met": true
+    }
+  ],
+  "note": "browser timings come from one laptop over loopback and say nothing about native latency"
+}

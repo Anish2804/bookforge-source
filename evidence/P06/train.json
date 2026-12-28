@@ -4,129 +4,129 @@
   "command": [
     "tools/bf",
     "verify",
-    "P11"
+    "P13"
   ],
-  "recorded_utc": "2026-12-28T17:57:58Z",
-  "elapsed_s": 2.42,
+  "recorded_utc": "2026-12-28T19:23:22Z",
+  "elapsed_s": 109.15,
   "source": {
-    "commit": "3cd92c19c2aa029d34f096de47c0e624746a7ecc",
+    "commit": "f3cbc22753cbcca219306f66e783453c68cdcad4",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f90aebef10b3557f7b5692f4d48347fe70ff18e2f688d12901ea07d155d468d5"
+    "diff_sha256": "30fe15dc274c24893353b3e1203d9713d1caef4c1f1c0f09547beeff4a0cf9b0"
   },
   "observations": 600,
   "features": {
-    "fixed": 12.4112,
-    "id_none": 1.1242,
-    "id_next": 0.8916,
-    "id_window": 1.158,
-    "slot_none": 0.0281,
-    "slot_next": 0.0656,
+    "fixed": 12.3264,
+    "id_none": 1.158,
+    "id_next": 0.9504,
+    "id_window": 1.1651,
+    "slot_none": 0.0,
+    "slot_next": 0.0324,
     "slot_window": 0.0,
-    "level": 0.1868,
-    "neighbours": 0.1033,
-    "search_and_shift": 0.2178,
+    "level": 0.1741,
+    "neighbours": 0.0974,
+    "search_and_shift": 0.2114,
     "best_scan": 0.0,
-    "tlb": 2.8362
+    "tlb": 2.8528
   },
-  "fit_mape_percent": 17.6,
+  "fit_mape_percent": 17.7,
   "leave_one_regime_out": {
     "balanced": {
-      "mape_percent": 18.4,
-      "spearman": 0.829
+      "mape_percent": 18.1,
+      "spearman": 0.833
     },
     "distant": {
-      "mape_percent": 147.2,
-      "spearman": 0.709
+      "mape_percent": 147.5,
+      "spearman": 0.704
     },
     "high_occupancy": {
-      "mape_percent": 11.8,
-      "spearman": 0.921
+      "mape_percent": 11.3,
+      "spearman": 0.925
     },
     "narrow": {
-      "mape_percent": 17.0,
-      "spearman": 0.804
+      "mape_percent": 16.9,
+      "spearman": 0.794
     },
     "sparse_ids": {
-      "mape_percent": 29.6,
-      "spearman": 0.879
+      "mape_percent": 29.9,
+      "spearman": 0.906
     }
   },
   "primitives": {
-    "ns_per_tick": 0.41335977,
+    "ns_per_tick": 0.413359764,
     "working_sets": [
       {
         "bytes": 16384,
-        "dependent_ns": 1.432,
-        "independent_ns": 1.122
+        "dependent_ns": 1.547,
+        "independent_ns": 1.205
       },
       {
         "bytes": 32768,
-        "dependent_ns": 1.432,
-        "independent_ns": 1.119
+        "dependent_ns": 1.542,
+        "independent_ns": 1.208
       },
       {
         "bytes": 65536,
-        "dependent_ns": 3.561,
-        "independent_ns": 1.132
+        "dependent_ns": 3.841,
+        "independent_ns": 1.216
       },
       {
         "bytes": 131072,
-        "dependent_ns": 3.583,
-        "independent_ns": 1.135
+        "dependent_ns": 3.876,
+        "independent_ns": 1.223
       },
       {
         "bytes": 262144,
-        "dependent_ns": 3.593,
-        "independent_ns": 1.134
+        "dependent_ns": 3.773,
+        "independent_ns": 1.194
       },
       {
         "bytes": 524288,
-        "dependent_ns": 4.423,
-        "independent_ns": 1.148
+        "dependent_ns": 4.646,
+        "independent_ns": 1.205
       },
       {
         "bytes": 1048576,
-        "dependent_ns": 5.142,
-        "independent_ns": 1.144
+        "dependent_ns": 5.682,
+        "independent_ns": 1.185
       },
       {
         "bytes": 2097152,
-        "dependent_ns": 11.039,
-        "independent_ns": 1.12
+        "dependent_ns": 11.09,
+        "independent_ns": 1.15
       },
       {
         "bytes": 4194304,
-        "dependent_ns": 13.113,
-        "independent_ns": 1.298
+        "dependent_ns": 12.98,
+        "independent_ns": 1.338
       },
       {
         "bytes": 8388608,
-        "dependent_ns": 25.874,
-        "independent_ns": 2.762
+        "dependent_ns": 25.904,
+        "independent_ns": 2.735
       },
       {
         "bytes": 16777216,
-        "dependent_ns": 65.413,
-        "independent_ns": 4.991
+        "dependent_ns": 66.112,
+        "independent_ns": 4.992
       },
       {
         "bytes": 33554432,
-        "dependent_ns": 81.832,
-        "independent_ns": 6.983
+        "dependent_ns": 84.086,
+        "independent_ns": 7.057
       },
       {
         "bytes": 67108864,
-        "dependent_ns": 88.575,
-        "independent_ns": 8.544
+        "dependent_ns": 90.874,
+        "independent_ns": 8.637
       },
       {
         "bytes": 134217728,
-        "dependent_ns": 89.516,
+        "dependent_ns": 92.815,
         "independent_ns": 9.562
       }
     ],
-    "mispredict_ns": 5.696,
+    "mispredict_ns": 5.862,
     "sink": 3355228952220
   },
   "profiles": {
@@ -823,18 +823,18 @@
   },
   "drift": {
     "b2_spread_percent": {
-      "train/balanced": 4.3,
-      "train/sparse_ids": 1.0,
-      "train/narrow": 5.5,
-      "train/distant": 4.6,
-      "train/high_occupancy": 4.3
+      "train/balanced": 1.0,
+      "train/sparse_ids": 0.8,
+      "train/narrow": 3.2,
+      "train/distant": 2.9,
+      "train/high_occupancy": 2.4
     },
     "limit_percent": 15,
     "exceeded": [],
     "discarded_attempts": []
   },
   "runs": {
-    "executed": 0,
-    "reused": 378
+    "executed": 378,
+    "reused": 0
   }
 }

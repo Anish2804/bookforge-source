@@ -4,33 +4,33 @@
   "command": [
     "tools/bf",
     "verify",
-    "P11"
+    "P13"
   ],
-  "recorded_utc": "2026-12-28T17:57:44Z",
-  "elapsed_s": 37.62,
+  "recorded_utc": "2026-12-28T19:21:16Z",
+  "elapsed_s": 37.66,
   "source": {
-    "commit": "3cd92c19c2aa029d34f096de47c0e624746a7ecc",
+    "commit": "f3cbc22753cbcca219306f66e783453c68cdcad4",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "c162d1611c8f480951778f170f5d5a271a3f766192f507b29c68c3193cb4dceb"
+    "diff_sha256": "6c56fbae7623a069522a65f456378ae7298a7d17b1bd18de7ee978fc9557dd1c"
   },
-  "campaign": "baseline-w2-20261228T175706Z",
+  "campaign": "baseline-w2-20261228T192039Z",
   "report": "$REPO/evidence/P04/baseline-w2/summary.md",
   "stats": {
     "B0": {
       "throughput_ns_per_event": {
-        "median": 153.5,
-        "min": 151.238,
-        "max": 154.307
+        "median": 152.91,
+        "min": 151.022,
+        "max": 171.063
       },
-      "throughput_m_per_s": 6.51,
+      "throughput_m_per_s": 6.54,
       "latency_ns": {
-        "p50": 152.9,
-        "p95": 307.5,
-        "p99": 410.9,
-        "p99.9": 672.9,
-        "p99.99": 3151.0,
-        "max": 310401.4
+        "p50": 152.1,
+        "p95": 305.5,
+        "p99": 405.1,
+        "p99.9": 665.5,
+        "p99.99": 3190.7,
+        "max": 397208.6
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -38,18 +38,18 @@
       "allocations": 1080579,
       "vs_B2": {
         "throughput_time": {
-          "ratio": 4.8831,
+          "ratio": 4.9159,
           "ci95": [
-            4.8521,
-            4.9144
+            4.779,
+            5.0568
           ],
           "n": 10
         },
         "p99": {
-          "ratio": 3.446,
+          "ratio": 3.6253,
           "ci95": [
-            3.2082,
-            3.7014
+            3.5193,
+            3.7345
           ],
           "n": 10
         }
@@ -57,18 +57,18 @@
     },
     "B1": {
       "throughput_ns_per_event": {
-        "median": 90.65,
-        "min": 90.084,
-        "max": 92.56
+        "median": 90.98,
+        "min": 90.406,
+        "max": 92.967
       },
-      "throughput_m_per_s": 11.03,
+      "throughput_m_per_s": 10.99,
       "latency_ns": {
-        "p50": 102.5,
-        "p95": 193.5,
-        "p99": 248.4,
-        "p99.9": 482.4,
-        "p99.99": 2476.9,
-        "max": 213091.5
+        "p50": 101.7,
+        "p95": 191.4,
+        "p99": 243.1,
+        "p99.9": 470.4,
+        "p99.99": 2221.0,
+        "max": 327776.9
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -76,18 +76,18 @@
       "allocations": 0,
       "vs_B2": {
         "throughput_time": {
-          "ratio": 2.895,
+          "ratio": 2.8961,
           "ci95": [
-            2.8703,
-            2.9198
+            2.8749,
+            2.9173
           ],
           "n": 10
         },
         "p99": {
-          "ratio": 2.0955,
+          "ratio": 2.1727,
           "ci95": [
-            2.014,
-            2.1804
+            2.1117,
+            2.2356
           ],
           "n": 10
         }
@@ -95,18 +95,18 @@
     },
     "B2": {
       "throughput_ns_per_event": {
-        "median": 31.34,
-        "min": 31.19,
-        "max": 32.183
+        "median": 31.44,
+        "min": 31.049,
+        "max": 31.892
       },
-      "throughput_m_per_s": 31.91,
+      "throughput_m_per_s": 31.8,
       "latency_ns": {
-        "p50": 49.6,
-        "p95": 76.5,
-        "p99": 120.3,
-        "p99.9": 291.4,
-        "p99.99": 568.0,
-        "max": 210907.7
+        "p50": 48.8,
+        "p95": 75.6,
+        "p99": 111.6,
+        "p99.9": 289.8,
+        "p99.99": 562.6,
+        "max": 323283.3
       },
       "latency_samples": 10000000,
       "samples_beyond_p99.99": 1000,
@@ -133,7 +133,7 @@
     }
   },
   "load": {
-    "instrumented_capacity_per_s": 16995953,
+    "instrumented_capacity_per_s": 17113400,
     "highest_stable_load_percent": 100
   }
 }
