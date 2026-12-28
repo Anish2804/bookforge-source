@@ -26,8 +26,12 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak"))
     t.add_argument("--seeds", type=int, default=100)
+    t.add_argument("--profile", choices=("smoke", "release"), default="smoke", help="fuzz: 60 s or 30 min per target")
+    t.add_argument("--resume", action="store_true", help="fuzz: count shards already run on the same source")
+    t.add_argument("--target", help="fuzz: one target, without evidence")
+    t.add_argument("--duration", default="30m", help="soak: for example 90s, 30m or 2h")
     sub.add_parser("service", help="run, back up, restore or rebuild the local service", add_help=False)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
@@ -152,6 +156,12 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "browser":
             from . import web
             web.test_browser()
+        elif args.suite == "fuzz":
+            from . import fuzz
+            fuzz.fuzz(args.profile, args.resume, args.target)
+        elif args.suite == "soak":
+            from . import soak
+            soak.soak(args.duration)
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

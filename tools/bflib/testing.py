@@ -59,7 +59,7 @@ def unit() -> dict:
         return {"cpp": cpp.result(), "python": py.result()}
 
 
-def sanitize() -> dict:
+def sanitizers() -> dict:
     """The C++ suite under AddressSanitizer and UndefinedBehaviorSanitizer, then the threaded feed lab under ThreadSanitizer."""
     from .data import generate
 
@@ -74,23 +74,69 @@ def sanitize() -> dict:
                    capture=True, check=False, timeout=120)
         if done.returncode != 0 or "ThreadSanitizer" in done.stderr:
             raise BfError(f"ThreadSanitizer, {transport}:\n{done.stderr[:4000]}")
-    evidence("P01", "sanitize", {"sanitizers": ["address", "undefined"], "thread_sanitizer": "bf_feedlab, unicast and multicast", **total}, started)
+    with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:  # every fault of the soak, slower and in short sessions
+        soaks = [([BUILD / "asan/bf_soak", "--rate", "40000", "--session-messages", "20000"], "address"), (["setarch", "-R", BUILD / "tsan/bf_soak", "--rate", "20000", "--session-messages", "10000"], "thread")]
+        with ThreadPoolExecutor(2) as pool:
+            for name, done in pool.map(lambda x: (x[1], run([*x[0], "--seconds", "45", "--dir", Path(tmp) / x[1]], capture=True, check=False, timeout=180)), soaks):
+                if done.returncode != 0 or "Sanitizer" in done.stderr:
+                    raise BfError(f"soak under the {name} sanitizer:\n{done.stderr[:4000]}")
+    evidence("P15", "sanitizers", {"sanitizers": ["address", "undefined"], "thread_sanitizer": "bf_feedlab, unicast and multicast", "soak_s": {"address": 45, "thread": 45}, **total}, started)
     print("tsan feedlab: no reports")
     return total
 
 
+# The logic whose failure would make an answer wrong. Lines, then branches, in percent.
+CORE = ("book", "concurrent", "domain", "engine", "feed", "recovery", "replay", "wire")
+COVERAGE = {"core": (90, 85), "wire": (95, 85), "recovery": (95, 85)}
+
+
+def _gcov(data: Path) -> list[dict]:
+    out = run(["gcov", "--json-format", "--stdout", "--branch-probabilities", data], capture=True, cwd=data.parent).stdout
+    return [f for line in out.splitlines() if line.startswith("{") for f in json.loads(line)["files"]]
+
+
 def coverage() -> dict:
+    """Unit tests only. A source line counts once however many templates it is compiled into, and a branch
+    when any instantiation took it. The branches a compiler adds for exceptions are left out."""
     started = time.time()
     for stale in (BUILD / "coverage").rglob("*.gcda"):  # counters accumulate across runs
         stale.unlink()
     total = ctest("coverage", "^unit_")
-    out = BUILD / "coverage/summary.json"
-    run([venv_python(), "-m", "gcovr", "--root", ROOT, "--filter", "include/", "--filter", "src/", "--json-summary", out, BUILD / "coverage"], capture=True)
-    summary = json.loads(out.read_text())
-    files = {f["filename"]: f["line_percent"] for f in summary["files"]}
-    report = {"line_percent": summary["line_percent"], "branch_percent": summary["branch_percent"], "scope": "include/ and src/ under unit tests", "files": files, **total}
-    evidence("P01", "coverage", report, started)
-    print(f"coverage: {report['line_percent']}% lines, {report['branch_percent']}% branches; lowest {sorted(files.items(), key=lambda f: f[1])[:3]}")
+    lines: dict[str, dict[int, int]] = {}
+    branches: dict[str, dict[tuple[int, int], int]] = {}
+    with ThreadPoolExecutor(jobs()) as pool:
+        for files in pool.map(_gcov, (BUILD / "coverage").rglob("*.gcda")):
+            for f in files:
+                path = Path(os.path.normpath(BUILD / "coverage" / f["file"]))
+                if not path.is_relative_to(ROOT) or path.relative_to(ROOT).parts[0] not in ("src", "include"):
+                    continue
+                name = str(path.relative_to(ROOT))
+                seen, taken = lines.setdefault(name, {}), branches.setdefault(name, {})
+                for x in f["lines"]:
+                    n = x["line_number"]
+                    seen[n] = max(seen.get(n, 0), x["count"])
+                    for k, b in enumerate(b for b in x["branches"] if not b["throw"]):
+                        taken[n, k] = max(taken.get((n, k), 0), b["count"])
+
+    def part(name: str) -> str:
+        return Path(name).parts[2 if name.startswith("include") else 1]
+
+    def share(names: list[str]) -> dict:
+        hit = lambda table: [sum(v > 0 for n in names for v in table[n].values()), sum(len(table[n]) for n in names)]
+        (la, lt), (ba, bt) = hit(lines), hit(branches)
+        return {"lines": [la, lt], "line_percent": round(100 * la / lt, 2), "branches": [ba, bt], "branch_percent": round(100 * ba / bt, 2) if bt else None}
+
+    core = [n for n in lines if part(n) in CORE]
+    parts = {"core": share(core)} | {p: share([n for n in core if part(n) == p]) for p in CORE}
+    others = sorted({part(n) for n in lines} - set(CORE))
+    report = {"scope": "unit tests over src/ and include/", "excluded": {"directories": others, "reason": "portable and lab are checked by the parity, recovery and data gates; platform and net wrap system calls"},
+              "parts": parts, "required": COVERAGE, "uncovered": {n: {"lines": [k for k, v in sorted(lines[n].items()) if not v], "branches_on_lines": sorted({k for (k, _), v in branches[n].items() if not v})} for n in sorted(core)}, **total}
+    evidence("P15", "coverage", report, started)
+    for name, x in parts.items():
+        print(f"coverage {name:<11} lines {x['line_percent']}% of {x['lines'][1]}, branches {x['branch_percent']}% of {x['branches'][1]}")
+    short = [f"{n}: {parts[n]['line_percent']}% lines, {parts[n]['branch_percent']}% branches" for n, (l, b) in COVERAGE.items() if parts[n]["line_percent"] < l or parts[n]["branch_percent"] < b]
+    if short:
+        raise BfError(f"coverage is below {COVERAGE}: {short}")
     return report
 
 

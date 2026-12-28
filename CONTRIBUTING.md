@@ -3,7 +3,7 @@
 ## Setup and gates
 - `uv sync --locked` once, then `tools/bf --help`.
 - Fast loop: `tools/bf test unit && tools/bf test golden && tools/bf test differential --seeds 100`.
-- Before a change to C++ is merged: `tools/bf lint` and `tools/bf test sanitize`.
+- Before a change to C++ is merged: `tools/bf lint` and `tools/bf test sanitizers`.
 - After a change to the page: `tools/bf web build && tools/bf test browser`. `tools/bf web audit` measures it, so leave the machine idle.
 - `tools/bf verify PNN` runs a phase gate and any stale dependency. Timing gates take the machine exclusively, so leave it idle.
 - After editing `requirements.json`, run `tools/bf trace`.

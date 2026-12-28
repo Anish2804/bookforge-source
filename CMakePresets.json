@@ -81,6 +81,17 @@
       }
     },
     {
+      "name": "fuzz",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/fuzz",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "BF_SANITIZE": "address,undefined",
+        "BF_FUZZ": "ON"
+      }
+    },
+    {
       "name": "wasm",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/wasm",
@@ -126,6 +137,10 @@
     {
       "name": "forge",
       "configurePreset": "forge"
+    },
+    {
+      "name": "fuzz",
+      "configurePreset": "fuzz"
     },
     {
       "name": "wasm",
