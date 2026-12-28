@@ -75,6 +75,9 @@ async function run() {
   checks.missing_worker = await refusal(Client.start(new URL('/absent.mjs', location.href))) === 'worker_failed';
   const damaged = await (await fetch('/archive')).arrayBuffer();
   new Uint8Array(damaged)[damaged.byteLength - 1] ^= 1;
+  await client.ask(`generate out=read.bfev seed=1 events=50 ${plan.workload}`);
+  checks.reads_a_file = new TextDecoder().decode((await client.read('read.bfev')).subarray(0, 8)) === 'BFEV0001';
+  checks.missing_file = await refusal(client.read('absent.bfev')) === 'io_error';
   checks.damaged_archive = await refusal(client.open(damaged)) === 'damaged_archive';
   checks.still_usable_after_refusal = (await client.ask('info')).inputs === plan.inputs;
   const waiting = Array.from({ length: 70 }, () => refusal(client.ask('info')));

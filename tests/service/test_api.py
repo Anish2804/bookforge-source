@@ -96,6 +96,24 @@ def test_browser_sessions_need_origin_and_csrf(api):
         error(api.post("/api/v1/session", headers={"Origin": origin}), 403, "foreign_origin")
 
 
+def test_the_page_is_public_and_only_the_page(monkeypatch, tmp_path):
+    page = {"/": (b"<!doctype html>", "text/html; charset=utf-8"), "/index.html": (b"<!doctype html>", "text/html; charset=utf-8"), "/service.json": (b'{"service": false}', "application/json"),
+            "/assets/a-1.js": (b"1", "text/javascript")}
+    site = application.site
+    monkeypatch.setattr(site, "files", lambda: dict(page))
+    app = application.create_app(tmp_path, Session(), PORT)
+    with TestClient(app, base_url=ORIGIN) as client:
+        r = client.get("/")
+        assert r.status_code == 200 and r.headers["content-security-policy"] == site.POLICY and r.headers["x-content-type-options"] == "nosniff"
+        assert "immutable" in client.get("/assets/a-1.js").headers["cache-control"] and r.headers["cache-control"] == "no-cache"
+        assert client.get("/service.json").json() == {"service": True}
+        for path in ("/../service/app.py", "/%2e%2e/service/app.py", "/assets/", "/.git/config", "/assets/a-1.js/.."):
+            assert client.get(path).status_code in (401, 404), path
+        error(client.get("/api/v1/datasets"), 401, "unauthenticated")
+        assert client.get("/", headers={"Host": "evil.example"}).status_code == 400
+        assert client.post("/").status_code == 405
+
+
 def test_security_headers_and_no_cross_origin_permission(api):
     h = api.get("/api/v1/datasets", headers={"Origin": "http://evil.example"}).headers
     assert h["x-content-type-options"] == "nosniff" and h["cache-control"] == "no-store" and "default-src 'none'" in h["content-security-policy"]

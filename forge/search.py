@@ -316,6 +316,7 @@ def race(split: str, resume: bool) -> dict:
                 entry["aggregate_best"] = {"layout": best, "ns_per_event": time_of(results[best]), "note": "no queue identity; never compared for selection"}
                 continue
             predicted = {i: float(np.dot(model.features(LAYOUTS[i], prof, fitted["primitives"]), fitted["coefficients"])) for i in results}
+            entry["predicted_ns"] = {i: round(x, 2) for i, x in sorted(predicted.items())}
             entry["model"] = _model_quality(predicted, {i: time_of(v) for i, v in results.items()}, rng("random"))
             keep = math.ceil(len(results) * spec["screen"]["promote_fraction_per_objective"])
             semis = _promote(results, keep)

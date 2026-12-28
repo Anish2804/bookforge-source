@@ -142,6 +142,50 @@ TEST(the_other_line_repairs_a_hole_without_a_request) {
     CHECK(matches(e, f));
     CHECK_EQ(e.view().history_from_ns, 0U);
 }
+// The delivery 10, 11, 13, 12, 12, 14 with the depth worked out by hand at each step.
+TEST(late_and_repeated_messages_apply_once_and_in_order) {
+    Feed f;
+    for (std::uint32_t i = 0; i < 5; ++i) f.event(2, make_add(0, 50 + i, Side::Ask, 200, 1));
+    f.event(1, make_add(0, 1, Side::Bid, 100, 70));                   // 10
+    f.event(1, make_add(0, 2, Side::Bid, 100, 40));                   // 11
+    f.event(1, make_reduce(0, 1, 30, ReduceReason::Execute));         // 12
+    f.event(1, make_reduce(0, 2, 10, ReduceReason::Cancel));          // 13
+    CHECK_EQ(f.event(1, make_delete(0, 1)), 14U);
+    Engine e = make_engine();
+    e.on_datagram(0, 1, f.frame(1, 9));
+    CHECK_EQ(e.view().next, 10U);
+    struct Step {
+        std::uint64_t message;
+        std::size_t line;
+        const char* state;
+        std::uint64_t next;
+        std::vector<std::pair<std::uint64_t, std::uint32_t>> queue;  // order and what remains, oldest first
+    };
+    const Step steps[]{
+        {10, 0, "READY", 11, {{1, 70}}},
+        {11, 0, "READY", 12, {{1, 70}, {2, 40}}},
+        {13, 0, "SUSPECT", 12, {{1, 70}, {2, 40}}},  // held back: the depth of 110 is the last verified one
+        {12, 1, "READY", 14, {{1, 40}, {2, 30}}},    // 12 brings 13 with it
+        {12, 0, "READY", 14, {{1, 40}, {2, 30}}},    // a repeated copy changes nothing
+        {14, 0, "READY", 15, {{2, 30}}},
+    };
+    std::uint64_t at = 1;
+    for (const Step& s : steps) {
+        e.on_datagram(s.line, ++at, f.frame(s.message, s.message));
+        STATE(e, s.state);
+        CHECK_EQ(e.view().next, s.next);
+        const auto book = e.book(0).export_canonical();
+        REQUIRE(book.bids.size() == 1);
+        REQUIRE(book.bids[0].orders.size() == s.queue.size());
+        std::uint64_t depth = 0;
+        for (std::size_t i = 0; i < s.queue.size(); ++i) {
+            CHECK_EQ(book.bids[0].orders[i].id.v, s.queue[i].first);
+            CHECK_EQ(book.bids[0].orders[i].remaining.v, s.queue[i].second);
+            depth += s.queue[i].second;
+        }
+        CHECK_EQ(book.bids[0].quantity.v, depth);
+    }
+}
 TEST(retransmission_repairs_a_loss_on_both_lines) {
     const Feed f = sample();
     Engine e = make_engine();

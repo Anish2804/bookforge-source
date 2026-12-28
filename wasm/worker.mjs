@@ -16,6 +16,10 @@ const operations = {
     const root = `/archive-${++archives}`;
     return { root, header: await runtime.unpack(buffer, root) };
   },
+  /** A file of the module's own file system, for downloads. */
+  read({ path }) {
+    return runtime.read(path);
+  },
   call({ command }) {
     return runtime.call(command);
   },

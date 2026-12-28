@@ -7,7 +7,7 @@ from pathlib import Path
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
 # Planned commands without an implementation. They fail loudly instead of pretending.
-PENDING = {"web", "package", "docs", "publish", "evidence"}
+PENDING = {"package", "docs", "publish", "evidence"}
 
 
 def main(argv: list[str]) -> int:
@@ -26,7 +26,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("service", help="run, back up, restore or rebuild the local service", add_help=False)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
@@ -42,6 +42,9 @@ def main(argv: list[str]) -> int:
     x.add_argument("output", type=Path)
     x.add_argument("--journal", type=Path, help="directory of a recorded session")
     x.add_argument("--trace", type=Path, action="append", default=[], help="a .bfev or .jsonl file; repeatable")
+    u = sub.add_parser("web", help="build, serve or audit the page")
+    u.add_argument("action", choices=("build", "serve", "audit"))
+    u.add_argument("--port", type=int, default=8734, help="serve: 0 picks a free port")
     w = sub.add_parser("lab", help="local network laboratory over real loopback sockets")
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
@@ -112,6 +115,9 @@ def dispatch(args: argparse.Namespace) -> int:
     elif args.command == "export":
         from . import portable
         portable.export(args.output, args.journal, args.trace)
+    elif args.command == "web":
+        from . import web
+        web.web_serve(args.port) if args.action == "serve" else web.web_build() if args.action == "build" else web.web_audit()
     elif args.command == "lab":
         from . import feed, recovery
         feed.network(args.scenario) if args.action == "network" else recovery.compare_pause()
@@ -140,6 +146,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "wasm-parity":
             from . import portable
             portable.wasm_parity()
+        elif args.suite == "browser":
+            from . import web
+            web.test_browser()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

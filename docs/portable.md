@@ -37,7 +37,7 @@ The C++ unit tests also run as WebAssembly, except those for sockets, threads an
 
 | File | Role |
 |---|---|
-| `client.mjs` | The page's side: `Client.start()`, `open(buffer)`, `ask(command)`, `text(command)`, `close()` |
+| `client.mjs` | The page's side: `Client.start()`, `open(buffer)`, `ask(command)`, `text(command)`, `read(path)` for downloads, `close()` |
 | `worker.mjs` | One request at a time. Answers move as transferred buffers of at most 16 MiB |
 | `runtime.mjs` | Owns the module. After a trap it refuses further work, because its memory can no longer be trusted |
 | `archive.mjs` | Reads archives |

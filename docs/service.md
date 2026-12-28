@@ -7,6 +7,8 @@ tools/bf service run                       # prints the address and the session 
 tools/bf service backup /path/catalog.db   # safe while the service runs
 ```
 
+When the [page](web.md) is built, the service serves it at `/`. Its files are public, like those of any static site; the data behind the API still needs the session.
+
 The generated contract is at `/api/v1/openapi.json`. Default port 8733; `--port 0` picks a free one; `--data DIR` before the action chooses another data directory (default `artifacts/service`).
 
 ## Processes

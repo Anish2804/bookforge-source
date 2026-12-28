@@ -54,7 +54,11 @@ export class Runtime {
     FS.writeFile(path, content);
   }
   read(path) {
-    return this.#module.FS.readFile(path);
+    try {
+      return this.#module.FS.readFile(path);
+    } catch {
+      throw new PortableError('io_error', `${path}: no such file`);
+    }
   }
   list(directory) {
     return this.#module.FS.readdir(directory).filter((name) => name !== '.' && name !== '..').sort();

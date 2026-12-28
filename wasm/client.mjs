@@ -33,6 +33,9 @@ export class Client {
   open(buffer) {
     return this.#send({ op: 'archive', buffer }, [buffer]);
   }
+  read(path) {
+    return this.#send({ op: 'read', path });
+  }
   async text(command) {
     return new TextDecoder().decode(await this.#send({ op: 'call', command }));
   }

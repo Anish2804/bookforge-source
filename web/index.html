@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'" />
+    <meta name="description" content="Order-book layouts compared under measurement, and market-data feeds that recover without guessing. Runs in the browser from the native sources." />
+    <meta name="color-scheme" content="dark light" />
+    <title>BookForge</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script src="./theme.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>BookForge replays recorded sessions with WebAssembly and needs JavaScript. The measured results are also in the evidence folder of this site.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

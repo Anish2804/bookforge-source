@@ -27,6 +27,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from bflib.bench import on_mains, paired_ratio
+from bflib import site
 from bflib.common import BUILD, HOME_RESERVE, ROOT, ROOT_RESERVE, git
 
 from . import catalog, schemas as s, views
@@ -72,6 +73,9 @@ class Service:
             self.hardware = catalog.sync(db)
         self.runner = Runner(self.store, self.hardware)
         self.session = session
+        self.site = site.files()
+        if self.site:
+            self.site["/service.json"] = b'{"service": true}', "application/json"
         self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
         self.origins = {f"http://{h}" for h in self.hosts}
         self.mutations = Bucket(MUTATIONS_PER_SECOND, MUTATION_BURST)
@@ -120,7 +124,7 @@ class Gate:
             if m["type"] == "http.response.start":
                 status = m["status"]
                 m["headers"] = [*m.get("headers", []), (b"x-request-id", request_id.encode()), (b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"no-referrer"),
-                                (b"content-security-policy", b"default-src 'none'; frame-ancestors 'none'"), (b"cross-origin-resource-policy", b"same-origin")]
+                                (b"content-security-policy", site.POLICY.encode() if scope["path"] in self.service.site else b"default-src 'none'; frame-ancestors 'none'"), (b"cross-origin-resource-policy", b"same-origin")]
                 if not any(k.lower() == b"cache-control" for k, _ in m["headers"]):
                     m["headers"].append((b"cache-control", b"no-store"))
             await send(m)
@@ -164,6 +168,10 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
                   telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False}, separate_input_output_schemas=False)
     app.add_middleware(Gate, service=svc)
     app.state.service = svc
+
+    for path, (content, kind) in svc.site.items():
+        # The page is public like any static site; everything it reads from the API needs the session.
+        app.add_api_route(path, lambda content=content, kind=kind, path=path: Response(content, media_type=kind, headers={"Cache-Control": site.cache(path)}), include_in_schema=False)
 
     # ---- errors ----
 
