@@ -1,0 +1,23 @@
+{
+  "description": "Snapshot rebuild benchmark: 100k live orders over about 8192 ticks",
+  "live": 100000,
+  "max_orders": 131072,
+  "half_width": 4096,
+  "price_model": "uniform",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 65536,
+  "mix": {
+    "add": 400,
+    "delete": 150,
+    "execute_full": 150,
+    "cancel_full": 50,
+    "reduce": 150,
+    "replace": 100
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

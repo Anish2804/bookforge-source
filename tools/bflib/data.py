@@ -155,8 +155,8 @@ def audit() -> dict:
     return report
 
 
-def workload_args(name: str) -> list[str]:
-    path = ROOT / "configs/workloads" / f"{name}.json"
+def workload_args(name: str, directory: str = "workloads") -> list[str]:
+    path = ROOT / "configs" / directory / f"{name}.json"
     if not path.is_file():
         raise BfError(f"unknown workload {name}")
     spec = json.loads(path.read_text())
@@ -164,9 +164,9 @@ def workload_args(name: str) -> list[str]:
     return [f"{k}={v}" for k, v in flat.items()]
 
 
-def generate(workload: str, seed: int, events: int) -> tuple[Path, dict]:
+def generate(workload: str, seed: int, events: int, directory: str = "workloads") -> tuple[Path, dict]:
     """Returns a cached dataset; the key covers the generator sources and every parameter."""
-    args = workload_args(workload)
+    args = workload_args(workload, directory)
     sources = [ROOT / p for p in ("apps/bf_gen.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")]
     key = hashlib.sha256("|".join([*map(sha256, sources), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
     out = ROOT / "data" / f"{workload}-s{seed}-n{events}-{key}.bfev"

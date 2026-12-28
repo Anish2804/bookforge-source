@@ -70,6 +70,27 @@ public:
         return true;
     }
 
+    // Moves the cursor to a snapshot boundary, forwards or backwards. Copies still retained at or
+    // above it are delivered (again), because the state they had been applied to was replaced.
+    template <class Sink>
+    void rebase(std::uint64_t next, Sink&& sink) {
+        next_ = next;
+        announced_ = std::max(announced_, next);
+        for (Slot& s : ring_)
+            if (s.state == State::Delivered && s.seq >= next) s.state = State::Pending;
+        drain(sink);
+    }
+
+    // Starts another session. Nothing of the old one survives: its sequences will be reused.
+    void restart(const wire::Session& session, std::uint64_t next) noexcept {
+        session_ = session;
+        next_ = announced_ = next;
+        ended_ = false;
+        for (Slot& s : ring_) s.state = State::Empty;
+    }
+
+    [[nodiscard]] const wire::Session& session() const noexcept { return session_; }
+    [[nodiscard]] std::size_t window() const noexcept { return ring_.size(); }
     [[nodiscard]] std::uint64_t next() const noexcept { return next_; }            // first sequence not yet delivered
     [[nodiscard]] std::uint64_t announced() const noexcept { return announced_; }  // one past the highest sequence known to exist
     [[nodiscard]] bool ended() const noexcept { return ended_; }

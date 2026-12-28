@@ -25,6 +25,8 @@ add_library(bf_core STATIC
     src/net/udp.cpp
     src/platform/arena.cpp
     src/platform/tsc.cpp
+    src/recovery/readiness.cpp
+    src/recovery/snapshot.cpp
     src/wire/itch.cpp
     src/wire/mold.cpp)
 target_include_directories(bf_core PUBLIC include)
@@ -34,7 +36,7 @@ add_executable(bf_replay apps/bf_replay.cpp)
 target_link_libraries(bf_replay PRIVATE bf_core)
 add_executable(bf_gen apps/bf_gen.cpp)
 target_link_libraries(bf_gen PRIVATE bf_core)
-foreach(app bf_profile bf_primitives bf_corescan bf_wire bf_feedlab)
+foreach(app bf_profile bf_primitives bf_corescan bf_wire bf_feedlab bf_recoverylab bf_recoverybench)
     add_executable(${app} apps/${app}.cpp)
     target_link_libraries(${app} PRIVATE bf_core)
 endforeach()

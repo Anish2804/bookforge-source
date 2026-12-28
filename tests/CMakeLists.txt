@@ -13,6 +13,7 @@ bf_test(unit_measurement unit/test_measurement.cpp)
 bf_test(unit_wire unit/test_wire.cpp)
 bf_test(unit_merger unit/test_merger.cpp)
 bf_test(unit_net unit/test_net.cpp)
+bf_test(unit_recovery unit/test_recovery.cpp)
 # These audit the whole structure after every event. Optimizing them keeps the full matrix fast
 # without dropping a check; sanitizer instrumentation still applies.
 foreach(ids DirectIds OpenIds PagedIds)

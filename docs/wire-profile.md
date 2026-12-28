@@ -51,4 +51,4 @@ Every message starts with type (1 byte), stock locate (2), tracking number (2) a
 
 `tools/bf lab network --scenario dual-line` sends one synthetic session over two real UDP sockets, unicast and multicast, with seeded loss, duplication, reordering and cut datagrams. The receiver never sees the fault schedule. The gate checks that datagrams sent equal datagrams received plus kernel drops, that delivery stops exactly at the first message lost on both lines, and that the book equals the clean trace at that point.
 
-Limits: traffic stays on loopback (multicast TTL 0), so it does not reproduce exchange network conditions. Snapshots and retransmission do not exist yet, so a message lost on both lines ends delivery.
+Limits: traffic stays on loopback (multicast TTL 0), so it does not reproduce exchange network conditions. This lab has no repair server, so a message lost on both lines ends delivery. [Recovery](recovery.md) covers what happens next.

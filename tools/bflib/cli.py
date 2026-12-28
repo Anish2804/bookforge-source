@@ -22,7 +22,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
     a.add_argument("--profile", default="lab", choices=("lab",))
     a.add_argument("--seed", type=int, default=73)
     w = sub.add_parser("lab", help="local network laboratory over real loopback sockets")
-    w.add_argument("action", choices=("network",))
+    w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
     n.add_argument("action", choices=("calibrate", "baseline"))
@@ -82,8 +82,8 @@ def dispatch(args: argparse.Namespace) -> int:
         return 0
     from . import testing
     if args.command == "lab":
-        from . import feed
-        feed.network(args.scenario)
+        from . import feed, recovery
+        feed.network(args.scenario) if args.action == "network" else recovery.compare_pause()
     elif args.command == "lint":
         testing.lint()
     elif args.command == "build":
@@ -94,6 +94,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "wire":
             from . import feed
             feed.wire()
+        elif args.suite == "recovery":
+            from . import recovery
+            recovery.recovery()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

@@ -1,0 +1,23 @@
+{
+  "description": "One small instrument for the recovery laboratory: about 200 live orders",
+  "live": 200,
+  "max_orders": 1024,
+  "half_width": 40,
+  "price_model": "near",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 4096,
+  "mix": {
+    "add": 400,
+    "delete": 150,
+    "execute_full": 150,
+    "cancel_full": 50,
+    "reduce": 150,
+    "replace": 100
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

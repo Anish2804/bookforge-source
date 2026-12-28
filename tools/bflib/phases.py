@@ -18,6 +18,7 @@ PHASES: dict[str, dict] = {
     "P06": {"needs": ["P05"], "commands": [["forge", "train", "--split", "train"], ["forge", "race", "--split", "validation", "--resume"]]},
     "P07": {"needs": ["P06"], "commands": [["forge", "freeze"], ["forge", "evaluate", "--split", "holdout"]]},
     "P08": {"needs": ["P03"], "commands": [["test", "wire"], ["lab", "network", "--scenario", "dual-line"]]},
+    "P09": {"needs": ["P08"], "commands": [["test", "recovery"], ["lab", "compare-pause"]]},
 }
 
 
