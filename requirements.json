@@ -321,13 +321,18 @@
    "depends": [
     "RPL-01"
    ],
-   "module": "",
-   "tests": [],
-   "command": "",
-   "evidence": "",
+   "module": "service, tools/bflib/service.py",
+   "tests": [
+    "test_store",
+    "test_api",
+    "test_jobs",
+    "test_streams"
+   ],
+   "command": "tools/bf verify P12",
+   "evidence": "evidence/P12/verify.json",
    "measured": null,
-   "status": "NOT_STARTED",
-   "limitation": "",
+   "status": "VERIFIED",
+   "limitation": "One local user without roles; the restore drill deletes the database and does not simulate loss of the disk or of power; backups are started by hand",
    "next": ""
   },
   {
@@ -528,7 +533,7 @@
    "scope": "Recovery",
    "target": "p99 ≤1 ms after repair, gaps ≤64",
    "result": "MET",
-   "measured": "p99 65.2 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms",
+   "measured": "p99 68.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms",
    "evidence": "evidence/P09/recovery.json"
   },
   {
@@ -548,9 +553,9 @@
   {
    "scope": "API",
    "target": "p95 <100 ms, p99 <250 ms at 20 clients",
-   "result": "UNMEASURED",
-   "measured": null,
-   "evidence": null
+   "result": "MET",
+   "measured": "20 saturated readers: p95 28.9 ms, p99 37.0 ms; 20 readers at 10 requests/s each: p95 13.9 ms, p99 20.5 ms; catalog of 2,000 runs, load generator on the same machine",
+   "evidence": "evidence/P12/load.json"
   },
   {
    "scope": "Browser",

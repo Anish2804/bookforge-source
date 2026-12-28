@@ -1,0 +1,201 @@
+{
+  "phase": "P12",
+  "check": "api",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P12"
+  ],
+  "recorded_utc": "2026-12-28T18:42:38Z",
+  "elapsed_s": 26.89,
+  "source": {
+    "commit": "19b84c4718b843b4a74ff02e0137a9be3a15d56a",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "4db7554e38afa1552c3af6be69a41404ab31a141ce7c43bc1384ac3324bbaf86"
+  },
+  "suites": [
+    {
+      "suite": "store",
+      "exit_code": 0,
+      "result": "21 passed in 2.72s",
+      "elapsed_s": 3.0
+    },
+    {
+      "suite": "api",
+      "exit_code": 0,
+      "result": "38 passed, 1 warning in 1.64s",
+      "elapsed_s": 2.0
+    },
+    {
+      "suite": "jobs",
+      "exit_code": 0,
+      "result": "14 passed in 22.01s",
+      "elapsed_s": 22.3
+    },
+    {
+      "suite": "streams",
+      "exit_code": 0,
+      "result": "21 passed in 26.55s",
+      "elapsed_s": 26.8
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "licence": "MIT"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "licence": "MIT"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "licence": "MIT"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "licence": "Mozilla Public License 2.0 (MPL 2.0)"
+    },
+    {
+      "name": "clang-tidy",
+      "version": "18.1.8",
+      "licence": "Apache Software License"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "colorlog",
+      "version": "6.12.0",
+      "licence": "MIT License"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.170.0",
+      "licence": "MIT"
+    },
+    {
+      "name": "gcovr",
+      "version": "8.9",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "licence": "MIT License"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "licence": "MIT"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "licence": "BSD License"
+    },
+    {
+      "name": "lxml",
+      "version": "6.2.1",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "licence": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.2",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "licence": "Apache-2.0 OR BSD-2-Clause"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "licence": "MIT License"
+    },
+    {
+      "name": "pyarrow",
+      "version": "27.0.0",
+      "licence": "Apache-2.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "licence": "MIT"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "licence": "MIT"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.1",
+      "licence": "BSD-2-Clause"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "licence": "MIT"
+    },
+    {
+      "name": "starlette",
+      "version": "1.11.2",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "licence": "MIT"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "licence": "PSF-2.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.58.0",
+      "licence": "BSD-3-Clause"
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "licence": "BSD-3-Clause"
+    }
+  ],
+  "verdict": "PASS"
+}
