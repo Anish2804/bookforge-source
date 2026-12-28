@@ -16,7 +16,7 @@ The demonstration is synthetic: just over 100,000 messages for three instruments
 
 ## Journal
 
-A directory of numbered segments of up to 1 MiB. Each holds a header with the full configuration, checksummed records, and an end marker once complete. The layout is in `src/replay/journal.cpp`, and `reference/journal.py` reads it independently.
+A directory of numbered segments of up to 8 MiB. Each holds a header with the full configuration, checksummed records, and an end marker once complete. The layout is in `src/replay/journal.cpp`, and `reference/journal.py` reads it independently.
 
 `commit()` syncs the records, writes a marker, and syncs again. A readable marker therefore proves that what precedes it was on disk.
 

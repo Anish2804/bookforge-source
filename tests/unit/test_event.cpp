@@ -157,4 +157,19 @@ TEST(error_codes_have_distinct_names) {
     CHECK_EQ(names.size(), static_cast<std::size_t>(ErrorCode::InsufficientMemory) + 1);
     CHECK(!names.contains("unknown_error"));
 }
+TEST(checksum_matches_the_published_vector_and_a_bitwise_version) {
+    CHECK_EQ(crc32("123456789", 9), 0xCBF43926U);
+    std::array<unsigned char, 80> data{};
+    for (std::size_t i = 0; i < data.size(); ++i) data[i] = static_cast<unsigned char>(i * 37 + 11);
+    for (std::size_t from = 0; from < 8; ++from)
+        for (std::size_t size = 0; from + size <= data.size(); ++size) {
+            std::uint32_t c = ~0U;
+            for (std::size_t i = from; i < from + size; ++i) {
+                c ^= data[i];
+                for (int k = 0; k < 8; ++k) c = (c & 1U) != 0 ? 0xEDB88320U ^ (c >> 1U) : c >> 1U;
+            }
+            CHECK_EQ(crc32(data.data() + from, size), ~c);
+            CHECK_EQ(crc32(data.data() + from + size / 2, size - size / 2, crc32(data.data() + from, size / 2)), ~c);
+        }
+}
 BFTEST_MAIN()

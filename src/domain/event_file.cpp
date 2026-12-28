@@ -10,13 +10,17 @@ namespace bf {
 static_assert(std::endian::native == std::endian::little, "the .bfev format is little-endian");
 
 namespace {
+// Entry [k][b] is the checksum of byte b followed by k zero bytes, which lets eight input bytes be
+// folded with eight independent lookups instead of eight dependent ones.
 constexpr auto kCrcTable = [] {
-    std::array<std::uint32_t, 256> t{};
+    std::array<std::array<std::uint32_t, 256>, 8> t{};
     for (std::uint32_t i = 0; i < 256; ++i) {
         std::uint32_t c = i;
-        for (int k = 0; k < 8; ++k) c = (c & 1U) ? 0xEDB88320U ^ (c >> 1U) : c >> 1U;
-        t[i] = c;
+        for (int k = 0; k < 8; ++k) c = (c & 1U) != 0 ? 0xEDB88320U ^ (c >> 1U) : c >> 1U;
+        t[0][i] = c;
     }
+    for (std::size_t k = 1; k < 8; ++k)
+        for (std::size_t i = 0; i < 256; ++i) t[k][i] = t[0][t[k - 1][i] & 0xFFU] ^ (t[k - 1][i] >> 8U);
     return t;
 }();
 }  // namespace
@@ -24,7 +28,13 @@ constexpr auto kCrcTable = [] {
 std::uint32_t crc32(const void* data, std::size_t size, std::uint32_t seed) noexcept {
     const auto* p = static_cast<const unsigned char*>(data);
     std::uint32_t c = ~seed;
-    for (std::size_t i = 0; i < size; ++i) c = kCrcTable[(c ^ p[i]) & 0xFFU] ^ (c >> 8U);
+    const auto word = [](const unsigned char* q) { return std::uint32_t{q[0]} | std::uint32_t{q[1]} << 8U | std::uint32_t{q[2]} << 16U | std::uint32_t{q[3]} << 24U; };
+    for (; size >= 8; size -= 8, p += 8) {
+        const std::uint32_t lo = c ^ word(p), hi = word(p + 4);
+        c = kCrcTable[7][lo & 0xFFU] ^ kCrcTable[6][lo >> 8U & 0xFFU] ^ kCrcTable[5][lo >> 16U & 0xFFU] ^ kCrcTable[4][lo >> 24U] ^
+            kCrcTable[3][hi & 0xFFU] ^ kCrcTable[2][hi >> 8U & 0xFFU] ^ kCrcTable[1][hi >> 16U & 0xFFU] ^ kCrcTable[0][hi >> 24U];
+    }
+    for (; size > 0; --size, ++p) c = kCrcTable[0][(c ^ *p) & 0xFFU] ^ (c >> 8U);
     return ~c;
 }
 

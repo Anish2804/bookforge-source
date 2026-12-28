@@ -54,7 +54,7 @@ enum class CaptureMode : std::uint8_t {
 };
 struct WriterOptions {
     CaptureMode mode = CaptureMode::Lossless;
-    std::size_t segment_bytes = 1U << 20U;
+    std::size_t segment_bytes = 1U << 23U;  // each new segment costs several disk syncs
     std::size_t buffer_bytes = 1U << 16U;
 };
 inline constexpr std::size_t kMaxInputBytes = 1U << 26U;
