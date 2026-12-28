@@ -1,0 +1,25 @@
+{
+  "phase": "P01",
+  "check": "sanitize",
+  "command": [
+    "tools/bf",
+    "test",
+    "sanitize"
+  ],
+  "recorded_utc": "2026-12-28T14:44:38Z",
+  "elapsed_s": 195.55,
+  "source": {
+    "commit": "a0cebff24e1659c7e1f8ee20e92d235e5aab0ded",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "db98496123a5517490e7129d93ecf574d5e254d7465417892b5dd59fca1bbba9"
+  },
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "binaries": 13,
+  "tests": 68,
+  "failed": 0,
+  "checks": 1873188
+}
