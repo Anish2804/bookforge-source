@@ -6,7 +6,9 @@ It is an offline research tool. It does not connect to a brokerage, send orders 
 
 ## Status
 
-In development. [docs/TRACEABILITY.md](docs/TRACEABILITY.md) lists every requirement with its real state and evidence. No performance number is published until it can be reproduced from a committed run.
+In development. The reference books, 756 valid layouts, measurement harness and layout search work. Feed transport, recovery, replay, the service and the user interface do not exist yet. [docs/TRACEABILITY.md](docs/TRACEABILITY.md) lists every requirement with its state and evidence.
+
+**First held-out result:** on six workload types seen during selection, the chosen layout took 0.33 to 0.94 times as long per update as the best baseline within the same memory budget. On four unseen types the fallback choice never beat the hand-tuned baseline and took up to 1.96 times as long. [Full result and cause](docs/results/selection-holdout-v1.md). Data is synthetic, on one laptop CPU.
 
 ## Quick start (Ubuntu 24.04, GCC 13, CMake 3.28, Ninja, uv)
 
@@ -22,3 +24,12 @@ build/debug/bf_replay tests/golden/traces/fifo_demo.jsonl --states every
 ```
 
 `data audit` also needs the private lab fixtures; set `BF_LAB` to their location.
+
+## Documentation
+
+- [Design decisions](docs/adr/)
+- [Contributing: gates and invariants](CONTRIBUTING.md)
+
+## License
+
+[MIT](LICENSE)
