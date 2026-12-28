@@ -4,21 +4,21 @@
   "command": [
     "tools/bf",
     "verify",
-    "P10"
+    "P11"
   ],
-  "recorded_utc": "2026-12-28T16:12:04Z",
-  "elapsed_s": 28.44,
+  "recorded_utc": "2026-12-28T17:32:52Z",
+  "elapsed_s": 29.52,
   "source": {
-    "commit": "56d5eb135f758ac9627eb0730ead7d6199bc9b1b",
+    "commit": "2d6c8e30a8c3901ab10d1297dd16e29a26876614",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "11171859edad4b357c07610e2c232a1e4268a8ce6806d3857e2601619ec21a9c"
+    "diff_sha256": "f839e6eb922634216a3ea82a651d3c9ef2207b64f8493cb6e438e33568115f75"
   },
   "unit": {
     "binaries": 2,
-    "tests": 32,
+    "tests": 33,
     "failed": 0,
-    "checks": 34657
+    "checks": 34693
   },
   "scenarios": 19,
   "runs": 66,
@@ -32,10 +32,10 @@
       "live_orders": 49345,
       "snapshot_bytes": 0,
       "ns": {
-        "p50": 40837,
-        "p95": 76291,
-        "p99": 79336,
-        "max": 163163
+        "p50": 33769,
+        "p95": 62875,
+        "p99": 65479,
+        "max": 78691
       },
       "target_p99_ns": 1000000,
       "result": "MET"
@@ -46,10 +46,10 @@
       "live_orders": 100000,
       "snapshot_bytes": 1331143,
       "ns": {
-        "p50": 5986703,
-        "p95": 6163753,
-        "p99": 6280642,
-        "max": 6612290
+        "p50": 2962047,
+        "p95": 3037356,
+        "p99": 3130691,
+        "max": 3184526
       },
       "target_p99_ns": 500000000,
       "result": "MET"

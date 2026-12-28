@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P10"
+    "P08"
   ],
-  "recorded_utc": "2026-12-28T16:10:09Z",
-  "elapsed_s": 0.41,
+  "recorded_utc": "2026-12-28T16:50:34Z",
+  "elapsed_s": 0.68,
   "source": {
-    "commit": "56d5eb135f758ac9627eb0730ead7d6199bc9b1b",
+    "commit": "2d6c8e30a8c3901ab10d1297dd16e29a26876614",
     "branch": "feature/bookforge-core",
-    "dirty": true,
-    "diff_sha256": "a23cefa6a98f525023b9ee44817eddf681792ce973be94d10cfd8d044cf79fce"
+    "dirty": false,
+    "diff_sha256": null
   },
   "platform": {
     "system": "Linux",
@@ -41,12 +41,12 @@
     "governor": "powersave"
   },
   "memory": {
-    "available_gib": 4.53,
+    "available_gib": 4.54,
     "thp": "always [madvise] never"
   },
   "disk": {
     "root_free_gib": 35.6,
-    "repo_free_gib": 16.7,
+    "repo_free_gib": 16.4,
     "reserves_ok": true
   },
   "limits": {

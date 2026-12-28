@@ -1,0 +1,5 @@
+{
+  "final_state_checked_in_every_run": true,
+  "runs": 415,
+  "scalar_equivalence": "both scan kernels MATCH the reference on every ISA workload"
+}

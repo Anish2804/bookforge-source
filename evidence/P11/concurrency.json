@@ -1,0 +1,28 @@
+{
+  "phase": "P11",
+  "check": "concurrency",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P11"
+  ],
+  "recorded_utc": "2026-12-28T17:33:33Z",
+  "elapsed_s": 0.86,
+  "source": {
+    "commit": "2d6c8e30a8c3901ab10d1297dd16e29a26876614",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "3ec116f775a86a4ce1df5c63a52b12f60f7a0ad0190fa66a2a3ba1cc6e16d459"
+  },
+  "native": {
+    "binaries": 1,
+    "tests": 7,
+    "failed": 0,
+    "checks": 1685
+  },
+  "thread_sanitizer": {
+    "tests": 7,
+    "failed": 0,
+    "checks": 1685
+  }
+}

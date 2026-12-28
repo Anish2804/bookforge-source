@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P07"
+    "P11"
   ],
-  "recorded_utc": "2026-12-28T15:06:08Z",
-  "elapsed_s": 15.98,
+  "recorded_utc": "2026-12-28T17:27:58Z",
+  "elapsed_s": 11.97,
   "source": {
-    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
+    "commit": "2d6c8e30a8c3901ab10d1297dd16e29a26876614",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "71891df4e0fa4d861da1082f5d4908995a9a63b565e5ebffebd874f5be287595"
+    "diff_sha256": "218d0063716aa72607a74981e163327b32774d65d24b57eb60a6b9ea6825680e"
   },
   "set": "initial-eight",
   "layouts": [
@@ -43,6 +43,7 @@
     "INSUFFICIENT_RESOURCES": 4
   },
   "events_compared": 9814033,
+  "allocation_checked_binaries": 11,
   "hot_loop_allocations": {
     "B0": 10125,
     "B1": 0,
