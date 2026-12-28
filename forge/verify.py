@@ -86,6 +86,7 @@ def verify(which: str) -> dict:
         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
     report = {"set": which, "layouts": [x.id for x in chosen] if which == "initial-eight" else len(chosen), "binaries": len(binaries),
               "workloads": list(WORKLOADS), "checks": counts, "events_compared": sum(r.get("events", 0) for r in results),
+              "allocation_checked_binaries": len(allocations),
               "hot_loop_allocations": {n: a for n, a in allocations.items() if a or which == "initial-eight"},
               "insufficient_resources": sorted({(r["name"], r["workload"]) for r in results if r["verdict"] == "INSUFFICIENT_RESOURCES"}),
               "bytes_on_balanced": {r["name"]: r["bytes"] for r in results if r["workload"] == "balanced"}}
