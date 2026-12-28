@@ -1,0 +1,287 @@
+{
+  "phase": "P10",
+  "check": "verify-seeks",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P10"
+  ],
+  "recorded_utc": "2026-12-28T16:12:48Z",
+  "elapsed_s": 22.23,
+  "source": {
+    "commit": "56d5eb135f758ac9627eb0730ead7d6199bc9b1b",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "f7ac1b915cb0a5573f7c29625d7513c8a1431850141c9da4817c39defcbb5b96"
+  },
+  "burst": {
+    "events": 100008,
+    "faults": [
+      "lose:0:ab:9000:3",
+      "lose:1:ab:7000:40",
+      "bogus:0:b:22000",
+      "mute:0:ab:70000000:78000000",
+      "lose:0:a:52000:200",
+      "badsnap:0:crc:1"
+    ],
+    "transitions": 18
+  },
+  "intervals": [
+    {
+      "every": 8000,
+      "journal_bytes": 9708199,
+      "inputs": 56657,
+      "verdict": "MATCH",
+      "seeks": 200,
+      "inside_a_gap": 124,
+      "bytes_compared": 140805002,
+      "restored_from_checkpoint": 173,
+      "mean_replayed": 4143,
+      "max_replayed": 7991,
+      "checkpoints": 8,
+      "checkpoint_bytes": 5805270,
+      "seek_ns": {
+        "p50": 7842679,
+        "p99": 11870601,
+        "max": 12307217
+      }
+    },
+    {
+      "every": 2000,
+      "journal_bytes": 9708199,
+      "inputs": 56657,
+      "verdict": "MATCH",
+      "seeks": 1000,
+      "inside_a_gap": 637,
+      "bytes_compared": 701196744,
+      "restored_from_checkpoint": 971,
+      "mean_replayed": 998,
+      "max_replayed": 1998,
+      "checkpoints": 29,
+      "checkpoint_bytes": 20244487,
+      "seek_ns": {
+        "p50": 4510342,
+        "p99": 7128921,
+        "max": 7426613
+      }
+    },
+    {
+      "every": 500,
+      "journal_bytes": 9708199,
+      "inputs": 56657,
+      "verdict": "MATCH",
+      "seeks": 200,
+      "inside_a_gap": 127,
+      "bytes_compared": 140017980,
+      "restored_from_checkpoint": 196,
+      "mean_replayed": 253,
+      "max_replayed": 490,
+      "checkpoints": 114,
+      "checkpoint_bytes": 78300779,
+      "seek_ns": {
+        "p50": 4086567,
+        "p99": 6036907,
+        "max": 6262129
+      }
+    }
+  ],
+  "live": [
+    {
+      "scenario": "both-lines-lose",
+      "inputs": 22980,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 52,
+        "bytes_compared": 34632072,
+        "restored_from_checkpoint": 82,
+        "mean_replayed": 722,
+        "max_replayed": 1469,
+        "checkpoints": 8,
+        "checkpoint_bytes": 3147971,
+        "seek_ns": {
+          "p50": 1754135,
+          "p99": 5688180,
+          "max": 5733357
+        }
+      }
+    },
+    {
+      "scenario": "server-silent",
+      "inputs": 22772,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 69,
+        "bytes_compared": 37542756,
+        "restored_from_checkpoint": 86,
+        "mean_replayed": 761,
+        "max_replayed": 1450,
+        "checkpoints": 8,
+        "checkpoint_bytes": 3057637,
+        "seek_ns": {
+          "p50": 3506760,
+          "p99": 6358845,
+          "max": 6410410
+        }
+      }
+    },
+    {
+      "scenario": "conflict-on-slow-line",
+      "inputs": 22969,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 50,
+        "bytes_compared": 34920765,
+        "restored_from_checkpoint": 87,
+        "mean_replayed": 731,
+        "max_replayed": 1470,
+        "checkpoints": 8,
+        "checkpoint_bytes": 3089940,
+        "seek_ns": {
+          "p50": 1536699,
+          "p99": 5736111,
+          "max": 5741070
+        }
+      }
+    },
+    {
+      "scenario": "outage-beyond-window",
+      "inputs": 16963,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 58,
+        "bytes_compared": 37186194,
+        "restored_from_checkpoint": 86,
+        "mean_replayed": 768,
+        "max_replayed": 1477,
+        "checkpoints": 6,
+        "checkpoint_bytes": 2166563,
+        "seek_ns": {
+          "p50": 1535175,
+          "p99": 3977400,
+          "max": 4984450
+        }
+      }
+    },
+    {
+      "scenario": "restart-with-old-packets",
+      "inputs": 27839,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 51,
+        "bytes_compared": 29530523,
+        "restored_from_checkpoint": 94,
+        "mean_replayed": 887,
+        "max_replayed": 1454,
+        "checkpoints": 10,
+        "checkpoint_bytes": 3821231,
+        "seek_ns": {
+          "p50": 3167320,
+          "p99": 5535995,
+          "max": 5953696
+        }
+      }
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "inputs": 22493,
+      "live_states_compared": 150,
+      "seeks": {
+        "verdict": "MATCH",
+        "seeks": 100,
+        "inside_a_gap": 74,
+        "bytes_compared": 37337637,
+        "restored_from_checkpoint": 85,
+        "mean_replayed": 726,
+        "max_replayed": 1499,
+        "checkpoints": 8,
+        "checkpoint_bytes": 3057552,
+        "seek_ns": {
+          "p50": 1760024,
+          "p99": 5187456,
+          "max": 5382765
+        }
+      }
+    }
+  ],
+  "controls": {
+    "played_ms_of_recording_in_half_a_second_at_1_percent": 5.0,
+    "paused_at": 8048,
+    "resumed_to": 56657
+  },
+  "compare": {
+    "same_run": {
+      "inputs": [
+        11521,
+        11521
+      ],
+      "first_different_input": null,
+      "first_different_state": null,
+      "final": [
+        {
+          "next": [
+            12405,
+            12405
+          ],
+          "generation": [
+            6,
+            6
+          ],
+          "books_equal": true
+        },
+        {
+          "next": [
+            6203,
+            6203
+          ],
+          "generation": [
+            3,
+            3
+          ],
+          "books_equal": true
+        }
+      ]
+    },
+    "different_repairs": {
+      "inputs": [
+        11521,
+        11524
+      ],
+      "first_different_input": 20,
+      "first_different_state": 21,
+      "final": [
+        {
+          "next": [
+            12405,
+            12405
+          ],
+          "generation": [
+            6,
+            9
+          ],
+          "books_equal": true
+        },
+        {
+          "next": [
+            6203,
+            6203
+          ],
+          "generation": [
+            3,
+            3
+          ],
+          "books_equal": true
+        }
+      ]
+    }
+  }
+}

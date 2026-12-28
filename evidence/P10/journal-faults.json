@@ -1,0 +1,74 @@
+{
+  "phase": "P10",
+  "check": "journal-faults",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P10"
+  ],
+  "recorded_utc": "2026-12-28T16:12:26Z",
+  "elapsed_s": 13.09,
+  "source": {
+    "commit": "56d5eb135f758ac9627eb0730ead7d6199bc9b1b",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "5af941164631e930c1be2aa6dff45f5e6ca4527b1b2a25220e01515bcbe76600"
+  },
+  "unit": {
+    "binaries": 1,
+    "tests": 11,
+    "failed": 0,
+    "checks": 12131
+  },
+  "kills": 96,
+  "kill_runs": [
+    {
+      "kills": 12,
+      "acknowledged": 3460,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 2058,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 3633,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 2074,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 2015,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 2565,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 3354,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "kills": 12,
+      "acknowledged": 2394,
+      "runs_ending_in_a_torn_record": 0
+    }
+  ],
+  "full_disk": {
+    "error": "cannot append to segment-00000000.bfj: File too large",
+    "acknowledged": 63,
+    "readable": 64,
+    "after_resume": 5000
+  },
+  "lossless": "closed 20000 dropped 0 stalls 1370",
+  "sampled": "closed 2000 dropped 6500 stalls 0"
+}
