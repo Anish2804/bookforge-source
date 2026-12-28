@@ -6,7 +6,7 @@ import sys
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
 # Planned commands without an implementation. They fail loudly instead of pretending.
-PENDING = {"replay", "web", "package", "docs", "publish", "evidence"}
+PENDING = {"web", "package", "docs", "publish", "evidence"}
 
 
 def main(argv: list[str]) -> int:
@@ -22,13 +22,17 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
     a.add_argument("action", choices=("audit", "verify"))
     a.add_argument("--profile", default="lab", choices=("lab",))
     a.add_argument("--seed", type=int, default=73)
+    r = sub.add_parser("replay", help="time travel through a recorded session; defaults to the burst demonstration")
+    r.add_argument("action", choices=("verify-seeks", "shell", "info", "compare"))
+    r.add_argument("journal", nargs="*", help="journal directories")
+    r.add_argument("--count", type=int, default=1000)
     w = sub.add_parser("lab", help="local network laboratory over real loopback sockets")
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
@@ -81,7 +85,13 @@ def dispatch(args: argparse.Namespace) -> int:
         search.train(args.split) if args.action == "train" else search.race(args.split, args.resume)
         return 0
     from . import testing
-    if args.command == "lab":
+    if args.command == "replay":
+        from . import replay
+        if args.action == "verify-seeks":
+            replay.verify_seeks(args.count)
+        else:
+            return replay.travel(args.action, args.journal)
+    elif args.command == "lab":
         from . import feed, recovery
         feed.network(args.scenario) if args.action == "network" else recovery.compare_pause()
     elif args.command == "lint":
@@ -97,6 +107,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "recovery":
             from . import recovery
             recovery.recovery()
+        elif args.suite == "journal-faults":
+            from . import replay
+            replay.journal_faults()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

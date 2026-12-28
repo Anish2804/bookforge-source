@@ -60,6 +60,13 @@ public:
     Directory() : symbols_(1U << 16U) {}
     // Observes any decoded message. A directory message binds its locate; rebinding is a mismatch.
     Check observe(const ItchMessage& m) noexcept;
+    void bind(std::uint16_t locate, const Symbol& symbol) noexcept { symbols_[locate] = symbol; }
+    // Visits (locate, symbol) in locate order.
+    template <class F>
+    void for_each(F&& f) const {
+        for (std::size_t i = 0; i < symbols_.size(); ++i)
+            if (symbols_[i] != Symbol{}) f(static_cast<std::uint16_t>(i), symbols_[i]);
+    }
     void clear() noexcept { symbols_.assign(symbols_.size(), Symbol{}); }
 
 private:

@@ -47,16 +47,22 @@ def _traces(seed: int) -> list[Path]:
     return [generate("instrument", 100 * seed + i, EVENTS, "lab")[0] for i in range(3)]
 
 
-def _simulate(name: str, seed: int, mode: str = "crc") -> tuple[dict, dict, str]:
+def arguments(name: str, seed: int, mode: str = "crc") -> tuple[list[str], str]:
+    """Command-line options of a scenario, and its faults as text."""
     rng = random.Random(f"{name}/{seed}")
     s = rng.randrange(3500, 4500)
     total = 2 * (EVENTS + 200) + 4
     faults = [f.format(s=s, s2=s + 200, old=s - 25, tail=total - 40).replace("MODE", mode) for f in SCENARIOS[name]["faults"]]
+    return ["--seed", str(seed), *(x for f in faults for x in ("--fault", f))], " ".join(faults)
+
+
+def _simulate(name: str, seed: int, mode: str = "crc") -> tuple[dict, dict, str]:
+    options, faults = arguments(name, seed, mode)
     with tempfile.NamedTemporaryFile("r", suffix=".jsonl", dir=ARTIFACTS) as log:
-        out = run([BUILD / "release/bf_recoverylab", *_traces(seed), "--seed", str(seed), "--log", log.name, *(x for f in faults for x in ("--fault", f))],
+        out = run([BUILD / "release/bf_recoverylab", *_traces(seed), *options, "--log", log.name],
                   capture=True, timeout=60).stdout
         verdict = judge(log)
-    return json.loads(out), verdict, " ".join(faults)
+    return json.loads(out), verdict, faults
 
 
 def _problems(name: str, r: dict, verdict: dict, mode: str) -> list[str]:

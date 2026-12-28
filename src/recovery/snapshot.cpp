@@ -3,6 +3,7 @@
 #include <algorithm>
 
 #include "bookforge/domain/event_file.hpp"
+#include "bookforge/wire/codec.hpp"
 
 namespace bf::recovery {
 namespace {
@@ -13,46 +14,7 @@ constexpr std::size_t kLevel = 16;
 constexpr std::size_t kOrder = 12;
 constexpr std::size_t kChecksum = 4;
 
-class Writer {
-public:
-    template <std::size_t N>
-    void put(std::uint64_t v) {
-        const std::size_t at = out.size();
-        out.resize(at + N);
-        wire::store<N>(out, at, v);
-    }
-    template <std::size_t N>
-    void text(const std::array<char, N>& s) {
-        for (const char c : s) out.push_back(static_cast<std::byte>(c));
-    }
-    std::vector<std::byte> out;
-};
-
-// Callers check has() before get(), once per fixed-size record.
-class Reader {
-public:
-    explicit Reader(wire::Bytes b) : left_(b) {}
-    [[nodiscard]] bool has(std::size_t n) const noexcept { return left_.size() >= n; }
-    [[nodiscard]] bool has(std::uint64_t count, std::size_t each) const noexcept { return count <= left_.size() / each; }
-    template <std::size_t N>
-    std::uint64_t get() noexcept {
-        const auto v = wire::load<N>(left_, 0);
-        left_ = left_.subspan(N);
-        return v;
-    }
-    template <std::size_t N>
-    std::array<char, N> text() noexcept {
-        std::array<char, N> s;
-        for (std::size_t i = 0; i < N; ++i) s[i] = wire::text(left_, i);
-        left_ = left_.subspan(N);
-        return s;
-    }
-
-private:
-    wire::Bytes left_;
-};
-
-void put_levels(Writer& w, const std::vector<CanonicalLevel>& levels, Detail detail) {
+void put_levels(wire::ByteWriter& w, const std::vector<CanonicalLevel>& levels, Detail detail) {
     for (const auto& level : levels) {
         w.put<4>(static_cast<std::uint32_t>(level.price.v));
         w.put<8>(level.quantity.v);
@@ -65,11 +27,10 @@ void put_levels(Writer& w, const std::vector<CanonicalLevel>& levels, Detail det
     }
 }
 
-bool read_levels(Reader& r, std::uint64_t count, Side side, std::vector<CanonicalLevel>& out) {
+bool read_levels(wire::ByteReader& r, std::uint64_t count, Side side, std::vector<CanonicalLevel>& out) {
     if (!r.has(count, kLevel)) return false;
     out.resize(static_cast<std::size_t>(count));
     for (std::size_t i = 0; i < out.size(); ++i) {
-        if (!r.has(kLevel)) return false;
         auto& level = out[i];
         level.price = {static_cast<std::int32_t>(static_cast<std::uint32_t>(r.get<4>()))};
         level.quantity = {r.get<8>()};
@@ -109,7 +70,7 @@ const char* to_string(SnapshotError e) noexcept {
 }
 
 std::vector<std::byte> encode_snapshot(const Snapshot& s, Detail detail) {
-    Writer w;
+    wire::ByteWriter w;
     w.text(kMagic);
     w.put<2>(s.partition);
     w.put<1>(static_cast<std::uint8_t>(detail));
@@ -135,7 +96,7 @@ std::vector<std::byte> encode_snapshot(const Snapshot& s, Detail detail) {
 SnapshotError decode_snapshot(wire::Bytes bytes, Snapshot& out) {
     if (bytes.size() < kHeader + kChecksum) return SnapshotError::Truncated;
     const auto body = bytes.first(bytes.size() - kChecksum);
-    Reader r(body);
+    wire::ByteReader r(body);
     if (r.text<8>() != kMagic) return SnapshotError::BadMagic;
     if (crc32(body.data(), body.size()) != wire::load<4>(bytes, body.size())) return SnapshotError::BadChecksum;
     Snapshot s;
@@ -151,19 +112,18 @@ SnapshotError decode_snapshot(wire::Bytes bytes, Snapshot& out) {
     if (!r.has(count, kInstrument)) return SnapshotError::Malformed;
     s.instruments.resize(static_cast<std::size_t>(count));
     for (std::size_t i = 0; i < s.instruments.size(); ++i) {
-        if (!r.has(kInstrument)) return SnapshotError::Malformed;
         auto& instrument = s.instruments[i];
         instrument.locate = static_cast<std::uint16_t>(r.get<2>());
         instrument.symbol = r.text<8>();
         const auto status = r.get<1>();
         const auto bids = r.get<4>();
         const auto asks = r.get<4>();
-        if (instrument.locate == 0 || (i > 0 && instrument.locate <= s.instruments[i - 1].locate)) return SnapshotError::Malformed;
+        if (!r.ok() || instrument.locate == 0 || (i > 0 && instrument.locate <= s.instruments[i - 1].locate)) return SnapshotError::Malformed;
         if (status > static_cast<std::uint8_t>(TradingStatus::Closed)) return SnapshotError::Malformed;
         instrument.status = static_cast<TradingStatus>(status);
         if (!read_levels(r, bids, Side::Bid, instrument.book.bids) || !read_levels(r, asks, Side::Ask, instrument.book.asks)) return SnapshotError::Malformed;
     }
-    if (r.has(1)) return SnapshotError::Malformed;
+    if (!r.done()) return SnapshotError::Malformed;
     out = std::move(s);
     return SnapshotError::None;
 }

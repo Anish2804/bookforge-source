@@ -1,6 +1,9 @@
 // bf_recoverylab: replays one market through the recovery engine in virtual time, under a declared
 // fault schedule, and evaluates four strategies against four pause policies at every step.
 //   bf_recoverylab ALFA.bfev BETA.bfev GAMMA.bfev [--seed N] [--pack N] [--log FILE] [--fault SPEC]...
+//                 [--journal DIR] [--burst PERCENT]
+// --journal records every engine input for bf_timetravel. --burst sends that share of messages, in
+// runs of a thousand, at ten times the normal rate.
 // Partition 0 carries ALFA and BETA, partition 1 carries GAMMA. SPEC is one of
 //   lose:PART:LINES:FIRST:COUNT      datagrams holding these messages never arrive (LINES is a, b or ab)
 //   delay:PART:LINES:FIRST:COUNT:NS  they arrive late, behind their successors
@@ -24,6 +27,7 @@
 #include "bookforge/domain/decimal.hpp"
 #include "bookforge/domain/event_file.hpp"
 #include "bookforge/recovery/partition.hpp"
+#include "bookforge/replay/journal.hpp"
 
 namespace {
 using namespace bf;
@@ -111,11 +115,15 @@ struct Later {
     bool operator()(const Arrival& a, const Arrival& b) const { return a.at != b.at ? a.at > b.at : a.order > b.order; }
 };
 
-std::vector<Published> publish(const std::vector<std::size_t>& instruments, const std::vector<EventFile>& files, std::uint64_t start, std::uint64_t gap) {
+std::vector<Published> publish(const std::vector<std::size_t>& instruments, const std::vector<EventFile>& files, std::uint64_t start, std::uint64_t gap, std::uint64_t burst) {
     std::vector<Published> out;
+    std::uint64_t clock = start;
     std::array<std::byte, wire::kMaxItchMessage> b{};
-    const auto put = [&](wire::Bytes bytes) { out.push_back({Buffer(bytes.begin(), bytes.end()), start + out.size() * gap}); };
-    const auto exchange = [&] { return kOpen + start + out.size() * gap; };
+    const auto put = [&](wire::Bytes bytes) { 
+        out.push_back({Buffer(bytes.begin(), bytes.end()), clock});
+        clock += out.size() % 1000 < burst * 10 ? gap / 10 : gap;
+    };
+    const auto exchange = [&] { return kOpen + clock; };
     for (const std::size_t i : instruments) put(wire::encode_directory(static_cast<std::uint16_t>(i + 1), kSymbols[i], exchange(), b));
     const auto event = [&](std::size_t i, Event e) {
         e.instrument = {static_cast<std::uint32_t>(i + 1)};
@@ -147,17 +155,24 @@ std::string name(const wire::Session& s) { return {s.data(), s.size()}; }
 
 class Lab {
 public:
-    Lab(const std::vector<EventFile>& files, std::vector<Fault> faults, std::uint64_t seed, std::uint64_t pack, std::ostream* log)
-        : files_(files), faults_(std::move(faults)), rng_(seed), pack_(pack), log_(log) {
+    Lab(const std::vector<EventFile>& files, std::vector<Fault> faults, std::uint64_t seed, std::uint64_t pack, std::uint64_t burst, std::ostream* log, const std::string& journal)
+        : files_(files), faults_(std::move(faults)), rng_(seed), pack_(pack), burst_(burst), log_(log) {
         publishers_[0].instruments = {0, 1};
         publishers_[1].instruments = {2};
         for (std::size_t p = 0; p < 2; ++p) build(p);
         std::vector<const PartitionView*> views;
+        replay::JournalConfig recorded{.id = seed, .limits = {}, .partitions = {}};
         for (std::size_t p = 0; p < 2; ++p) {
             std::vector<InstrumentConfig> instruments;
             for (const std::size_t i : publishers_[p].instruments) instruments.push_back({kSymbols[i], files[i].config});
             partitions_.push_back(std::make_unique<Partition<HandLadder>>(static_cast<std::uint16_t>(p), publishers_[p].sessions[0].id, 1, instruments, RecoveryLimits{}));
             views.push_back(&partitions_.back()->view());
+            recorded.partitions.push_back({publishers_[p].sessions[0].id, 1, instruments});
+        }
+        if (!journal.empty()) {
+            auto writer = replay::JournalWriter::create(journal, recorded);
+            if (!writer) throw std::runtime_error(writer.error().detail);
+            journal_.emplace(std::move(*writer));
         }
         const std::vector<Strategy> strategies{{"alfa_top", {{0, 0, 0}}, 3 * kMs, 0, 500 * kUs},
                                                {"gamma_top", {{1, 0, 0}}, 3 * kMs, 0, 500 * kUs},
@@ -180,6 +195,8 @@ public:
             queue_.pop();
             step(a);
         }
+        if (journal_)
+            if (const auto r = journal_->close(); !r) throw std::runtime_error(r.error().detail);
     }
 
     void report(std::ostream& out) const {
@@ -260,11 +277,11 @@ private:
     void build(std::size_t p) {
         Publisher& pub = publishers_[p];
         const char letter = p == 0 ? 'P' : 'Q';
-        pub.sessions.push_back({{letter, '0', '0', '0', '0', '0', '0', '0', '0', '1'}, publish(pub.instruments, files_, kStart, kMessageGap[p])});
+        pub.sessions.push_back({{letter, '0', '0', '0', '0', '0', '0', '0', '0', '1'}, publish(pub.instruments, files_, kStart, kMessageGap[p], burst_)});
         if (const auto restart = setting("restart", p); restart > 1 && restart <= pub.sessions[0].messages.size()) {
             const std::uint64_t at = pub.sessions[0].messages[restart - 1].at;
             pub.sessions[0].messages.resize(restart - 1);
-            pub.sessions.push_back({{letter, '0', '0', '0', '0', '0', '0', '0', '0', '2'}, publish(pub.instruments, files_, at, kMessageGap[p])});
+            pub.sessions.push_back({{letter, '0', '0', '0', '0', '0', '0', '0', '0', '2'}, publish(pub.instruments, files_, at, kMessageGap[p], burst_)});
             push({.kind = Arrival::Kind::Trust, .at = at + kTrustDelay, .partition = p});
         }
         pub.end = pub.sessions.back().messages.back().at;
@@ -401,7 +418,25 @@ private:
         push({.kind = Arrival::Kind::Snapshot, .at = now + kSnapshotLatency, .partition = p, .attempt = r.attempt, .bytes = std::move(bytes)});
     }
 
+    void record(const Arrival& a) {
+        using replay::InputKind;
+        const auto put = [&](InputKind kind, std::size_t partition, wire::Bytes bytes, std::uint64_t attempt) {
+            const auto r = journal_->append({.kind = kind, .partition = static_cast<std::uint8_t>(partition), .line = static_cast<std::uint8_t>(a.line), .at_ns = a.at, .attempt = attempt, .bytes = bytes});
+            if (!r) throw std::runtime_error(r.error().detail);
+        };
+        switch (a.kind) {
+            case Arrival::Kind::Datagram: put(InputKind::Datagram, a.partition, a.bytes, 0); break;
+            case Arrival::Kind::Retransmit: put(InputKind::Retransmit, a.partition, a.bytes, a.attempt); break;
+            case Arrival::Kind::Snapshot: put(InputKind::Snapshot, a.partition, a.bytes, a.attempt); break;
+            case Arrival::Kind::Trust: put(InputKind::Session, a.partition, std::as_bytes(std::span(publishers_[a.partition].sessions.back().id)), 1); break;
+            case Arrival::Kind::Tick:
+                for (std::size_t p = 0; p < 2; ++p) put(InputKind::Timer, p, {}, 0);
+                break;
+        }
+    }
+
     void step(const Arrival& a) {
+        if (journal_) record(a);
         accrue(a.at);
         if (log_ != nullptr && a.kind != Arrival::Kind::Tick) {
             static constexpr const char* kNames[] = {"d", "r", "s", "trust"};
@@ -444,7 +479,9 @@ private:
         }
         if (log_ == nullptr) return;
         auto& out = *log_;
-        out << "{\"k\":\"e\",\"t\":" << a.at << ",\"allow\":[";
+        out << "{\"k\":\"e\",\"t\":" << a.at;
+        if (journal_) out << ",\"position\":" << journal_->next();
+        out << ",\"allow\":[";
         for (std::size_t i = 0; i < runs_.size(); ++i) {
             unsigned mask = 0;
             for (std::size_t s = 0; s < 4; ++s) mask |= runs_[i].last[s] == Refusal::None ? 1U << s : 0U;
@@ -480,7 +517,9 @@ private:
     std::vector<Fault> faults_;
     std::mt19937_64 rng_;
     std::uint64_t pack_;
+    std::uint64_t burst_;
     std::ostream* log_;
+    std::optional<replay::JournalWriter> journal_;
     std::array<Publisher, 2> publishers_;
     std::vector<std::unique_ptr<Partition<HandLadder>>> partitions_;
     std::vector<PolicyRun> runs_;
@@ -503,6 +542,8 @@ int run(int argc, char** argv) {
     }
     std::uint64_t seed = 1;
     std::uint64_t pack = 6;
+    std::uint64_t burst = 0;
+    std::string journal;
     std::ofstream log;
     std::vector<Fault> faults;
     for (int i = 4; i < argc; i += 2) {
@@ -511,12 +552,14 @@ int run(int argc, char** argv) {
         const auto number = parse_u64(value);
         if (option == "--fault") faults.push_back(parse_fault(value));
         else if (option == "--log") log.open(value);
+        else if (option == "--journal") journal = value;
+        else if (option == "--burst" && number && *number <= 100) burst = *number;
         else if (option == "--seed" && number) seed = *number;
         else if (option == "--pack" && number && *number >= 1 && *number <= 30) pack = *number;
         else return die("invalid option " + option);
     }
     if (!log) return die("cannot write the log");
-    Lab lab(files, std::move(faults), seed, pack, log.is_open() ? &log : nullptr);
+    Lab lab(files, std::move(faults), seed, pack, burst, log.is_open() ? &log : nullptr, journal);
     lab.run();
     lab.report(std::cout);
     if (log.is_open() && !log.flush()) return die("cannot write the log");

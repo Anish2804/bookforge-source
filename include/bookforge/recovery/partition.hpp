@@ -94,6 +94,26 @@ public:
         return sum;
     }
 
+    void save(wire::ByteWriter& w) const {
+        const std::uint64_t kept = std::min<std::uint64_t>(count_, ring_.size());
+        w.put<4>(kept);
+        for (std::uint64_t i = count_ - kept; i < count_; ++i) {
+            const Entry& e = ring_[i & (ring_.size() - 1)];
+            w.put<8>(e.ns);
+            w.put<4>(e.shares);
+        }
+    }
+    [[nodiscard]] bool load(wire::ByteReader& r) noexcept {
+        clear();
+        const auto kept = r.get<4>();
+        if (kept > ring_.size()) return false;
+        for (std::uint64_t i = 0; i < kept; ++i) {
+            const auto ns = r.get<8>();
+            record(ns, static_cast<std::uint32_t>(r.get<4>()));
+        }
+        return r.ok();
+    }
+
 private:
     struct Entry {
         std::uint64_t ns;
@@ -103,7 +123,7 @@ private:
     std::uint64_t count_ = 0;
 };
 
-template <BookPolicy Book>
+template <QueueBookPolicy Book>
 class Partition {
 public:
     // `first` is the sequence the session starts at; the books are empty before it.
@@ -257,6 +277,106 @@ public:
         if (delivered && seq >= books_from_) poison(seq, Cause::ConflictingCopies);
     }
 
+    // The complete state, open holes, deadlines and retained packets included: a partition loaded
+    // from these bytes answers every later input exactly as this one would. Equal states save to
+    // equal bytes. Undrained requests and transitions are output, not state.
+    void save(wire::ByteWriter& w) const {
+        merger_.save(w);
+        w.put<1>(static_cast<std::uint8_t>(view_.state));
+        w.put<1>(static_cast<std::uint8_t>(view_.cause));
+        for (const std::uint64_t v : {view_.generation, view_.next, view_.heard_ns, view_.exchange_ns, view_.history_from_ns, books_from_, attempt_, deadline_, asked_through_, std::uint64_t{tries_}}) w.put<8>(v);
+        w.put<1>((foreign_ ? 1U : 0U) | (rebuilt_ ? 2U : 0U) | (poisoned_ ? 4U : 0U));
+        w.put<8>(poisoned_ ? poisoned_->seq : 0);
+        w.put<1>(poisoned_ ? static_cast<std::uint8_t>(poisoned_->cause) : 0U);
+        for (const std::uint64_t v : counters()) w.put<8>(v);
+        for (const std::uint64_t v : stats_.snapshots_refused) w.put<8>(v);
+        w.put<4>(retired_.size());
+        for (const auto& s : retired_) w.text(s);
+        std::uint32_t listed = 0;
+        directory_.for_each([&](std::uint16_t, const wire::Symbol&) { ++listed; });
+        w.put<4>(listed);
+        directory_.for_each([&](std::uint16_t locate, const wire::Symbol& symbol) {
+            w.put<2>(locate);
+            w.text(symbol);
+        });
+        for (std::size_t i = 0; i < instruments_.size(); ++i) {
+            w.put<1>(static_cast<std::uint8_t>(view_.status[i]));
+            instruments_[i]->history.save(w);
+            const Book& b = book(i);
+            const CanonicalBook canonical = b.export_canonical();
+            w.put<4>(b.live_orders());
+            for (const Side side : {Side::Bid, Side::Ask})
+                for (const auto& level : side == Side::Bid ? canonical.bids : canonical.asks)
+                    for (const auto& o : level.orders) {
+                        const OrderInfo info = b.order(o.id).value_or(OrderInfo{});
+                        w.put<1>(static_cast<std::uint8_t>(side));
+                        w.put<4>(static_cast<std::uint32_t>(level.price.v));
+                        w.put<8>(o.id.v);
+                        w.put<4>(info.original.v);
+                        w.put<4>(o.remaining.v);
+                        w.put<8>(info.added_seq.v);
+                        w.put<8>(info.added_ns.v);
+                    }
+        }
+    }
+    // False on any inconsistency. The partition is then unusable until a later load succeeds.
+    [[nodiscard]] bool load(wire::ByteReader& r) {
+        requests.clear();
+        transitions.clear();
+        if (!merger_.load(r)) return false;
+        const auto state = r.get<1>();
+        const auto cause = r.get<1>();
+        if (state > static_cast<std::uint8_t>(FeedState::Stopped) || cause > static_cast<std::uint8_t>(Cause::SessionEnded)) return false;
+        view_.session = merger_.session();
+        view_.state = static_cast<FeedState>(state);
+        view_.cause = static_cast<Cause>(cause);
+        for (std::uint64_t* v : {&view_.generation, &view_.next, &view_.heard_ns, &view_.exchange_ns, &view_.history_from_ns, &books_from_, &attempt_, &deadline_, &asked_through_}) *v = r.get<8>();
+        tries_ = static_cast<std::uint32_t>(r.get<8>());
+        const auto flags = r.get<1>();
+        foreign_ = (flags & 1U) != 0;
+        rebuilt_ = (flags & 2U) != 0;
+        const Poison poison{r.get<8>(), static_cast<Cause>(r.get<1>())};
+        poisoned_ = (flags & 4U) != 0 ? std::optional(poison) : std::nullopt;
+        std::array<std::uint64_t, 9> c{};
+        for (auto& v : c) v = r.get<8>();
+        stats_ = {c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], {}};
+        for (auto& v : stats_.snapshots_refused) v = r.get<8>();
+        const auto retired = r.get<4>();
+        if (!r.has(retired, 10)) return false;
+        retired_.clear();
+        for (std::uint64_t i = 0; i < retired; ++i) retired_.push_back(r.text<10>());
+        directory_.clear();
+        std::ranges::fill(by_locate_, kUnbound);
+        const auto listed = r.get<4>();
+        if (!r.has(listed, 10)) return false;
+        for (std::uint64_t i = 0; i < listed; ++i) {
+            const auto locate = static_cast<std::uint16_t>(r.get<2>());
+            const auto symbol = r.text<8>();
+            directory_.bind(locate, symbol);
+            bind(locate, symbol);
+        }
+        for (std::size_t i = 0; i < instruments_.size(); ++i) {
+            view_.status[i] = static_cast<TradingStatus>(r.get<1>());
+            if (!instruments_[i]->history.load(r)) return false;
+            Book& b = instruments_[i]->books[live_];
+            b.reset();
+            const auto orders = r.get<4>();
+            for (std::uint64_t n = 0; n < orders; ++n) {
+                const auto side = r.get<1>() == 0 ? Side::Bid : Side::Ask;
+                const auto price = static_cast<std::int32_t>(static_cast<std::uint32_t>(r.get<4>()));
+                const auto id = r.get<8>();
+                const auto original = static_cast<std::uint32_t>(r.get<4>());
+                const auto remaining = static_cast<std::uint32_t>(r.get<4>());
+                Event add = make_add(r.get<8>(), id, side, price, original);
+                add.exchange_ns = {r.get<8>()};
+                // Re-adding at the original size and then reducing also restores what order() reports.
+                if (!r.ok() || remaining == 0 || remaining > original || b.apply(add).code != OutcomeCode::Applied) return false;
+                if (remaining < original && b.apply(make_reduce(0, id, original - remaining, ReduceReason::Cancel)).code != OutcomeCode::Applied) return false;
+            }
+        }
+        return r.ok();
+    }
+
 private:
     static constexpr std::uint16_t kUnbound = 0xFFFF;
     struct Instrument {
@@ -270,6 +390,10 @@ private:
         Cause cause;
     };
 
+    [[nodiscard]] std::array<std::uint64_t, 9> counters() const noexcept {
+        return {stats_.applied, stats_.peak_behind, stats_.malformed_frames, stats_.conflicts, stats_.retired_session_frames, stats_.obsolete_replies,
+                stats_.retransmits_requested, stats_.snapshots_requested, stats_.snapshots_applied};
+    }
     void bind(std::uint16_t locate, const wire::Symbol& symbol) noexcept {
         for (std::size_t i = 0; i < instruments_.size(); ++i)
             if (instruments_[i]->symbol == symbol) by_locate_[locate] = static_cast<std::uint16_t>(i);

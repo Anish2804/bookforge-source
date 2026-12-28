@@ -10,6 +10,7 @@
 #include <bit>
 #include <vector>
 
+#include "bookforge/wire/codec.hpp"
 #include "bookforge/wire/itch.hpp"
 #include "bookforge/wire/mold.hpp"
 
@@ -103,6 +104,55 @@ public:
         std::uint64_t end = next_;
         while (end < announced_ && !(end - next_ < ring_.size() && holds(slot(end), end, State::Pending))) ++end;
         return {next_, end - next_};
+    }
+
+    // Everything that can influence later behaviour, retained copies included.
+    void save(wire::ByteWriter& w) const {
+        w.text(session_);
+        w.put<8>(next_);
+        w.put<8>(announced_);
+        w.put<1>(ended_ ? 1 : 0);
+        w.put<8>(conflicts_);
+        for (const auto& l : lines_)
+            for (const std::uint64_t v : {l.frames, l.messages, l.first_copies, l.duplicates, l.expired, l.beyond_window, l.foreign_session}) w.put<8>(v);
+        w.put<4>(static_cast<std::uint64_t>(std::ranges::count_if(ring_, [](const Slot& s) { return s.state != State::Empty; })));
+        for (const Slot& s : ring_) {
+            if (s.state == State::Empty) continue;
+            w.put<8>(s.seq);
+            w.put<8>(s.arrived_ns);
+            w.put<1>(s.line);
+            w.put<1>(static_cast<std::uint8_t>(s.state));
+            w.put<1>(s.paired ? 1 : 0);
+            w.put<1>(s.length);
+            w.raw(view(s));
+        }
+    }
+    [[nodiscard]] bool load(wire::ByteReader& r) {
+        session_ = r.text<10>();
+        next_ = r.get<8>();
+        announced_ = r.get<8>();
+        ended_ = r.get<1>() != 0;
+        conflicts_ = r.get<8>();
+        for (auto& l : lines_)
+            for (std::uint64_t* v : {&l.frames, &l.messages, &l.first_copies, &l.duplicates, &l.expired, &l.beyond_window, &l.foreign_session}) *v = r.get<8>();
+        for (Slot& s : ring_) s.state = State::Empty;
+        const auto held = r.get<4>();
+        if (held > ring_.size()) return false;
+        for (std::uint64_t i = 0; i < held; ++i) {
+            const auto seq = r.get<8>();
+            Slot& s = slot(seq);
+            if (s.state != State::Empty) return false;
+            const auto arrived = r.get<8>();
+            const auto line = r.get<1>();
+            const auto state = r.get<1>();
+            const auto paired = r.get<1>();
+            const auto length = r.get<1>();
+            if (line >= kLines || state == 0 || state > static_cast<std::uint8_t>(State::Delivered) || length > wire::kMaxItchMessage) return false;
+            hold(s, seq, r.raw(length), line, arrived);
+            s.state = static_cast<State>(state);
+            s.paired = paired != 0;
+        }
+        return r.ok();
     }
 
 private:

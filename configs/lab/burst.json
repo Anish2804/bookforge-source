@@ -1,0 +1,23 @@
+{
+  "description": "One of three instruments in the 100,000-event burst demonstration: about 2,000 live orders",
+  "live": 2000,
+  "max_orders": 4096,
+  "half_width": 100,
+  "price_model": "near",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 4096,
+  "mix": {
+    "add": 400,
+    "delete": 150,
+    "execute_full": 150,
+    "cancel_full": 50,
+    "reduce": 150,
+    "replace": 100
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

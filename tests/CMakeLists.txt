@@ -14,6 +14,9 @@ bf_test(unit_wire unit/test_wire.cpp)
 bf_test(unit_merger unit/test_merger.cpp)
 bf_test(unit_net unit/test_net.cpp)
 bf_test(unit_recovery unit/test_recovery.cpp)
+bf_test(unit_replay unit/test_replay.cpp)
+add_executable(journal_writer tools/journal_writer.cpp)
+target_link_libraries(journal_writer PRIVATE bf_core)
 # These audit the whole structure after every event. Optimizing them keeps the full matrix fast
 # without dropping a check; sanitizer instrumentation still applies.
 foreach(ids DirectIds OpenIds PagedIds)
