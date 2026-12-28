@@ -50,9 +50,9 @@ Checkpoint interval against seek time, for the demonstration (9.7 MB journal):
 
 | Inputs between checkpoints | Checkpoints | Seek p50 | Seek p99 |
 |---:|---:|---:|---:|
-| 8,000 | 5.8 MB | 7.9 ms | 11.9 ms |
-| 2,000 | 20.2 MB | 4.6 ms | 7.2 ms |
-| 500 | 78.3 MB | 4.1 ms | 6.2 ms |
+| 8,000 | 5.8 MB | 7.8 ms | 11.9 ms |
+| 2,000 | 20.2 MB | 4.5 ms | 7.1 ms |
+| 500 | 78.3 MB | 4.1 ms | 6.0 ms |
 
 Below about 2,000 inputs, loading the state costs more than replaying, so more checkpoints mostly cost disk space. The files were in the page cache; a cold disk adds its own read time.
 
