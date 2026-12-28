@@ -1,0 +1,548 @@
+{
+ "schema": "bf.requirements.v1",
+ "owner": "repository owner",
+ "requirements": [
+  {
+   "id": "ENV-01",
+   "section": "03, P00",
+   "requirement": "Read-only preflight, sanitized inventory and resource guard",
+   "environment": "native",
+   "depends": [],
+   "module": "tools/bflib/doctor.py",
+   "tests": [
+    "doctor"
+   ],
+   "command": "tools/bf doctor --read-only",
+   "evidence": "evidence/P00/verify.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "BLD-01",
+   "section": "04, P01",
+   "requirement": "Presets for debug, release, sanitizers, coverage, native; warnings as errors on GCC and Clang",
+   "environment": "native",
+   "depends": [
+    "ENV-01"
+   ],
+   "module": "CMakePresets.json",
+   "tests": [
+    "unit_*"
+   ],
+   "command": "tools/bf verify P01",
+   "evidence": "evidence/P01/verify.json",
+   "measured": null,
+   "status": "PARTIAL",
+   "limitation": "WASM, LTO and PGO presets absent",
+   "next": "Add with P13 and P11"
+  },
+  {
+   "id": "DOM-01",
+   "section": "04",
+   "requirement": "Typed domain quantities, exact tick conversion, overflow reported before mutation",
+   "environment": "native",
+   "depends": [
+    "BLD-01"
+   ],
+   "module": "include/bookforge/domain",
+   "tests": [
+    "unit_decimal",
+    "unit_event"
+   ],
+   "command": "tools/bf test unit",
+   "evidence": "evidence/P01/verify.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "DOM-02",
+   "section": "04",
+   "requirement": "Strict bf.event.v1 reader; kind-specific fields only; 64-bit values as strings",
+   "environment": "native",
+   "depends": [
+    "DOM-01"
+   ],
+   "module": "src/domain/event_json.cpp",
+   "tests": [
+    "unit_event"
+   ],
+   "command": "tools/bf test unit",
+   "evidence": "evidence/P01/verify.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "DAT-01",
+   "section": "03, P02",
+   "requirement": "Audit all seven lab scenarios with exact expected faults, without modifying them",
+   "environment": "native",
+   "depends": [
+    "BLD-01"
+   ],
+   "module": "tools/bflib/data.py",
+   "tests": [
+    "test_data"
+   ],
+   "command": "tools/bf data audit --profile lab",
+   "evidence": "evidence/P02/lab-audit.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "Scenarios are trade prints without order identity, so they cannot drive L3 benchmarks",
+   "next": ""
+  },
+  {
+   "id": "DAT-02",
+   "section": "08, P02",
+   "requirement": "Deterministic legal L3 generator and disjoint splits with reserved regimes",
+   "environment": "native",
+   "depends": [
+    "DOM-01"
+   ],
+   "module": "apps/bf_gen.cpp",
+   "tests": [
+    "test_data"
+   ],
+   "command": "tools/bf data verify --seed 73",
+   "evidence": "evidence/P02/generator.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "Synthetic data only",
+   "next": ""
+  },
+  {
+   "id": "REF-01",
+   "section": "BF-01, P03",
+   "requirement": "Independent Python oracle and readable C++ reference agree on every transition",
+   "environment": "native",
+   "depends": [
+    "DOM-02"
+   ],
+   "module": "reference/, src/book/reference_book.cpp",
+   "tests": [
+    "unit_reference",
+    "golden",
+    "differential"
+   ],
+   "command": "tools/bf verify P03",
+   "evidence": "evidence/P03/differential.json",
+   "measured": null,
+   "status": "VERIFIED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "BEN-01",
+   "section": "08, P04",
+   "requirement": "Calibrated native harness, B0/B1/B2, open-loop driver, W0-W4, full artifacts",
+   "environment": "native",
+   "depends": [
+    "REF-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": "Implement bf_bench"
+  },
+  {
+   "id": "LAY-01",
+   "section": "BF-02, P05",
+   "requirement": "All seven layout axes, 864-entry registry with machine-readable rejections, initial eight",
+   "environment": "native",
+   "depends": [
+    "REF-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": "Implement policies"
+  },
+  {
+   "id": "SEL-01",
+   "section": "BF-03, P06",
+   "requirement": "Training profiles, cost model, racing scheduler, compile cache, kill and resume",
+   "environment": "native",
+   "depends": [
+    "LAY-01",
+    "BEN-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "SEL-02",
+   "section": "BF-03, P07",
+   "requirement": "Frozen selection, held-out evaluation, exhaustive subset regret, Pareto view",
+   "environment": "native",
+   "depends": [
+    "SEL-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "NET-01",
+   "section": "05, P08",
+   "requirement": "Checked ITCH subset over MoldUDP64, UDP unicast and multicast, A/B line merge",
+   "environment": "native",
+   "depends": [
+    "REF-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "REC-01",
+   "section": "05, P09",
+   "requirement": "Recovery state machine, snapshots, history-aware readiness, three pause policies",
+   "environment": "native",
+   "depends": [
+    "NET-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "RPL-01",
+   "section": "05, P10",
+   "requirement": "Journal, checkpoints, seek and rewind verified against full replay",
+   "environment": "native",
+   "depends": [
+    "REC-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "PRF-01",
+   "section": "08, P11",
+   "requirement": "Integrated selected layout, bounded queues, observer isolation",
+   "environment": "native",
+   "depends": [
+    "SEL-02",
+    "RPL-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "PRF-02",
+   "section": "08",
+   "requirement": "Hardware counter evidence (cycles, misses, branches)",
+   "environment": "native",
+   "depends": [
+    "BEN-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "perf stat",
+   "evidence": "",
+   "measured": null,
+   "status": "BLOCKED",
+   "limitation": "perf_event_paranoid=4 blocks unprivileged counters and must not be lowered",
+   "next": "Owner may run a supplied sudo perf command"
+  },
+  {
+   "id": "API-01",
+   "section": "06, P12",
+   "requirement": "SQLite catalog, job runner, REST, SSE, WebSocket, authorization",
+   "environment": "native",
+   "depends": [
+    "RPL-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "WEB-01",
+   "section": "04, P13",
+   "requirement": "WASM kernels with native parity",
+   "environment": "browser",
+   "depends": [
+    "SEL-02",
+    "RPL-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "emcc is not installed; needs a project-local emsdk",
+   "next": ""
+  },
+  {
+   "id": "WEB-02",
+   "section": "07, P14",
+   "requirement": "Evidence-first product UI with accessibility gates",
+   "environment": "browser",
+   "depends": [
+    "WEB-01",
+    "API-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "HRD-01",
+   "section": "09, P15",
+   "requirement": "Sanitizers, fuzzing, soak, fault and security campaigns",
+   "environment": "native",
+   "depends": [
+    "PRF-01",
+    "WEB-02"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "DEL-01",
+   "section": "09, P16",
+   "requirement": "Packages, Compose, SBOM, offline export, rollback",
+   "environment": "native",
+   "depends": [
+    "HRD-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "PUB-01",
+   "section": "09, P17",
+   "requirement": "Authorized public static deployment",
+   "environment": "public",
+   "depends": [
+    "DEL-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "Needs explicit owner authorization",
+   "next": ""
+  },
+  {
+   "id": "DOC-01",
+   "section": "11",
+   "requirement": "Handbook, ADRs, case studies, interview section, career map",
+   "environment": "native",
+   "depends": [
+    "REF-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  },
+  {
+   "id": "AUD-01",
+   "section": "P18",
+   "requirement": "Independent release audit",
+   "environment": "native",
+   "depends": [
+    "PUB-01"
+   ],
+   "module": "",
+   "tests": [],
+   "command": "",
+   "evidence": "",
+   "measured": null,
+   "status": "NOT_STARTED",
+   "limitation": "",
+   "next": ""
+  }
+ ],
+ "targets": [
+  {
+   "scope": "L3 mutation latency (warm W2)",
+   "target": "p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Sustained mutation throughput (W2)",
+   "target": "≥5M/s per physical core",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Decode to published view",
+   "target": "p50 ≤0.5 µs, p99 ≤3 µs at 50% load",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Local UDP end to end",
+   "target": "p99 ≤100 µs at 50% load",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Selection quality",
+   "target": "held-out p99 within 5% of best eligible baseline; median regret ≤5%",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Hot-loop allocations",
+   "target": "0 after warm-up",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Incremental bytes per live order",
+   "target": "≤128",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Cycles per mutation vs B2",
+   "target": "≥10% fewer in a declared regime",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Parallel scaling",
+   "target": "≥1.6x on two cores, ≥2.5x on four",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Observer isolation",
+   "target": "≤+2% p99, ≤+5% p99.9",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Recovery",
+   "target": "p99 ≤1 ms after repair, gaps ≤64",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Seek",
+   "target": "p95 <100 ms on the 100k trace",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Journal drain",
+   "target": "≥1.25x input rate",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "API",
+   "target": "p95 <100 ms, p99 <250 ms at 20 clients",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Browser",
+   "target": "LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  },
+  {
+   "scope": "Endurance",
+   "target": "2-hour soak, no unexplained growth",
+   "result": "UNMEASURED",
+   "measured": null,
+   "evidence": null
+  }
+ ]
+}

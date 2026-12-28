@@ -1,0 +1,23 @@
+{
+  "description": "Mostly near-touch flow with 5% of orders far away in a wide legal range",
+  "live": 50000,
+  "max_orders": 65536,
+  "half_width": 128,
+  "price_model": "near",
+  "far_permille": 50,
+  "far_ticks": 400000,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 1048576,
+  "mix": {
+    "add": 400,
+    "delete": 200,
+    "execute_full": 100,
+    "cancel_full": 100,
+    "reduce": 100,
+    "replace": 100
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

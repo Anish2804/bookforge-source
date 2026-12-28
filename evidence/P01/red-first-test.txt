@@ -1,0 +1,10 @@
+$ g++ -std=c++23 -Iinclude -Itests tests/unit/test_decimal.cpp src/domain/decimal.cpp && run
+tests/unit/test_decimal.cpp:7: REQUIRE failed: max.has_value()
+FAILED u64_accepts_full_range
+tests/unit/test_decimal.cpp:15: CHECK_EQ(r.error().code, ErrorCode::NumericOverflow): enum 0 vs enum 1
+tests/unit/test_decimal.cpp:15: CHECK_EQ(r.error().code, ErrorCode::NumericOverflow): enum 0 vs enum 1
+tests/unit/test_decimal.cpp:15: CHECK_EQ(r.error().code, ErrorCode::NumericOverflow): enum 0 vs enum 1
+FAILED u64_rejects_overflow_instead_of_wrapping
+/usr/include/c++/13/expected:683: constexpr _Tp* std::expected<_Tp, _Er>::operator->() [with _Tp = bf::Strong<bf::PriceTag, int>; _Er = bf::Error]: Assertion '_M_has_value' failed.
+/bin/bash: line 699:  5540 Aborted                 (core dumped) $O/red
+exit=134

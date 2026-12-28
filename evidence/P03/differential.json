@@ -1,0 +1,29 @@
+{
+  "phase": "P03",
+  "check": "differential",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P03"
+  ],
+  "recorded_utc": "2026-12-28T13:47:17Z",
+  "elapsed_s": 1.04,
+  "source": {
+    "commit": "77ae3f43c3e5bc655ffe9feb41f9f986e66f94e5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "80d2b8bb948f8b5db9f874bb6b24a0a344200151cde591c44630d1a2adc7e305"
+  },
+  "seeds": 100,
+  "transitions": 40000,
+  "outcomes": {
+    "applied": 34543,
+    "no_book_change": 821,
+    "zero_quantity": 749,
+    "capacity_exhausted": 2563,
+    "unknown_order": 911,
+    "over_reduction": 253,
+    "duplicate_order_id": 160
+  },
+  "mismatches": 0
+}

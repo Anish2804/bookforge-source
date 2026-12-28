@@ -1,0 +1,236 @@
+{
+  "phase": "P02",
+  "check": "lab-audit",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P03"
+  ],
+  "recorded_utc": "2026-12-28T13:47:14Z",
+  "elapsed_s": 1.14,
+  "source": {
+    "commit": "77ae3f43c3e5bc655ffe9feb41f9f986e66f94e5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "80d2b8bb948f8b5db9f874bb6b24a0a344200151cde591c44630d1a2adc7e305"
+  },
+  "scenarios": {
+    "normal": {
+      "P": {
+        "rows": 66666,
+        "highest": 66666,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 0
+      },
+      "Q": {
+        "rows": 33334,
+        "highest": 33334,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 0
+      }
+    },
+    "high_volatility": {
+      "P": {
+        "rows": 66666,
+        "highest": 66666,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 0
+      },
+      "Q": {
+        "rows": 33334,
+        "highest": 33334,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 0
+      }
+    },
+    "traffic_burst": {
+      "P": {
+        "rows": 66666,
+        "highest": 66666,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 0
+      },
+      "Q": {
+        "rows": 33334,
+        "highest": 33334,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 0
+      }
+    },
+    "out_of_order": {
+      "P": {
+        "rows": 66666,
+        "highest": 66666,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 1332,
+        "forward_jumps": 666,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 0
+      },
+      "Q": {
+        "rows": 33334,
+        "highest": 33334,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 334,
+        "forward_jumps": 334,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 0
+      }
+    },
+    "duplicates": {
+      "P": {
+        "rows": 67332,
+        "highest": 66666,
+        "duplicates": 666,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 0
+      },
+      "Q": {
+        "rows": 33668,
+        "highest": 33334,
+        "duplicates": 334,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 0,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 0
+      }
+    },
+    "missing_events": {
+      "P": {
+        "rows": 65999,
+        "highest": 66666,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 667,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 667
+      },
+      "Q": {
+        "rows": 33001,
+        "highest": 33334,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 333,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 333
+      }
+    },
+    "recovery_events": {
+      "P": {
+        "rows": 667,
+        "highest": 66634,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 667,
+        "symbols": [
+          "ALFA",
+          "BETA"
+        ],
+        "missing_below_highest": 65967
+      },
+      "Q": {
+        "rows": 333,
+        "highest": 33251,
+        "duplicates": 0,
+        "conflicting_duplicates": 0,
+        "late": 0,
+        "forward_jumps": 333,
+        "symbols": [
+          "GAMMA"
+        ],
+        "missing_below_highest": 32918
+      }
+    }
+  },
+  "ground_truth": {
+    "clean traces have no duplicates, gaps or late rows": true,
+    "duplicates carry exactly 1000 identical copies": true,
+    "out_of_order is a permutation of normal": true,
+    "recovery_events is exactly the set lost from missing_events": true,
+    "surviving rows of missing_events are unmodified": true
+  },
+  "mapping": {
+    "parquet": {
+      "stream": "partition",
+      "sequence": "seq",
+      "timestamp_ns": "exchange_ns (scenario clock)",
+      "symbol": "instrument",
+      "price_ticks": "price",
+      "quantity": "quantity",
+      "kind": "trade",
+      "level3_eligible": false,
+      "rejected_for": "L3 replay and layout benchmarks",
+      "reason": "no side, order identity or order lifecycle; inventing them is prohibited",
+      "used_for": "sequencing, duplicate, gap, reorder and repair tests"
+    },
+    "itch": {
+      "messages": 100000,
+      "level3_eligible": true,
+      "note": "length-prefixed messages without MoldUDP64 framing or a stock directory; at most one order is live"
+    }
+  },
+  "peak_rss_mib": 402.2
+}

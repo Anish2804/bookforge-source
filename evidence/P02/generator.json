@@ -1,0 +1,187 @@
+{
+  "phase": "P02",
+  "check": "generator",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P03"
+  ],
+  "recorded_utc": "2026-12-28T13:47:16Z",
+  "elapsed_s": 1.94,
+  "source": {
+    "commit": "77ae3f43c3e5bc655ffe9feb41f9f986e66f94e5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "80d2b8bb948f8b5db9f874bb6b24a0a344200151cde591c44630d1a2adc7e305"
+  },
+  "seed": 73,
+  "events_per_workload": 10000,
+  "splits": {
+    "train": 10,
+    "validation": 12,
+    "holdout": 20
+  },
+  "workloads": {
+    "balanced": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 50016,
+      "id_hi": "65536",
+      "final_state_crc32": 1808079395,
+      "mix": {
+        "add": 53997,
+        "cancel_full": 1007,
+        "delete": 1985,
+        "execute_full": 989,
+        "reduce": 977,
+        "replace": 1045
+      },
+      "sha256": "ec36139338c9a1f581d49eeed5e6903ab61fb7345521c1aa7d3e8885934a2638"
+    },
+    "cancel_storm": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 49881,
+      "id_hi": "65536",
+      "final_state_crc32": 52813946,
+      "mix": {
+        "add": 54511,
+        "cancel_full": 1421,
+        "delete": 3002,
+        "execute_full": 207,
+        "reduce": 441,
+        "replace": 418
+      },
+      "sha256": "3d8e54707f1e97256ac64e027cfb37511623bbb8a003fda5f368dcdd776897eb"
+    },
+    "distant": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 49937,
+      "id_hi": "65536",
+      "final_state_crc32": 2850412676,
+      "mix": {
+        "add": 53956,
+        "cancel_full": 984,
+        "delete": 2004,
+        "execute_full": 1031,
+        "far_prices": 2744,
+        "reduce": 1043,
+        "replace": 982
+      },
+      "sha256": "d5e40dd5895ee5b4bca18c2bf32453b25d113f8ebb2d41a775ca7b238f84cbee"
+    },
+    "empty_transitions": {
+      "events": 10003,
+      "prefill": 3,
+      "live_orders": 4,
+      "id_hi": "8192",
+      "final_state_crc32": 4166645283,
+      "mix": {
+        "add": 3981,
+        "cancel_full": 1022,
+        "delete": 2011,
+        "execute_full": 944,
+        "reduce": 1009,
+        "replace": 1036
+      },
+      "sha256": "036b6aef855eb04297cb98ccb4768cbe2a7c1bcb8d823d2d2e7f3ac3ba5b4e62"
+    },
+    "execution_heavy": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 49943,
+      "id_hi": "65536",
+      "final_state_crc32": 658610226,
+      "mix": {
+        "add": 53951,
+        "cancel_full": 303,
+        "delete": 391,
+        "execute_full": 3314,
+        "reduce": 1549,
+        "replace": 492
+      },
+      "sha256": "75cf9b1517c5fd1ac8803073a92346154933f1a1194982e7be3e7b5d14eb08f4"
+    },
+    "high_occupancy": {
+      "events": 74000,
+      "prefill": 64000,
+      "live_orders": 63981,
+      "id_hi": "131072",
+      "final_state_crc32": 1946748268,
+      "mix": {
+        "add": 67981,
+        "cancel_full": 1028,
+        "delete": 1970,
+        "execute_full": 1002,
+        "reduce": 1027,
+        "replace": 992
+      },
+      "sha256": "9f09ed73f456df9319212b4c773bf8be9881ab1edd5b634d6efb62e6cfa622b2"
+    },
+    "large_working_set": {
+      "events": 410000,
+      "prefill": 400000,
+      "live_orders": 400135,
+      "id_hi": "524288",
+      "final_state_crc32": 1461207363,
+      "mix": {
+        "add": 404094,
+        "cancel_full": 1044,
+        "delete": 1952,
+        "execute_full": 963,
+        "reduce": 980,
+        "replace": 967
+      },
+      "sha256": "1c8ead91f00a372c44050af1dd3f9d4a6bb4c5e86b50ff4856f50211dc804c50"
+    },
+    "narrow": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 49876,
+      "id_hi": "65536",
+      "final_state_crc32": 2238682659,
+      "mix": {
+        "add": 53937,
+        "cancel_full": 1022,
+        "delete": 2008,
+        "execute_full": 1031,
+        "reduce": 995,
+        "replace": 1007
+      },
+      "sha256": "1431baa8544e0221f06448a1cc5c04c378e8c8416c0b3544004580ae06fd22ba"
+    },
+    "replace_heavy": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 49970,
+      "id_hi": "65536",
+      "final_state_crc32": 3895851623,
+      "mix": {
+        "add": 51474,
+        "cancel_full": 415,
+        "delete": 796,
+        "execute_full": 293,
+        "reduce": 496,
+        "replace": 6526
+      },
+      "sha256": "72e612764ad4d7212ec17ae0fc667a41da64cb4bca15439658bc9377c6acdc29"
+    },
+    "sparse_ids": {
+      "events": 60000,
+      "prefill": 50000,
+      "live_orders": 50027,
+      "id_hi": "68719476736",
+      "final_state_crc32": 741605884,
+      "mix": {
+        "add": 54012,
+        "cancel_full": 1003,
+        "delete": 1991,
+        "execute_full": 991,
+        "reduce": 1013,
+        "replace": 990
+      },
+      "sha256": "aaaf0efbdb285d5e714b4079b48616a17d4cc7b069b10d9cd756d381e4115f27"
+    }
+  }
+}

@@ -1,0 +1,68 @@
+from __future__ import annotations
+
+import argparse
+import sys
+
+from .common import EXIT_NOT_IMPLEMENTED, BfError
+
+# Commands the specification requires that have no implementation yet. They fail loudly.
+PENDING = {"bench", "forge", "lab", "replay", "web", "package", "docs", "publish", "evidence"}
+
+
+def main(argv: list[str]) -> int:
+    if argv and argv[0] in PENDING:
+        print(f"bf {argv[0]}: NOT_IMPLEMENTED (see docs/TRACEABILITY.md)", file=sys.stderr)
+        return EXIT_NOT_IMPLEMENTED
+    p = argparse.ArgumentParser(prog="tools/bf", description="BookForge repository CLI")
+    p.add_argument("--version", action="version", version="bookforge 0.1.0")
+    sub = p.add_subparsers(dest="command", required=True)
+    d = sub.add_parser("doctor", help="read-only environment and lab inventory")
+    d.add_argument("--read-only", action="store_true", help="accepted for clarity; doctor never writes")
+    d.add_argument("--json", action="store_true")
+    b = sub.add_parser("build", help="configure and build a CMake preset")
+    b.add_argument("--preset", default="debug")
+    t = sub.add_parser("test", help="run one correctness gate")
+    t.add_argument("suite", choices=("unit", "golden", "differential"))
+    t.add_argument("--seeds", type=int, default=100)
+    a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
+    a.add_argument("action", choices=("audit", "verify"))
+    a.add_argument("--profile", default="lab", choices=("lab",))
+    a.add_argument("--seed", type=int, default=73)
+    sub.add_parser("trace", help="validate requirements.json and render docs/TRACEABILITY.md")
+    v = sub.add_parser("verify", help="run the exact gate of a phase")
+    v.add_argument("phase")
+    v.add_argument("--profile", choices=("local", "ci", "release"), default="local")
+    args = p.parse_args(argv)
+    try:
+        return dispatch(args)
+    except BfError as e:
+        print(f"bf: {e}", file=sys.stderr)
+        return e.code
+    except KeyboardInterrupt:
+        print("bf: cancelled", file=sys.stderr)
+        return 130
+
+
+def dispatch(args: argparse.Namespace) -> int:
+    if args.command == "doctor":
+        from .doctor import doctor
+        return doctor(args.json)
+    if args.command == "trace":
+        from .trace import render
+        render()
+        return 0
+    from . import testing
+    if args.command == "build":
+        testing.build(args.preset)
+    elif args.command == "test":
+        if args.suite == "differential":
+            testing.differential(args.seeds)
+        else:
+            getattr(testing, args.suite)()
+    elif args.command == "data":
+        from . import data
+        data.audit() if args.action == "audit" else data.verify(args.seed)
+    elif args.command == "verify":
+        from .phases import verify
+        verify(args.phase, args.profile)
+    return 0

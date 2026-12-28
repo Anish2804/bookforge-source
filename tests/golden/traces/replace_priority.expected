@@ -1,0 +1,9 @@
+{"seq":"1","outcome":"applied","changed":9,"book":{"bids":[],"asks":[{"price":"50","quantity":"10","orders":[["1","10"]]}]}}
+{"seq":"2","outcome":"applied","changed":0,"book":{"bids":[],"asks":[{"price":"50","quantity":"30","orders":[["1","10"],["2","20"]]}]}}
+{"seq":"3","outcome":"applied","changed":9,"book":{"bids":[],"asks":[{"price":"49","quantity":"5","orders":[["3","5"]]},{"price":"50","quantity":"30","orders":[["1","10"],["2","20"]]}]}}
+{"seq":"4","outcome":"applied","changed":0,"book":{"bids":[],"asks":[{"price":"49","quantity":"5","orders":[["3","5"]]},{"price":"50","quantity":"30","orders":[["2","20"],["4","10"]]}]}}
+{"seq":"5","outcome":"applied","changed":11,"book":{"bids":[],"asks":[{"price":"50","quantity":"30","orders":[["2","20"],["4","10"]]},{"price":"51","quantity":"6","orders":[["3","6"]]}]}}
+{"seq":"6","outcome":"duplicate_order_id","changed":0,"book":{"bids":[],"asks":[{"price":"50","quantity":"30","orders":[["2","20"],["4","10"]]},{"price":"51","quantity":"6","orders":[["3","6"]]}]}}
+{"seq":"7","outcome":"over_reduction","changed":0,"book":{"bids":[],"asks":[{"price":"50","quantity":"30","orders":[["2","20"],["4","10"]]},{"price":"51","quantity":"6","orders":[["3","6"]]}]}}
+{"seq":"8","outcome":"applied","changed":4,"book":{"bids":[],"asks":[{"price":"50","quantity":"10","orders":[["4","10"]]},{"price":"51","quantity":"6","orders":[["3","6"]]}]}}
+{"bids":[],"asks":[{"price":"50","quantity":"10","orders":[["4","10"]]},{"price":"51","quantity":"6","orders":[["3","6"]]}]}

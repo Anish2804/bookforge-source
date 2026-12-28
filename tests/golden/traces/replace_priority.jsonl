@@ -1,0 +1,8 @@
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"1","event_id":"P/1","instrument":"ALFA","kind":"add","order_id":"1","side":"ask","price":"50","quantity":"10"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"2","event_id":"P/2","instrument":"ALFA","kind":"add","order_id":"2","side":"ask","price":"50","quantity":"20"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"3","event_id":"P/3","instrument":"ALFA","kind":"add","order_id":"3","side":"ask","price":"49","quantity":"5"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"4","event_id":"P/4","instrument":"ALFA","kind":"replace","order_id":"1","new_order_id":"4","price":"50","quantity":"10"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"5","event_id":"P/5","instrument":"ALFA","kind":"replace","order_id":"3","new_order_id":"3","price":"51","quantity":"6"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"6","event_id":"P/6","instrument":"ALFA","kind":"replace","order_id":"2","new_order_id":"4","price":"50","quantity":"1"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"7","event_id":"P/7","instrument":"ALFA","kind":"reduce","order_id":"2","reason":"execute","quantity":"21"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"8","event_id":"P/8","instrument":"ALFA","kind":"reduce","order_id":"2","reason":"execute","quantity":"20"}

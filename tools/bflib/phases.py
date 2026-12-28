@@ -1,0 +1,57 @@
+"""Phase gates. Each entry is the exact command row from the roadmap; a phase without one fails."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import time
+
+from .common import EXIT_NOT_IMPLEMENTED, ROOT, BfError, evidence, git
+
+PHASES: dict[str, dict] = {
+    "P00": {"needs": [], "commands": [["doctor", "--read-only"]]},
+    "P01": {"needs": ["P00"], "commands": [["build", "--preset", "debug"], ["test", "unit"]]},
+    "P02": {"needs": ["P01"], "commands": [["data", "audit", "--profile", "lab"], ["data", "verify", "--seed", "73"]]},
+    "P03": {"needs": ["P02"], "commands": [["test", "golden"], ["test", "differential", "--seeds", "100"]]},
+}
+
+
+def source_digest() -> str:
+    """Identity of everything that can change a result: tracked and new files, minus prose and evidence."""
+    h = hashlib.sha256()
+    for name in sorted(git("ls-files", "-co", "--exclude-standard").splitlines()):
+        path = ROOT / name
+        if name.startswith(("docs/", "evidence/")) or name.endswith(".md") or name == "requirements.json" or not path.is_file():
+            continue
+        h.update(name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def verify(phase: str, profile: str) -> None:
+    from .cli import main
+
+    phase = phase.upper()
+    if phase not in PHASES:
+        raise BfError(f"{phase}: NOT_IMPLEMENTED, no gate exists", EXIT_NOT_IMPLEMENTED)
+    digest = source_digest()
+    for need in PHASES[phase]["needs"]:
+        record = ROOT / "evidence" / need / "verify.json"
+        fresh = record.is_file() and (r := json.loads(record.read_text()))["verdict"] == "PASS" and r["source_digest"] == digest
+        print(f"{phase}: dependency {need} {'evidence is current' if fresh else 'is stale, verifying again'}")
+        if not fresh:
+            verify(need, profile)
+    started, steps = time.time(), []
+    for command in PHASES[phase]["commands"]:
+        t = time.time()
+        code = main(command)
+        steps.append({"command": ["tools/bf", *command], "exit_code": code, "elapsed_s": round(time.time() - t, 2)})
+        if code != 0:
+            break
+    if phase == "P00":
+        from .doctor import inspect
+        evidence("P00", "inventory", inspect(), started)
+    passed = len(steps) == len(PHASES[phase]["commands"]) and all(s["exit_code"] == 0 for s in steps)
+    evidence(phase, "verify", {"profile": profile, "source_digest": digest, "steps": steps, "verdict": "PASS" if passed else "FAIL"}, started)
+    if not passed:
+        raise BfError(f"{phase}: FAIL")
+    print(f"{phase}: PASS ({profile})")

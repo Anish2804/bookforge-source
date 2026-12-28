@@ -1,0 +1,6 @@
+{"seq":"10","outcome":"applied","changed":9,"book":{"bids":[{"price":"100","quantity":"70","orders":[["1","70"]]}],"asks":[]}}
+{"seq":"11","outcome":"applied","changed":0,"book":{"bids":[{"price":"100","quantity":"110","orders":[["1","70"],["2","40"]]}],"asks":[]}}
+{"seq":"12","outcome":"applied","changed":0,"book":{"bids":[{"price":"100","quantity":"80","orders":[["1","40"],["2","40"]]}],"asks":[]}}
+{"seq":"13","outcome":"applied","changed":0,"book":{"bids":[{"price":"100","quantity":"70","orders":[["1","40"],["2","30"]]}],"asks":[]}}
+{"seq":"14","outcome":"applied","changed":4,"book":{"bids":[{"price":"100","quantity":"30","orders":[["2","30"]]}],"asks":[]}}
+{"bids":[{"price":"100","quantity":"30","orders":[["2","30"]]}],"asks":[]}

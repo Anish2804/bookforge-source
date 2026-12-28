@@ -1,0 +1,23 @@
+{
+  "description": "Marketable flow consumes the touch",
+  "live": 50000,
+  "max_orders": 65536,
+  "half_width": 256,
+  "price_model": "near",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 65536,
+  "mix": {
+    "add": 400,
+    "delete": 40,
+    "execute_full": 330,
+    "cancel_full": 30,
+    "reduce": 150,
+    "replace": 50
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

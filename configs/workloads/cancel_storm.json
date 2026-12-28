@@ -1,0 +1,23 @@
+{
+  "description": "Bursts dominated by deletes and cancels",
+  "live": 50000,
+  "max_orders": 65536,
+  "half_width": 1024,
+  "price_model": "uniform",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 65536,
+  "mix": {
+    "add": 460,
+    "delete": 300,
+    "execute_full": 20,
+    "cancel_full": 140,
+    "reduce": 40,
+    "replace": 40
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 20000,
+  "burst_length": 5000
+}

@@ -1,0 +1,11 @@
+function(bf_test name)
+    add_executable(${name} ${ARGN})
+    target_link_libraries(${name} PRIVATE bf_core)
+    target_include_directories(${name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES TIMEOUT 300)
+endfunction()
+
+bf_test(unit_decimal unit/test_decimal.cpp)
+bf_test(unit_event unit/test_event.cpp)
+bf_test(unit_reference unit/test_reference_book.cpp)

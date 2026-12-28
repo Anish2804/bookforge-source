@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.28)
+project(bookforge VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+
+option(BF_WERROR "Treat warnings as errors" ON)
+set(BF_SANITIZE "" CACHE STRING "Sanitizer list, e.g. address,undefined")
+set(BF_MARCH "" CACHE STRING "Optional -march value; empty is the portable baseline")
+option(BF_COVERAGE "Instrument for coverage" OFF)
+
+include(cmake/Options.cmake)
+
+add_library(bf_core STATIC
+    src/domain/decimal.cpp
+    src/domain/event.cpp
+    src/domain/event_json.cpp
+    src/domain/event_file.cpp
+    src/domain/canonical.cpp
+    src/book/reference_book.cpp)
+target_include_directories(bf_core PUBLIC include)
+target_link_libraries(bf_core PUBLIC bf_options)
+
+add_executable(bf_replay apps/bf_replay.cpp)
+target_link_libraries(bf_replay PRIVATE bf_core)
+add_executable(bf_gen apps/bf_gen.cpp)
+target_link_libraries(bf_gen PRIVATE bf_core)
+
+enable_testing()
+add_subdirectory(tests)

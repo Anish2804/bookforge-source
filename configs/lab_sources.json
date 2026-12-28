@@ -1,0 +1,15 @@
+{
+  "schema": "bf.lab-sources.v1",
+  "origin": "locally generated synthetic fixtures (phase 29 lab)",
+  "licence": "project-owned synthetic data",
+  "sha256": {
+    "scenarios/normal.parquet": "8623e83b0b4c0d43d3ba051099d0392e4188dea0e5ec5f5239b062bee863c2fe",
+    "scenarios/high_volatility.parquet": "524d54e7c51456f58f2a5ce9e6d8dbd8e8ca262e6576ee9fc3f7688b7fae9d76",
+    "scenarios/traffic_burst.parquet": "4bffa7de46f889292a7601f02b1061a2a9a6e663bddc0ccc868bbcf9a681bd5a",
+    "scenarios/duplicates.parquet": "a861e1f79067b51c9f9794c4f3ac697e90bb77de25b87479ee1842a428341b00",
+    "scenarios/out_of_order.parquet": "474bb3fee12c38398ec8c9f7f488e1022631fa6caeb9b9283c3b60cbd0db0072",
+    "scenarios/missing_events.parquet": "4992f808449eebdbcf70b1089f8bf9983c7271f86ca58ede32729155d812bc68",
+    "scenarios/recovery_events.parquet": "2c405a7bd5c9fd201a60574cb26e5d033fc79578efa9d00b2ca1ed63c185e2b3",
+    "synthetic_itch.bin": "e1efc15bf25f93520833e191fdff042ee8d12e44850e98d79ca7a61025502808"
+  }
+}

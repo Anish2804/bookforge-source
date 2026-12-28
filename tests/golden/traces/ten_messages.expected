@@ -1,0 +1,11 @@
+{"seq":"1","outcome":"applied","changed":9,"book":{"bids":[{"price":"99","quantity":"10","orders":[["1","10"]]}],"asks":[]}}
+{"seq":"2","outcome":"applied","changed":9,"book":{"bids":[{"price":"99","quantity":"10","orders":[["1","10"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"3","outcome":"applied","changed":1,"book":{"bids":[{"price":"99","quantity":"10","orders":[["1","10"]]},{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"4","outcome":"applied","changed":0,"book":{"bids":[{"price":"99","quantity":"6","orders":[["1","6"]]},{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"5","outcome":"no_book_change","changed":0,"book":{"bids":[{"price":"99","quantity":"6","orders":[["1","6"]]},{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"6","outcome":"unknown_order","changed":0,"book":{"bids":[{"price":"99","quantity":"6","orders":[["1","6"]]},{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"7","outcome":"duplicate_order_id","changed":0,"book":{"bids":[{"price":"99","quantity":"6","orders":[["1","6"]]},{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"8","outcome":"applied","changed":14,"book":{"bids":[{"price":"98","quantity":"7","orders":[["3","7"]]}],"asks":[{"price":"101","quantity":"10","orders":[["2","10"]]}]}}
+{"seq":"9","outcome":"applied","changed":14,"book":{"bids":[],"asks":[]}}
+{"seq":"10","outcome":"applied","changed":9,"book":{"bids":[],"asks":[{"price":"105","quantity":"3","orders":[["1","3"]]}]}}
+{"bids":[],"asks":[{"price":"105","quantity":"3","orders":[["1","3"]]}]}

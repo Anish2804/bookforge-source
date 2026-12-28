@@ -1,0 +1,23 @@
+{
+  "description": "Quote updates dominate",
+  "live": 50000,
+  "max_orders": 65536,
+  "half_width": 1024,
+  "price_model": "uniform",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 65536,
+  "mix": {
+    "add": 150,
+    "delete": 80,
+    "execute_full": 30,
+    "cancel_full": 40,
+    "reduce": 50,
+    "replace": 650
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

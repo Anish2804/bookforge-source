@@ -1,0 +1,23 @@
+{
+  "description": "Live count held near declared capacity",
+  "live": 64000,
+  "max_orders": 65536,
+  "half_width": 1024,
+  "price_model": "uniform",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 65536,
+  "mix": {
+    "add": 400,
+    "delete": 200,
+    "execute_full": 100,
+    "cancel_full": 100,
+    "reduce": 100,
+    "replace": 100
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0
+}

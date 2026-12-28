@@ -1,0 +1,57 @@
+{
+  "schema": "bf.splits.v1",
+  "note": "Synthetic generalization splits. Regimes listed in reserved_regimes may appear only in holdout.",
+  "reserved_regimes": [
+    "replace_heavy",
+    "execution_heavy",
+    "empty_transitions",
+    "large_working_set"
+  ],
+  "splits": {
+    "train": {
+      "regimes": [
+        "balanced",
+        "sparse_ids",
+        "narrow",
+        "distant",
+        "high_occupancy"
+      ],
+      "seeds": [
+        101,
+        102
+      ]
+    },
+    "validation": {
+      "regimes": [
+        "balanced",
+        "sparse_ids",
+        "narrow",
+        "distant",
+        "high_occupancy",
+        "cancel_storm"
+      ],
+      "seeds": [
+        201,
+        202
+      ]
+    },
+    "holdout": {
+      "regimes": [
+        "balanced",
+        "sparse_ids",
+        "narrow",
+        "distant",
+        "high_occupancy",
+        "cancel_storm",
+        "replace_heavy",
+        "execution_heavy",
+        "empty_transitions",
+        "large_working_set"
+      ],
+      "seeds": [
+        301,
+        302
+      ]
+    }
+  }
+}

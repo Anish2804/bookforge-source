@@ -1,0 +1,5 @@
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"10","event_id":"P/10","instrument":"ALFA","kind":"add","order_id":"1","side":"bid","price":"100","quantity":"70"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"11","event_id":"P/11","instrument":"ALFA","kind":"add","order_id":"2","side":"bid","price":"100","quantity":"40"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"12","event_id":"P/12","instrument":"ALFA","kind":"reduce","order_id":"1","reason":"execute","quantity":"30"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"13","event_id":"P/13","instrument":"ALFA","kind":"reduce","order_id":"2","reason":"cancel","quantity":"10"}
+{"schema":"bf.event.v1","partition":"P","session":"DEMO000001","seq":"14","event_id":"P/14","instrument":"ALFA","kind":"delete","order_id":"1"}

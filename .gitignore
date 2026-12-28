@@ -20,3 +20,6 @@ build/
 *.gguf
 checkpoints/
 .DS_Store
+artifacts/
+data/
+CLAUDE.local.md
