@@ -5,6 +5,7 @@ import subprocess
 import sys
 import textwrap
 import time
+import types
 
 import numpy as np
 import pytest
@@ -84,6 +85,7 @@ def test_ties_go_to_the_smaller_book():
 def _bare_racer():
     racer = search.Racer.__new__(search.Racer)
     racer.drift, racer.unsettled = {}, []
+    racer.journal = types.SimpleNamespace(runs=0)
     return racer
 
 
@@ -92,6 +94,7 @@ def test_a_drifting_stage_is_measured_again_and_reported():
 
     def measure(offset):
         offsets.append(offset)
+        racer.journal.runs += 1
         racer.drift["final/balanced"] = [30.0, 40.0] if len(offsets) == 1 else [30.0, 31.0]
         return len(offsets)
 
@@ -101,6 +104,25 @@ def test_a_drifting_stage_is_measured_again_and_reported():
 
 
 def test_a_race_that_never_settles_fails():
-    racer = _bare_racer()
+    racer, offsets = _bare_racer(), []
+
+    def measure(offset):
+        offsets.append(offset)
+        racer.journal.runs += 1
+        racer.drift["final/balanced"] = [30.0, 40.0]
+
     with pytest.raises(BfError, match="never settled"):
-        racer.settled("final", "balanced", lambda _: racer.drift.update({"final/balanced": [30.0, 40.0]}))
+        racer.settled("final", "balanced", measure)
+    assert offsets == [0, 100, 200]
+
+
+def test_replayed_attempts_do_not_use_up_the_limit():
+    racer, offsets = _bare_racer(), []
+
+    def measure(offset):
+        offsets.append(offset)
+        racer.journal.runs += offset >= 300  # the first three come from an interrupted race
+        racer.drift["final/balanced"] = [30.0, 40.0 if offset < 300 else 30.5]
+
+    racer.settled("final", "balanced", measure)
+    assert offsets == [0, 100, 200, 300] and len(racer.unsettled) == 3

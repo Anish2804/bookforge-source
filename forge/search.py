@@ -148,16 +148,24 @@ class Racer:
         return out
 
     def settled(self, stage: str, regime: str, measure: Callable[[int], Any]) -> Any:
-        """Repeats a stage while B2 says the machine was not steady. The argument offsets trial numbers."""
+        """Repeats a stage while B2 says the machine was not steady. The argument offsets trial numbers.
+
+        A resumed race meets its earlier discarded attempts in the journal. They are discarded again
+        and reported, but only new measurements count against the limit.
+        """
         rules, where = protocol(), f"{stage}/{regime}"
-        for attempt in range(rules["drift_attempts"]):
+        attempt = fresh = 0
+        while fresh < rules["drift_attempts"]:
             self.drift.pop(where, None)
+            runs = self.journal.runs
             result = measure(attempt * 100)
+            fresh += self.journal.runs > runs
             seen = self.drift.get(where, [])
             spread = 100 * (max(seen) / min(seen) - 1) if seen else 0.0
             if spread <= rules["drift_limit_percent"]:
                 return result
             self.unsettled.append({"stage": where, "attempt": attempt + 1, "b2_spread_percent": round(spread, 1)})
+            attempt += 1
             print(f"race {where}: B2 drifted {spread:.1f}%, measuring again", flush=True)
         raise BfError(f"{where}: the machine never settled within {rules['drift_limit_percent']}% drift; rerun when idle")
 
