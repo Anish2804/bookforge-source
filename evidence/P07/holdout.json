@@ -1,0 +1,1978 @@
+{
+  "phase": "P07",
+  "check": "holdout",
+  "command": [
+    "tools/bf",
+    "forge",
+    "evaluate",
+    "--split",
+    "holdout"
+  ],
+  "recorded_utc": "2026-12-28T14:34:19Z",
+  "elapsed_s": 432.37,
+  "source": {
+    "commit": "059c7bbe0f13e94b20900f7c54f9b7944410cf3a",
+    "branch": "feature/bookforge-core",
+    "dirty": false,
+    "diff_sha256": null
+  },
+  "selection_sha256": "0ecc986acb4e845e0d8baa21ee081cdd1073d3a94335ad2a8cd0ad8d0dddbbdc",
+  "frozen_utc": "2026-12-28T14:26:58Z",
+  "frozen_commit": "059c7bbe0f13e94b20900f7c54f9b7944410cf3a",
+  "protocol": {
+    "schema": "bf.protocol.v1",
+    "name": "holdout-v1",
+    "frozen": "2026-12-28",
+    "events": 500000,
+    "blocks_per_seed": 5,
+    "trials_per_regime": 10,
+    "subset_blocks_per_seed": 3,
+    "order_seed": 9001,
+    "decision_rule": "a regime seen in validation uses its frozen winner; a reserved regime uses the first eligible entry of the frozen fallback list",
+    "baseline_rule": "the strongest baseline is chosen with hindsight on the holdout itself, separately per objective, among B0, B1 and all six page and prefetch variants of B2 whose two-book footprint fits the same memory budget; this favours the baseline",
+    "predeclared_improvement_regime": "distant",
+    "predeclared_reason": "a wide legal price range makes a full-range ladder exceed the budget, which is where layout choice should matter most",
+    "targets": {
+      "within_percent_of_strongest_baseline_p99": 5,
+      "improvement_percent_in_predeclared_regime": 15,
+      "median_subset_regret_percent": 5
+    },
+    "statistics": "paired log-ratio 95% t interval over trials; per-trial quantiles are compared pairwise and never averaged into a pooled quantile",
+    "exclusions": "none"
+  },
+  "regimes": {
+    "balanced": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 150.05,
+          "p99_ns": 394.8,
+          "p99.9_ns": 649.0,
+          "book_bytes": 5239600
+        },
+        "B1": {
+          "ns_per_event": 90.4,
+          "p99_ns": 247.2,
+          "p99.9_ns": 489.2,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 30.77,
+          "p99_ns": 119.7,
+          "p99.9_ns": 289.4,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 28.35,
+          "p99_ns": 113.4,
+          "p99.9_ns": 286.5,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 30.73,
+          "p99_ns": 118.4,
+          "p99.9_ns": 285.6,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 28.75,
+          "p99_ns": 100.8,
+          "p99.9_ns": 283.6,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 26.87,
+          "p99_ns": 97.3,
+          "p99.9_ns": 284.0,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 28.56,
+          "p99_ns": 99.4,
+          "p99.9_ns": 282.3,
+          "book_bytes": 8388608
+        },
+        "L167": {
+          "ns_per_event": 19.66,
+          "p99_ns": 75.6,
+          "p99.9_ns": 224.4,
+          "book_bytes": 10485760
+        },
+        "L527": {
+          "ns_per_event": 28.46,
+          "p99_ns": 113.2,
+          "p99.9_ns": 290.6,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L167",
+          "policy": {
+            "ids": "direct",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.7378,
+            "ci95": [
+              0.7278,
+              0.7479
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6437,
+            "ci95": [
+              0.6357,
+              0.6519
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6885,
+            "ci95": [
+              0.6761,
+              0.7011
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L739",
+            "measured": {
+              "L373": 90.54,
+              "L379": 86.63,
+              "L445": 31.97,
+              "L451": 30.18,
+              "L661": 83.14,
+              "L667": 81.51,
+              "L733": 26.59,
+              "L739": 25.61
+            },
+            "regret_percent": 0.0
+          }
+        },
+        "p99": {
+          "selected": "L167",
+          "policy": {
+            "ids": "direct",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.8118,
+            "ci95": [
+              0.7359,
+              0.8954
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6602,
+            "ci95": [
+              0.605,
+              0.7205
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6931,
+            "ci95": [
+              0.6332,
+              0.7588
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L739",
+            "measured": {
+              "L373": 243.65,
+              "L379": 220.98,
+              "L445": 152.46,
+              "L451": 142.71,
+              "L661": 218.59,
+              "L667": 202.6,
+              "L733": 140.26,
+              "L739": 129.08
+            },
+            "regret_percent": 0.0
+          }
+        }
+      }
+    },
+    "sparse_ids": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 165.96,
+          "p99_ns": 440.6,
+          "p99.9_ns": 683.0,
+          "book_bytes": 5264040
+        },
+        "B1": {
+          "ns_per_event": 100.9,
+          "p99_ns": 270.8,
+          "p99.9_ns": 490.6,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 38.86,
+          "p99_ns": 133.7,
+          "p99.9_ns": 276.5,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 35.93,
+          "p99_ns": 128.2,
+          "p99.9_ns": 283.4,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 38.9,
+          "p99_ns": 134.8,
+          "p99.9_ns": 278.8,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 36.45,
+          "p99_ns": 125.2,
+          "p99.9_ns": 275.9,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 34.01,
+          "p99_ns": 120.9,
+          "p99.9_ns": 279.6,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 36.31,
+          "p99_ns": 125.7,
+          "p99.9_ns": 274.9,
+          "book_bytes": 8388608
+        },
+        "L455": {
+          "ns_per_event": 32.13,
+          "p99_ns": 124.4,
+          "p99.9_ns": 291.6,
+          "book_bytes": 10485760
+        },
+        "L527": {
+          "ns_per_event": 36.01,
+          "p99_ns": 131.0,
+          "p99.9_ns": 287.3,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L455",
+          "policy": {
+            "ids": "open",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.935,
+            "ci95": [
+              0.9001,
+              0.9713
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.8314,
+            "ci95": [
+              0.8239,
+              0.839
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.8947,
+            "ci95": [
+              0.8894,
+              0.9001
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L451",
+            "best": "L451",
+            "measured": {
+              "L373": 106.27,
+              "L379": 98.52,
+              "L445": 41.96,
+              "L451": 39.9
+            },
+            "regret_percent": 0.0
+          }
+        },
+        "p99": {
+          "selected": "L455",
+          "policy": {
+            "ids": "open",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:window",
+          "ratio": {
+            "ratio": 1.006,
+            "ci95": [
+              0.9762,
+              1.0366
+            ],
+            "n": 10
+          },
+          "verdict": "INCONCLUSIVE",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.9426,
+            "ci95": [
+              0.9159,
+              0.9701
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.9498,
+            "ci95": [
+              0.9191,
+              0.9815
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L451",
+            "best": "L451",
+            "measured": {
+              "L373": 293.55,
+              "L379": 261.31,
+              "L445": 169.7,
+              "L451": 166.84
+            },
+            "regret_percent": 0.0
+          }
+        }
+      }
+    },
+    "narrow": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 105.42,
+          "p99_ns": 318.7,
+          "p99.9_ns": 579.5,
+          "book_bytes": 5102448
+        },
+        "B1": {
+          "ns_per_event": 62.99,
+          "p99_ns": 194.5,
+          "p99.9_ns": 431.4,
+          "book_bytes": 6881280
+        },
+        "B2": {
+          "ns_per_event": 28.72,
+          "p99_ns": 103.8,
+          "p99.9_ns": 285.2,
+          "book_bytes": 4591616
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 26.26,
+          "p99_ns": 95.7,
+          "p99.9_ns": 288.9,
+          "book_bytes": 4591616
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 28.55,
+          "p99_ns": 103.8,
+          "p99.9_ns": 282.8,
+          "book_bytes": 4591616
+        },
+        "B2/huge:none": {
+          "ns_per_event": 26.69,
+          "p99_ns": 91.2,
+          "p99.9_ns": 277.6,
+          "book_bytes": 6291456
+        },
+        "B2/huge:next": {
+          "ns_per_event": 25.1,
+          "p99_ns": 87.2,
+          "p99.9_ns": 270.6,
+          "book_bytes": 6291456
+        },
+        "B2/huge:window": {
+          "ns_per_event": 26.76,
+          "p99_ns": 90.9,
+          "p99.9_ns": 272.2,
+          "book_bytes": 6291456
+        },
+        "L167": {
+          "ns_per_event": 17.76,
+          "p99_ns": 72.8,
+          "p99.9_ns": 214.3,
+          "book_bytes": 6291456
+        },
+        "L275": {
+          "ns_per_event": 21.02,
+          "p99_ns": 70.7,
+          "p99.9_ns": 211.2,
+          "book_bytes": 8388608
+        },
+        "L527": {
+          "ns_per_event": 27.23,
+          "p99_ns": 110.8,
+          "p99.9_ns": 297.4,
+          "book_bytes": 8388608
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L167",
+          "policy": {
+            "ids": "direct",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.709,
+            "ci95": [
+              0.6928,
+              0.7255
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6159,
+            "ci95": [
+              0.6003,
+              0.6319
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6531,
+            "ci95": [
+              0.6355,
+              0.6712
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L733",
+            "measured": {
+              "L373": 69.75,
+              "L379": 63.46,
+              "L445": 31.59,
+              "L451": 30.62,
+              "L661": 56.14,
+              "L667": 56.35,
+              "L733": 25.03,
+              "L739": 25.76
+            },
+            "regret_percent": 2.92
+          }
+        },
+        "p99": {
+          "selected": "L275",
+          "policy": {
+            "ids": "direct",
+            "prices": "centred",
+            "best": "tree",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.8168,
+            "ci95": [
+              0.801,
+              0.833
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6441,
+            "ci95": [
+              0.5661,
+              0.7328
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6364,
+            "ci95": [
+              0.5877,
+              0.689
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L733",
+            "measured": {
+              "L373": 279.3,
+              "L379": 215.51,
+              "L445": 182.94,
+              "L451": 185.42,
+              "L661": 208.1,
+              "L667": 188.58,
+              "L733": 140.2,
+              "L739": 181.94
+            },
+            "regret_percent": 29.77
+          }
+        }
+      }
+    },
+    "distant": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": false,
+        "B2/ordinary:next": false,
+        "B2/ordinary:window": false,
+        "B2/huge:none": false,
+        "B2/huge:next": false,
+        "B2/huge:window": false
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 131.27,
+          "p99_ns": 441.1,
+          "p99.9_ns": 695.0,
+          "book_bytes": 5254448
+        },
+        "B1": {
+          "ns_per_event": 89.34,
+          "p99_ns": 366.2,
+          "p99.9_ns": 616.3,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 34.84,
+          "p99_ns": 204.7,
+          "p99.9_ns": 481.8,
+          "book_bytes": 54796288
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 31.09,
+          "p99_ns": 174.0,
+          "p99.9_ns": 412.8,
+          "book_bytes": 54796288
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 35.77,
+          "p99_ns": 235.0,
+          "p99.9_ns": 501.6,
+          "book_bytes": 54796288
+        },
+        "B2/huge:none": {
+          "ns_per_event": 30.4,
+          "p99_ns": 160.6,
+          "p99.9_ns": 404.9,
+          "book_bytes": 56623104
+        },
+        "B2/huge:next": {
+          "ns_per_event": 32.38,
+          "p99_ns": 157.5,
+          "p99.9_ns": 421.0,
+          "book_bytes": 56623104
+        },
+        "B2/huge:window": {
+          "ns_per_event": 31.4,
+          "p99_ns": 184.8,
+          "p99.9_ns": 457.1,
+          "book_bytes": 56623104
+        },
+        "L239": {
+          "ns_per_event": 29.99,
+          "p99_ns": 233.9,
+          "p99.9_ns": 372.9,
+          "book_bytes": 10485760
+        },
+        "L275": {
+          "ns_per_event": 29.83,
+          "p99_ns": 227.8,
+          "p99.9_ns": 319.3,
+          "book_bytes": 10485760
+        },
+        "L527": {
+          "ns_per_event": 38.54,
+          "p99_ns": 285.9,
+          "p99.9_ns": 521.2,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L239",
+          "policy": {
+            "ids": "direct",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B1",
+          "ratio": {
+            "ratio": 0.3291,
+            "ci95": [
+              0.3001,
+              0.3609
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.8458,
+            "ci95": [
+              0.7326,
+              0.9765
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.7793,
+            "ci95": [
+              0.7169,
+              0.8471
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L667",
+            "best": "L661",
+            "measured": {
+              "L373": 84.83,
+              "L379": 79.88,
+              "L661": 74.38,
+              "L667": 76.45
+            },
+            "regret_percent": 2.78
+          }
+        },
+        "p99": {
+          "selected": "L275",
+          "policy": {
+            "ids": "direct",
+            "prices": "centred",
+            "best": "tree",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B1",
+          "ratio": {
+            "ratio": 0.6588,
+            "ci95": [
+              0.6079,
+              0.714
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.1156,
+            "ci95": [
+              0.869,
+              1.4321
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.8749,
+            "ci95": [
+              0.7375,
+              1.0378
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L667",
+            "best": "L661",
+            "measured": {
+              "L373": 330.26,
+              "L379": 316.43,
+              "L661": 301.77,
+              "L667": 320.88
+            },
+            "regret_percent": 6.33
+          }
+        }
+      }
+    },
+    "high_occupancy": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 170.59,
+          "p99_ns": 554.7,
+          "p99.9_ns": 871.3,
+          "book_bytes": 6473336
+        },
+        "B1": {
+          "ns_per_event": 98.38,
+          "p99_ns": 286.1,
+          "p99.9_ns": 545.6,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 36.93,
+          "p99_ns": 136.2,
+          "p99.9_ns": 305.0,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 32.67,
+          "p99_ns": 125.8,
+          "p99.9_ns": 297.8,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 35.4,
+          "p99_ns": 147.4,
+          "p99.9_ns": 334.2,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 32.58,
+          "p99_ns": 120.7,
+          "p99.9_ns": 288.5,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 30.85,
+          "p99_ns": 115.3,
+          "p99.9_ns": 291.4,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 32.66,
+          "p99_ns": 117.4,
+          "p99.9_ns": 284.8,
+          "book_bytes": 8388608
+        },
+        "L059": {
+          "ns_per_event": 20.8,
+          "p99_ns": 102.5,
+          "p99.9_ns": 298.5,
+          "book_bytes": 10485760
+        },
+        "L167": {
+          "ns_per_event": 22.1,
+          "p99_ns": 89.9,
+          "p99.9_ns": 279.2,
+          "book_bytes": 10485760
+        },
+        "L527": {
+          "ns_per_event": 32.41,
+          "p99_ns": 146.1,
+          "p99.9_ns": 369.0,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L167",
+          "policy": {
+            "ids": "direct",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.7024,
+            "ci95": [
+              0.6487,
+              0.7605
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.585,
+            "ci95": [
+              0.5371,
+              0.6372
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6659,
+            "ci95": [
+              0.6186,
+              0.7168
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L739",
+            "measured": {
+              "L373": 108.24,
+              "L379": 95.18,
+              "L445": 38.61,
+              "L451": 34.73,
+              "L661": 89.04,
+              "L667": 86.06,
+              "L733": 31.52,
+              "L739": 27.15
+            },
+            "regret_percent": 0.0
+          }
+        },
+        "p99": {
+          "selected": "L059",
+          "policy": {
+            "ids": "direct",
+            "prices": "dense",
+            "best": "tree",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 0.9602,
+            "ci95": [
+              0.7734,
+              1.1921
+            ],
+            "n": 10
+          },
+          "verdict": "INCONCLUSIVE",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6924,
+            "ci95": [
+              0.5127,
+              0.9351
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.7319,
+            "ci95": [
+              0.5511,
+              0.9719
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L445",
+            "measured": {
+              "L373": 306.32,
+              "L379": 369.0,
+              "L445": 177.8,
+              "L451": 189.28,
+              "L661": 314.98,
+              "L667": 249.73,
+              "L733": 181.44,
+              "L739": 187.21
+            },
+            "regret_percent": 5.3
+          }
+        }
+      }
+    },
+    "cancel_storm": {
+      "seen_in_validation": true,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 154.05,
+          "p99_ns": 514.0,
+          "p99.9_ns": 868.2,
+          "book_bytes": 5202112
+        },
+        "B1": {
+          "ns_per_event": 93.34,
+          "p99_ns": 325.3,
+          "p99.9_ns": 612.2,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 26.43,
+          "p99_ns": 121.3,
+          "p99.9_ns": 294.1,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 24.6,
+          "p99_ns": 151.9,
+          "p99.9_ns": 424.3,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 26.62,
+          "p99_ns": 164.7,
+          "p99.9_ns": 433.9,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 24.68,
+          "p99_ns": 94.8,
+          "p99.9_ns": 296.0,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 23.26,
+          "p99_ns": 97.1,
+          "p99.9_ns": 288.1,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 24.73,
+          "p99_ns": 97.8,
+          "p99.9_ns": 293.6,
+          "book_bytes": 8388608
+        },
+        "L023": {
+          "ns_per_event": 16.31,
+          "p99_ns": 71.7,
+          "p99.9_ns": 224.2,
+          "book_bytes": 8388608
+        },
+        "L167": {
+          "ns_per_event": 16.3,
+          "p99_ns": 77.3,
+          "p99.9_ns": 238.5,
+          "book_bytes": 10485760
+        },
+        "L527": {
+          "ns_per_event": 24.49,
+          "p99_ns": 112.7,
+          "p99.9_ns": 307.9,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L023",
+          "policy": {
+            "ids": "direct",
+            "prices": "dense",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:none",
+          "ratio": {
+            "ratio": 0.6708,
+            "ci95": [
+              0.6419,
+              0.701
+            ],
+            "n": 10
+          },
+          "verdict": "FASTER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.6191,
+            "ci95": [
+              0.6065,
+              0.6318
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6629,
+            "ci95": [
+              0.6125,
+              0.7173
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L733",
+            "measured": {
+              "L373": 99.4,
+              "L379": 98.28,
+              "L445": 30.34,
+              "L451": 31.11,
+              "L661": 90.87,
+              "L667": 85.65,
+              "L733": 23.42,
+              "L739": 24.42
+            },
+            "regret_percent": 4.28
+          }
+        },
+        "p99": {
+          "selected": "L167",
+          "policy": {
+            "ids": "direct",
+            "prices": "bitmap",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:none",
+          "ratio": {
+            "ratio": 0.8743,
+            "ci95": [
+              0.6922,
+              1.1044
+            ],
+            "n": 10
+          },
+          "verdict": "INCONCLUSIVE",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.7806,
+            "ci95": [
+              0.6014,
+              1.0132
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 0.6984,
+            "ci95": [
+              0.5332,
+              0.9148
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L739",
+            "best": "L733",
+            "measured": {
+              "L373": 302.24,
+              "L379": 259.5,
+              "L445": 209.57,
+              "L451": 186.42,
+              "L661": 268.15,
+              "L667": 301.8,
+              "L733": 165.27,
+              "L739": 174.29
+            },
+            "regret_percent": 5.46
+          }
+        }
+      }
+    },
+    "replace_heavy": {
+      "seen_in_validation": false,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 231.16,
+          "p99_ns": 637.0,
+          "p99.9_ns": 1078.0,
+          "book_bytes": 5198640
+        },
+        "B1": {
+          "ns_per_event": 142.08,
+          "p99_ns": 379.0,
+          "p99.9_ns": 665.3,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 35.92,
+          "p99_ns": 129.8,
+          "p99.9_ns": 287.7,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 33.83,
+          "p99_ns": 121.3,
+          "p99.9_ns": 293.0,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 36.33,
+          "p99_ns": 128.6,
+          "p99.9_ns": 282.4,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 33.61,
+          "p99_ns": 110.0,
+          "p99.9_ns": 289.8,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 32.05,
+          "p99_ns": 105.2,
+          "p99.9_ns": 290.2,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 33.78,
+          "p99_ns": 139.9,
+          "p99.9_ns": 324.2,
+          "book_bytes": 8388608
+        },
+        "L527": {
+          "ns_per_event": 32.59,
+          "p99_ns": 187.9,
+          "p99.9_ns": 463.6,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.1026,
+            "ci95": [
+              0.9879,
+              1.2306
+            ],
+            "n": 10
+          },
+          "verdict": "INCONCLUSIVE",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.9867,
+            "ci95": [
+              0.8726,
+              1.1157
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L733",
+            "measured": {
+              "L373": 136.19,
+              "L379": 133.29,
+              "L445": 39.15,
+              "L451": 35.12,
+              "L661": 131.06,
+              "L667": 126.45,
+              "L733": 31.84,
+              "L739": 33.11
+            },
+            "regret_percent": 318.57
+          }
+        },
+        "p99": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.4551,
+            "ci95": [
+              1.0964,
+              1.9313
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.228,
+            "ci95": [
+              0.9688,
+              1.5565
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L739",
+            "measured": {
+              "L373": 373.36,
+              "L379": 353.36,
+              "L445": 206.08,
+              "L451": 217.97,
+              "L661": 270.42,
+              "L667": 295.38,
+              "L733": 166.01,
+              "L739": 137.6
+            },
+            "regret_percent": 156.8
+          }
+        }
+      }
+    },
+    "execution_heavy": {
+      "seen_in_validation": false,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 110.25,
+          "p99_ns": 352.4,
+          "p99.9_ns": 612.6,
+          "book_bytes": 5140008
+        },
+        "B1": {
+          "ns_per_event": 59.76,
+          "p99_ns": 237.7,
+          "p99.9_ns": 491.5,
+          "book_bytes": 11010048
+        },
+        "B2": {
+          "ns_per_event": 30.9,
+          "p99_ns": 116.2,
+          "p99.9_ns": 255.1,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 28.05,
+          "p99_ns": 120.0,
+          "p99.9_ns": 297.0,
+          "book_bytes": 7360512
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 30.34,
+          "p99_ns": 114.5,
+          "p99.9_ns": 256.7,
+          "book_bytes": 7360512
+        },
+        "B2/huge:none": {
+          "ns_per_event": 28.81,
+          "p99_ns": 125.0,
+          "p99.9_ns": 319.8,
+          "book_bytes": 8388608
+        },
+        "B2/huge:next": {
+          "ns_per_event": 27.1,
+          "p99_ns": 95.7,
+          "p99.9_ns": 242.2,
+          "book_bytes": 8388608
+        },
+        "B2/huge:window": {
+          "ns_per_event": 28.59,
+          "p99_ns": 126.5,
+          "p99.9_ns": 329.6,
+          "book_bytes": 8388608
+        },
+        "L527": {
+          "ns_per_event": 29.21,
+          "p99_ns": 106.7,
+          "p99.9_ns": 272.6,
+          "book_bytes": 10485760
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.1063,
+            "ci95": [
+              1.044,
+              1.1724
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 0.9701,
+            "ci95": [
+              0.905,
+              1.0399
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L733",
+            "measured": {
+              "L373": 59.64,
+              "L379": 58.26,
+              "L445": 33.4,
+              "L451": 31.62,
+              "L661": 52.12,
+              "L667": 51.12,
+              "L733": 25.52,
+              "L739": 25.82
+            },
+            "regret_percent": 128.29
+          }
+        },
+        "p99": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.175,
+            "ci95": [
+              0.8736,
+              1.5803
+            ],
+            "n": 10
+          },
+          "verdict": "INCONCLUSIVE",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.0181,
+            "ci95": [
+              0.795,
+              1.3037
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L739",
+            "measured": {
+              "L373": 253.95,
+              "L379": 216.49,
+              "L445": 160.13,
+              "L451": 139.82,
+              "L661": 204.56,
+              "L667": 185.78,
+              "L733": 134.8,
+              "L739": 134.05
+            },
+            "regret_percent": 61.5
+          }
+        }
+      }
+    },
+    "empty_transitions": {
+      "seen_in_validation": false,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 62.72,
+          "p99_ns": 167.2,
+          "p99.9_ns": 478.9,
+          "book_bytes": 904
+        },
+        "B1": {
+          "ns_per_event": 33.49,
+          "p99_ns": 86.6,
+          "p99.9_ns": 413.8,
+          "book_bytes": 45056
+        },
+        "B2": {
+          "ns_per_event": 21.25,
+          "p99_ns": 58.3,
+          "p99.9_ns": 154.2,
+          "book_bytes": 217088
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 21.45,
+          "p99_ns": 58.9,
+          "p99.9_ns": 152.6,
+          "book_bytes": 217088
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 21.2,
+          "p99_ns": 58.7,
+          "p99.9_ns": 157.1,
+          "book_bytes": 217088
+        },
+        "B2/huge:none": {
+          "ns_per_event": 21.2,
+          "p99_ns": 58.7,
+          "p99.9_ns": 156.7,
+          "book_bytes": 2097152
+        },
+        "B2/huge:next": {
+          "ns_per_event": 21.31,
+          "p99_ns": 58.5,
+          "p99.9_ns": 149.8,
+          "book_bytes": 2097152
+        },
+        "B2/huge:window": {
+          "ns_per_event": 21.05,
+          "p99_ns": 58.1,
+          "p99.9_ns": 151.9,
+          "book_bytes": 2097152
+        },
+        "L527": {
+          "ns_per_event": 24.06,
+          "p99_ns": 66.6,
+          "p99.9_ns": 209.1,
+          "book_bytes": 2097152
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:window",
+          "ratio": {
+            "ratio": 1.1464,
+            "ci95": [
+              1.1301,
+              1.1628
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.1306,
+            "ci95": [
+              1.1057,
+              1.1562
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L445",
+            "measured": {
+              "L373": 33.73,
+              "L379": 33.92,
+              "L445": 20.03,
+              "L451": 20.22,
+              "L661": 34.91,
+              "L667": 34.8,
+              "L733": 20.95,
+              "L739": 21.5
+            },
+            "regret_percent": 69.35
+          }
+        },
+        "p99": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:window",
+          "ratio": {
+            "ratio": 1.1438,
+            "ci95": [
+              1.133,
+              1.1548
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.1335,
+            "ci95": [
+              1.1168,
+              1.1504
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L445",
+            "measured": {
+              "L373": 86.66,
+              "L379": 85.27,
+              "L445": 55.67,
+              "L451": 56.67,
+              "L661": 87.76,
+              "L667": 88.86,
+              "L733": 58.76,
+              "L739": 58.7
+            },
+            "regret_percent": 53.19
+          }
+        }
+      }
+    },
+    "large_working_set": {
+      "seen_in_validation": false,
+      "trials": 10,
+      "baseline_eligible": {
+        "B0": true,
+        "B1": true,
+        "B2": true,
+        "B2/ordinary:next": true,
+        "B2/ordinary:window": true,
+        "B2/huge:none": true,
+        "B2/huge:next": true,
+        "B2/huge:window": true
+      },
+      "median": {
+        "B0": {
+          "ns_per_event": 340.74,
+          "p99_ns": 974.3,
+          "p99.9_ns": 1782.4,
+          "book_bytes": 42000576
+        },
+        "B1": {
+          "ns_per_event": 181.12,
+          "p99_ns": 573.3,
+          "p99.9_ns": 844.7,
+          "book_bytes": 55050240
+        },
+        "B2": {
+          "ns_per_event": 76.41,
+          "p99_ns": 472.0,
+          "p99.9_ns": 694.0,
+          "book_bytes": 36720640
+        },
+        "B2/ordinary:next": {
+          "ns_per_event": 62.27,
+          "p99_ns": 411.9,
+          "p99.9_ns": 671.0,
+          "book_bytes": 36720640
+        },
+        "B2/ordinary:window": {
+          "ns_per_event": 72.35,
+          "p99_ns": 460.4,
+          "p99.9_ns": 639.5,
+          "book_bytes": 36720640
+        },
+        "B2/huge:none": {
+          "ns_per_event": 69.41,
+          "p99_ns": 471.2,
+          "p99.9_ns": 704.0,
+          "book_bytes": 37748736
+        },
+        "B2/huge:next": {
+          "ns_per_event": 61.08,
+          "p99_ns": 362.1,
+          "p99.9_ns": 575.4,
+          "book_bytes": 37748736
+        },
+        "B2/huge:window": {
+          "ns_per_event": 70.98,
+          "p99_ns": 476.4,
+          "p99.9_ns": 737.2,
+          "book_bytes": 37748736
+        },
+        "L527": {
+          "ns_per_event": 116.68,
+          "p99_ns": 493.1,
+          "p99.9_ns": 693.8,
+          "book_bytes": 48234496
+        }
+      },
+      "objectives": {
+        "throughput": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.964,
+            "ci95": [
+              1.8741,
+              2.0582
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.5206,
+            "ci95": [
+              1.461,
+              1.5825
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L739",
+            "measured": {
+              "L373": 181.34,
+              "L379": 175.66,
+              "L445": 79.98,
+              "L451": 82.35,
+              "L661": 162.6,
+              "L667": 151.23,
+              "L733": 65.94,
+              "L739": 64.19
+            },
+            "regret_percent": 173.67
+          }
+        },
+        "p99": {
+          "selected": "L527",
+          "policy": {
+            "ids": "open",
+            "prices": "centred",
+            "best": "scan",
+            "queue": "linked",
+            "records": "split",
+            "pages": "huge",
+            "prefetch": "next"
+          },
+          "strongest_eligible_baseline": "B2/huge:next",
+          "ratio": {
+            "ratio": 1.3667,
+            "ci95": [
+              1.3078,
+              1.4282
+            ],
+            "n": 10
+          },
+          "verdict": "SLOWER",
+          "vs_B2_ignoring_budget": {
+            "ratio": 1.0631,
+            "ci95": [
+              1.0214,
+              1.1064
+            ],
+            "n": 10
+          },
+          "vs_fallback": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "subset": {
+            "selected": "L379",
+            "best": "L733",
+            "measured": {
+              "L373": 576.09,
+              "L379": 632.62,
+              "L445": 501.07,
+              "L451": 527.64,
+              "L661": 557.02,
+              "L667": 616.67,
+              "L733": 446.98,
+              "L739": 477.44
+            },
+            "regret_percent": 41.53
+          }
+        }
+      }
+    }
+  },
+  "findings": {
+    "p99_within_5_percent_of_strongest_baseline": {
+      "balanced": true,
+      "sparse_ids": true,
+      "narrow": true,
+      "distant": true,
+      "high_occupancy": true,
+      "cancel_storm": true,
+      "replace_heavy": false,
+      "execution_heavy": false,
+      "empty_transitions": false,
+      "large_working_set": false
+    },
+    "predeclared_regime": {
+      "regime": "distant",
+      "throughput": {
+        "ratio": 0.3291,
+        "ci95": [
+          0.3001,
+          0.3609
+        ],
+        "n": 10
+      },
+      "p99": {
+        "ratio": 0.6588,
+        "ci95": [
+          0.6079,
+          0.714
+        ],
+        "n": 10
+      }
+    },
+    "median_subset_regret_percent": {
+      "throughput": 3.6,
+      "p99": 18.05
+    },
+    "max_subset_regret_percent": {
+      "throughput": 318.57,
+      "p99": 156.8
+    }
+  },
+  "environment": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "microcode": "0xbe",
+    "pinned_cpu": 1,
+    "core_selection": {
+      "cpu": 1,
+      "rule": "least stolen time in an idle spin scan",
+      "scan": [
+        {
+          "cpu": 0,
+          "stalls": 7,
+          "stolen_us": 360.1,
+          "longest_us": 207.1
+        },
+        {
+          "cpu": 1,
+          "stalls": 6,
+          "stolen_us": 118.4,
+          "longest_us": 72.7
+        },
+        {
+          "cpu": 2,
+          "stalls": 16,
+          "stolen_us": 920.8,
+          "longest_us": 391.4
+        },
+        {
+          "cpu": 3,
+          "stalls": 13,
+          "stolen_us": 231.8,
+          "longest_us": 122.3
+        }
+      ]
+    },
+    "smt_siblings": "1,5",
+    "caches": {
+      "L1D": "48K",
+      "L1I": "32K",
+      "L2U": "1280K",
+      "L3U": "8192K"
+    },
+    "governor": "powersave",
+    "energy_preference": "balance_performance",
+    "turbo_disabled": "0",
+    "kernel": "7.0.0-56-generic",
+    "on_ac_power": "1",
+    "transparent_hugepage": "always [madvise] never",
+    "temperatures_c": {
+      "SEN2": 0.05,
+      "INT3400 Thermal": 20.0,
+      "x86_pkg_temp": 66.0,
+      "SEN5": 46.05,
+      "SEN3": 73.05,
+      "SEN1": 56.05,
+      "TCPU": 66.05,
+      "SEN4": 0.05
+    },
+    "loadavg": [
+      1.2822265625,
+      1.3388671875,
+      1.62451171875
+    ],
+    "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
+  },
+  "runs": {
+    "executed": 1492,
+    "reused": 0
+  }
+}
