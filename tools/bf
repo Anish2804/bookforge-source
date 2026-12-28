@@ -11,4 +11,5 @@ if VENV.exists() and Path(sys.prefix) != VENV.parent.parent:
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
 from bflib.cli import main  # noqa: E402
 
-sys.exit(main(sys.argv[1:]))
+if __name__ == "__main__":  # measurement children import this file
+    sys.exit(main(sys.argv[1:]))

@@ -6,7 +6,7 @@ It is an offline research tool. It does not connect to a brokerage, send orders 
 
 ## Status
 
-In development. The reference books, 756 valid layouts, measurement harness, layout search, dual-line feed transport, recovery and session replay work. The service and the user interface do not exist yet. [docs/TRACEABILITY.md](docs/TRACEABILITY.md) lists every requirement with its state and evidence.
+In development. The reference books, 756 valid layouts, measurement harness, layout search, dual-line feed transport, recovery, session replay and the local service work. The user interface does not exist yet. [docs/TRACEABILITY.md](docs/TRACEABILITY.md) lists every requirement with its state and evidence.
 
 **First held-out result:** on six workload types seen during selection, the chosen layout took 0.33 to 0.94 times as long per update as the best baseline within the same memory budget. On four unseen types the fallback choice never beat the hand-tuned baseline and took up to 1.96 times as long. [Full result and cause](docs/results/selection-holdout-v1.md). Data is synthetic, on one laptop CPU.
 
@@ -31,6 +31,7 @@ build/debug/bf_replay tests/golden/traces/fifo_demo.jsonl --states every
 - [Recovery and readiness](docs/recovery.md)
 - [Journal and time travel](docs/replay.md)
 - [Engine, threads and measurement](docs/engine.md)
+- [Local service: API, storage, threat model, operation](docs/service.md)
 - [Wire profile: supported messages and merge rules](docs/wire-profile.md)
 - [Contributing: gates and invariants](CONTRIBUTING.md)
 

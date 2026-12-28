@@ -1,0 +1,13 @@
+{
+  "schema": "bf.service-protocol.v1",
+  "catalog_runs": 2000,
+  "rounds": 3,
+  "seconds": 3,
+  "warmup_seconds": 1,
+  "readers": [1, 5, 20, 50],
+  "scheduled_rate_per_reader": 10,
+  "slow_subscribers": [1, 4, 8],
+  "unauthenticated_share": 0.05,
+  "target": {"readers": 20, "p95_ms": 100, "p99_ms": 250},
+  "note": "Readers mix seven metadata reads. 'scheduled' readers send on a fixed schedule and latency counts from the scheduled time, so a stall is charged to every request it delays. 'saturated' readers send the next request as soon as the last one ends. The target must hold in both. Slow subscribers never read; each is driven until the service drops its frames, then plays a recorded view during the measurement. Exports are measured apart, with 20 scheduled readers beside them."
+}

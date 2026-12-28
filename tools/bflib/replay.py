@@ -15,7 +15,7 @@ from pathlib import Path
 from reference import journal
 
 from .common import ARTIFACTS, BUILD, EXIT_USAGE, BfError, evidence, guard, jobs, run
-from .recovery import SCENARIOS, _traces, arguments
+from .recovery import SCENARIOS, arguments, traces
 from .testing import build, ctest
 
 TOOL = BUILD / "release/bf_timetravel"
@@ -106,7 +106,7 @@ def journal_faults() -> dict:
 def _against_live(name: str, seed: int, root: Path) -> dict:
     """Records a run, then compares the journal with the lab's own log and replayed states with the live ones."""
     log, directory = root / f"{name}.jsonl", root / name
-    run([BUILD / "release/bf_recoverylab", *_traces(seed), *arguments(name, seed)[0], "--log", log, "--journal", directory], capture=True)
+    run([BUILD / "release/bf_recoverylab", *traces(seed), *arguments(name, seed)[0], "--log", log, "--journal", directory], capture=True)
     rows = [json.loads(line) for line in log.open() if line[:7] != '{"k":"m']
     sent = [({"d": "datagram", "r": "retransmit", "s": "snapshot"}[r["k"]], r["p"], r["t"], r["x"]) for r in rows if r["k"] in "drs"]
     kept = [(r.kind, r.partition, r.at_ns, r.data.hex()) for r in journal.read(directory) if r.kind in ("datagram", "retransmit", "snapshot")]
@@ -175,7 +175,7 @@ def verify_seeks(count: int = 1000) -> dict:
     started = time.time()
     build("release")
     ARTIFACTS.mkdir(exist_ok=True)
-    _traces(1)  # generated once, before the scenarios share them
+    traces(1)  # generated once, before the scenarios share them
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:
         root = Path(tmp)
         with ThreadPoolExecutor(jobs()) as pool:

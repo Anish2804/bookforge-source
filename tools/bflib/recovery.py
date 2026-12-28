@@ -41,7 +41,7 @@ REFUSED = {"crc": "bad_checksum", "stale": "too_old", "session": "wrong_session"
 EVENTS = 6000
 
 
-def _traces(seed: int) -> list[Path]:
+def traces(seed: int) -> list[Path]:
     from .data import generate
 
     return [generate("instrument", 100 * seed + i, EVENTS, "lab")[0] for i in range(3)]
@@ -59,7 +59,7 @@ def arguments(name: str, seed: int, mode: str = "crc") -> tuple[list[str], str]:
 def _simulate(name: str, seed: int, mode: str = "crc") -> tuple[dict, dict, str]:
     options, faults = arguments(name, seed, mode)
     with tempfile.NamedTemporaryFile("r", suffix=".jsonl", dir=ARTIFACTS) as log:
-        out = run([BUILD / "release/bf_recoverylab", *_traces(seed), *options, "--log", log.name],
+        out = run([BUILD / "release/bf_recoverylab", *traces(seed), *options, "--log", log.name],
                   capture=True, timeout=60).stdout
         verdict = judge(log)
     return json.loads(out), verdict, faults
@@ -125,7 +125,7 @@ def _run(names: list[str], seeds: int) -> list[dict]:
     build("release")
     ARTIFACTS.mkdir(exist_ok=True)
     for seed in range(1, seeds + 1):
-        _traces(seed)  # generated once, before the cases share them
+        traces(seed)  # generated once, before the cases share them
     work = [(n, s, m) for n in names for s in range(1, seeds + 1) for m in (REFUSED if n == "snapshot-damaged" else ("crc",))]
     with ProcessPoolExecutor(jobs()) as pool:
         results = list(pool.map(_case, work))

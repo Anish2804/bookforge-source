@@ -13,6 +13,9 @@ def main(argv: list[str]) -> int:
     if argv and argv[0] in PENDING:
         print(f"bf {argv[0]}: NOT_IMPLEMENTED (see docs/TRACEABILITY.md)", file=sys.stderr)
         return EXIT_NOT_IMPLEMENTED
+    if argv and argv[0] == "service":
+        from service.__main__ import main as service  # it owns its arguments
+        return service(argv[1:])
     p = argparse.ArgumentParser(prog="tools/bf", description="BookForge repository CLI")
     p.add_argument("--version", action="version", version="bookforge 0.1.0")
     sub = p.add_subparsers(dest="command", required=True)
@@ -22,8 +25,9 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
+    sub.add_parser("service", help="run, back up, restore or rebuild the local service", add_help=False)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
     a.add_argument("action", choices=("audit", "verify"))
@@ -37,7 +41,7 @@ def main(argv: list[str]) -> int:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline", "matrix"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "service"))
     n.add_argument("--workload", default="W2")
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
@@ -75,6 +79,9 @@ def dispatch(args: argparse.Namespace) -> int:
         if args.action == "matrix":
             from . import matrix
             matrix.bench_matrix(args.profile, args.resume)
+        elif args.action == "service":
+            from .service import bench_service
+            bench_service()
         else:
             bench.calibrate() if args.action == "calibrate" else bench.baseline(args.workload)
         return 0
@@ -119,6 +126,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "concurrency":
             from . import matrix
             matrix.concurrency()
+        elif args.suite in ("api", "storage-restore"):
+            from . import service
+            service.api() if args.suite == "api" else service.storage_restore()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":
