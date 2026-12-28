@@ -67,6 +67,7 @@ class Companion(threading.Thread):
     def __init__(self, data: Path, total_s: int):
         super().__init__(daemon=True)
         self.data, self.life_s = data, total_s / SERVICE_LIVES
+        self.pause_s = max(5, total_s / 360)  # each job keeps about 5 MB, so a longer run spaces them out
         self.over = threading.Event()
         self.lives: list[dict] = []
         self.error: str | None = None
@@ -91,7 +92,7 @@ class Companion(threading.Thread):
                         raise BfError(f"job {len(done)} ended as {job['state']}")
                     done.append(job["run_ids"][0])
                     rss.append(_rss_kib(server.process.pid))
-                    self.over.wait(5)
+                    self.over.wait(self.pause_s)
                 self.lives.append({"jobs": len(rss), "rss_kib": [rss[0], max(rss), rss[-1]], "rss_growth_percent": growth(rss) if len(rss) >= 20 else None})
                 if not self.over.is_set():
                     server.stop(signal.SIGKILL)
