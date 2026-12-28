@@ -547,4 +547,79 @@ TEST(undeclared_inputs_are_a_configuration_error) {
     CHECK(rejected({"no lifetime", {{0, 0, 0}}, 1, 0, 0}));
     CHECK(!rejected({"fine", {{0, 0, 0}}, 1, 0, 1}));
 }
+TEST(every_state_cause_and_refusal_has_a_name) {
+    CHECK(bftest::names_are_distinct(FeedState::Stopped));
+    CHECK(bftest::names_are_distinct(Cause::SessionEnded));
+    CHECK(bftest::names_are_distinct(Refusal::Superseded));
+    CHECK(bftest::names_are_distinct(SnapshotError::Superseded));
+}
+TEST(contradictory_snapshots_are_refused_behind_a_valid_checksum) {
+    const auto good = sample().snapshot(17);
+    Snapshot out;
+    const auto malformed = [&](auto change) {
+        auto s = good;
+        change(s);
+        return decode_snapshot(encode_snapshot(s), out) == SnapshotError::Malformed;
+    };
+    CHECK(!malformed([](Snapshot&) {}));
+    CHECK(malformed([](Snapshot& s) { s.instruments[0].locate = 0; }));
+    CHECK(malformed([](Snapshot& s) { std::swap(s.instruments[0], s.instruments[1]); }));
+    CHECK(malformed([](Snapshot& s) { auto& b = s.instruments[0].book.bids; b.push_back(b.back()); }));
+    CHECK(malformed([](Snapshot& s) { auto& a = s.instruments[0].book.asks; a.push_back(a.back()); }));
+    CHECK(malformed([](Snapshot& s) { s.instruments[0].book.bids[0].orders.clear(); }));
+    CHECK(malformed([](Snapshot& s) { auto& l = s.instruments[0].book.bids[0]; l.quantity.v -= l.orders[0].remaining.v; l.orders[0].remaining = {0}; }));
+    auto longer = encode_snapshot(good);
+    longer.insert(longer.end() - 4, std::byte{0});
+    wire::store<4>(longer, longer.size() - 4, crc32(longer.data(), longer.size() - 4));
+    CHECK(decode_snapshot(longer, out) == SnapshotError::Malformed);
+}
+TEST(damaged_partition_state_is_refused_or_reproduced) {
+    const Feed f = sample();
+    Engine e = make_engine();
+    e.on_datagram(0, 1, f.frame(1, 9));
+    e.on_datagram(0, 2, f.frame(12, 16));
+    e.on_datagram(1, 3, f.frame(1, 3, kDay2));
+    e.on_timer(20);
+    wire::ByteWriter w;
+    e.save(w);
+    const auto load = [](wire::Bytes bytes, Engine& into) {
+        wire::ByteReader r(bytes);
+        return into.load(r) && r.done();
+    };
+    Engine other = make_engine();
+    REQUIRE(load(w.out, other));
+    wire::ByteWriter again;
+    other.save(again);
+    CHECK(again.out == w.out);
+    for (std::size_t n = 0; n < w.out.size(); ++n) CHECK(!load(wire::Bytes(w.out).first(n), other));
+    // No checksum guards these bytes here. Whatever is accepted must still be a consistent book.
+    std::size_t refused = 0;
+    for (std::size_t i = 0; i < w.out.size(); ++i)
+        for (const auto value : {std::byte{0}, std::byte{0x7F}, std::byte{0xFF}}) {
+            auto bad = w.out;
+            bad[i] = value;
+            if (!load(bad, other)) {
+                ++refused;
+                continue;
+            }
+            CHECK(other.view().state <= FeedState::Stopped && other.view().cause <= Cause::SessionEnded);
+            for (std::size_t k = 0; k < 2; ++k) CHECK(other.book(k).validate().empty() && other.view().status[k] <= TradingStatus::Closed);
+        }
+    CHECK(refused > 100);
+    CHECK(load(w.out, other));  // a refusal does not spoil the partition for good
+}
+TEST(garbage_is_counted_and_changes_nothing) {
+    const Feed f = sample();
+    Engine e = make_engine();
+    e.on_datagram(0, 1, f.frame(1, 9));
+    const auto before = e.view().generation;
+    const Buffer junk(7, std::byte{0x55});
+    e.on_datagram(0, 2, junk);
+    e.on_retransmit(1, 3, junk);
+    CHECK(e.on_snapshot(1, 4, junk) != SnapshotError::None);
+    e.on_datagram(0, 5, f.frame(1, 9));
+    CHECK_EQ(e.view().generation, before);
+    CHECK_EQ(e.view().next, 10U);
+    STATE(e, "READY");
+}
 BFTEST_MAIN()

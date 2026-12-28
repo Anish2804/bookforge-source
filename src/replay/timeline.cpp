@@ -45,12 +45,24 @@ bool get_head(wire::ByteReader& r, CheckpointHead& h) {
     h.info.cursors = get_cursors(r);
     return r.ok() && magic == kCheckpointMagic;
 }
+bool fits(const JournalConfig& config, std::uint64_t limit) {
+    std::uint64_t used = 0;
+    const auto add = [&](std::uint64_t bytes) {  // saturates one step past the limit, so nothing can wrap
+        used = bytes > limit || used > limit - bytes ? limit + 1 : used + bytes;
+        return used <= limit;
+    };
+    return std::ranges::all_of(config.partitions, [&](const PartitionConfig& p) {
+        return add(Engine::fixed_bytes(config.limits)) &&
+               std::ranges::all_of(p.instruments, [&](const recovery::InstrumentConfig& i) { return add(Engine::instrument_bytes(i, config.limits)); });
+    });
+}
 }  // namespace
 
-Result<Timeline> Timeline::open(const fs::path& dir) {
+Result<Timeline> Timeline::open(const fs::path& dir, std::uint64_t memory_limit) {
     auto journal = Journal::open(dir);
     if (!journal) return fail(journal.error().code, journal.error().detail);
     if (journal->mode() != CaptureMode::Lossless) return fail(ErrorCode::UnsupportedKind, "a sampled journal may lack inputs, so no state can be derived from it");
+    if (!fits(journal->config(), memory_limit)) return fail(ErrorCode::InsufficientMemory, "the books this journal declares need more than " + std::to_string(memory_limit >> 20U) + " MiB");
     Timeline t(std::move(*journal));
     t.restart();
     const auto read = t.read_index();

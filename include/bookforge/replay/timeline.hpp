@@ -35,7 +35,9 @@ struct SeekReport {
 
 class Timeline {
 public:
-    static Result<Timeline> open(const std::filesystem::path& dir);
+    // A journal declares the size of its books, so a few bytes could ask for any amount of memory.
+    static constexpr std::uint64_t kMemoryLimit = std::uint64_t{2} << 30U;
+    static Result<Timeline> open(const std::filesystem::path& dir, std::uint64_t memory_limit = kMemoryLimit);
 
     [[nodiscard]] std::uint64_t position() const noexcept { return position_; }
     [[nodiscard]] std::uint64_t size() const noexcept { return journal_.size(); }

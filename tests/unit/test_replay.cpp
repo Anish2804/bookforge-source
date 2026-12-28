@@ -1,6 +1,8 @@
+#include <sys/resource.h>
 #include <unistd.h>
 
 #include <algorithm>
+#include <csignal>
 #include <fstream>
 
 #include "bftest.hpp"
@@ -335,5 +337,280 @@ TEST(checkpoints_of_another_recording_are_refused) {
     REQUIRE(r.has_value());
     CHECK(r->skipped > 0 && !r->restored);
     CHECK_EQ(t->partition(0).view().next, 1U);
+}
+// Found by fuzzing: a few bytes of configuration could demand more memory than any machine has.
+TEST(a_journal_that_needs_too_much_memory_is_refused) {
+    const auto refused = [](auto change) {
+        const Scratch dir;
+        auto c = config();
+        change(c);
+        auto w = JournalWriter::create(dir.path, c);
+        REQUIRE(w.has_value());
+        CHECK(w->close().has_value());
+        const auto t = Timeline::open(dir.path);
+        CHECK(!t.has_value() && t.error().code == ErrorCode::InsufficientMemory);
+    };
+    refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.id_hi = {1ULL << 40U}; });
+    refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.id_hi = {~0ULL}; });
+    refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.max_orders = (1U << 31U) - 1; });
+    refused([](JournalConfig& c) { c.partitions.assign(255, c.partitions[0]); c.limits.window = 1U << 24U; });
+    refused([](JournalConfig& c) { c.partitions.assign(255, c.partitions[0]); c.limits.executions_kept = 1U << 24U; });
+    const Scratch dir;
+    record_session(dir.path);
+    CHECK(Timeline::open(dir.path).has_value());
+    CHECK(!Timeline::open(dir.path, 1U << 20U).has_value());
+}
+static void reseal(Buffer& b, std::size_t end) { wire::store<4>(b, end - 4, crc32(b.data(), end - 4)); }
+template <class R>
+static std::string failure(const R& r) { return r ? "none" : to_string(r.error().code); }
+
+TEST(a_directory_in_place_of_a_file_is_an_error) {
+    const Scratch dir;
+    fs::create_directory(dir.path / "segment-00000000.bfj");
+    CHECK_EQ(failure(Journal::open(dir.path)), std::string("io_error"));
+    CHECK_EQ(failure(read_file(dir.path / "absent")), std::string("io_error"));
+    const Scratch other;
+    const auto count = record_session(other.path);
+    CHECK(Timeline::open(other.path)->write_checkpoints(8).has_value());
+    fs::remove(other.path / "index.bfi");
+    fs::create_directory(other.path / "index.bfi");
+    fs::create_directory(other.path / "checkpoint-000000000003.bfc");
+    CHECK_EQ(failure(Timeline::open(other.path)), std::string("io_error"));  // the index cannot be published
+    fs::remove(other.path / "index.bfi");
+    auto t = Timeline::open(other.path);
+    REQUIRE(t.has_value());
+    CHECK(t->seek(count).has_value());
+}
+TEST(a_checksum_does_not_excuse_an_impossible_header) {
+    const Scratch dir;
+    record_session(dir.path);
+    const auto first = dir.path / "segment-00000000.bfj";
+    const auto second = dir.path / "segment-00000001.bfj";
+    const auto a = get_file(first);
+    const auto b = get_file(second);
+    constexpr std::size_t kConfig = 25;
+    const std::size_t head = kConfig + static_cast<std::size_t>(wire::load<4>(a, 21)) + 4;
+    const auto refused = [&](const fs::path& path, const Buffer& good, std::size_t at, std::size_t size, std::byte value) {
+        auto bad = good;
+        std::fill_n(bad.begin() + static_cast<std::ptrdiff_t>(at), size, value);
+        reseal(bad, head);
+        put_file(path, bad);
+        const auto result = failure(Journal::open(dir.path));
+        put_file(path, good);
+        return result;
+    };
+    const std::string malformed = "malformed_file";
+    const std::string config = "invalid_config";
+    CHECK_EQ(refused(first, a, 0, 1, std::byte{'X'}), malformed);              // magic
+    CHECK_EQ(refused(first, a, 11, 1, std::byte{5}), malformed);               // segment number
+    CHECK_EQ(refused(first, a, 19, 1, std::byte{5}), malformed);               // first input
+    CHECK_EQ(refused(first, a, 20, 1, std::byte{3}), malformed);               // capture mode
+    CHECK_EQ(refused(first, a, kConfig + 8, 8, std::byte{0xFF}), config);      // window
+    CHECK_EQ(refused(first, a, kConfig + 72, 8, std::byte{0xFF}), config);     // executions kept
+    CHECK_EQ(refused(first, a, kConfig + 80, 1, std::byte{0}), malformed);     // no partitions
+    CHECK_EQ(refused(first, a, kConfig + 80, 1, std::byte{9}), malformed);     // more partitions than described
+    CHECK_EQ(refused(first, a, kConfig + 99, 2, std::byte{0xFF}), malformed);  // more instruments than described
+    CHECK_EQ(refused(first, a, kConfig + 109, 4, std::byte{0}), config);       // a book for no orders
+    CHECK_EQ(refused(second, b, 20, 1, std::byte{2}), config);                 // not the first segment's mode
+    CHECK_EQ(refused(second, b, kConfig + 7, 1, std::byte{77}), config);       // not the first segment's journal
+    CHECK(Journal::open(dir.path).has_value());
+}
+TEST(end_markers_must_agree_with_what_they_end) {
+    const Scratch dir;
+    {
+        auto w = JournalWriter::create(dir.path, config());
+        for (std::uint64_t i = 0; i < 3; ++i) CHECK(w->append(timer(i)).has_value());
+        CHECK(w->close().has_value());
+    }
+    const auto path = dir.path / "segment-00000000.bfj";
+    const auto good = get_file(path);
+    const std::size_t end = good.size() - 40;
+    const auto forged = [&](std::uint64_t ordinal, std::uint64_t count) {
+        auto bad = good;
+        wire::store<8>(bad, end + 12, ordinal);
+        wire::store<8>(bad, end + 28, count);
+        wire::store<4>(bad, end + 36, crc32(bad.data() + end + 4, 32));
+        put_file(path, bad);
+        auto j = Journal::open(dir.path);
+        if (!j) return std::string("open");
+        return std::string(j->read(0) ? "fine" : "read");
+    };
+    CHECK_EQ(forged(3, 3), std::string("fine"));
+    CHECK_EQ(forged(3, 2), std::string("open"));  // contradicts the header
+    CHECK_EQ(forged(4, 4), std::string("read"));  // consistent with the header, not with the records
+    auto longer = good;
+    longer.resize(good.size() + 50, std::byte{1});
+    put_file(path, longer);
+    CHECK_EQ(failure(Journal::open(dir.path)), std::string("malformed_file"));
+}
+TEST(files_that_change_under_an_open_journal_are_reported) {
+    const Scratch dir;
+    const auto count = record_session(dir.path);
+    const auto last = [&] {
+        const auto j = Journal::open(dir.path);
+        return dir.path / ("segment-0000000" + std::to_string(j->segments().back().number) + ".bfj");
+    }();
+    const auto good = get_file(last);
+    for (const std::size_t left : {std::size_t{0}, std::size_t{10}, good.size() - 45}) {
+        auto j = Journal::open(dir.path);
+        auto t = Timeline::open(dir.path);
+        REQUIRE(j.has_value() && t.has_value());
+        if (left == 0) fs::remove(last);
+        else put_file(last, wire::Bytes(good).first(left));
+        CHECK(!j->read(count - 1).has_value());
+        CHECK(!j->checksum(count - 1).has_value());
+        CHECK(!j->count_until(~0ULL).has_value());
+        CHECK(!t->seek(count).has_value());
+        CHECK(!t->seek_time(~0ULL).has_value());
+        CHECK(!t->seek_message(0, kDay2, 9).has_value());
+        CHECK(!t->write_checkpoints(4).has_value());
+        CHECK(j->read(0).has_value());
+        put_file(last, good);
+        CHECK(t->seek(count).has_value());
+        fs::remove(dir.path / "index.bfi");
+    }
+}
+TEST(inputs_no_engine_can_take_stop_the_replay) {
+    for (Input bad : {Input{.kind = InputKind::Timer, .partition = 1, .at_ns = 5, .bytes = {}}, Input{.kind = InputKind::Datagram, .line = 9, .at_ns = 5, .bytes = {}},
+                      Input{.kind = InputKind::Session, .at_ns = 5, .bytes = std::as_bytes(std::span(kDay2)).first(3)}}) {
+        const Scratch dir;
+        auto w = JournalWriter::create(dir.path, config());
+        CHECK(w->append(timer(1)).has_value());
+        CHECK(w->append(bad).has_value());
+        CHECK(!w->append({.kind = InputKind::Loss, .at_ns = 6, .bytes = {}}).has_value());
+        const Buffer huge(kMaxInputBytes + 1);
+        CHECK(!w->append(datagram(6, huge)).has_value());
+        CHECK(w->append({.kind = InputKind::Rebuild, .at_ns = 7, .bytes = {}}).has_value());
+        CHECK(w->close().has_value());
+        auto t = Timeline::open(dir.path);
+        REQUIRE(t.has_value());
+        CHECK(t->seek(1).has_value());
+        CHECK_EQ(failure(t->seek(3)), std::string("invalid_field"));
+        CHECK_EQ(t->position(), 1U);
+        CHECK_EQ(failure(t->write_checkpoints(0)), std::string("invalid_field"));
+        CHECK_EQ(failure(t->seek_message(4, kDay1, 1)), std::string("invalid_field"));
+    }
+}
+TEST(checkpoints_that_do_not_belong_are_passed_over) {
+    const Scratch dir;
+    const auto count = record_session(dir.path);
+    CHECK(Timeline::open(dir.path)->write_checkpoints(8).has_value());
+    auto reference = Timeline::open(dir.path);
+    CHECK(reference->seek(17).has_value());
+    const auto expected = reference->state();
+    const auto path = dir.path / "checkpoint-000000000016.bfc";
+    const auto good = get_file(path);
+    const auto skipped = [&](Buffer bad, bool sealed = true) {
+        if (sealed) reseal(bad, bad.size());
+        put_file(path, bad);
+        auto t = Timeline::open(dir.path);
+        REQUIRE(t.has_value());
+        const auto r = t->seek(17);
+        CHECK(r.has_value() && r->replayed == 9);  // from the checkpoint before it
+        CHECK(t->state() == expected);
+        put_file(path, good);
+        fs::remove(dir.path / "index.bfi");
+        CHECK(Timeline::open(dir.path).has_value());  // publishes an index for the good file
+    };
+    for (const std::size_t at : {0U, 15U, 23U, 32U, 36U}) {  // magic, journal, position, last record, partitions
+        auto bad = good;
+        bad[at] ^= std::byte{1};
+        skipped(bad);
+    }
+    skipped(Buffer(good.begin(), good.end() - 20));
+    skipped(Buffer(3), false);
+    auto longer = good;
+    longer.push_back(std::byte{0});
+    skipped(longer);
+    fs::copy(path, dir.path / "checkpoint-000000000015.bfc");  // the name lies about the position
+    fs::remove(path);
+    auto t = Timeline::open(dir.path);
+    REQUIRE(t.has_value());
+    CHECK(t->index_rebuilt());
+    CHECK_EQ(t->checkpoints().size(), (count + 7) / 8 - 1);
+    CHECK_EQ(t->seek(17)->replayed, 9U);
+}
+// A file size limit makes write() fail part way, as a full disk does, without filling one.
+class FullDisk {
+public:
+    explicit FullDisk(std::size_t bytes) : handler_(std::signal(SIGXFSZ, SIG_IGN)) {
+        ::getrlimit(RLIMIT_FSIZE, &before_);
+        rlimit now = before_;
+        now.rlim_cur = bytes;
+        ::setrlimit(RLIMIT_FSIZE, &now);
+    }
+    ~FullDisk() {
+        ::setrlimit(RLIMIT_FSIZE, &before_);
+        std::signal(SIGXFSZ, handler_);
+    }
+    FullDisk(const FullDisk&) = delete;
+    FullDisk& operator=(const FullDisk&) = delete;
+
+private:
+    void (*handler_)(int);
+    rlimit before_{};
+};
+TEST(a_full_disk_loses_only_what_was_never_committed) {
+    std::size_t created = 0;
+    std::size_t finished = 0;
+    for (std::size_t room = 0; room < 1000; room += 7) {
+        const Scratch dir;
+        std::uint64_t committed = 0;
+        bool exists = false;
+        bool closed = false;
+        {
+            const FullDisk full(room);
+            auto w = JournalWriter::create(dir.path, config(), {.buffer_bytes = 80});
+            exists = w.has_value();
+            bool healthy = exists;
+            for (std::uint64_t i = 0; healthy && i < 12; ++i) {
+                healthy = w->append(timer(i)).has_value();
+                if (healthy && i % 4 == 3) {
+                    healthy = w->commit().has_value();
+                    if (healthy) committed = w->next();
+                }
+            }
+            if (exists) closed = w->close().has_value();
+            if (exists && !healthy) {
+                CHECK(!closed);
+                CHECK(!w->append(timer(99)).has_value() && !w->commit().has_value() && !w->drain().has_value());
+            }
+        }
+        created += exists ? 1U : 0U;
+        finished += closed ? 1U : 0U;
+        auto j = Journal::open(dir.path);
+        CHECK_EQ(j.has_value(), exists);
+        if (!exists) continue;
+        CHECK(j->size() >= committed);
+        for (std::uint64_t i = 0; i < j->size(); ++i) CHECK_EQ(j->read(i)->at_ns, i);
+        auto resumed = JournalWriter::resume(dir.path);
+        REQUIRE(resumed.has_value());
+        CHECK_EQ(resumed->next(), j->size());
+        CHECK(resumed->append(timer(100)).has_value() && resumed->close().has_value());
+        CHECK(Timeline::open(dir.path)->seek(j->size() + 1).has_value());
+    }
+    CHECK(created > finished && finished > 0);
+}
+TEST(a_full_disk_stops_checkpoints_and_rotation_but_not_reading) {
+    const Scratch dir;
+    const auto count = record_session(dir.path);
+    {
+        auto t = Timeline::open(dir.path);
+        const FullDisk full(200);
+        CHECK_EQ(failure(t->write_checkpoints(4)), std::string("io_error"));
+        CHECK(t->seek(count).has_value());
+    }
+    CHECK(Timeline::open(dir.path)->seek(count).has_value());
+    const Scratch other;
+    auto w = JournalWriter::create(other.path, config(), {.segment_bytes = 400, .buffer_bytes = 80});
+    REQUIRE(w.has_value());
+    CHECK(w->append(timer(1)).has_value() && w->commit().has_value());
+    fs::rename(other.path, other.path.string() + "-gone");  // the next segment has nowhere to go
+    bool healthy = true;
+    for (std::uint64_t i = 2; healthy && i < 20; ++i) healthy = w->append(timer(i)).has_value();
+    CHECK(!healthy);
+    fs::rename(other.path.string() + "-gone", other.path);
+    CHECK(Journal::open(other.path)->size() >= 1);
+    CHECK_EQ(failure(JournalWriter::create("/proc/bookforge", config())), std::string("io_error"));
 }
 BFTEST_MAIN()

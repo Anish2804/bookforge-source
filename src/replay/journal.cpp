@@ -189,10 +189,12 @@ File::~File() {
 }
 
 Result<std::vector<std::byte>> read_file(const fs::path& path) {
+    std::error_code e;  // set for anything that is not a regular file, before open() could block on it
+    const auto size = fs::file_size(path, e);
+    if (e) return fail(ErrorCode::IoError, "cannot read " + path.filename().string() + ": " + e.message());
     const File f(::open(path.c_str(), O_RDONLY | O_CLOEXEC));
     if (f.get() < 0) return fail(ErrorCode::IoError, reason("cannot open", path));
-    std::error_code ignored;
-    std::vector<std::byte> out(static_cast<std::size_t>(fs::file_size(path, ignored)));
+    std::vector<std::byte> out(static_cast<std::size_t>(size));
     std::size_t used = 0;
     while (used < out.size()) {
         const ssize_t n = ::read(f.get(), out.data() + used, out.size() - used);

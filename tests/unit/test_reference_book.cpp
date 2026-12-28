@@ -68,4 +68,32 @@ TEST(id_span_saturates_instead_of_wrapping) {
     CHECK_EQ((BookConfig{1, {0}, {1}, {5}, {9}}.id_span()), std::uint64_t{5});
     CHECK_EQ((BookConfig{1, {0}, {1}, {0}, {~std::uint64_t{0}}}.id_span()), ~std::uint64_t{0});
 }
+TEST(queries_on_missing_things_say_so) {
+    ReferenceBook b(kConfig);
+    CHECK(!b.front(Side::Bid).has_value());
+    CHECK(!b.order({1}).has_value());
+    CHECK(!b.queue_ahead({1}).has_value());
+    CHECK_EQ(b.quantity_at(Side::Ask, {10}).v, 0U);
+    CHECK_EQ(int{b.apply(make_simple(1, EventKind::Clear)).changed}, 0);
+    const auto empty = b.bytes_used();
+    b.apply(make_add(1, 2, Side::Ask, 10, 5));
+    b.apply(make_add(2, 1, Side::Ask, 10, 7));
+    CHECK(b.front(Side::Ask) == OrderId{2});
+    CHECK(b.bytes_used() > empty);
+    CHECK_EQ(b.order({1})->remaining.v, 7U);
+}
+TEST(impossible_configurations_are_named) {
+    CHECK(kConfig.problem() == nullptr);
+    const auto rejected = [](auto change) {
+        BookConfig c = kConfig;
+        change(c);
+        return c.problem() != nullptr;
+    };
+    CHECK(rejected([](BookConfig& c) { c.max_orders = 0; }));
+    CHECK(rejected([](BookConfig& c) { c.max_orders = 1U << 31U; }));
+    CHECK(rejected([](BookConfig& c) { c.price_hi = {0}; }));
+    CHECK(rejected([](BookConfig& c) { c.price_lo = {-2'000'000'000}, c.price_hi = {2'000'000'000}; }));
+    CHECK(rejected([](BookConfig& c) { c.id_hi = {0}; }));
+    CHECK(rejected([](BookConfig& c) { c.generation_limit = 0; }));
+}
 BFTEST_MAIN()

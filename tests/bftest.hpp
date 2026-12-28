@@ -4,7 +4,10 @@
 #include <cstring>
 #include <functional>
 #include <iostream>
+#include <set>
 #include <sstream>
+#include <string>
+#include <type_traits>
 #include <vector>
 
 namespace bftest {
@@ -61,6 +64,14 @@ inline int run(int argc, char** argv) {
     std::cout << "BFTEST {\"tests\":" << ran << ",\"failed\":" << failed << ",\"checks\":" << checks() << "}\n";
     if (ran == 0) std::cerr << "no tests matched\n";
     return (failed == 0 && ran > 0) ? 0 : 1;
+}
+// True when every value up to `last` has a name of its own and the value after it has none.
+template <class E>
+bool names_are_distinct(E last) {
+    const auto count = static_cast<unsigned>(last) + 1;
+    std::set<std::string> names;
+    for (unsigned i = 0; i <= count; ++i) names.insert(to_string(static_cast<E>(i)));
+    return names.size() == count + 1;
 }
 }  // namespace bftest
 

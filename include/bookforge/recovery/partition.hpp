@@ -71,6 +71,7 @@ public:
         friend bool operator==(const Sum&, const Sum&) = default;
     };
     explicit ExecutionHistory(std::uint32_t capacity) : ring_(std::bit_ceil(std::max(capacity, 1U))) {}
+    static std::uint64_t bytes(std::uint32_t capacity) noexcept { return std::uint64_t{std::bit_ceil(std::max(capacity, 1U))} * sizeof(Entry); }
     void clear() noexcept { count_ = 0; }
     // Returns the exchange time of an evicted execution, or 0.
     std::uint64_t record(std::uint64_t ns, std::uint32_t shares) noexcept {
@@ -135,6 +136,10 @@ public:
         view_.next = first;
         view_.status.assign(instruments_.size(), TradingStatus::None);
     }
+
+    // What the constructor will allocate, for callers that take the configuration from a file.
+    [[nodiscard]] static std::uint64_t fixed_bytes(const RecoveryLimits& l) noexcept { return feed::LineMerger::bytes(l.window) + (std::uint64_t{1} << 16U) * (sizeof(std::uint16_t) + sizeof(wire::Symbol)); }
+    [[nodiscard]] static std::uint64_t instrument_bytes(const InstrumentConfig& i, const RecoveryLimits& l) noexcept { return 2 * Book::reserved_bytes(i.book) + ExecutionHistory::bytes(l.executions_kept); }
 
     // The view's address is stable for the partition's lifetime.
     [[nodiscard]] const PartitionView& view() const noexcept { return view_; }
@@ -343,6 +348,7 @@ public:
         foreign_ = (flags & 1U) != 0;
         rebuilt_ = (flags & 2U) != 0;
         const Poison poison{r.get<8>(), static_cast<Cause>(r.get<1>())};
+        if (poison.cause > Cause::SessionEnded) return false;
         poisoned_ = (flags & 4U) != 0 ? std::optional(poison) : std::nullopt;
         std::array<std::uint64_t, 9> c{};
         for (auto& v : c) v = r.get<8>();
@@ -363,7 +369,9 @@ public:
             bind(locate, symbol);
         }
         for (std::size_t i = 0; i < instruments_.size(); ++i) {
-            view_.status[i] = static_cast<TradingStatus>(r.get<1>());
+            const auto status = r.get<1>();
+            if (status > static_cast<std::uint8_t>(TradingStatus::Closed)) return false;
+            view_.status[i] = static_cast<TradingStatus>(status);
             if (!instruments_[i]->history.load(r)) return false;
             Book& b = instruments_[i]->books[live_];
             b.reset();

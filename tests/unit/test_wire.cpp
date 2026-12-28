@@ -214,4 +214,44 @@ TEST(request_round_trip) {
     CHECK(parse_request(hex(kHeader + "0005 00"), r) == FrameError::TrailingBytes);
     CHECK(parse_request(hex(kHeader), r) == FrameError::ShortHeader);
 }
+TEST(every_refusal_has_a_name) {
+    CHECK(bftest::names_are_distinct(ItchError::ZeroLocate));
+    CHECK(bftest::names_are_distinct(FrameError::SequenceOverflow));
+}
+TEST(messages_without_a_book_effect_are_accepted_at_their_exact_length) {
+    for (const auto& [type, length] : {std::pair{"59", 20}, {"4C", 26}, {"56", 35}, {"57", 12}, {"4B", 28}, {"49", 50}, {"4E", 20}}) {
+        std::string text = std::string(type) + "0000" + "0000" + "000000000001";
+        text.resize(static_cast<std::size_t>(length) * 2, '0');
+        CHECK(decoded(text).effect == Effect::Info);
+        CHECK(refused(text + "00") == ItchError::WrongLength);
+        CHECK(refused(text.substr(0, text.size() - 2)) == ItchError::WrongLength);
+    }
+}
+TEST(what_the_format_cannot_carry_is_not_encoded) {
+    const Symbol symbol{'S', 'I', 'M', 'A', ' ', ' ', ' ', ' '};
+    std::array<std::byte, kMaxItchMessage> out{};
+    for (const auto s : {TradingStatus::None, TradingStatus::Trading, TradingStatus::Halted, TradingStatus::QuoteOnly, TradingStatus::Closed}) {
+        Event e = make_simple(1, EventKind::Status);
+        e.status = s;
+        e.instrument = {1};
+        const auto bytes = encode_itch(e, symbol, out);
+        CHECK_EQ(bytes.empty(), s == TradingStatus::None || s == TradingStatus::Closed);
+        ItchMessage m;
+        if (!bytes.empty()) CHECK(decode_itch(bytes, 1, m) == ItchError::None && m.event.status == s);
+    }
+}
+TEST(frame_limits_hold) {
+    const Session session{'D'};
+    std::vector<std::byte> room(200'000);
+    FrameWriter w(room, session);
+    w.begin(1);
+    CHECK(!w.append(Bytes(room).first(0x10000)));
+    int appended = 0;
+    while (w.append({})) ++appended;
+    CHECK_EQ(appended, 0xFFFE);  // one more would read as the end of the session
+    std::array<std::byte, kMoldHeader - 1> small{};
+    CHECK(FrameWriter(small, session).control(FrameKind::Heartbeat, 1).empty());
+    RetransmitRequest r;
+    CHECK(parse_request(hex("44454D4F303030303031 FFFFFFFFFFFFFFFF 0001"), r) == FrameError::SequenceOverflow);
+}
 BFTEST_MAIN()

@@ -5,6 +5,7 @@
 // the book as uncertain rather than skip it. docs/wire-profile.md holds the full support matrix.
 #pragma once
 #include <array>
+#include <bit>
 #include <vector>
 
 #include "bookforge/domain/event.hpp"
@@ -60,17 +61,29 @@ public:
     Directory() : symbols_(1U << 16U) {}
     // Observes any decoded message. A directory message binds its locate; rebinding is a mismatch.
     Check observe(const ItchMessage& m) noexcept;
-    void bind(std::uint16_t locate, const Symbol& symbol) noexcept { symbols_[locate] = symbol; }
+    void bind(std::uint16_t locate, const Symbol& symbol) noexcept {
+        symbols_[locate] = symbol;
+        const std::uint64_t bit = std::uint64_t{1} << (locate % 64U);
+        if (symbol == Symbol{}) listed_[locate / 64U] &= ~bit;
+        else listed_[locate / 64U] |= bit;
+    }
     // Visits (locate, symbol) in locate order.
     template <class F>
     void for_each(F&& f) const {
-        for (std::size_t i = 0; i < symbols_.size(); ++i)
-            if (symbols_[i] != Symbol{}) f(static_cast<std::uint16_t>(i), symbols_[i]);
+        for (std::size_t w = 0; w < listed_.size(); ++w)
+            for (std::uint64_t left = listed_[w]; left != 0; left &= left - 1) {
+                const std::size_t i = w * 64 + static_cast<std::size_t>(std::countr_zero(left));
+                f(static_cast<std::uint16_t>(i), symbols_[i]);
+            }
     }
-    void clear() noexcept { symbols_.assign(symbols_.size(), Symbol{}); }
+    void clear() noexcept {
+        symbols_.assign(symbols_.size(), Symbol{});
+        listed_.fill(0);
+    }
 
 private:
     std::vector<Symbol> symbols_;  // all-zero marks an unlisted locate
+    std::array<std::uint64_t, 1024> listed_{};  // one bit per listed locate: a session uses few of the 65,536
 };
 
 }  // namespace bf::wire

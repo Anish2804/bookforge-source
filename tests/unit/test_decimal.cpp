@@ -40,4 +40,10 @@ TEST(price_rejects_malformed_text) {
     for (auto text : {"", ".", "1.", ".5", "--1", "1.2.3", "1,5", "nan", "-"}) CHECK(!parse_price(text, 2, 1).has_value());
     CHECK(!parse_price("1", 2, 0).has_value());
 }
+TEST(a_tick_must_be_usable) {
+    CHECK(!parse_price("1", 0, 0).has_value());
+    CHECK(!parse_price("1", 10, 1).has_value());
+    CHECK(!parse_price("99999999999999999999", 0, 1).has_value());
+    CHECK(!parse_price("99999999999999999", 9, 1).has_value());
+}
 BFTEST_MAIN()

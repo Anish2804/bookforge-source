@@ -261,8 +261,8 @@ Bytes encode_system(char code, std::uint64_t ns, std::span<std::byte, kMaxItchMe
 
 Directory::Check Directory::observe(const ItchMessage& m) noexcept {
     if (m.locate == 0) return Check::Ok;
-    Symbol& known = symbols_[m.locate];
-    if (m.effect == Effect::Directory && known == Symbol{}) known = m.symbol;
+    const Symbol& known = symbols_[m.locate];
+    if (m.effect == Effect::Directory && known == Symbol{}) bind(m.locate, m.symbol);
     if (known == Symbol{}) return Check::Unlisted;
     return m.has_symbol && m.symbol != known ? Check::Mismatch : Check::Ok;
 }

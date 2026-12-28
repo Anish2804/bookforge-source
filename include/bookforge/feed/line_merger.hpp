@@ -43,6 +43,8 @@ public:
     LineMerger(const wire::Session& session, std::uint64_t next, std::size_t window)
         : session_(session), next_(next), announced_(next), ring_(std::bit_ceil(std::max<std::size_t>(window, 2))) {}
 
+    static std::uint64_t bytes(std::size_t window) noexcept { return std::uint64_t{std::bit_ceil(std::max<std::size_t>(window, 2))} * sizeof(Slot); }
+
     template <class Sink>
     void accept(std::size_t line, std::uint64_t now_ns, const wire::Frame& frame, Sink&& sink) {
         LineStats& stats = lines_[line];

@@ -172,4 +172,64 @@ TEST(checksum_matches_the_published_vector_and_a_bitwise_version) {
             CHECK_EQ(crc32(data.data() + from + size / 2, size - size / 2, crc32(data.data() + from, size / 2)), ~c);
         }
 }
+TEST(every_violation_of_the_json_schema_is_named) {
+    const auto code = [](const std::string& line) {
+        const auto r = parse_event_json(line);
+        return std::string(r ? "accepted" : to_string(r.error().code));
+    };
+    const std::string head = R"({"schema":"bf.event.v1","partition":"p","session":"s","seq":"7","event_id":"e","kind":")";
+    const std::string good = head + R"(add","instrument":"X","order_id":"1","side":"ask","price":"5","quantity":"9"})";
+    const auto with = [&](const std::string& from, const std::string& to) {
+        std::string s = good;
+        s.replace(s.find(from), from.size(), to);
+        return code(s);
+    };
+    CHECK_EQ(code(good), std::string("accepted"));
+    CHECK_EQ(code(" \t" + good + "\r\n"), std::string("accepted"));
+    CHECK_EQ(code(good + "x"), std::string("malformed_json"));
+    CHECK_EQ(code(good.substr(0, good.size() - 1)), std::string("malformed_json"));
+    CHECK_EQ(code("{\"schema\""), std::string("malformed_json"));
+    CHECK_EQ(code("{\"a\\"), std::string("malformed_json"));
+    CHECK_EQ(code("{" + std::string(5000, ' ') + "}"), std::string("malformed_json"));
+    CHECK_EQ(with("\"seq\"", "seq"), std::string("malformed_json"));
+    CHECK_EQ(with("\"7\"", "7"), std::string("malformed_json"));
+    CHECK_EQ(with("\"session\"", "\"partition\""), std::string("malformed_json"));
+    CHECK_EQ(with("v1", "v2"), std::string("unsupported_schema"));
+    CHECK_EQ(with("\"kind\"", "\"sort\""), std::string("missing_field"));
+    CHECK_EQ(with("add", "burn"), std::string("unsupported_kind"));
+    CHECK_EQ(with("add", ""), std::string("unsupported_kind"));
+    CHECK_EQ(with("\"X\"", "\"\""), std::string("invalid_field"));
+    CHECK_EQ(with("\"instrument\"", "\"ticker\""), std::string("missing_field"));
+    CHECK_EQ(with("}", ",\"venue\":\"v\"}"), std::string("unknown_field"));
+    CHECK_EQ(with("}", ",\"exchange_ns\":\"1\"}"), std::string("missing_field"));
+    CHECK_EQ(with("}", ",\"exchange_ns\":\"1\",\"clock_domain\":\"utc\"}"), std::string("accepted"));
+    CHECK_EQ(with("\"order_id\":\"1\"", "\"order_id\":\"one\""), std::string("malformed_number"));
+    CHECK_EQ(with("\"9\"", "\"4294967296\""), std::string("numeric_overflow"));
+    CHECK_EQ(with("\"9\"", "\"0\""), std::string("accepted"));  // refusing it is the book's decision
+    CHECK_EQ(with("\"5\"", "\"5.5\""), std::string("inexact_price"));
+    CHECK_EQ(with("ask", "buy"), std::string("invalid_field"));
+    CHECK_EQ(code(head + R"(reduce","instrument":"X","order_id":"1","reason":"why","quantity":"9"})"), std::string("invalid_field"));
+    CHECK_EQ(code(head + R"(status","instrument":"X","status":"open"})"), std::string("invalid_field"));
+}
+TEST(event_files_fail_cleanly_when_the_file_system_does) {
+    const auto dir = std::filesystem::temp_directory_path() / ("bf_event_" + std::to_string(::getpid()));
+    std::filesystem::create_directories(dir / "taken" / "inside");
+    EventFile f;
+    f.config = {8, {-5}, {100}, {1}, {50}};
+    f.events = {make_add(1, 7, Side::Bid, 5, 5)};
+    const auto failure = [](const auto& r) { return std::string(r ? "none" : to_string(r.error().code)); };
+    CHECK_EQ(failure(read_event_file((dir / "absent").string())), std::string("io_error"));
+    CHECK_EQ(failure(read_event_file(dir.string())), std::string("io_error"));
+    CHECK_EQ(failure(write_event_file((dir / "absent" / "x").string(), f)), std::string("io_error"));
+    CHECK_EQ(failure(write_event_file((dir / "taken").string(), f)), std::string("io_error"));
+    // The checksum covers a record that no kind allows.
+    f.events[0].reason = ReduceReason::Cancel;
+    const auto path = (dir / "x").string();
+    CHECK(write_event_file(path, f).has_value());
+    CHECK_EQ(failure(read_event_file(path)), std::string("malformed_file"));
+    f.config.max_orders = 0;
+    CHECK(write_event_file(path, f).has_value());
+    CHECK_EQ(failure(read_event_file(path)), std::string("invalid_config"));
+    std::filesystem::remove_all(dir);
+}
 BFTEST_MAIN()
