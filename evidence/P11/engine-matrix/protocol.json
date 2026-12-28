@@ -1,6 +1,6 @@
 {
   "schema": "bf.protocol.v1",
-  "name": "matrix-v1",
+  "name": "matrix-v2",
   "frozen": "2026-12-28",
   "workload": "balanced",
   "seed": 73,
@@ -34,10 +34,18 @@
   "observer": {
     "blocks": 30,
     "subjects": [
+      "wake",
       "counters",
       "sampled",
       "stalled"
     ],
+    "control": "wake: a second thread that wakes as often as an observer and touches nothing of the engine",
+    "attribution": {
+      "wake": [
+        "sampled",
+        "stalled"
+      ]
+    },
     "conditions": "open loop at half load, and closed loop so that queueing cannot amplify a stall that has nothing to do with the observer",
     "sample_every": 16,
     "ring": 4096,
@@ -45,7 +53,7 @@
       "p99": 2,
       "p99.9": 5
     },
-    "rule": "MET when the upper end of the paired 95% interval is within the limit, MISSED when the lower end is beyond it, otherwise INCONCLUSIVE",
+    "rule": "the target compares every subject with off; attribution compares observers with the control and decides nothing about the target. MET when the upper end of the paired 95% interval is within the limit, MISSED when the lower end is beyond it, otherwise INCONCLUSIVE",
     "not_covered": "an active user interface, which does not exist yet"
   },
   "scaling": {
@@ -99,5 +107,7 @@
     "adopt_if": "the upper end of the paired 95% interval of the time ratio is below 0.95 on a workload whose selected layout scans a flat bitmap"
   },
   "exclusions": "none: every sample is kept; a run whose final book is wrong fails the campaign",
-  "power": "mains only, checked before and after every group"
+  "power": "mains only, checked before and after every group",
+  "supersedes": "matrix-v1",
+  "amendment": "v1 compared an observer only with an otherwise idle machine, so any activity on a second core was charged to it. v2 adds a control. Workload, seed, blocks, limits and every other target are unchanged, and the v1 result stays in docs/results."
 }

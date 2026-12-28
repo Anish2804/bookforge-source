@@ -6,13 +6,13 @@
     "verify",
     "P11"
   ],
-  "recorded_utc": "2026-12-28T17:32:23Z",
-  "elapsed_s": 228.46,
+  "recorded_utc": "2026-12-28T17:58:00Z",
+  "elapsed_s": 2.52,
   "source": {
-    "commit": "2d6c8e30a8c3901ab10d1297dd16e29a26876614",
+    "commit": "3cd92c19c2aa029d34f096de47c0e624746a7ecc",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "9d85e5e3bea6a27d1e254eb1f671c2a73de16c04797232f13e7997375f8078d2"
+    "diff_sha256": "1a241e774e29fbc962b3971131ce1dcb2acc884cc406946dc17b7d8e09d889fb"
   },
   "protocol": {
     "schema": "bf.protocol.v1",
@@ -5025,7 +5025,7 @@
           }
         }
       },
-      "wall_s": 42.7
+      "wall_s": 0.4
     },
     "sparse_ids": {
       "accounting": {
@@ -6823,7 +6823,7 @@
           }
         }
       },
-      "wall_s": 22.1
+      "wall_s": 0.2
     },
     "narrow": {
       "accounting": {
@@ -11852,7 +11852,7 @@
           }
         }
       },
-      "wall_s": 37.2
+      "wall_s": 0.4
     },
     "distant": {
       "accounting": {
@@ -13827,7 +13827,7 @@
         }
       },
       "model": {
-        "spearman": 0.525,
+        "spearman": 0.529,
         "mape_percent": 26.9,
         "top10_recall_in_model_top50": 1.0,
         "regret_percent_model_top1": 9.1,
@@ -14144,7 +14144,7 @@
           }
         }
       },
-      "wall_s": 26.7
+      "wall_s": 0.3
     },
     "high_occupancy": {
       "accounting": {
@@ -19128,7 +19128,7 @@
           }
         }
       },
-      "wall_s": 56.2
+      "wall_s": 0.5
     },
     "cancel_storm": {
       "accounting": {
@@ -24126,7 +24126,7 @@
           }
         }
       },
-      "wall_s": 41.9
+      "wall_s": 0.4
     }
   },
   "drift": {
@@ -24166,45 +24166,45 @@
     ]
   },
   "runs": {
-    "executed": 1076,
-    "reused": 0
+    "executed": 0,
+    "reused": 1076
   },
-  "search_wall_s": 228.4,
+  "search_wall_s": 2.5,
   "environment": {
     "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
     "microcode": "0xbe",
-    "pinned_cpu": 1,
+    "pinned_cpu": 0,
     "core_selection": {
-      "cpu": 1,
+      "cpu": 0,
       "rule": "least stolen time in an idle spin scan",
       "scan": [
         {
           "cpu": 0,
-          "stalls": 6,
-          "stolen_us": 148.5,
-          "longest_us": 110.6
+          "stalls": 5,
+          "stolen_us": 39.7,
+          "longest_us": 13.9
         },
         {
           "cpu": 1,
-          "stalls": 6,
-          "stolen_us": 47.4,
-          "longest_us": 10.3
+          "stalls": 9,
+          "stolen_us": 72.0,
+          "longest_us": 14.6
         },
         {
           "cpu": 2,
-          "stalls": 21,
-          "stolen_us": 1639.6,
-          "longest_us": 307.7
+          "stalls": 12,
+          "stolen_us": 563.0,
+          "longest_us": 116.6
         },
         {
           "cpu": 3,
-          "stalls": 8,
-          "stolen_us": 176.6,
-          "longest_us": 119.9
+          "stalls": 7,
+          "stolen_us": 53.9,
+          "longest_us": 11.7
         }
       ]
     },
-    "smt_siblings": "1,5",
+    "smt_siblings": "0,4",
     "caches": {
       "L1D": "48K",
       "L1I": "32K",
@@ -24220,17 +24220,17 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 67.0,
-      "SEN5": 39.05,
-      "SEN3": 76.05,
-      "SEN1": 49.05,
-      "TCPU": 67.05,
+      "x86_pkg_temp": 83.0,
+      "SEN5": 42.05,
+      "SEN3": 74.05,
+      "SEN1": 52.05,
+      "TCPU": 82.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      1.083984375,
-      0.7861328125,
-      0.51220703125
+      1.9580078125,
+      1.47802734375,
+      1.0859375
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   }
