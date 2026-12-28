@@ -21,7 +21,7 @@ class Book {
 public:
     static constexpr bool kOrdered = Queue::kOrdered;
 
-    static std::size_t required_bytes(const BookConfig& c) noexcept {
+    static std::uint64_t required_bytes(const BookConfig& c) noexcept {
         return Ids::bytes(c) + Prices::bytes(c) + Queue::bytes(c) + SlotPool::bytes(c);
     }
     explicit Book(const BookConfig& c, PagePolicy pages = PagePolicy::Ordinary)

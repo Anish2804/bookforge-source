@@ -16,7 +16,7 @@
 #include <thread>
 
 #include "bookforge/domain/decimal.hpp"
-#include "bookforge/replay/timeline.hpp"
+#include "bookforge/replay/timeline_json.hpp"
 
 namespace {
 using namespace bf;
@@ -32,28 +32,7 @@ T must(Result<T> r) {
     if (!r) throw std::runtime_error(r.error().detail);
     return std::move(*r);
 }
-std::string name(const wire::Session& s) { return {s.data(), std::ranges::find(s, '\0')}; }
 std::uint64_t since(Clock::time_point start) { return static_cast<std::uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now() - start).count()); }
-
-void print_state(const Timeline& t, bool books) {
-    std::cout << "{\"position\":" << t.position() << ",\"at_ns\":" << t.now_ns() << ",\"partitions\":[";
-    for (std::size_t i = 0; i < t.partitions(); ++i) {
-        const auto& p = t.partition(i);
-        const auto& v = p.view();
-        const auto gap = p.gap();
-        std::cout << (i == 0 ? "" : ",") << "{\"session\":\"" << name(v.session) << "\",\"state\":\"" << to_string(v.state) << "\",\"cause\":\"" << to_string(v.cause)
-                  << "\",\"generation\":" << v.generation << ",\"next\":" << v.next << ",\"missing\":" << gap.count << ",\"instruments\":[";
-        for (std::size_t k = 0; k < v.status.size(); ++k) {
-            const auto bid = p.book(k).top(Side::Bid).value_or(LevelView{});
-            const auto ask = p.book(k).top(Side::Ask).value_or(LevelView{});
-            std::cout << (k == 0 ? "" : ",") << "{\"top\":[" << bid.price.v << ',' << bid.quantity.v << ',' << ask.price.v << ',' << ask.quantity.v << "],\"orders\":" << p.book(k).live_orders();
-            if (books) std::cout << ",\"book\":" << to_json(p.book(k).export_canonical());
-            std::cout << '}';
-        }
-        std::cout << "]}";
-    }
-    std::cout << "]}\n";
-}
 
 int info(const std::string& dir) {
     const auto t = must(Timeline::open(dir));
@@ -129,7 +108,7 @@ int states(const std::string& dir) {
         const auto position = parse_u64(line);
         if (!position) return die("positions must be numbers");
         must(t.seek(*position));
-        print_state(t, true);
+        write_state(std::cout, t, true);
     }
     return 0;
 }
@@ -176,12 +155,6 @@ bool command_waiting() {
     pollfd p{STDIN_FILENO, POLLIN, 0};
     return std::cin.rdbuf()->in_avail() > 0 || ::poll(&p, 1, 0) > 0;
 }
-void show_transitions(const Timeline& t) {
-    for (std::size_t i = 0; i < t.partitions(); ++i)
-        for (const auto& c : t.partition(i).transitions)
-            std::cout << "{\"position\":" << t.position() << ",\"at_ns\":" << c.at_ns << ",\"partition\":" << i << ",\"from\":\"" << to_string(c.from) << "\",\"to\":\"" << to_string(c.to)
-                      << "\",\"cause\":\"" << to_string(c.cause) << "\",\"next\":" << c.next << "}\n";
-}
 // Paces inputs by their recorded times until the end or the next command, whichever comes first.
 void play(Timeline& t, std::uint64_t speed_percent) {
     const auto start = Clock::now();
@@ -194,13 +167,13 @@ void play(Timeline& t, std::uint64_t speed_percent) {
         }
         if (command_waiting()) return;
         must(t.step());
-        show_transitions(t);
+        write_transitions(std::cout, t);
         std::cout.flush();
     }
 }
 int shell(const std::string& dir) {
     auto t = must(Timeline::open(dir));
-    print_state(t, false);
+    write_state(std::cout, t, false);
     std::cout.flush();
     for (std::string line; std::getline(std::cin, line);) {
         std::istringstream words(line);
@@ -221,7 +194,7 @@ int shell(const std::string& dir) {
                 continue;
             }
             if (command == "step") {
-                for (std::uint64_t i = number(0, 1); i > 0 && must(t.step()); --i) show_transitions(t);
+                for (std::uint64_t i = number(0, 1); i > 0 && must(t.step()); --i) write_transitions(std::cout, t);
             } else if (command == "back") {
                 must(t.seek(t.position() - std::min(t.position(), number(0, 1))));
             } else if (command == "seek" && args.size() == 1) {
@@ -238,7 +211,7 @@ int shell(const std::string& dir) {
             } else if (command != "pause" && command != "book") {
                 throw std::invalid_argument("unknown command; try help");
             }
-            print_state(t, command == "book");
+            write_state(std::cout, t, command == "book");
         } catch (const std::exception& e) {
             std::cout << "error: " << e.what() << '\n';
         }

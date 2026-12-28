@@ -24,6 +24,9 @@ struct CanonicalBook {
     friend bool operator==(const CanonicalBook&, const CanonicalBook&) = default;
 };
 
+// What an aggregate-only book can be compared with.
+CanonicalBook without_orders(CanonicalBook book);
+
 // Byte-stable JSON shared with the Python oracle. Integers are decimal strings.
 std::string to_json(const CanonicalBook& book);
 

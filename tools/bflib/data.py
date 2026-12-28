@@ -167,7 +167,7 @@ def workload_args(name: str, directory: str = "workloads") -> list[str]:
 def generate(workload: str, seed: int, events: int, directory: str = "workloads") -> tuple[Path, dict]:
     """Returns a cached dataset; the key covers the generator sources and every parameter."""
     args = workload_args(workload, directory)
-    sources = [ROOT / p for p in ("apps/bf_gen.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")]
+    sources = [ROOT / p for p in ("src/lab/generator.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")]
     key = hashlib.sha256("|".join([*map(sha256, sources), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
     out = ROOT / "data" / f"{workload}-s{seed}-n{events}-{key}.bfev"
     meta = out.with_suffix(".json")

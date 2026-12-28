@@ -48,3 +48,10 @@ def test_policy_cover_uses_every_policy_type():
     cover = policy_cover(layouts)
     assert {p for x in cover for p in x.cpp} == {p for x in layouts if not x.rejection for p in x.cpp}
     assert len(cover) <= 7
+
+
+def test_a_browser_runs_each_program_once_and_every_other_layout_has_a_reason():
+    supported = [x for x in LAYOUTS if not x.browser_rejection]
+    assert len({x.code_key for x in supported}) == 108 == len({x.code_key for x in LAYOUTS if not x.rejection})
+    assert all(x.policy["pages"] == "ordinary" and x.policy["prefetch"] == "none" for x in supported)
+    assert {x.browser_rejection["code"] for x in LAYOUTS if x.browser_rejection} == {"NO_PRICE_TO_BIT_MAPPING", "NO_PAGE_CONTROL", "NO_PREFETCH"}

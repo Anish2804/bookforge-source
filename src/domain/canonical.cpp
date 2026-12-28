@@ -25,4 +25,10 @@ std::string to_json(const CanonicalBook& book) {
     put_side(s, book.asks);
     return s + "}";
 }
+CanonicalBook without_orders(CanonicalBook book) {
+    for (auto* side : {&book.bids, &book.asks})
+        for (auto& level : *side) level.orders.clear();
+    return book;
+}
+
 }  // namespace bf

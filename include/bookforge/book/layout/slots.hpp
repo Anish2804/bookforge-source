@@ -28,7 +28,7 @@ static_assert(sizeof(JoinedSlot) == 64);
 
 class JoinedRecords {  // all fields of an order share one cache line
 public:
-    static std::size_t bytes(std::uint32_t n) noexcept { return array_bytes<JoinedSlot>(n); }
+    static std::uint64_t bytes(std::uint32_t n) noexcept { return array_bytes<JoinedSlot>(n); }
     JoinedRecords(Arena& a, std::uint32_t n) : slots_(a.take<JoinedSlot>(n)) {}
     [[nodiscard]] Hot& hot(std::uint32_t i) noexcept { return slots_[i].hot; }
     [[nodiscard]] const Hot& hot(std::uint32_t i) const noexcept { return slots_[i].hot; }
@@ -41,7 +41,7 @@ private:
 
 class SplitRecords {  // four hot records per cache line, cold fields elsewhere
 public:
-    static std::size_t bytes(std::uint32_t n) noexcept { return array_bytes<Hot>(n) + array_bytes<Cold>(n); }
+    static std::uint64_t bytes(std::uint32_t n) noexcept { return array_bytes<Hot>(n) + array_bytes<Cold>(n); }
     SplitRecords(Arena& a, std::uint32_t n) : hot_(a.take<Hot>(n)), cold_(a.take<Cold>(n)) {}
     [[nodiscard]] Hot& hot(std::uint32_t i) noexcept { return hot_[i]; }
     [[nodiscard]] const Hot& hot(std::uint32_t i) const noexcept { return hot_[i]; }
@@ -58,7 +58,7 @@ private:
 template <class Records>
 class Slots : public Records {
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept { return Records::bytes(c.max_orders); }
+    static std::uint64_t bytes(const BookConfig& c) noexcept { return Records::bytes(c.max_orders); }
     Slots(Arena& a, const BookConfig& c) : Records(a, c.max_orders), capacity_(c.max_orders), generation_limit_(c.generation_limit) {}
 
     [[nodiscard]] bool available() const noexcept { return free_ != kNil || fresh_ < capacity_; }

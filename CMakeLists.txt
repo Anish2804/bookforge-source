@@ -22,26 +22,52 @@ add_library(bf_core STATIC
     src/domain/canonical.cpp
     src/book/hand_ladder.cpp
     src/book/reference_book.cpp
-    src/net/udp.cpp
     src/platform/arena.cpp
-    src/platform/tsc.cpp
     src/recovery/readiness.cpp
     src/replay/journal.cpp
     src/replay/timeline.cpp
+    src/replay/timeline_json.cpp
     src/recovery/snapshot.cpp
     src/wire/itch.cpp
     src/wire/mold.cpp)
 target_include_directories(bf_core PUBLIC include)
 target_link_libraries(bf_core PUBLIC bf_options)
 
+# Workloads and the recovery laboratory, shared by the command line tools and the browser module.
+add_library(bf_lab STATIC src/lab/generator.cpp src/lab/recovery_lab.cpp src/lab/trace.cpp)
+target_link_libraries(bf_lab PUBLIC bf_core)
+
+add_library(bf_portable_session STATIC src/portable/session.cpp src/portable/kernels.cpp)
+target_link_libraries(bf_portable_session PUBLIC bf_lab)
+foreach(ids DirectIds OpenIds PagedIds)
+    add_library(bf_kernels_${ids} OBJECT src/portable/layout_kernels.cpp)
+    target_compile_definitions(bf_kernels_${ids} PRIVATE BF_IDS=${ids})
+    target_link_libraries(bf_kernels_${ids} PRIVATE bf_core)
+    target_sources(bf_portable_session PRIVATE $<TARGET_OBJECTS:bf_kernels_${ids}>)
+endforeach()
+
+if(EMSCRIPTEN)
+    # The browser build stops here: sockets, the cycle counter, threads and AVX2 have no counterpart.
+    enable_testing()
+    add_subdirectory(wasm)
+    add_subdirectory(tests)
+    return()
+endif()
+
+target_sources(bf_core PRIVATE src/net/udp.cpp src/platform/tsc.cpp)
+
 add_executable(bf_replay apps/bf_replay.cpp)
-target_link_libraries(bf_replay PRIVATE bf_core)
+target_link_libraries(bf_replay PRIVATE bf_lab)
 add_executable(bf_gen apps/bf_gen.cpp)
-target_link_libraries(bf_gen PRIVATE bf_core)
+target_link_libraries(bf_gen PRIVATE bf_lab)
 foreach(app bf_profile bf_primitives bf_corescan bf_wire bf_feedlab bf_recoverylab bf_recoverybench bf_timetravel bf_enginebench)
     add_executable(${app} apps/${app}.cpp)
     target_link_libraries(${app} PRIVATE bf_core)
 endforeach()
+
+target_link_libraries(bf_recoverylab PRIVATE bf_lab)
+add_executable(bf_portable apps/bf_portable.cpp)
+target_link_libraries(bf_portable PRIVATE bf_portable_session)
 
 find_package(Threads REQUIRED)
 target_link_libraries(bf_feedlab PRIVATE Threads::Threads)

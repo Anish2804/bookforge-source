@@ -56,11 +56,6 @@ struct Options {
     double ns_per_tick = 0;  // screening reuses one calibration per campaign
 };
 
-inline CanonicalBook strip_orders(CanonicalBook b) {
-    for (auto* side : {&b.bids, &b.asks})
-        for (auto& level : *side) level.orders.clear();
-    return b;
-}
 template <class B>
 constexpr bool ordered() {
     if constexpr (requires { B::kOrdered; }) return B::kOrdered;
@@ -186,7 +181,7 @@ int verify(const EventFile& f, const Options& o) {
         if (!due && i + 1 != f.prefill && i + 1 != f.events.size()) continue;
         ++full;
         auto expected = ref.export_canonical();
-        if constexpr (!ordered<B>()) expected = strip_orders(std::move(expected));
+        if constexpr (!ordered<B>()) expected = without_orders(std::move(expected));
         const auto actual = book.export_canonical();
         if (actual != expected) return diverged(i, "canonical state");
         if (const auto problem = book.validate(); !problem.empty()) return diverged(i, problem.c_str());
@@ -225,7 +220,7 @@ int run(const EventFile& f, const Options& o) {
     ReferenceBook ref(f.config);
     for (std::size_t i = 0; i < f.prefill + n; ++i) ref.apply(f.events[i]);
     CanonicalBook expected = ref.export_canonical();
-    if constexpr (!ordered<B>()) expected = strip_orders(std::move(expected));
+    if constexpr (!ordered<B>()) expected = without_orders(std::move(expected));
 
     Histogram hist;
     std::printf("{\"mode\":\"%s\",\"events\":%zu,\"prefill\":%llu,\"ns_per_tick\":%.9f,\"calibration_spread_ppm\":%.2f,"
@@ -294,7 +289,7 @@ int screen(const EventFile& f, Options o) {
     ReferenceBook ref(f.config);
     for (const Event& e : f.events) ref.apply(e);
     CanonicalBook expected = ref.export_canonical();
-    if constexpr (!ordered<B>()) expected = strip_orders(std::move(expected));
+    if constexpr (!ordered<B>()) expected = without_orders(std::move(expected));
     std::printf("{\"events\":%zu,\"variants\":[", n);
     const char* sep = "";
     for (std::size_t at = 0; at < o.configs.size();) {

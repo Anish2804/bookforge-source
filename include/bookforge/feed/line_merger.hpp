@@ -148,7 +148,7 @@ public:
             const auto paired = r.get<1>();
             const auto length = r.get<1>();
             if (line >= kLines || state == 0 || state > static_cast<std::uint8_t>(State::Delivered) || length > wire::kMaxItchMessage) return false;
-            hold(s, seq, r.raw(length), line, arrived);
+            hold(s, seq, r.raw(length), static_cast<std::size_t>(line), arrived);
             s.state = static_cast<State>(state);
             s.paired = paired != 0;
         }

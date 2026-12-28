@@ -49,6 +49,7 @@ public:
     // Applies the next input. False at the end. Transitions it caused stay readable until the next one.
     Result<bool> step();
     Result<Input> peek() { return journal_.read(position_); }
+    Result<Input> input(std::uint64_t ordinal) { return journal_.read(ordinal); }
     Result<SeekReport> seek(std::uint64_t position);
     // After every input received at or before a time.
     Result<SeekReport> seek_time(std::uint64_t at_ns);

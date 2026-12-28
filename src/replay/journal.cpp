@@ -74,13 +74,15 @@ Result<JournalConfig> decode_config(wire::Bytes bytes) {
     JournalConfig c;
     c.id = r.get<8>();
     auto& l = c.limits;
-    l.window = static_cast<std::size_t>(r.get<8>());
+    const std::uint64_t window = r.get<8>();
+    if (window > (1U << 24U)) return fail(ErrorCode::InvalidConfig, "journal limits exceed what this build accepts");
+    l.window = static_cast<std::size_t>(window);
     for (std::uint64_t* v : {&l.line_wait_ns, &l.retransmit_timeout_ns, &l.snapshot_timeout_ns, &l.silence_ns}) *v = r.get<8>();
     l.retransmit_attempts = static_cast<std::uint32_t>(r.get<8>());
     l.snapshot_attempts = static_cast<std::uint32_t>(r.get<8>());
     l.request_messages = static_cast<std::uint16_t>(r.get<8>());
     l.executions_kept = static_cast<std::uint32_t>(r.get<8>());
-    if (l.window > (1U << 24U) || l.executions_kept > (1U << 24U)) return fail(ErrorCode::InvalidConfig, "journal limits exceed what this build accepts");
+    if (l.executions_kept > (1U << 24U)) return fail(ErrorCode::InvalidConfig, "journal limits exceed what this build accepts");
     c.partitions.resize(static_cast<std::size_t>(r.get<1>()));
     for (auto& p : c.partitions) {
         p.session = r.text<10>();
@@ -422,14 +424,14 @@ Result<bool> Journal::load(std::uint64_t ordinal) {
 Result<Input> Journal::read(std::uint64_t ordinal) {
     if (const auto r = load(ordinal); !r) return fail(r.error().code, r.error().detail);
     RecordView v;
-    parse_record(bytes_, offsets_[ordinal - segments_[loaded_].first], v);  // validated by load()
+    parse_record(bytes_, offsets_[static_cast<std::size_t>(ordinal - segments_[loaded_].first)], v);  // validated by load()
     return v.input;
 }
 
 Result<std::uint32_t> Journal::checksum(std::uint64_t ordinal) {
     if (const auto r = load(ordinal); !r) return fail(r.error().code, r.error().detail);
     RecordView v;
-    parse_record(bytes_, offsets_[ordinal - segments_[loaded_].first], v);
+    parse_record(bytes_, offsets_[static_cast<std::size_t>(ordinal - segments_[loaded_].first)], v);
     return v.crc;
 }
 

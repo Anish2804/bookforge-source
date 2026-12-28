@@ -11,7 +11,7 @@ namespace bf {
 
 class HandLadder {
 public:
-    static std::size_t required_bytes(const BookConfig& c) noexcept;
+    static std::uint64_t required_bytes(const BookConfig& c) noexcept;
     explicit HandLadder(const BookConfig& c, PagePolicy pages = PagePolicy::Ordinary);
 
     void reset() noexcept;

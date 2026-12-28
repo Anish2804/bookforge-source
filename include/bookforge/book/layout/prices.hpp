@@ -17,7 +17,7 @@ namespace bf::layout {
 // No separate map: walk the level array itself.
 class LevelScan {
 public:
-    static std::size_t bytes(std::size_t) noexcept { return 0; }
+    static std::uint64_t bytes(std::uint64_t) noexcept { return 0; }
     LevelScan(Arena&, std::size_t span) : span_(static_cast<std::uint32_t>(span)) {}
     void set(std::uint32_t) noexcept {}
     void clear(std::uint32_t) noexcept {}
@@ -39,7 +39,7 @@ private:
 // One occupancy bit per price, scanned a 64-bit word at a time.
 class FlatBits {
 public:
-    static std::size_t bytes(std::size_t span) noexcept { return array_bytes<std::uint64_t>((span + 63) / 64); }
+    static std::uint64_t bytes(std::uint64_t span) noexcept { return array_bytes<std::uint64_t>((span + 63) / 64); }
     FlatBits(Arena& a, std::size_t span) : words_(a.take<std::uint64_t>((span + 63) / 64)), count_(static_cast<std::uint32_t>((span + 63) / 64)) {}
     void set(std::uint32_t off) noexcept { words_[off / 64] |= std::uint64_t{1} << (off % 64); }
     void clear(std::uint32_t off) noexcept { words_[off / 64] &= ~(std::uint64_t{1} << (off % 64)); }
@@ -70,9 +70,9 @@ class TreeBits {
     static constexpr int kMaxTiers = 6;  // 64^6 exceeds any 32-bit span
 
 public:
-    static std::size_t bytes(std::size_t span) noexcept {
-        std::size_t total = 0;
-        for (std::size_t n = span; n > 1 || total == 0;) {
+    static std::uint64_t bytes(std::uint64_t span) noexcept {
+        std::uint64_t total = 0;
+        for (std::uint64_t n = span; n > 1 || total == 0;) {
             n = (n + 63) / 64;
             total += array_bytes<std::uint64_t>(n);
         }
@@ -131,7 +131,7 @@ private:
 template <class Occupancy>
 class LadderPrices {
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept { return 2 * (array_bytes<Level>(c.price_span()) + Occupancy::bytes(c.price_span())); }
+    static std::uint64_t bytes(const BookConfig& c) noexcept { return 2 * (array_bytes<Level>(c.price_span()) + Occupancy::bytes(c.price_span())); }
     LadderPrices(Arena& a, const BookConfig& c)
         : levels_{a.take<Level>(c.price_span()), a.take<Level>(c.price_span())}, occupancy_{{a, c.price_span()}, {a, c.price_span()}} {}
 
@@ -169,7 +169,7 @@ class SortedPrices {
     static std::size_t capacity(const BookConfig& c) noexcept { return std::min(c.max_orders, c.price_span()); }
 
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept {
+    static std::uint64_t bytes(const BookConfig& c) noexcept {
         return 2 * (2 * array_bytes<std::uint32_t>(capacity(c)) + array_bytes<Level>(capacity(c)) + array_bytes<std::uint32_t>(capacity(c)));
     }
     SortedPrices(Arena& a, const BookConfig& c) {
@@ -255,7 +255,7 @@ class CentredPrices {
     };
 
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept {
+    static std::uint64_t bytes(const BookConfig& c) noexcept {
         return 2 * (array_bytes<Level>(kWindow) + Occupancy::bytes(kWindow)) + SortedPrices::bytes(c) + array_bytes<Parked>(2 * kWindow);
     }
     CentredPrices(Arena& a, const BookConfig& c)

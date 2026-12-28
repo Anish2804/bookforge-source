@@ -9,7 +9,7 @@ namespace bf::layout {
 class LinkedQueue {
 public:
     static constexpr bool kOrdered = true;
-    static std::size_t bytes(const BookConfig&) noexcept { return 0; }
+    static std::uint64_t bytes(const BookConfig&) noexcept { return 0; }
     LinkedQueue(Arena&, const BookConfig&) {}
 
     template <class S>
@@ -56,7 +56,7 @@ class ChunkedQueue {
 
 public:
     static constexpr bool kOrdered = true;
-    static std::size_t bytes(const BookConfig& c) noexcept { return array_bytes<Chunk>(c.max_orders); }
+    static std::uint64_t bytes(const BookConfig& c) noexcept { return array_bytes<Chunk>(c.max_orders); }
     ChunkedQueue(Arena& a, const BookConfig& c) : chunks_(a.take<Chunk>(c.max_orders)) {}
 
     template <class S>
@@ -113,7 +113,7 @@ private:
 class TotalsOnly {
 public:
     static constexpr bool kOrdered = false;
-    static std::size_t bytes(const BookConfig&) noexcept { return 0; }
+    static std::uint64_t bytes(const BookConfig&) noexcept { return 0; }
     TotalsOnly(Arena&, const BookConfig&) {}
     template <class S>
     void push(S&, Level&, std::uint32_t) noexcept {}

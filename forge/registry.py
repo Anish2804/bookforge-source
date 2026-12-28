@@ -59,6 +59,17 @@ class Layout:
         """Binary identity. Page policy and prefetch distance are chosen at run time in one binary."""
         return "cand_" + "_".join(self.cpp)
 
+    @property
+    def browser_rejection(self) -> dict[str, str] | None:
+        """Why the WebAssembly build cannot run this layout as specified; None when it can."""
+        if self.rejection:
+            return self.rejection
+        if self.policy["pages"] == "huge":
+            return {"code": "NO_PAGE_CONTROL", "reason": "a browser does not let a page choose the page size of its memory"}
+        if self.policy["prefetch"] != "none":
+            return {"code": "NO_PREFETCH", "reason": "WebAssembly has no prefetch instruction, so this would run as the layout without prefetching"}
+        return None
+
     def bytes(self, c: dict[str, int]) -> int:
         return book_bytes(self.cpp, c, self.policy["pages"])
 

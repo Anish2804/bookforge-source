@@ -12,11 +12,13 @@ from pathlib import Path
 
 from reference import oracle, random_trace
 
-from .common import ARTIFACTS, BUILD, ROOT, BfError, build_tree, evidence, guard, jobs, run, venv_python
+from .common import ARTIFACTS, BUILD, EXIT_USAGE, ROOT, BfError, build_tree, evidence, guard, jobs, run, venv_python
 
 
 def build(preset: str) -> None:
     guard(need_disk=1 << 30, need_mem=1 << 30)
+    if preset == "wasm" and not (ROOT / ".tools/emsdk/upstream/emscripten").is_dir():
+        raise BfError("Emscripten is not installed in .tools/emsdk; docs/portable.md has the commands", EXIT_USAGE)
     with build_tree(preset):
         # Reconfiguring is cheap and picks up new sources.
         run(["cmake", "--preset", preset], capture=True)

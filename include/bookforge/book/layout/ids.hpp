@@ -7,7 +7,7 @@ namespace bf::layout {
 // One 4-byte entry per legal id. O(1) worst case; memory is proportional to the declared id span.
 class DirectIds {
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept {
+    static std::uint64_t bytes(const BookConfig& c) noexcept {
         const std::uint64_t last = c.id_hi.v - c.id_lo.v;
         return last >= (std::uint64_t{1} << 40U) ? kImpossible : array_bytes<std::uint32_t>(last + 1);
     }
@@ -40,7 +40,7 @@ class OpenIds {
     static std::size_t capacity(const BookConfig& c) noexcept { return std::bit_ceil(std::size_t{c.max_orders} * 2); }
 
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept { return array_bytes<Entry>(capacity(c)); }
+    static std::uint64_t bytes(const BookConfig& c) noexcept { return array_bytes<Entry>(capacity(c)); }
     OpenIds(Arena& a, const BookConfig& c)
         : table_(a.take<Entry>(capacity(c))), mask_(capacity(c) - 1), shift_(static_cast<unsigned>(64 - std::countr_zero(capacity(c)))) {}
 
@@ -88,7 +88,7 @@ class PagedIds {
     static std::size_t pool(const BookConfig& c) noexcept { return static_cast<std::size_t>(std::min<std::uint64_t>(c.max_orders, directory(c))); }
 
 public:
-    static std::size_t bytes(const BookConfig& c) noexcept {
+    static std::uint64_t bytes(const BookConfig& c) noexcept {
         if (directory(c) >= (std::uint64_t{1} << 40U)) return kImpossible;
         return array_bytes<std::uint32_t>(directory(c)) + array_bytes<Page>(pool(c)) + array_bytes<std::uint32_t>(pool(c)) * 2;
     }

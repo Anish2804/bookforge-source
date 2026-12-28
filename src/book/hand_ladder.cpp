@@ -2,8 +2,8 @@
 
 namespace bf {
 
-std::size_t HandLadder::required_bytes(const BookConfig& c) noexcept {
-    std::size_t n = array_bytes<Entry>(buckets(c)) + array_bytes<Order>(c.max_orders + 1U) + array_bytes<Arrival>(c.max_orders + 1U) +
+std::uint64_t HandLadder::required_bytes(const BookConfig& c) noexcept {
+    std::uint64_t n = array_bytes<Entry>(buckets(c)) + array_bytes<Order>(c.max_orders + 1U) + array_bytes<Arrival>(c.max_orders + 1U) +
                     2 * array_bytes<Level>(c.price_span());
     for (int t = 0; t < 3; ++t) n += 2 * array_bytes<std::uint64_t>(words(c, t));
     return n;

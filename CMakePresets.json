@@ -79,6 +79,15 @@
         "BF_MARCH": "x86-64-v3",
         "BF_CANDIDATE_DIR": "${sourceDir}/build/forge-src"
       }
+    },
+    {
+      "name": "wasm",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/wasm",
+      "toolchainFile": "${sourceDir}/.tools/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
@@ -117,6 +126,10 @@
     {
       "name": "forge",
       "configurePreset": "forge"
+    },
+    {
+      "name": "wasm",
+      "configurePreset": "wasm"
     }
   ]
 }

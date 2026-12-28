@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
@@ -25,7 +26,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "sanitize", "coverage"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
     sub.add_parser("service", help="run, back up, restore or rebuild the local service", add_help=False)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
@@ -37,6 +38,10 @@ def main(argv: list[str]) -> int:
     r.add_argument("action", choices=("verify-seeks", "shell", "info", "compare"))
     r.add_argument("journal", nargs="*", help="journal directories")
     r.add_argument("--count", type=int, default=1000)
+    x = sub.add_parser("export", help="write an archive the browser build can open; defaults to the burst demonstration")
+    x.add_argument("output", type=Path)
+    x.add_argument("--journal", type=Path, help="directory of a recorded session")
+    x.add_argument("--trace", type=Path, action="append", default=[], help="a .bfev or .jsonl file; repeatable")
     w = sub.add_parser("lab", help="local network laboratory over real loopback sockets")
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
@@ -104,6 +109,9 @@ def dispatch(args: argparse.Namespace) -> int:
             replay.verify_seeks(args.count)
         else:
             return replay.travel(args.action, args.journal)
+    elif args.command == "export":
+        from . import portable
+        portable.export(args.output, args.journal, args.trace)
     elif args.command == "lab":
         from . import feed, recovery
         feed.network(args.scenario) if args.action == "network" else recovery.compare_pause()
@@ -129,6 +137,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite in ("api", "storage-restore"):
             from . import service
             service.api() if args.suite == "api" else service.storage_restore()
+        elif args.suite == "wasm-parity":
+            from . import portable
+            portable.wasm_parity()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

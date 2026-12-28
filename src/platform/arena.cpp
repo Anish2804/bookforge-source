@@ -11,11 +11,12 @@
 
 namespace bf {
 
-Arena::Arena(std::size_t bytes, PagePolicy policy) {
+Arena::Arena(std::uint64_t bytes, PagePolicy policy) {
+    constexpr std::uint64_t kLargest = sizeof(std::size_t) == 8 ? std::uint64_t{1} << 40U : std::uint64_t{1} << 30U;
     constexpr std::size_t kHuge = std::size_t{2} << 20U;
     const std::size_t page = policy == PagePolicy::Huge ? kHuge : static_cast<std::size_t>(::sysconf(_SC_PAGESIZE));
-    if (bytes == 0 || bytes > (std::size_t{1} << 40U)) throw std::bad_alloc();
-    size_ = (bytes + page - 1) / page * page;
+    if (bytes == 0 || bytes > kLargest) throw std::bad_alloc();
+    size_ = (static_cast<std::size_t>(bytes) + page - 1) / page * page;
     map_size_ = size_ + (policy == PagePolicy::Huge ? kHuge : 0);  // slack to align to 2 MiB
     map_ = ::mmap(nullptr, map_size_, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     if (map_ == MAP_FAILED) throw std::bad_alloc();

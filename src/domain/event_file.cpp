@@ -59,10 +59,10 @@ Result<EventFile> read_event_file(const std::string& path) {
     out.prefill = h.prefill;
     out.config = {h.max_orders, {h.price_lo}, {h.price_hi}, {h.id_lo}, {h.id_hi}};
     if (const char* problem = out.config.problem()) return fail(ErrorCode::InvalidConfig, problem);
-    out.events.resize(h.count);
+    out.events.resize(static_cast<std::size_t>(h.count));  // bounded by the file length above
     in.read(reinterpret_cast<char*>(out.events.data()), static_cast<std::streamsize>(h.count * sizeof(Event)));
     if (!in) return fail(ErrorCode::IoError, "short read");
-    if (crc32(out.events.data(), h.count * sizeof(Event)) != h.payload_crc32) return fail(ErrorCode::MalformedFile, "payload checksum mismatch");
+    if (crc32(out.events.data(), out.events.size() * sizeof(Event)) != h.payload_crc32) return fail(ErrorCode::MalformedFile, "payload checksum mismatch");
     for (std::size_t i = 0; i < out.events.size(); ++i)
         if (const char* problem = validate_shape(out.events[i]))
             return fail(ErrorCode::MalformedFile, "record " + std::to_string(i) + ": " + problem);

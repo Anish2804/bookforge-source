@@ -52,7 +52,7 @@ static std::uint64_t record_session(const fs::path& dir, std::size_t segment_byt
         Buffer buffer(1400);
         wire::FrameWriter w(buffer, session);
         w.begin(first);
-        for (auto s = first; s <= last; ++s) CHECK(w.append(messages[s - 1]));
+        for (auto s = first; s <= last; ++s) CHECK(w.append(messages[static_cast<std::size_t>(s - 1)]));
         const auto f = w.finish();
         return Buffer(f.begin(), f.end());
     };
@@ -241,7 +241,7 @@ TEST(every_position_can_be_reached_from_every_other) {
             const auto r = t->seek(to);
             REQUIRE(r.has_value());
             CHECK(r->replayed <= 4);
-            CHECK(t->state() == expected[to]);
+            CHECK(t->state() == expected[static_cast<std::size_t>(to)]);
         }
 }
 TEST(messages_and_times_are_found) {

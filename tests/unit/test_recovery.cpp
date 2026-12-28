@@ -45,7 +45,7 @@ struct Feed {
         Buffer buffer(1400);
         wire::FrameWriter w(buffer, session);
         w.begin(first);
-        for (auto s = first; s <= last; ++s) CHECK(w.append(messages[s - 1]));
+        for (auto s = first; s <= last; ++s) CHECK(w.append(messages[static_cast<std::size_t>(s - 1)]));
         const auto f = w.finish();
         return {f.begin(), f.end()};
     }
@@ -60,7 +60,7 @@ struct Feed {
         Snapshot s{.partition = partition, .session = kDay1, .next = next, .generation = 1, .exchange_ns = 0, .instruments = {{1, kAlfa, {}, {}}, {2, kBeta, {}, {}}}};
         for (std::uint64_t seq = 1; seq < next; ++seq) {
             wire::ItchMessage m;
-            CHECK(wire::decode_itch(messages[seq - 1], seq, m) == wire::ItchError::None);
+            CHECK(wire::decode_itch(messages[static_cast<std::size_t>(seq - 1)], seq, m) == wire::ItchError::None);
             if (m.effect == wire::Effect::Book) CHECK(books[m.locate - 1].apply(m.event).code == OutcomeCode::Applied);
             if (m.effect == wire::Effect::Status) s.instruments[m.locate - 1U].status = m.event.status;
             s.exchange_ns = std::max(s.exchange_ns, m.event.exchange_ns.v);

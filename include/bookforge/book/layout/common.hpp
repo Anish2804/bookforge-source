@@ -27,6 +27,6 @@ constexpr bool better(Side s, std::uint32_t a, std::uint32_t b) noexcept { retur
 
 inline void prefetch(const void* p) noexcept { __builtin_prefetch(p, 1, 3); }
 
-inline constexpr std::size_t kImpossible = std::size_t{1} << 60U;  // saturating "cannot be built" size
+inline constexpr std::uint64_t kImpossible = std::uint64_t{1} << 60U;  // saturating "cannot be built" size
 
 }  // namespace bf::layout

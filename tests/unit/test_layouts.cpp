@@ -49,12 +49,6 @@ Event draw(Rng& rng, const Regime& r, std::uint64_t seq, std::int32_t& base) {
     return make_replace(seq, old, rng.below(5) == 0 ? old : id(), price(), qty());
 }
 
-[[maybe_unused]] CanonicalBook without_orders(CanonicalBook b) {
-    for (auto* side : {&b.bids, &b.asks})
-        for (auto& level : *side) level.orders.clear();
-    return b;
-}
-
 template <class B>
 void matches_reference(const char* name) {
     for (const auto& r : kRegimes) {

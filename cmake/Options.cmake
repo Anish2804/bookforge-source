@@ -19,3 +19,10 @@ if(BF_COVERAGE)
     target_compile_options(bf_options INTERFACE --coverage -O0)
     target_link_options(bf_options INTERFACE --coverage)
 endif()
+if(EMSCRIPTEN)
+    # Native WebAssembly exceptions; the JavaScript emulation is larger and slower.
+    target_compile_options(bf_options INTERFACE -fwasm-exceptions)
+    # Growth also makes a failed allocation throw instead of ending the module.
+    target_link_options(bf_options INTERFACE -fwasm-exceptions
+        -sALLOW_MEMORY_GROWTH -sINITIAL_MEMORY=32MB -sMAXIMUM_MEMORY=1GB -sSTACK_SIZE=1MB)
+endif()
