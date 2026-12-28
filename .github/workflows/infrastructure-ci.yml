@@ -1,0 +1,26 @@
+name: Infrastructure CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Verify runner environment
+        run: |
+          set -euo pipefail
+          echo "GitHub Actions runner operational"
+          uname -a
+          git --version
+          python3 --version
+          g++ --version
+          cmake --version
+          node --version
+          docker --version
+          echo "INFRASTRUCTURE CI PASSED"
