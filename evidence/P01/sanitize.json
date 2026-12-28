@@ -6,21 +6,21 @@
     "test",
     "sanitize"
   ],
-  "recorded_utc": "2026-12-28T15:04:20Z",
-  "elapsed_s": 130.69,
+  "recorded_utc": "2026-12-28T15:29:20Z",
+  "elapsed_s": 97.21,
   "source": {
-    "commit": "c609357d240bcb1d4f8bc8c1ad239b9d2d456745",
+    "commit": "5c8084455cf05e1b780232354113cf121eb1634d",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "0cc0b3788c4a46143f1c854aeec5bd14a88d5a9ea6ab7cf3fb1d2adfefcb8da1"
+    "diff_sha256": "cde528d6cc4671a7cc1f212f99b8fc911ce9286fa94954d133c282b4e2281edf"
   },
   "sanitizers": [
     "address",
     "undefined"
   ],
   "thread_sanitizer": "bf_feedlab, unicast and multicast",
-  "binaries": 16,
-  "tests": 99,
+  "binaries": 17,
+  "tests": 121,
   "failed": 0,
-  "checks": 1904568
+  "checks": 1908254
 }

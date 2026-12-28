@@ -1,0 +1,6315 @@
+{
+  "phase": "P09",
+  "check": "recovery",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P09"
+  ],
+  "recorded_utc": "2026-12-28T15:31:16Z",
+  "elapsed_s": 28.27,
+  "source": {
+    "commit": "5c8084455cf05e1b780232354113cf121eb1634d",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "ed928fd0b7d6eaffad3dbccf0112cf4a2552dc475d8bb6e1a1ba917d5780323f"
+  },
+  "unit": {
+    "binaries": 2,
+    "tests": 32,
+    "failed": 0,
+    "checks": 34657
+  },
+  "scenarios": 19,
+  "runs": 66,
+  "evaluations": 11760640,
+  "allowed": 9496286,
+  "unsafe_allows": 0,
+  "native": {
+    "gap": {
+      "mode": "gap",
+      "trials": 4000,
+      "live_orders": 49345,
+      "snapshot_bytes": 0,
+      "ns": {
+        "p50": 41131,
+        "p95": 76870,
+        "p99": 80028,
+        "max": 84245
+      },
+      "target_p99_ns": 1000000,
+      "result": "MET"
+    },
+    "snapshot": {
+      "mode": "snapshot",
+      "trials": 200,
+      "live_orders": 100000,
+      "snapshot_bytes": 1331143,
+      "ns": {
+        "p50": 5934657,
+        "p95": 6095371,
+        "p99": 6167231,
+        "max": 6303513
+      },
+      "target_p99_ns": 500000000,
+      "result": "MET"
+    }
+  },
+  "results": [
+    {
+      "scenario": "clean",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "",
+      "problems": [],
+      "evaluations": 178656,
+      "allowed": 176704,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 0,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "clean",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "",
+      "problems": [],
+      "evaluations": 178080,
+      "allowed": 176136,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 0,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "clean",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "",
+      "problems": [],
+      "evaluations": 177984,
+      "allowed": 176020,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 0,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "one-line-loss",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:a:3743:40",
+      "problems": [],
+      "evaluations": 178544,
+      "allowed": 176516,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 12,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8584583,
+          "detection_lag_ns": 28583,
+          "steps": [],
+          "uncertain_ns": 13568,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 13568
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 13568
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 13568
+          },
+          "alfa_executions": {
+            "partition_not_ready": 13568
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 13568
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 13568
+          },
+          "alfa_executions": {
+            "partition_not_ready": 13568
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 13568
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 13568
+          },
+          "alfa_executions": {
+            "partition_not_ready": 13568
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 13568
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 13568
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 13568
+          },
+          "alfa_executions": {
+            "partition_not_ready": 13568
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "one-line-loss",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:a:3604:40",
+      "problems": [],
+      "evaluations": 177904,
+      "allowed": 175864,
+      "sent": 1025,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 13,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8303969,
+          "detection_lag_ns": 25969,
+          "steps": [],
+          "uncertain_ns": 11359,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 11359
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 11359
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 11359
+          },
+          "alfa_executions": {
+            "partition_not_ready": 11359
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 11359
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 11359
+          },
+          "alfa_executions": {
+            "partition_not_ready": 11359
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 11359
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 11359
+          },
+          "alfa_executions": {
+            "partition_not_ready": 11359
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 11359
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 11359
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 11359
+          },
+          "alfa_executions": {
+            "partition_not_ready": 11359
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "one-line-loss",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:a:3586:40",
+      "problems": [],
+      "evaluations": 177728,
+      "allowed": 175744,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 12,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8271862,
+          "detection_lag_ns": 25862,
+          "steps": [],
+          "uncertain_ns": 12550,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 12550
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 12550
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 12550
+          },
+          "alfa_executions": {
+            "partition_not_ready": 12550
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 12550
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 12550
+          },
+          "alfa_executions": {
+            "partition_not_ready": 12550
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 12550
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 12550
+          },
+          "alfa_executions": {
+            "partition_not_ready": 12550
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 12550
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 12550
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 12550
+          },
+          "alfa_executions": {
+            "partition_not_ready": 12550
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "late-other-line",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:a:3718:3 delay:0:b:3718:3:200000",
+      "problems": [],
+      "evaluations": 178640,
+      "allowed": 175400,
+      "sent": 1022,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1026,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 110,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8459232,
+          "detection_lag_ns": 31232,
+          "steps": [],
+          "uncertain_ns": 204509,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 204509
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 204509
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 204509
+          },
+          "alfa_executions": {
+            "partition_not_ready": 204509
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 204509
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 204509
+          },
+          "alfa_executions": {
+            "partition_not_ready": 204509
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 204509
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 204509
+          },
+          "alfa_executions": {
+            "partition_not_ready": 204509
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 204509
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 204509
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 204509
+          },
+          "alfa_executions": {
+            "partition_not_ready": 204509
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "late-other-line",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:a:4185:3 delay:0:b:4185:3:200000",
+      "problems": [],
+      "evaluations": 178048,
+      "allowed": 174802,
+      "sent": 1019,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1023,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 110,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9385499,
+          "detection_lag_ns": 21499,
+          "steps": [],
+          "uncertain_ns": 220903,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 220903
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 220903
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 220903
+          },
+          "alfa_executions": {
+            "partition_not_ready": 220903
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 220903
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 220903
+          },
+          "alfa_executions": {
+            "partition_not_ready": 220903
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 220903
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 220903
+          },
+          "alfa_executions": {
+            "partition_not_ready": 220903
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 220903
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 220903
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 220903
+          },
+          "alfa_executions": {
+            "partition_not_ready": 220903
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "late-other-line",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:a:3887:3 delay:0:b:3887:3:200000",
+      "problems": [],
+      "evaluations": 177968,
+      "allowed": 174852,
+      "sent": 1019,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1023,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 113,
+      "requests": [
+        0,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8794599,
+          "detection_lag_ns": 26599,
+          "steps": [],
+          "uncertain_ns": 211149,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 211149
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 211149
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 211149
+          },
+          "alfa_executions": {
+            "partition_not_ready": 211149
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 211149
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 211149
+          },
+          "alfa_executions": {
+            "partition_not_ready": 211149
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 211149
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 211149
+          },
+          "alfa_executions": {
+            "partition_not_ready": 211149
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 211149
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 211149
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 211149
+          },
+          "alfa_executions": {
+            "partition_not_ready": 211149
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-lose",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:3907:5",
+      "problems": [],
+      "evaluations": 178608,
+      "allowed": 172134,
+      "sent": 1004,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1011,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 362,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8843333,
+          "detection_lag_ns": 31333,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 706667,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 706667
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 706667
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 706667
+          },
+          "alfa_executions": {
+            "partition_not_ready": 706667
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 706667
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 706667
+          },
+          "alfa_executions": {
+            "partition_not_ready": 706667
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 706667
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 706667
+          },
+          "alfa_executions": {
+            "partition_not_ready": 706667
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 706667
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 706667
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 706667
+          },
+          "alfa_executions": {
+            "partition_not_ready": 706667
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-lose",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:3976:5",
+      "problems": [],
+      "evaluations": 178064,
+      "allowed": 171850,
+      "sent": 1007,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1011,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 343,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8975137,
+          "detection_lag_ns": 27137,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 674863,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 674863
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 674863
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 674863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 674863
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 674863
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 674863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 674863
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 674863
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 674863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 674863
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 674863
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 674863
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 674863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 674863
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-lose",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:3526:5",
+      "problems": [],
+      "evaluations": 177936,
+      "allowed": 171612,
+      "sent": 1007,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1011,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 343,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8084377,
+          "detection_lag_ns": 34377,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 665623,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 665623
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 665623
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 665623
+          },
+          "alfa_executions": {
+            "partition_not_ready": 665623
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 665623
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 665623
+          },
+          "alfa_executions": {
+            "partition_not_ready": 665623
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 665623
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 665623
+          },
+          "alfa_executions": {
+            "partition_not_ready": 665623
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 665623
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 665623
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 665623
+          },
+          "alfa_executions": {
+            "partition_not_ready": 665623
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "two-holes",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:3506:2 lose:0:ab:3706:30",
+      "problems": [],
+      "evaluations": 178416,
+      "allowed": 171520,
+      "sent": 998,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1005,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 361,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8034548,
+          "detection_lag_ns": 26548,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 865452,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 865452
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 865452
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 865452
+          },
+          "alfa_executions": {
+            "partition_not_ready": 865452
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 865452
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 865452
+          },
+          "alfa_executions": {
+            "partition_not_ready": 865452
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 865452
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 865452
+          },
+          "alfa_executions": {
+            "partition_not_ready": 865452
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 865452
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 865452
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 865452
+          },
+          "alfa_executions": {
+            "partition_not_ready": 865452
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "two-holes",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:3662:2 lose:0:ab:3862:30",
+      "problems": [],
+      "evaluations": 177792,
+      "allowed": 170768,
+      "sent": 998,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1005,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 360,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8343396,
+          "detection_lag_ns": 23396,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 856604,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 856604
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 856604
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 856604
+          },
+          "alfa_executions": {
+            "partition_not_ready": 856604
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 856604
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 856604
+          },
+          "alfa_executions": {
+            "partition_not_ready": 856604
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 856604
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 856604
+          },
+          "alfa_executions": {
+            "partition_not_ready": 856604
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 856604
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 856604
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 856604
+          },
+          "alfa_executions": {
+            "partition_not_ready": 856604
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "two-holes",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:3967:2 lose:0:ab:4167:30",
+      "problems": [],
+      "evaluations": 177728,
+      "allowed": 170940,
+      "sent": 1001,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1005,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 354,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8958882,
+          "detection_lag_ns": 26882,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 841118,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 841118
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 841118
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 841118
+          },
+          "alfa_executions": {
+            "partition_not_ready": 841118
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 841118
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 841118
+          },
+          "alfa_executions": {
+            "partition_not_ready": 841118
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 841118
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 841118
+          },
+          "alfa_executions": {
+            "partition_not_ready": 841118
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 841118
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 841118
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 841118
+          },
+          "alfa_executions": {
+            "partition_not_ready": 841118
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "first-request-lost",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:4461:1 dropreq:0:1",
+      "problems": [],
+      "evaluations": 178656,
+      "allowed": 160144,
+      "sent": 944,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 951,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 1357,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9940042,
+          "detection_lag_ns": 24042,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 2709958,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 2709958
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2709958
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2709958
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2709958
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 2709958
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2709958
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2709958
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 2709958
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2709958
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2709958
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 2709958
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2709958
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2709958
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2709958
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "first-request-lost",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:3978:1 dropreq:0:1",
+      "problems": [],
+      "evaluations": 178080,
+      "allowed": 159210,
+      "sent": 947,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 951,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 1343,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8969137,
+          "detection_lag_ns": 21137,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 2680863,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 2680863
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2680863
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2680863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2680863
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 2680863
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2680863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2680863
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 2680863
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2680863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2680863
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 2680863
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2680863
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2680863
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2680863
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "first-request-lost",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:3826:1 dropreq:0:1",
+      "problems": [],
+      "evaluations": 177968,
+      "allowed": 159342,
+      "sent": 947,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 951,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 1343,
+      "requests": [
+        2,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8675800,
+          "detection_lag_ns": 25800,
+          "steps": [
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 2674200,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 2674200
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2674200
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2674200
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2674200
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 2674200
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2674200
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2674200
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 2674200
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2674200
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2674200
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 2674200
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 2674200
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 2674200
+          },
+          "alfa_executions": {
+            "partition_not_ready": 2674200
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "server-silent",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:4425:1 dropreq:0:9",
+      "problems": [],
+      "evaluations": 178656,
+      "allowed": 129216,
+      "sent": 790,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 452,
+        "dependent": 452,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3771,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9874778,
+          "detection_lag_ns": 28778,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7525222,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7525222
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7525222
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7525222
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7525222
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7525222
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7525222
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7525222
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7525222
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7525222
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7525222,
+            "history_incomplete": 1012553
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7525222
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7525222
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7525222
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7525222,
+            "history_incomplete": 1012553
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "server-silent",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:4069:1 dropreq:0:9",
+      "problems": [],
+      "evaluations": 178080,
+      "allowed": 127764,
+      "sent": 790,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 452,
+        "dependent": 452,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3776,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9156961,
+          "detection_lag_ns": 24961,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7543039,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7543039
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7543039
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7543039
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7543039
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7543039
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7543039
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7543039
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7543039
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7543039
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7543039,
+            "history_incomplete": 1018035
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7543039
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7543039
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7543039
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7543039,
+            "history_incomplete": 1018035
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "server-silent",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:4493:1 dropreq:0:9",
+      "problems": [],
+      "evaluations": 177968,
+      "allowed": 128620,
+      "sent": 790,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 453,
+        "dependent": 453,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3755,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9998382,
+          "detection_lag_ns": 18382,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7501618,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7501618
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7501618
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7501618
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7501618
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7501618
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7501618
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7501618
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7501618
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7501618
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7501618,
+            "history_incomplete": 1016136
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7501618
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7501618
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7501618
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7501618,
+            "history_incomplete": 1016136
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "replies-too-late",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:4278:1 slowreq:0:2500000",
+      "problems": [],
+      "evaluations": 178704,
+      "allowed": 129170,
+      "sent": 790,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 464,
+        "dependent": 464,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3767,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9575085,
+          "detection_lag_ns": 23085,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7524915,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7524915
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7524915
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7524915
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7524915
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7524915
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7524915
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7524915
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7524915
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7524915
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7524915,
+            "history_incomplete": 1019309
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7524915
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7524915
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7524915
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7524915,
+            "history_incomplete": 1019309
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "replies-too-late",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:3675:1 slowreq:0:2500000",
+      "problems": [],
+      "evaluations": 178128,
+      "allowed": 127920,
+      "sent": 790,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 452,
+        "dependent": 452,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3772,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8372477,
+          "detection_lag_ns": 28477,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7527523,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7527523
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7527523
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7527523
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7527523
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7527523
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7527523
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7527523
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7527523
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7527523
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7527523,
+            "history_incomplete": 1011696
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7527523
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7527523
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7527523
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7527523,
+            "history_incomplete": 1011696
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "replies-too-late",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:4412:1 slowreq:0:2500000",
+      "problems": [],
+      "evaluations": 178016,
+      "allowed": 128370,
+      "sent": 787,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 454,
+        "dependent": 454,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 3784,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9840782,
+          "detection_lag_ns": 26782,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7559218,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7559218
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7559218
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7559218
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7559218
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7559218
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7559218
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7559218
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7559218
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7559218
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7559218,
+            "history_incomplete": 1016817
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7559218
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7559218
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7559218
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7559218,
+            "history_incomplete": 1016817
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "original-after-snapshot",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:a:3599:1 delay:0:b:3599:1:9000000 dropreq:0:9",
+      "problems": [],
+      "evaluations": 178656,
+      "allowed": 128608,
+      "sent": 787,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 439,
+        "dependent": 439,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 3797,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8218021,
+          "detection_lag_ns": 26021,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7581979,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7581979
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7581979
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7581979
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7581979
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7581979
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7581979
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7581979
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7581979
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7581979
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7581979,
+            "history_incomplete": 1014931
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7581979
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7581979
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7581979
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7581979,
+            "history_incomplete": 1014931
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "original-after-snapshot",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:a:3964:1 delay:0:b:3964:1:9000000 dropreq:0:9",
+      "problems": [],
+      "evaluations": 178064,
+      "allowed": 127624,
+      "sent": 787,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 460,
+        "dependent": 460,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 3784,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 8941241,
+          "detection_lag_ns": 21241,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7558759,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7558759
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7558759
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7558759
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7558759
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7558759
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7558759
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7558759
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7558759
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7558759
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7558759,
+            "history_incomplete": 1012290
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7558759
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7558759
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7558759
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7558759,
+            "history_incomplete": 1012290
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "original-after-snapshot",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:a:4197:1 delay:0:b:4197:1:9000000 dropreq:0:9",
+      "problems": [],
+      "evaluations": 177984,
+      "allowed": 128182,
+      "sent": 787,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 453,
+        "dependent": 453,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 794,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 3799,
+      "requests": [
+        3,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 9411890,
+          "detection_lag_ns": 25890,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "rebuilding"
+          ],
+          "uncertain_ns": 7588110,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 7588110
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7588110
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7588110
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7588110
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 7588110
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7588110
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7588110
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 7588110
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7588110
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7588110,
+            "history_incomplete": 1016633
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 7588110
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 7588110
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 7588110
+          },
+          "alfa_executions": {
+            "partition_not_ready": 7588110,
+            "history_incomplete": 1016633
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflicting-copy",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "bogus:0:a:4417",
+      "problems": [],
+      "evaluations": 178672,
+      "allowed": 169586,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 452,
+        "dependent": 452,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 501,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9846966,
+          "detection_lag_ns": 14966,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1012496
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1012496
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflicting-copy",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "bogus:0:a:3930",
+      "problems": [],
+      "evaluations": 178096,
+      "allowed": 168926,
+      "sent": 988,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 452,
+        "dependent": 452,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 497,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 8870665,
+          "detection_lag_ns": 12665,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1014933
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1014933
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflicting-copy",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "bogus:0:a:4015",
+      "problems": [],
+      "evaluations": 178000,
+      "allowed": 168918,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 459,
+        "dependent": 459,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 497,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9039525,
+          "detection_lag_ns": 11525,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1019749
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1019749
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflict-on-slow-line",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "bogus:0:b:3846",
+      "problems": [],
+      "evaluations": 178672,
+      "allowed": 169438,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 450,
+        "dependent": 450,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 503,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "conflicting_copies",
+          "detected_ns": 8720281,
+          "detection_lag_ns": 18281,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1013837
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1013837
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflict-on-slow-line",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "bogus:0:b:4176",
+      "problems": [],
+      "evaluations": 178096,
+      "allowed": 168960,
+      "sent": 988,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 443,
+        "dependent": 443,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 499,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "conflicting_copies",
+          "detected_ns": 9386007,
+          "detection_lag_ns": 10007,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1010692
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1010692
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "conflict-on-slow-line",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "bogus:0:b:4102",
+      "problems": [],
+      "evaluations": 178000,
+      "allowed": 168834,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 456,
+        "dependent": 456,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 499,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "conflicting_copies",
+          "detected_ns": 9227002,
+          "detection_lag_ns": 13002,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1016634
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1016634
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "impossible-message",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "bogus:0:ab:4484",
+      "problems": [],
+      "evaluations": 178672,
+      "allowed": 169540,
+      "sent": 988,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 447,
+        "dependent": 447,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 499,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9979967,
+          "detection_lag_ns": 13967,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1013482
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1013482
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "impossible-message",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "bogus:0:ab:4405",
+      "problems": [],
+      "evaluations": 178096,
+      "allowed": 168898,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 453,
+        "dependent": 453,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 499,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9818777,
+          "detection_lag_ns": 10777,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1010821
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1010821
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "impossible-message",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "bogus:0:ab:3569",
+      "problems": [],
+      "evaluations": 178000,
+      "allowed": 168904,
+      "sent": 985,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 447,
+        "dependent": 447,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 992,
+        "refused": {
+          "superseded": 7
+        }
+      },
+      "peak_behind": 498,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 8146086,
+          "detection_lag_ns": 10086,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 1000000,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1017788
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1000000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1000000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1000000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1000000,
+            "history_incomplete": 1017788
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-silent",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "mute:0:ab:9000000:16000000",
+      "problems": [],
+      "evaluations": 148080,
+      "allowed": 127500,
+      "sent": 841,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 848,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3869,
+      "requests": [
+        4,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 14100000,
+          "detection_lag_ns": 5104000,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 3182000,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3182000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827,
+            "clock_skew": 2814564
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827,
+            "clock_skew": 2814564
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827,
+            "clock_skew": 2814564
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3182000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827,
+            "clock_skew": 2814564
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2070827
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-silent",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "mute:0:ab:9000000:16000000",
+      "problems": [],
+      "evaluations": 146464,
+      "allowed": 125494,
+      "sent": 841,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 848,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3871,
+      "requests": [
+        4,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 14100000,
+          "detection_lag_ns": 5102000,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 3181000,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3181000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321,
+            "clock_skew": 2808111
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321,
+            "clock_skew": 2808111
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321,
+            "clock_skew": 2808111
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3181000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321,
+            "clock_skew": 2808111
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3181000,
+            "input_stale": 2072321
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "both-lines-silent",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "mute:0:ab:9000000:16000000",
+      "problems": [],
+      "evaluations": 146544,
+      "allowed": 125906,
+      "sent": 841,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 848,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 3871,
+      "requests": [
+        4,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 14100000,
+          "detection_lag_ns": 5102000,
+          "steps": [
+            "repairing",
+            "repairing",
+            "repairing",
+            "repairing"
+          ],
+          "uncertain_ns": 3182000,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3182000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014,
+            "clock_skew": 2801346
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014,
+            "clock_skew": 2801346
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014,
+            "clock_skew": 2801346
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 3182000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014,
+            "clock_skew": 2801346
+          },
+          "alfa_executions": {
+            "partition_not_ready": 3182000,
+            "input_stale": 2071014
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "outage-beyond-window",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "mute:0:ab:8000000:18000000",
+      "problems": [],
+      "evaluations": 132528,
+      "allowed": 106926,
+      "sent": 747,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 465,
+        "dependent": 465,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 754,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 5502,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 13100000,
+          "detection_lag_ns": 5102000,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 5911648,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5911648
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792,
+            "clock_skew": 2811654
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792,
+            "clock_skew": 2811654
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792,
+            "clock_skew": 2811654
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911648,
+            "history_incomplete": 1016406,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5911648
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911648,
+            "input_stale": 2073792,
+            "clock_skew": 2811654
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911648,
+            "history_incomplete": 1016406,
+            "input_stale": 2073792
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "outage-beyond-window",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "mute:0:ab:8000000:18000000",
+      "problems": [],
+      "evaluations": 131280,
+      "allowed": 106134,
+      "sent": 747,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 426,
+        "dependent": 426,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 754,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 5499,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 13100000,
+          "detection_lag_ns": 5102000,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 5910379,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5910379
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016,
+            "clock_skew": 2791423
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016,
+            "clock_skew": 2791423
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016,
+            "clock_skew": 2791423
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5910379,
+            "history_incomplete": 1011682,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5910379
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5910379,
+            "input_stale": 2078016,
+            "clock_skew": 2791423
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5910379,
+            "history_incomplete": 1011682,
+            "input_stale": 2078016
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "outage-beyond-window",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "mute:0:ab:8000000:18000000",
+      "problems": [],
+      "evaluations": 131808,
+      "allowed": 107138,
+      "sent": 747,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 446,
+        "dependent": 446,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 754,
+        "refused": {
+          "input_stale": 2,
+          "clock_skew": 1,
+          "superseded": 4
+        }
+      },
+      "peak_behind": 5502,
+      "requests": [
+        0,
+        1
+      ],
+      "incidents": [
+        {
+          "cause": "silence",
+          "detected_ns": 13100000,
+          "detection_lag_ns": 5102000,
+          "steps": [
+            "rebuilding"
+          ],
+          "uncertain_ns": 5911447,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5911447
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885,
+            "clock_skew": 2799264
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885,
+            "clock_skew": 2799264
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2000000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2000000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885,
+            "clock_skew": 2799264
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911447,
+            "history_incomplete": 1009747,
+            "input_stale": 2000000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 5911447
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 5911447,
+            "input_stale": 2072885,
+            "clock_skew": 2799264
+          },
+          "alfa_executions": {
+            "partition_not_ready": 5911447,
+            "history_incomplete": 1009747,
+            "input_stale": 2072885
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "session-restart",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "restart:0:4208",
+      "problems": [],
+      "evaluations": 217888,
+      "allowed": 181910,
+      "sent": 1155,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1162,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 6
+        }
+      },
+      "peak_behind": 512,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 9429000,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 1024000,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1024000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1024000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1024000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1024000
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1024000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1024000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1024000
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1024000
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1024000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1024000
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1024000
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1024000
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1024000
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1024000
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "session-restart",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "restart:0:4465",
+      "problems": [],
+      "evaluations": 219696,
+      "allowed": 181910,
+      "sent": 1165,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1172,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 6
+        }
+      },
+      "peak_behind": 506,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 9940186,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 1012814,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1012814
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1012814
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1012814
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1012814
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1012814
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1012814
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1012814
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1012814
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1012814
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1012814
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1012814
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1012814
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1012814
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1012814
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "session-restart",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "restart:0:3540",
+      "problems": [],
+      "evaluations": 211552,
+      "allowed": 180844,
+      "sent": 1130,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1134,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 3
+        }
+      },
+      "peak_behind": 481,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 8095314,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 957686,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 957686
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 957686
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 957686
+          },
+          "alfa_executions": {
+            "partition_not_ready": 957686
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 957686
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 957686
+          },
+          "alfa_executions": {
+            "partition_not_ready": 957686
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 957686
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 957686
+          },
+          "alfa_executions": {
+            "partition_not_ready": 957686
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 957686
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 957686
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 957686
+          },
+          "alfa_executions": {
+            "partition_not_ready": 957686
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "restart-with-old-packets",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "delay:0:b:4096:20:900000 restart:0:4121",
+      "problems": [],
+      "evaluations": 216960,
+      "allowed": 181864,
+      "sent": 1154,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1158,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 3
+        }
+      },
+      "peak_behind": 500,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 9254242,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 998758,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 998758
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 998758
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 998758
+          },
+          "alfa_executions": {
+            "partition_not_ready": 998758
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 998758
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 998758
+          },
+          "alfa_executions": {
+            "partition_not_ready": 998758
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 998758
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 998758
+          },
+          "alfa_executions": {
+            "partition_not_ready": 998758
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 998758
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 998758
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 998758
+          },
+          "alfa_executions": {
+            "partition_not_ready": 998758
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "restart-with-old-packets",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "delay:0:b:4181:20:900000 restart:0:4206",
+      "problems": [],
+      "evaluations": 216928,
+      "allowed": 180974,
+      "sent": 1155,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1162,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 6
+        }
+      },
+      "peak_behind": 515,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 9427092,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 1025908,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 1025908
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1025908
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1025908
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1025908
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 1025908
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1025908
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1025908
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 1025908
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1025908
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1025908
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 1025908
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 1025908
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 1025908
+          },
+          "alfa_executions": {
+            "partition_not_ready": 1025908
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "restart-with-old-packets",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "delay:0:b:4200:20:900000 restart:0:4225",
+      "problems": [],
+      "evaluations": 218016,
+      "allowed": 182120,
+      "sent": 1158,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1162,
+        "refused": {
+          "clock_skew": 1,
+          "superseded": 3
+        }
+      },
+      "peak_behind": 495,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "unknown_session",
+          "detected_ns": 9458618,
+          "detection_lag_ns": null,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 994382,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 994382
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 994382
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 994382
+          },
+          "alfa_executions": {
+            "partition_not_ready": 994382
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 994382
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 994382
+          },
+          "alfa_executions": {
+            "partition_not_ready": 994382
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 994382
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 994382
+          },
+          "alfa_executions": {
+            "partition_not_ready": 994382
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 994382
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 994382
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 994382
+          },
+          "alfa_executions": {
+            "partition_not_ready": 994382
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "bogus:0:ab:4285 badsnap:0:crc:1",
+      "problems": [],
+      "evaluations": 178688,
+      "allowed": 75468,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8120,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9587233,
+          "detection_lag_ns": 19233,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21012767,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 1,
+      "mode": "stale",
+      "faults": "bogus:0:ab:4285 badsnap:0:stale:1",
+      "problems": [],
+      "evaluations": 178688,
+      "allowed": 75468,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8120,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9587233,
+          "detection_lag_ns": 19233,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21012767,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 1,
+      "mode": "session",
+      "faults": "bogus:0:ab:4285 badsnap:0:session:1",
+      "problems": [],
+      "evaluations": 178688,
+      "allowed": 75468,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8120,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9587233,
+          "detection_lag_ns": 19233,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21012767,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 1,
+      "mode": "aggregate",
+      "faults": "bogus:0:ab:4285 badsnap:0:aggregate:1",
+      "problems": [],
+      "evaluations": 178688,
+      "allowed": 75468,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8120,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9587233,
+          "detection_lag_ns": 19233,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21012767,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16216767
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16216767
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16216767
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16216767
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "bogus:0:ab:4147 badsnap:0:crc:1",
+      "problems": [],
+      "evaluations": 178112,
+      "allowed": 73444,
+      "sent": 503,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 507,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 8258,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9305054,
+          "detection_lag_ns": 13054,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21094946,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 2,
+      "mode": "stale",
+      "faults": "bogus:0:ab:4147 badsnap:0:stale:1",
+      "problems": [],
+      "evaluations": 178112,
+      "allowed": 73444,
+      "sent": 503,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 507,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 8258,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9305054,
+          "detection_lag_ns": 13054,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21094946,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 2,
+      "mode": "session",
+      "faults": "bogus:0:ab:4147 badsnap:0:session:1",
+      "problems": [],
+      "evaluations": 178112,
+      "allowed": 73444,
+      "sent": 503,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 507,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 8258,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9305054,
+          "detection_lag_ns": 13054,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21094946,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 2,
+      "mode": "aggregate",
+      "faults": "bogus:0:ab:4147 badsnap:0:aggregate:1",
+      "problems": [],
+      "evaluations": 178112,
+      "allowed": 73444,
+      "sent": 503,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 507,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 8258,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9305054,
+          "detection_lag_ns": 13054,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21094946,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16498946
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16498946
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16498946
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16498946
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "bogus:0:ab:4284 badsnap:0:crc:1",
+      "problems": [],
+      "evaluations": 178016,
+      "allowed": 74994,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8121,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9582562,
+          "detection_lag_ns": 16562,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21017438,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 3,
+      "mode": "stale",
+      "faults": "bogus:0:ab:4284 badsnap:0:stale:1",
+      "problems": [],
+      "evaluations": 178016,
+      "allowed": 74994,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8121,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9582562,
+          "detection_lag_ns": 16562,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21017438,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 3,
+      "mode": "session",
+      "faults": "bogus:0:ab:4284 badsnap:0:session:1",
+      "problems": [],
+      "evaluations": 178016,
+      "allowed": 74994,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8121,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9582562,
+          "detection_lag_ns": 16562,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21017438,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "snapshot-damaged",
+      "seed": 3,
+      "mode": "aggregate",
+      "faults": "bogus:0:ab:4284 badsnap:0:aggregate:1",
+      "problems": [],
+      "evaluations": 178016,
+      "allowed": 74994,
+      "sent": 512,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 513,
+        "refused": {
+          "superseded": 1
+        }
+      },
+      "peak_behind": 8121,
+      "requests": [
+        0,
+        2
+      ],
+      "incidents": [
+        {
+          "cause": "book_rejected",
+          "detected_ns": 9582562,
+          "detection_lag_ns": 16562,
+          "steps": [
+            "rebuilding",
+            "rebuilding"
+          ],
+          "uncertain_ns": 21017438,
+          "resolved_by": "snapshot_applied"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "dependent_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {},
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        },
+        "global_history": {
+          "alfa_top": {
+            "partition_not_ready": 16221438
+          },
+          "gamma_top": {
+            "other_partition_not_ready": 16221438
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 16221438
+          },
+          "alfa_executions": {
+            "partition_not_ready": 16221438
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "tail-lost",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:0:ab:12364:60",
+      "problems": [],
+      "evaluations": 178336,
+      "allowed": 176344,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 41,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 26816248,
+          "detection_lag_ns": 1090248,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 733752,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "tail-lost",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:0:ab:12364:60",
+      "problems": [],
+      "evaluations": 177680,
+      "allowed": 175720,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 41,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 26817148,
+          "detection_lag_ns": 1091148,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 732852,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "tail-lost",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:0:ab:12364:60",
+      "problems": [],
+      "evaluations": 177680,
+      "allowed": 175718,
+      "sent": 1028,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1032,
+        "refused": {
+          "superseded": 4
+        }
+      },
+      "peak_behind": 43,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 26816841,
+          "detection_lag_ns": 1094841,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 734159,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {},
+          "gamma_top": {},
+          "alfa_gamma_spread": {},
+          "alfa_executions": {}
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "other-partition",
+      "seed": 1,
+      "mode": "crc",
+      "faults": "lose:1:ab:3771:4",
+      "problems": [],
+      "evaluations": 178624,
+      "allowed": 172928,
+      "sent": 1012,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1018,
+        "refused": {
+          "superseded": 6
+        }
+      },
+      "peak_behind": 188,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 16119719,
+          "detection_lag_ns": 39719,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 730281,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "other_partition_not_ready": 730281
+          },
+          "gamma_top": {
+            "partition_not_ready": 730281
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 730281
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 730281
+          }
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 730281
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 730281
+          },
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 730281
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 730281
+          },
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {
+            "other_partition_not_ready": 730281
+          },
+          "gamma_top": {
+            "partition_not_ready": 730281
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 730281
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 730281
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "other-partition",
+      "seed": 2,
+      "mode": "crc",
+      "faults": "lose:1:ab:3944:4",
+      "problems": [],
+      "evaluations": 178000,
+      "allowed": 172096,
+      "sent": 1012,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1018,
+        "refused": {
+          "superseded": 6
+        }
+      },
+      "peak_behind": 191,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 16811127,
+          "detection_lag_ns": 43127,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 738873,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "other_partition_not_ready": 738873
+          },
+          "gamma_top": {
+            "partition_not_ready": 738873
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 738873
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 738873
+          }
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 738873
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 738873
+          },
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 738873
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 738873
+          },
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {
+            "other_partition_not_ready": 738873
+          },
+          "gamma_top": {
+            "partition_not_ready": 738873
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 738873
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 738873
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    },
+    {
+      "scenario": "other-partition",
+      "seed": 3,
+      "mode": "crc",
+      "faults": "lose:1:ab:4223:4",
+      "problems": [],
+      "evaluations": 177952,
+      "allowed": 172100,
+      "sent": 1012,
+      "unsafe": 0,
+      "wrong_history": {
+        "global": 0,
+        "dependent": 0,
+        "dependent_history": 0,
+        "global_history": 0
+      },
+      "gateway": {
+        "checked": 1018,
+        "refused": {
+          "superseded": 6
+        }
+      },
+      "peak_behind": 185,
+      "requests": [
+        1,
+        0
+      ],
+      "incidents": [
+        {
+          "cause": "gap",
+          "detected_ns": 17922989,
+          "detection_lag_ns": 34989,
+          "steps": [
+            "repairing"
+          ],
+          "uncertain_ns": 727011,
+          "resolved_by": "complete"
+        }
+      ],
+      "blocked_ns": {
+        "global": {
+          "alfa_top": {
+            "other_partition_not_ready": 727011
+          },
+          "gamma_top": {
+            "partition_not_ready": 727011
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 727011
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 727011
+          }
+        },
+        "dependent": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 727011
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 727011
+          },
+          "alfa_executions": {}
+        },
+        "dependent_history": {
+          "alfa_top": {},
+          "gamma_top": {
+            "partition_not_ready": 727011
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 727011
+          },
+          "alfa_executions": {}
+        },
+        "global_history": {
+          "alfa_top": {
+            "other_partition_not_ready": 727011
+          },
+          "gamma_top": {
+            "partition_not_ready": 727011
+          },
+          "alfa_gamma_spread": {
+            "partition_not_ready": 727011
+          },
+          "alfa_executions": {
+            "other_partition_not_ready": 727011
+          }
+        }
+      },
+      "accounted_ns": 20804000
+    }
+  ]
+}
