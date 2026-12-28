@@ -16,7 +16,7 @@ The first engine matrix reported p99 4.4 times higher with an observer running. 
 | Thread spinning, no samples | 138 | 8,039 | 4.74 (2.88–7.80) |
 | Unrelated process waking every 1 ms | 137 | 7,995 | 7.47 (3.41–16.3) |
 
-An unrelated process shares neither memory nor code with the engine and has the same effect. The ring and the publisher are not the cause.
+An unrelated process shares neither memory nor code with the engine and has the same effect. The ring and the publisher are not the main cause.
 
 ## Mechanism
 
@@ -29,6 +29,10 @@ A spinning loop without any book code, 12 blocks, medians:
 | Spinning | 1.23 µs | 4.12 GHz |
 
 With another core active, timer interrupts on the engine's core last longer and its clock is slightly lower. Messages that arrive during a pause wait for it. This explains the direction of the effect but not all of its size: the pauses grow by about half a microsecond, p99 by about six. What else happens after a pause was not measured, because hardware counters are blocked.
+
+## Confirmation under the protocol
+
+The gate run with protocol v2 reproduced the main effect: the control alone raises p99 5.24 times (3.45–7.97), a sampling observer 6.60 times (3.86–11.3). Compared directly with the control, the sampling observer is inconclusive at p99, 1.26 (0.89–1.79), and higher at p99.9, 1.64 (1.05–2.56). That interval barely excludes no effect and is one of eight such comparisons, so it is a possible cost of the observer's own work, not an established one.
 
 ## Consequences
 
