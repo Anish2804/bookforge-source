@@ -1,0 +1,841 @@
+{
+  "phase": "P06",
+  "check": "train",
+  "command": [
+    "tools/bf",
+    "forge",
+    "train",
+    "--split",
+    "train"
+  ],
+  "recorded_utc": "2026-12-28T14:18:33Z",
+  "elapsed_s": 119.85,
+  "source": {
+    "commit": "8b83bad2f5a6a278cfa546815dd6d0110752bb0e",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "f39fd437af471b5fe793df8288fbe9260a3576aeaa6a3add539b79e193e7f267"
+  },
+  "observations": 600,
+  "features": {
+    "fixed": 12.6617,
+    "id_none": 1.157,
+    "id_next": 0.9126,
+    "id_window": 1.1636,
+    "slot_none": 0.0001,
+    "slot_next": 0.0445,
+    "slot_window": 0.0,
+    "level": 0.1824,
+    "neighbours": 0.1015,
+    "search_and_shift": 0.216,
+    "best_scan": 0.0,
+    "tlb": 2.8834
+  },
+  "fit_mape_percent": 17.7,
+  "leave_one_regime_out": {
+    "balanced": {
+      "mape_percent": 18.5,
+      "spearman": 0.826
+    },
+    "distant": {
+      "mape_percent": 146.0,
+      "spearman": 0.677
+    },
+    "high_occupancy": {
+      "mape_percent": 12.1,
+      "spearman": 0.9
+    },
+    "narrow": {
+      "mape_percent": 16.8,
+      "spearman": 0.815
+    },
+    "sparse_ids": {
+      "mape_percent": 29.4,
+      "spearman": 0.905
+    }
+  },
+  "primitives": {
+    "ns_per_tick": 0.413359772,
+    "working_sets": [
+      {
+        "bytes": 16384,
+        "dependent_ns": 1.462,
+        "independent_ns": 1.145
+      },
+      {
+        "bytes": 32768,
+        "dependent_ns": 1.437,
+        "independent_ns": 1.119
+      },
+      {
+        "bytes": 65536,
+        "dependent_ns": 3.562,
+        "independent_ns": 1.129
+      },
+      {
+        "bytes": 131072,
+        "dependent_ns": 3.582,
+        "independent_ns": 1.139
+      },
+      {
+        "bytes": 262144,
+        "dependent_ns": 3.594,
+        "independent_ns": 1.134
+      },
+      {
+        "bytes": 524288,
+        "dependent_ns": 4.436,
+        "independent_ns": 1.148
+      },
+      {
+        "bytes": 1048576,
+        "dependent_ns": 5.8,
+        "independent_ns": 1.139
+      },
+      {
+        "bytes": 2097152,
+        "dependent_ns": 11.102,
+        "independent_ns": 1.12
+      },
+      {
+        "bytes": 4194304,
+        "dependent_ns": 13.025,
+        "independent_ns": 1.264
+      },
+      {
+        "bytes": 8388608,
+        "dependent_ns": 25.974,
+        "independent_ns": 2.707
+      },
+      {
+        "bytes": 16777216,
+        "dependent_ns": 65.22,
+        "independent_ns": 4.922
+      },
+      {
+        "bytes": 33554432,
+        "dependent_ns": 82.106,
+        "independent_ns": 6.999
+      },
+      {
+        "bytes": 67108864,
+        "dependent_ns": 88.574,
+        "independent_ns": 8.497
+      },
+      {
+        "bytes": 134217728,
+        "dependent_ns": 91.964,
+        "independent_ns": 9.709
+      }
+    ],
+    "mispredict_ns": 5.791,
+    "sink": 3355228952220
+  },
+  "profiles": {
+    "balanced/101": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 131072,
+      "levels_at_end": 1831,
+      "ids_observed_span": 100094,
+      "incomplete_lifetimes": 50235,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 50073.388,
+        "p50": 50055,
+        "p90": 50182,
+        "p99": 50234,
+        "max": 50254
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 430.246,
+        "p50": 423,
+        "p90": 859,
+        "p99": 977,
+        "max": 1053
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3773,
+        "mean": 29.551,
+        "p50": 21,
+        "p90": 72,
+        "p99": 106,
+        "max": 133
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 996.718,
+        "p50": 996,
+        "p90": 1798,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49859,
+        "mean": 49276.8,
+        "p50": 45629,
+        "p90": 100466,
+        "p99": 133083,
+        "max": 148931
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 25.565,
+        "p50": 26,
+        "p90": 27,
+        "p99": 27,
+        "max": 27
+      },
+      "mix": {
+        "add": 0.40086,
+        "reduce_partial": 0.10055,
+        "reduce_full": 0.19964,
+        "delete": 0.19887,
+        "replace": 0.10008
+      },
+      "levels_created": 0.0356,
+      "levels_removed": 0.03777,
+      "best_changes": 0.06519,
+      "best_removed": 0.03773
+    },
+    "balanced/102": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 131072,
+      "levels_at_end": 1865,
+      "ids_observed_span": 100052,
+      "incomplete_lifetimes": 50223,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 50164.804,
+        "p50": 50180,
+        "p90": 50284,
+        "p99": 50314,
+        "max": 50328
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 430.81,
+        "p50": 422,
+        "p90": 860,
+        "p99": 982,
+        "max": 1067
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3782,
+        "mean": 29.676,
+        "p50": 21,
+        "p90": 71,
+        "p99": 119,
+        "max": 145
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 1001.561,
+        "p50": 1004,
+        "p90": 1799,
+        "p99": 1980,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49829,
+        "mean": 49432.896,
+        "p50": 45715,
+        "p90": 101082,
+        "p99": 133638,
+        "max": 149487
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 25.309,
+        "p50": 25,
+        "p90": 26,
+        "p99": 27,
+        "max": 27
+      },
+      "mix": {
+        "add": 0.40125,
+        "reduce_partial": 0.10046,
+        "reduce_full": 0.19865,
+        "delete": 0.20037,
+        "replace": 0.09927
+      },
+      "levels_created": 0.03606,
+      "levels_removed": 0.03789,
+      "best_changes": 0.06484,
+      "best_removed": 0.03782
+    },
+    "sparse_ids/101": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 137438953472,
+      "levels_at_end": 1858,
+      "ids_observed_span": 104724043820,
+      "incomplete_lifetimes": 50392,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 50070.213,
+        "p50": 50041,
+        "p90": 50271,
+        "p99": 50362,
+        "max": 50396
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 428.632,
+        "p50": 421,
+        "p90": 857,
+        "p99": 977,
+        "max": 1062
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3840,
+        "mean": 27.836,
+        "p50": 20,
+        "p90": 66,
+        "p99": 104,
+        "max": 135
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 1001.88,
+        "p50": 1004,
+        "p90": 1799,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49746,
+        "mean": 49050.115,
+        "p50": 45111,
+        "p90": 100558,
+        "p99": 134113,
+        "max": 149422
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 25.432,
+        "p50": 26,
+        "p90": 27,
+        "p99": 27,
+        "max": 27
+      },
+      "mix": {
+        "add": 0.40215,
+        "reduce_partial": 0.10039,
+        "reduce_full": 0.20036,
+        "delete": 0.19787,
+        "replace": 0.09923
+      },
+      "levels_created": 0.03652,
+      "levels_removed": 0.03842,
+      "best_changes": 0.06572,
+      "best_removed": 0.0384
+    },
+    "sparse_ids/102": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 137438953472,
+      "levels_at_end": 1847,
+      "ids_observed_span": 104855200943,
+      "incomplete_lifetimes": 49880,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 49868.973,
+        "p50": 49847,
+        "p90": 49989,
+        "p99": 50045,
+        "max": 50059
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 431.147,
+        "p50": 423,
+        "p90": 858,
+        "p99": 976,
+        "max": 1037
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3762,
+        "mean": 28.333,
+        "p50": 20,
+        "p90": 66,
+        "p99": 112,
+        "max": 140
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 998.494,
+        "p50": 998,
+        "p90": 1799,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 50050,
+        "mean": 49452.787,
+        "p50": 45779,
+        "p90": 100440,
+        "p99": 133604,
+        "max": 149186
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 25.421,
+        "p50": 26,
+        "p90": 26,
+        "p99": 27,
+        "max": 27
+      },
+      "mix": {
+        "add": 0.39942,
+        "reduce_partial": 0.10008,
+        "reduce_full": 0.19851,
+        "delete": 0.20211,
+        "replace": 0.09988
+      },
+      "levels_created": 0.03568,
+      "levels_removed": 0.03769,
+      "best_changes": 0.06501,
+      "best_removed": 0.03762
+    },
+    "narrow/101": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 8192,
+      "id_span": 131072,
+      "levels_at_end": 124,
+      "ids_observed_span": 99748,
+      "incomplete_lifetimes": 49768,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 49979.918,
+        "p50": 50008,
+        "p90": 50139,
+        "p99": 50174,
+        "max": 50193
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 14.057,
+        "p50": 11,
+        "p90": 33,
+        "p99": 49,
+        "max": 62
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 1733,
+        "mean": 1.349,
+        "p50": 1,
+        "p90": 2,
+        "p99": 3,
+        "max": 4
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 1000.481,
+        "p50": 1003,
+        "p90": 1801,
+        "p99": 1982,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49980,
+        "mean": 50475.067,
+        "p50": 46777,
+        "p90": 100518,
+        "p99": 133399,
+        "max": 149199
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 403.859,
+        "p50": 404,
+        "p90": 408,
+        "p99": 412,
+        "max": 412
+      },
+      "mix": {
+        "add": 0.39889,
+        "reduce_partial": 0.10131,
+        "reduce_full": 0.20123,
+        "delete": 0.19998,
+        "replace": 0.09859
+      },
+      "levels_created": 0.01732,
+      "levels_removed": 0.01733,
+      "best_changes": 0.03273,
+      "best_removed": 0.01733
+    },
+    "narrow/102": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 8192,
+      "id_span": 131072,
+      "levels_at_end": 123,
+      "ids_observed_span": 100310,
+      "incomplete_lifetimes": 50300,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 50096.691,
+        "p50": 50087,
+        "p90": 50260,
+        "p99": 50299,
+        "max": 50316
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 13.96,
+        "p50": 11,
+        "p90": 32,
+        "p99": 49,
+        "max": 62
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 1633,
+        "mean": 1.339,
+        "p50": 1,
+        "p90": 2,
+        "p99": 3,
+        "max": 4
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 999.38,
+        "p50": 1002,
+        "p90": 1798,
+        "p99": 1980,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 50010,
+        "mean": 50103.29,
+        "p50": 46080,
+        "p90": 100807,
+        "p99": 132154,
+        "max": 149043
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 405.962,
+        "p50": 406,
+        "p90": 411,
+        "p99": 413,
+        "max": 413
+      },
+      "mix": {
+        "add": 0.402,
+        "reduce_partial": 0.0979,
+        "reduce_full": 0.19842,
+        "delete": 0.20058,
+        "replace": 0.1011
+      },
+      "levels_created": 0.01632,
+      "levels_removed": 0.01633,
+      "best_changes": 0.0311,
+      "best_removed": 0.01633
+    },
+    "distant/101": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 1048576,
+      "id_span": 131072,
+      "levels_at_end": 3104,
+      "ids_observed_span": 100034,
+      "incomplete_lifetimes": 49978,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 49921.547,
+        "p50": 49910,
+        "p90": 50035,
+        "p99": 50195,
+        "max": 50215
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 9350.837,
+        "p50": 24,
+        "p90": 76,
+        "p99": 312778,
+        "max": 399932
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 2430,
+        "mean": 2.038,
+        "p50": 2,
+        "p90": 4,
+        "p99": 7,
+        "max": 9
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 999.703,
+        "p50": 998,
+        "p90": 1801,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 50056,
+        "mean": 49499.05,
+        "p50": 45694,
+        "p90": 100153,
+        "p99": 132949,
+        "max": 149601
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 16.413,
+        "p50": 16,
+        "p90": 17,
+        "p99": 17,
+        "max": 17
+      },
+      "mix": {
+        "add": 0.39957,
+        "reduce_partial": 0.09987,
+        "reduce_full": 0.19999,
+        "delete": 0.1998,
+        "replace": 0.10077
+      },
+      "levels_created": 0.04896,
+      "levels_removed": 0.04591,
+      "best_changes": 0.04482,
+      "best_removed": 0.0246
+    },
+    "distant/102": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 1048576,
+      "id_span": 131072,
+      "levels_at_end": 3125,
+      "ids_observed_span": 99900,
+      "incomplete_lifetimes": 49764,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 49889.019,
+        "p50": 49894,
+        "p90": 49953,
+        "p99": 50011,
+        "max": 50025
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 9302.595,
+        "p50": 24,
+        "p90": 76,
+        "p99": 313610,
+        "max": 399763
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 2318,
+        "mean": 2.097,
+        "p50": 2,
+        "p90": 4,
+        "p99": 7,
+        "max": 10
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 1001.659,
+        "p50": 1005,
+        "p90": 1796,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 50136,
+        "mean": 49902.202,
+        "p50": 46131,
+        "p90": 100485,
+        "p99": 134068,
+        "max": 148939
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 16.458,
+        "p50": 16,
+        "p90": 18,
+        "p99": 18,
+        "max": 18
+      },
+      "mix": {
+        "add": 0.39919,
+        "reduce_partial": 0.09945,
+        "reduce_full": 0.19944,
+        "delete": 0.20211,
+        "replace": 0.09981
+      },
+      "levels_created": 0.04814,
+      "levels_removed": 0.044,
+      "best_changes": 0.04201,
+      "best_removed": 0.02337
+    },
+    "high_occupancy/101": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 131072,
+      "levels_at_end": 1873,
+      "ids_observed_span": 114059,
+      "incomplete_lifetimes": 64171,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 64010.632,
+        "p50": 63986,
+        "p90": 64141,
+        "p99": 64177,
+        "max": 64193
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 433.113,
+        "p50": 426,
+        "p90": 865,
+        "p99": 980,
+        "max": 1044
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3131,
+        "mean": 27.242,
+        "p50": 21,
+        "p90": 63,
+        "p99": 93,
+        "max": 113
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 997.567,
+        "p50": 998,
+        "p90": 1798,
+        "p99": 1981,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49888,
+        "mean": 57950.524,
+        "p50": 55515,
+        "p90": 112946,
+        "p99": 146929,
+        "max": 163273
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 32.339,
+        "p50": 32,
+        "p90": 34,
+        "p99": 34,
+        "max": 34
+      },
+      "mix": {
+        "add": 0.40081,
+        "reduce_partial": 0.10031,
+        "reduce_full": 0.20044,
+        "delete": 0.19866,
+        "replace": 0.09978
+      },
+      "levels_created": 0.02959,
+      "levels_removed": 0.03134,
+      "best_changes": 0.05517,
+      "best_removed": 0.03132
+    },
+    "high_occupancy/102": {
+      "events": 100000,
+      "max_orders": 65536,
+      "price_span": 65536,
+      "id_span": 131072,
+      "levels_at_end": 1879,
+      "ids_observed_span": 113959,
+      "incomplete_lifetimes": 64109,
+      "rejected": 0,
+      "live_orders": {
+        "n": 100000,
+        "mean": 64176.013,
+        "p50": 64194,
+        "p90": 64282,
+        "p99": 64312,
+        "max": 64326
+      },
+      "distance_from_best": {
+        "n": 100000,
+        "mean": 432.957,
+        "p50": 423,
+        "p90": 866,
+        "p99": 982,
+        "max": 1054
+      },
+      "gap_to_second_level_when_best_empties": {
+        "n": 3159,
+        "mean": 26.81,
+        "p50": 20,
+        "p90": 62,
+        "p99": 101,
+        "max": 139
+      },
+      "interarrival_ns": {
+        "n": 100000,
+        "mean": 1002.23,
+        "p50": 1005,
+        "p90": 1797,
+        "p99": 1980,
+        "max": 2000
+      },
+      "lifetime_events": {
+        "n": 49850,
+        "mean": 58027.209,
+        "p50": 55392,
+        "p90": 113392,
+        "p99": 147359,
+        "max": 163319
+      },
+      "orders_per_level": {
+        "n": 100000,
+        "mean": 32.29,
+        "p50": 32,
+        "p90": 33,
+        "p99": 34,
+        "max": 34
+      },
+      "mix": {
+        "add": 0.40069,
+        "reduce_partial": 0.10081,
+        "reduce_full": 0.19883,
+        "delete": 0.20077,
+        "replace": 0.0989
+      },
+      "levels_created": 0.02996,
+      "levels_removed": 0.03165,
+      "best_changes": 0.05523,
+      "best_removed": 0.03159
+    }
+  },
+  "drift": {
+    "b2_spread_percent": {
+      "train/balanced": 3.2,
+      "train/sparse_ids": 1.8,
+      "train/narrow": 4.3,
+      "train/distant": 2.9,
+      "train/high_occupancy": 3.1
+    },
+    "limit_percent": 15,
+    "exceeded": []
+  },
+  "runs": {
+    "executed": 378,
+    "reused": 0
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "hardware": null,
+  "reason": "BLOCKED (perf_event_paranoid=4)",
+  "software": "allocations, page faults and context switches per trial are in outcomes.csv"
+}

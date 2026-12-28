@@ -31,15 +31,20 @@ def machine(exclusive: bool):
         yield
 
 
+_core: dict = {}
+
+
 def bench_cpu() -> int:
-    """First hardware thread of the last physical core, unless BF_BENCH_CPU says otherwise."""
-    if value := os.environ.get("BF_BENCH_CPU"):
-        return int(value)
-    cores = {}
-    for p in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology/thread_siblings_list"):
-        first = int(re.split(r"[,-]", p.read_text())[0])
-        cores[first] = True
-    return max(cores)
+    """Quietest physical core for this process's campaign, or BF_BENCH_CPU when set."""
+    if "cpu" not in _core:
+        if value := os.environ.get("BF_BENCH_CPU"):
+            _core.update(cpu=int(value), rule="BF_BENCH_CPU", scan=None)
+        else:
+            firsts = sorted({int(re.split(r"[,-]", p.read_text())[0])
+                             for p in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology/thread_siblings_list")})
+            scan = json.loads(run([ROOT / "build/forge/bf_corescan", "400", *map(str, firsts)], capture=True).stdout)
+            _core.update(cpu=min(scan, key=lambda c: c["stolen_us"])["cpu"], rule="least stolen time in an idle spin scan", scan=scan)
+    return _core["cpu"]
 
 
 def environment() -> dict:
@@ -52,7 +57,7 @@ def environment() -> dict:
             temps[read(zone / "type")] = int(read(zone / "temp")) / 1000
     info = Path("/proc/cpuinfo").read_text()
     return {"cpu_model": re.search(r"model name\s*:\s*(.+)", info)[1], "microcode": re.search(r"microcode\s*:\s*(.+)", info)[1],
-            "pinned_cpu": cpu, "smt_siblings": read(f"{base}/topology/thread_siblings_list"),
+            "pinned_cpu": cpu, "core_selection": dict(_core), "smt_siblings": read(f"{base}/topology/thread_siblings_list"),
             "caches": {f"L{read(c / 'level')}{(read(c / 'type') or '')[:1]}": read(c / "size") for c in sorted(Path(f"{base}/cache").glob("index*"))},
             "governor": read(f"{base}/cpufreq/scaling_governor"), "energy_preference": read(f"{base}/cpufreq/energy_performance_preference"),
             "turbo_disabled": read("/sys/devices/system/cpu/intel_pstate/no_turbo"), "kernel": os.uname().release,
@@ -149,11 +154,11 @@ class Campaign:
                                          "software": "allocations, page faults and context switches per trial are in outcomes.csv"})
         (d / "commands.txt").write_text("\n".join(self.commands) + "\n")
         with (d / "outcomes.csv").open("w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(outcomes[0]))
+            w = csv.DictWriter(f, fieldnames=list(outcomes[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(outcomes)
         with (d / "histogram.csv").open("w", newline="") as f:
-            w = csv.writer(f)
+            w = csv.writer(f, lineterminator="\n")
             w.writerow(["subject", "upper_tick", "count"])
             w.writerows((s, k, v) for s, h in histograms.items() for k, v in sorted(h.items()))
         (d / "summary.md").write_text(redact(markdown))
@@ -228,20 +233,24 @@ def table(stats: dict, reference: str) -> str:
     return "\n".join(lines)
 
 
-def load_curve(c: Campaign, name: str, exe: Path, trace: Path, points: list[int]) -> tuple[list[dict], dict]:
-    """Open loop: arrivals never wait for completions, so queueing delay is included."""
-    saturated = c.execute(name, exe, trace, "openloop", "--rate", 1_000_000_000)
-    capacity = 1e9 / saturated["ns_per_event"][0]
+def load_curve(c: Campaign, name: str, exe: Path, trace: Path, points: list[int], repeats: int) -> tuple[list[dict], dict]:
+    """Open loop: arrivals never wait for completions, so queueing delay is included. Quantiles pool
+    all repeats; stolen time is the share of the run in which the pinned thread was not executing."""
+    saturated = [c.execute(name, exe, trace, "openloop", "--rate", 1_000_000_000)["ns_per_event"][0] for _ in range(repeats)]
+    capacity = 1e9 / statistics.median(saturated)
     curve = []
     for percent in points:
-        r = c.execute(name, exe, trace, "openloop", "--rate", int(capacity * percent / 100))
-        offered_ns = 1e9 / (capacity * percent / 100)
-        curve.append({"load_percent": percent, "offered_per_s": int(capacity * percent / 100), "completed_per_s": int(1e9 / r["ns_per_event"][0]),
-                      "offered": r["events"], "processed": r["samples"], "dropped": 0, "pending_at_end": r["events"] - r["samples"],
-                      "backlog_stable": r["ns_per_event"][0] <= offered_ns * 1.01,
-                      "latency_from_intended_arrival_ns": {k: round(v * r["ns_per_tick"]) for k, v in r["quantiles_ticks"].items()}})
-        if curve[-1]["pending_at_end"] != 0:
+        rate = int(capacity * percent / 100)
+        r = c.execute(name, exe, trace, "openloop", "--rate", rate, "--reps", repeats)
+        spent = sum(x["ns"] for x in r["reps"])
+        offered = r["events"] * repeats
+        if r["samples"] != offered:
             raise BfError("open-loop reconciliation failed: offered != processed")
+        curve.append({"load_percent": percent, "offered_per_s": rate, "completed_per_s": int(offered / spent * 1e9), "offered": offered,
+                      "processed": r["samples"], "dropped": 0, "pending_at_end": 0, "backlog_stable": spent / offered <= 1e9 / rate * 1.01,
+                      "stolen_percent": round(100 * sum(x["stalled_ns"] for x in r["reps"]) / spent, 3),
+                      "longest_stall_us": round(max(x["longest_stall_ns"] for x in r["reps"]) / 1000, 1),
+                      "latency_from_intended_arrival_ns": {k: round(v * r["ns_per_tick"]) for k, v in r["quantiles_ticks"].items()}})
     stable = [p["load_percent"] for p in curve if p["backlog_stable"]]
     return curve, {"instrumented_capacity_per_s": int(capacity), "highest_stable_load_percent": max(stable, default=0)}
 
@@ -252,7 +261,7 @@ def baseline(workload: str) -> dict:
 
     if workload != "W2":
         raise BfError("the frozen baseline protocol covers W2; use a new protocol file for others", 2)
-    protocol = json.loads((ROOT / "configs/protocols/baseline-v1.json").read_text())
+    protocol = json.loads((ROOT / "configs/protocols/baseline-v2.json").read_text())
     build([])
     trace, meta = generate(protocol["workload"], protocol["seed"], protocol["events"])
     for b in BASELINES:
@@ -261,16 +270,17 @@ def baseline(workload: str) -> dict:
     c.cli = ("bench", "baseline", "--workload", "W2")
     with machine(exclusive=True):
         result = compare(c, {b: (binary(b), []) for b in BASELINES}, trace, protocol["blocks"], protocol["order_seed"], "B2")
-        curve, load = load_curve(c, "B2", binary("B2"), trace, protocol["load_points_percent"])
+        curve, load = load_curve(c, "B2", binary("B2"), trace, protocol["load_points_percent"], protocol["load_repeats"])
     stats = result["stats"]
     text = "\n".join([f"# {c.id}", "", f"Synthetic workload `{protocol['workload']}`, seed {protocol['seed']}, {protocol['events']:,} timed events after a "
                       f"{meta['prefill']:,}-order opening state, {protocol['blocks']} randomized paired blocks. {c.before['cpu_model']}, one pinned core, "
-                      f"governor {c.before['governor']}. Latency is nanoseconds per L3 mutation on decoded input, including about "
+                      f"pinned to CPU {c.before['pinned_cpu']} (quietest core in an idle scan), governor {c.before['governor']}. Latency is nanoseconds per L3 mutation on decoded input, including about "
                       "12 ns of timer bracket. Parsing, publication and networking are excluded.", "", table(stats, "B2"), "",
                       "## Open-loop load, B2", "", f"Capacity with per-event timing enabled: {load['instrumented_capacity_per_s'] / 1e6:.1f} M/s. "
-                      "Latency runs from intended arrival.", "", "| Load | Stable | p50 | p99 | p99.9 | max |", "|---:|---|---:|---:|---:|---:|",
+                      f"Latency runs from intended arrival, {protocol['load_repeats']} repeats pooled. Stolen time is when interrupts or preemption kept "
+                      "the pinned thread off its core; it is included in every latency.", "", "| Load | Stable | p50 | p99 | p99.9 | max | Stolen | Longest stall |", "|---:|---|---:|---:|---:|---:|---:|---:|",
                       *(f"| {p['load_percent']}% | {'yes' if p['backlog_stable'] else 'no'} | " + " | ".join(
-                          f"{p['latency_from_intended_arrival_ns'][k]:,}" for k in ("p50", "p99", "p99.9", "max")) + " |" for p in curve), ""])
+                          f"{p['latency_from_intended_arrival_ns'][k]:,}" for k in ("p50", "p99", "p99.9", "max")) + f" | {p['stolen_percent']}% | {p['longest_stall_us']} µs |" for p in curve), ""])
     public = c.finish({"dataset": meta, "class": "synthetic"}, result["rows"], result["histograms"],
                       {"final_state_checked_in_every_trial": True, "trials": len(result["rows"]), "differential": "all baselines MATCH on this trace"},
                       {"stats": stats, "load": load, "load_curve": curve}, text)

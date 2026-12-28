@@ -89,6 +89,7 @@ struct Sample {
     std::uint64_t ticks = 0;  // whole measured pass
     std::uint64_t allocations = 0;
     long faults = 0, switches = 0;
+    std::uint64_t stalls = 0, stalled_ticks = 0, longest_stall = 0;  // open loop only
     std::uint64_t sink = 0;
 };
 
@@ -120,11 +121,29 @@ Sample timed_pass(B& book, const Event* events, std::size_t n, const Options& o,
         const double span_ns = static_cast<double>(events[n - 1].exchange_ns.v - events[0].exchange_ns.v);
         const double scale = static_cast<double>(n - 1) / static_cast<double>(o.rate) * 1e9 / span_ns / ns_per_tick;
         const std::uint64_t first = events[0].exchange_ns.v;
+        // The loop reads the clock continuously, so a jump between reads is time this thread did not
+        // run (interrupt, preemption, SMI). It is reported beside the latency, never removed from it.
+        const auto threshold = static_cast<std::uint64_t>(5'000 / ns_per_tick);
+        std::uint64_t last = start;
+        const auto observe = [&](std::uint64_t now) {
+            if (now - last > threshold) {
+                ++s.stalls;
+                s.stalled_ticks += now - last;
+                s.longest_stall = std::max(s.longest_stall, now - last);
+            }
+            last = now;
+        };
         for (std::size_t i = 0; i < n; ++i) {
             const std::uint64_t due = start + static_cast<std::uint64_t>(static_cast<double>(events[i].exchange_ns.v - first) * scale);
-            while (__rdtsc() < due) _mm_pause();
+            for (std::uint64_t now = __rdtsc();; now = __rdtsc()) {
+                observe(now);
+                if (now >= due) break;
+                _mm_pause();
+            }
             consume(book.apply(events[i]));
-            hist.record(tsc_end() - due);
+            const std::uint64_t done = tsc_end();
+            observe(done);
+            hist.record(done - due);
         }
     }
     s.ticks = tsc_end() - start;
@@ -220,8 +239,10 @@ int run(const EventFile& f, const Options& o) {
         bytes = book.bytes_used();
         if constexpr (requires { book.arena(); }) huge = book.arena().huge_backed_bytes();
         if constexpr (requires { book.recentres(); }) recentres = book.recentres();
-        std::printf("%s{\"ns\":%.0f,\"allocations\":%llu,\"page_faults\":%ld,\"context_switches\":%ld,\"sink\":\"%llu\"}", r == 0 ? "" : ",",
+        std::printf("%s{\"ns\":%.0f,\"allocations\":%llu,\"page_faults\":%ld,\"context_switches\":%ld,\"stalls\":%llu,\"stalled_ns\":%.0f,\"longest_stall_ns\":%.0f,\"sink\":\"%llu\"}", r == 0 ? "" : ",",
                     static_cast<double>(s.ticks) * cal.ns_per_tick, static_cast<unsigned long long>(s.allocations), s.faults, s.switches,
+                    static_cast<unsigned long long>(s.stalls), static_cast<double>(s.stalled_ticks) * cal.ns_per_tick,
+                    static_cast<double>(s.longest_stall) * cal.ns_per_tick,
                     static_cast<unsigned long long>(s.sink));
     }
     std::printf("],\"book_bytes\":%zu,\"huge_backed_bytes\":%zu,\"recentres\":%llu", bytes, huge, static_cast<unsigned long long>(recentres));

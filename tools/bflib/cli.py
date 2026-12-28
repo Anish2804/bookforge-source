@@ -32,7 +32,9 @@ def main(argv: list[str]) -> int:
     n.add_argument("action", choices=("calibrate", "baseline"))
     n.add_argument("--workload", default="W2")
     f = sub.add_parser("forge", help="layout registry, builds and search")
-    f.add_argument("action", choices=("enumerate", "verify"))
+    f.add_argument("action", choices=("enumerate", "verify", "train", "race"))
+    f.add_argument("--split", choices=("train", "validation", "holdout"))
+    f.add_argument("--resume", action="store_true", help="reuse completed work from an interrupted race")
     f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
     f.add_argument("--set", dest="which", choices=("initial-eight", "all"), default="initial-eight")
     sub.add_parser("trace", help="validate requirements.json and render docs/TRACEABILITY.md")
@@ -63,8 +65,12 @@ def dispatch(args: argparse.Namespace) -> int:
         bench.calibrate() if args.action == "calibrate" else bench.baseline(args.workload)
         return 0
     if args.command == "forge":
-        from forge import verify as gates
-        gates.enumerate_registry() if args.action == "enumerate" else gates.verify(args.which)
+        if args.action in ("enumerate", "verify"):
+            from forge import verify as gates
+            gates.enumerate_registry() if args.action == "enumerate" else gates.verify(args.which)
+            return 0
+        from forge import search
+        search.train(args.split) if args.action == "train" else search.race(args.split, args.resume)
         return 0
     from . import testing
     if args.command == "build":

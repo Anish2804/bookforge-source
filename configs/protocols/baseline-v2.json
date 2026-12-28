@@ -1,0 +1,35 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "baseline-v2",
+  "frozen": "2026-12-28",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "blocks": 10,
+  "order": "independent random permutation of subjects within each block, one process per subject and mode",
+  "order_seed": 20261228,
+  "warmup": "the opening state is replayed untimed in every process; no further warm-up",
+  "exclusions": "none: every sample is kept; a trial is lost only if its final state is wrong, which fails the campaign",
+  "quantiles": "nearest rank over ticks pooled across blocks; per-block quantiles are used only for paired intervals",
+  "interval": "two-sided 95% t interval on log ratios of paired block values",
+  "bracket": "lfence;rdtsc;lfence ... rdtscp;lfence, overhead reported and never subtracted",
+  "load_points_percent": [
+    10,
+    25,
+    50,
+    75,
+    90,
+    100,
+    120,
+    150
+  ],
+  "practical_difference_percent": 5,
+  "supersedes": "baseline-v1",
+  "amendment": "v1 pinned a fixed core and ran each load point once; stall accounting showed interrupts on that core dominated its open-loop tails. v2 selects the quietest physical core with a book-free spin scan and repeats every load point. Workload, seed, subjects, statistics and the no-exclusion rule are unchanged.",
+  "core_selection": {
+    "tool": "bf_corescan",
+    "window_ms": 400,
+    "rule": "least stolen time among the first thread of each physical core"
+  },
+  "load_repeats": 5
+}

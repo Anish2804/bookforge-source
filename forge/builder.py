@@ -52,7 +52,7 @@ def build(layouts: list[Layout]) -> dict[str, dict]:
         if not path.exists() or path.read_text() != text:
             path.write_text(text)
     run(["cmake", "--preset", "forge"], capture=True)
-    targets = [*BASELINES.values(), "bf_gen", *by_key]
+    targets = [*BASELINES.values(), "bf_gen", "bf_profile", "bf_primitives", "bf_corescan", *by_key]
     started = time.time()
     done = run(["cmake", "--build", "--preset", "forge", "-j", str(jobs()), "--target", *targets], timeout=1800, capture=True, check=False)
     if done.returncode != 0:
