@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
+import hashlib
 import json
 import os
 import shutil
@@ -72,13 +75,20 @@ def run(argv: Sequence[str | Path], *, timeout: float = 600, capture: bool = Fal
     return done
 
 
+@contextlib.contextmanager
+def build_tree(preset: str):
+    """Serializes work on one build directory. Two concurrent configures corrupt each other's Ninja files."""
+    BUILD.mkdir(exist_ok=True)
+    with open(BUILD / f".{preset}.lock", "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def git(*args: str) -> str:
     return run(["git", *args], capture=True).stdout.strip()
 
 
 def source_identity() -> dict[str, Any]:
-    import hashlib
-
     dirty = run(["git", "status", "--porcelain"], capture=True).stdout
     diff = run(["git", "diff", "HEAD"], capture=True).stdout
     return {"commit": git("rev-parse", "HEAD"), "branch": git("branch", "--show-current"), "dirty": bool(dirty),

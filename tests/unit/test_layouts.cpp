@@ -49,7 +49,7 @@ Event draw(Rng& rng, const Regime& r, std::uint64_t seq, std::int32_t& base) {
     return make_replace(seq, old, rng.below(5) == 0 ? old : id(), price(), qty());
 }
 
-CanonicalBook without_orders(CanonicalBook b) {
+[[maybe_unused]] CanonicalBook without_orders(CanonicalBook b) {
     for (auto* side : {&b.bids, &b.asks})
         for (auto& level : *side) level.orders.clear();
     return b;
@@ -128,8 +128,9 @@ TEST(stale_handles_do_not_resolve_after_slot_reuse) {
     CHECK(b.resolve(*first) == OrderId{1});
     b.apply(make_delete(2, 1));
     b.apply(make_add(3, 2, Side::Bid, 5, 5));
-    REQUIRE(b.handle({2}).has_value());
-    CHECK_EQ(b.handle({2})->slot, first->slot);
+    const auto second = b.handle({2});
+    REQUIRE(second.has_value());
+    CHECK_EQ(second->slot, first->slot);
     CHECK(!b.resolve(*first).has_value());
     b.reset();
     CHECK(!b.resolve(OrderHandle{first->slot, first->generation + 1}).has_value());
@@ -158,7 +159,9 @@ TEST(moving_touch_recentres_the_window) {
         if (i > 32) b.apply(make_delete(i, i - 32));
     }
     CHECK(b.recentres() > 100);
-    CHECK_EQ(b.top(Side::Bid)->price.v, 1000000);
+    const auto top = b.top(Side::Bid);
+    REQUIRE(top.has_value());
+    CHECK_EQ(top->price.v, 1000000);
     CHECK_EQ(b.validate(), std::string());
 }
 BFTEST_MAIN()

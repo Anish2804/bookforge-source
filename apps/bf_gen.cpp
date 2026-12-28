@@ -119,6 +119,8 @@ private:
             roll -= share;
             return false;
         };
+        // The book is non-empty here (an empty one must add) and live_ mirrors it, so both lookups succeed.
+        // NOLINTBEGIN(bugprone-unchecked-optional-access)
         if (within(p_["execute_full"])) {
             const auto side = static_cast<bf::Side>(rng_.below(2));
             auto front = book_.front(side);
@@ -131,6 +133,7 @@ private:
         const std::size_t pick = static_cast<std::size_t>(rng_.below(live_.size()));
         const std::uint64_t id = live_[pick].id;
         const std::uint32_t remaining = book_.order({id})->remaining.v;
+        // NOLINTEND(bugprone-unchecked-optional-access)
         if (within(p_["delete"])) {
             forget(id);
             ++counts["delete"];

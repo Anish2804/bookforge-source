@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import tempfile
@@ -11,14 +12,15 @@ from pathlib import Path
 
 from reference import oracle, random_trace
 
-from .common import ARTIFACTS, BUILD, ROOT, BfError, evidence, guard, jobs, run, venv_python
+from .common import ARTIFACTS, BUILD, ROOT, BfError, build_tree, evidence, guard, jobs, run, venv_python
 
 
 def build(preset: str) -> None:
     guard(need_disk=1 << 30, need_mem=1 << 30)
-    # Reconfiguring is cheap and picks up new sources.
-    run(["cmake", "--preset", preset], capture=True)
-    done = run(["cmake", "--build", "--preset", preset, "-j", str(jobs())], timeout=900, capture=True, check=False)
+    with build_tree(preset):
+        # Reconfiguring is cheap and picks up new sources.
+        run(["cmake", "--preset", preset], capture=True)
+        done = run(["cmake", "--build", "--preset", preset, "-j", str(jobs())], timeout=900, capture=True, check=False)
     if done.returncode != 0:
         errors = [line for line in done.stdout.splitlines() if re.search(r"error|undefined reference", line)]
         raise BfError("build failed:\n" + "\n".join(errors[:30] or done.stdout.splitlines()[-30:]))
@@ -53,6 +55,59 @@ def unit() -> dict:
     with ThreadPoolExecutor(2) as pool:
         cpp, py = pool.submit(ctest, "debug", "^unit_"), pool.submit(pytest)
         return {"cpp": cpp.result(), "python": py.result()}
+
+
+def sanitize() -> dict:
+    """The full C++ suite under AddressSanitizer and UndefinedBehaviorSanitizer; any report aborts."""
+    started = time.time()
+    total = ctest("asan", "^unit_")
+    evidence("P01", "sanitize", {"sanitizers": ["address", "undefined"], **total}, started)
+    return total
+
+
+def coverage() -> dict:
+    started = time.time()
+    for stale in (BUILD / "coverage").rglob("*.gcda"):  # counters accumulate across runs
+        stale.unlink()
+    total = ctest("coverage", "^unit_")
+    out = BUILD / "coverage/summary.json"
+    run([venv_python(), "-m", "gcovr", "--root", ROOT, "--filter", "include/", "--filter", "src/", "--json-summary", out, BUILD / "coverage"], capture=True)
+    summary = json.loads(out.read_text())
+    files = {f["filename"]: f["line_percent"] for f in summary["files"]}
+    report = {"line_percent": summary["line_percent"], "branch_percent": summary["branch_percent"], "scope": "include/ and src/ under unit tests", "files": files, **total}
+    evidence("P01", "coverage", report, started)
+    print(f"coverage: {report['line_percent']}% lines, {report['branch_percent']}% branches; lowest {sorted(files.items(), key=lambda f: f[1])[:3]}")
+    return report
+
+
+def lint() -> None:
+    """clang-tidy with .clang-tidy; every finding is an error.
+
+    Layout templates are analysed through generated candidates that together use every policy.
+    The test matrix instantiates dozens of books, so it skips only the path-sensitive analyzer.
+    """
+    from forge import registry
+    from forge.builder import OUT, SOURCES, configure, policy_cover
+
+    with build_tree("clang"):
+        run(["cmake", "--preset", "clang"], capture=True)
+    layouts = registry.enumerate_all()
+    configure(layouts)
+    plain = sorted([*(ROOT / "src").rglob("*.cpp"), *(ROOT / "apps").glob("*.cpp"), *(ROOT / "bench/baselines").glob("*.cpp")])
+    work = [(ROOT / "tests/unit/test_layouts.cpp", BUILD / "clang", ["--checks=-clang-analyzer-*"]),
+            *((SOURCES / f"{x.code_key}.cpp", OUT, []) for x in policy_cover(layouts)), *((u, BUILD / "clang", []) for u in plain)]
+    tidy = Path(venv_python()).parent / "clang-tidy"
+
+    def check(item: tuple[Path, Path, list[str]]):
+        unit, database, extra = item
+        return run([tidy, "--quiet", f"--config-file={ROOT / '.clang-tidy'}", *extra, "-p", database, unit], capture=True, check=False)
+
+    with ThreadPoolExecutor(jobs()) as pool:
+        results = list(pool.map(check, work))
+    bad = {line for r in results for line in r.stdout.splitlines() if re.search(r"(error|warning): ", line)}
+    if bad or any(r.returncode for r in results):
+        raise BfError(f"clang-tidy: {len(bad)} findings\n" + "\n".join(sorted(bad)[:60] or [r.stderr[-1500:] for r in results if r.returncode][:2]))
+    print(f"lint: {len(work)} translation units clean")
 
 
 def golden() -> dict:

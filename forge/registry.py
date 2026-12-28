@@ -59,10 +59,6 @@ class Layout:
         """Binary identity. Page policy and prefetch distance are chosen at run time in one binary."""
         return "cand_" + "_".join(self.cpp)
 
-    @property
-    def run_args(self) -> list[str]:
-        return ["--pages", self.policy["pages"], "--prefetch", self.policy["prefetch"]]
-
     def bytes(self, c: dict[str, int]) -> int:
         return book_bytes(self.cpp, c, self.policy["pages"])
 

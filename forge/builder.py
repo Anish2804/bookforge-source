@@ -7,7 +7,7 @@ import json
 import time
 from pathlib import Path
 
-from bflib.common import BUILD, ROOT, BfError, guard, jobs, run, write_json
+from bflib.common import BUILD, ROOT, BfError, build_tree, guard, jobs, run, write_json
 
 from .registry import Layout
 
@@ -42,19 +42,37 @@ def toolchain() -> dict[str, str]:
             "march": cache["BF_MARCH:STRING"]}
 
 
-def build(layouts: list[Layout]) -> dict[str, dict]:
-    """Ninja decides what is stale from real dependencies; the manifest records what was used."""
-    guard(need_disk=1 << 30, need_mem=1 << 30)
+def configure(layouts: list[Layout]) -> dict[str, Layout]:
+    """Writes one translation unit per distinct code identity and configures the forge build."""
     SOURCES.mkdir(parents=True, exist_ok=True)
-    by_key: dict[str, Layout] = {x.code_key: x for x in layouts if not x.rejection}
+    by_key = {x.code_key: x for x in layouts if not x.rejection}
     for key, layout in by_key.items():
         path, text = SOURCES / f"{key}.cpp", TEMPLATE.format(*layout.cpp)
         if not path.exists() or path.read_text() != text:
             path.write_text(text)
-    run(["cmake", "--preset", "forge"], capture=True)
+    with build_tree("forge"):
+        run(["cmake", "--preset", "forge"], capture=True)
+    return by_key
+
+
+def policy_cover(layouts: list[Layout]) -> list[Layout]:
+    """A small greedy set in which every C++ policy type appears at least once."""
+    pool = {x.code_key: x for x in layouts if not x.rejection}
+    missing, chosen = {part for x in pool.values() for part in x.cpp}, []
+    while missing:
+        best = max(pool.values(), key=lambda x: (len(missing & set(x.cpp)), x.code_key))
+        chosen.append(best)
+        missing -= set(best.cpp)
+    return chosen
+
+
+def build(layouts: list[Layout]) -> dict[str, dict]:
+    """Ninja decides what is stale from real dependencies; the manifest records what was used."""
+    by_key = configure(layouts)
     targets = [*BASELINES.values(), "bf_gen", "bf_profile", "bf_primitives", "bf_corescan", *by_key]
     started = time.time()
-    done = run(["cmake", "--build", "--preset", "forge", "-j", str(jobs()), "--target", *targets], timeout=1800, capture=True, check=False)
+    with build_tree("forge"):
+        done = run(["cmake", "--build", "--preset", "forge", "-j", str(jobs()), "--target", *targets], timeout=1800, capture=True, check=False)
     if done.returncode != 0:
         raise BfError("COMPILATION_FAILED\n" + "\n".join(x for x in done.stdout.splitlines() if "error" in x)[:4000])
     headers = sorted([*(ROOT / "include").rglob("*.hpp"), *(ROOT / "src").rglob("*.cpp"), ROOT / "bench/kernel.hpp", ROOT / "CMakeLists.txt",

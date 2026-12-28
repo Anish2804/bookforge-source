@@ -40,7 +40,7 @@ void operator delete(void* p, std::size_t) noexcept { std::free(p); }
 
 namespace bf::bench {
 
-enum class Prefetch { None, Next, Window };
+enum class Prefetch : std::uint8_t { None, Next, Window };
 
 struct Options {
     std::string mode = "throughput";
@@ -162,7 +162,7 @@ int describe(const EventFile& f) {
     if constexpr (requires { B::required_bytes(f.config); }) bytes = B::required_bytes(f.config);
     std::printf("{\"required_bytes\":%zu,\"sizeof_book\":%zu,\"ordered\":%s,\"max_orders\":%u,\"price_span\":%u,\"id_span\":\"%llu\"}\n", bytes, sizeof(B),
                 ordered<B>() ? "true" : "false", f.config.max_orders, f.config.price_span(),
-                static_cast<unsigned long long>(f.config.id_hi.v - f.config.id_lo.v + 1));
+                static_cast<unsigned long long>(f.config.id_span()));
     return 0;
 }
 
@@ -201,7 +201,14 @@ int verify(const EventFile& f, const Options& o) {
 }
 
 template <class B>
-Sample dispatch(B& book, const Event* events, std::size_t n, const Options& o, double scale, Histogram& hist);
+Sample dispatch(B& book, const Event* events, std::size_t n, const Options& o, double scale, Histogram& hist) {
+    switch (o.prefetch) {
+        case Prefetch::None: return timed_pass<Prefetch::None>(book, events, n, o, scale, hist);
+        case Prefetch::Next: return timed_pass<Prefetch::Next>(book, events, n, o, scale, hist);
+        case Prefetch::Window: return timed_pass<Prefetch::Window>(book, events, n, o, scale, hist);
+    }
+    std::abort();
+}
 
 template <class B>
 int run(const EventFile& f, const Options& o) {
@@ -231,8 +238,7 @@ int run(const EventFile& f, const Options& o) {
     for (std::uint64_t r = 0; r < o.reps; ++r) {
         B book = make_book<B>(f.config, o.pages);
         for (std::size_t i = 0; i < f.prefill; ++i) book.apply(f.events[i]);
-        Sample s;
-        s = dispatch(book, events, n, o, cal.ns_per_tick, hist);
+        const Sample s = dispatch(book, events, n, o, cal.ns_per_tick, hist);
         if (book.export_canonical() != expected) {
             std::fputs("bench: final state differs from the reference; timing discarded\n", stderr);
             return 1;
@@ -240,7 +246,8 @@ int run(const EventFile& f, const Options& o) {
         bytes = book.bytes_used();
         if constexpr (requires { book.arena(); }) huge = book.arena().huge_backed_bytes();
         if constexpr (requires { book.recentres(); }) recentres = book.recentres();
-        std::printf("%s{\"ns\":%.0f,\"allocations\":%llu,\"page_faults\":%ld,\"context_switches\":%ld,\"stalls\":%llu,\"stalled_ns\":%.0f,\"longest_stall_ns\":%.0f,\"sink\":\"%llu\"}", r == 0 ? "" : ",",
+        std::printf("%s{\"ns\":%.0f,\"allocations\":%llu,\"page_faults\":%ld,\"context_switches\":%ld,"
+                    "\"stalls\":%llu,\"stalled_ns\":%.0f,\"longest_stall_ns\":%.0f,\"sink\":\"%llu\"}", r == 0 ? "" : ",",
                     static_cast<double>(s.ticks) * cal.ns_per_tick, static_cast<unsigned long long>(s.allocations), s.faults, s.switches,
                     static_cast<unsigned long long>(s.stalls), static_cast<double>(s.stalled_ticks) * cal.ns_per_tick,
                     static_cast<double>(s.longest_stall) * cal.ns_per_tick,
@@ -265,20 +272,17 @@ int run(const EventFile& f, const Options& o) {
     return 0;
 }
 
-template <class B>
-Sample dispatch(B& book, const Event* events, std::size_t n, const Options& o, double scale, Histogram& hist) {
-    switch (o.prefetch) {
-        case Prefetch::None: return timed_pass<Prefetch::None>(book, events, n, o, scale, hist);
-        case Prefetch::Next: return timed_pass<Prefetch::Next>(book, events, n, o, scale, hist);
-        case Prefetch::Window: return timed_pass<Prefetch::Window>(book, events, n, o, scale, hist);
-    }
-    std::abort();
+inline bool parse_pages(std::string_view text, PagePolicy& out) {
+    if (text == "ordinary") out = PagePolicy::Ordinary;
+    else if (text == "huge") out = PagePolicy::Huge;
+    else return false;
+    return true;
 }
-
-inline bool parse_variant(const std::string& pages, const std::string& prefetch, Options& o) {
-    if ((pages != "ordinary" && pages != "huge") || (prefetch != "none" && prefetch != "next" && prefetch != "window")) return false;
-    o.pages = pages == "huge" ? PagePolicy::Huge : PagePolicy::Ordinary;
-    o.prefetch = prefetch == "none" ? Prefetch::None : prefetch == "next" ? Prefetch::Next : Prefetch::Window;
+inline bool parse_prefetch(std::string_view text, Prefetch& out) {
+    if (text == "none") out = Prefetch::None;
+    else if (text == "next") out = Prefetch::Next;
+    else if (text == "window") out = Prefetch::Window;
+    else return false;
     return true;
 }
 
@@ -298,7 +302,7 @@ int screen(const EventFile& f, Options o) {
         const std::string item = o.configs.substr(at, end - at);
         at = end + 1;
         const std::size_t colon = item.find(':');
-        if (colon == std::string::npos || !parse_variant(item.substr(0, colon), item.substr(colon + 1), o)) return 2;
+        if (colon == std::string::npos || !parse_pages(item.substr(0, colon), o.pages) || !parse_prefetch(item.substr(colon + 1), o.prefetch)) return 2;
         Histogram hist;
         std::uint64_t allocations = 0;
         std::size_t bytes = 0, huge = 0;
@@ -331,7 +335,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "bench: %s\n", why);
         return 2;
     };
-    if (argc < 3) return usage("expected describe|verify|run TRACE");
+    if (argc < 3) return usage("expected describe|verify|run|screen TRACE");
 #if defined(__AVX2__)
     if (!__builtin_cpu_supports("avx2") || !__builtin_cpu_supports("bmi2")) return usage("this build needs AVX2 and BMI2");
 #endif
@@ -348,15 +352,16 @@ int main(int argc, char** argv) {
             if (!number) return usage("invalid number");
             *target = *number;
         } else if (arg == "--mode" && (value == "throughput" || value == "latency" || value == "openloop")) o.mode = value;
-        else if (arg == "--pages" && (value == "ordinary" || value == "huge")) o.pages = value == "huge" ? PagePolicy::Huge : PagePolicy::Ordinary;
-        else if (arg == "--prefetch" && (value == "none" || value == "next" || value == "window"))
-            o.prefetch = value == "none" ? Prefetch::None : value == "next" ? Prefetch::Next : Prefetch::Window;
+        else if (arg == "--pages" && parse_pages(value, o.pages)) continue;
+        else if (arg == "--prefetch" && parse_prefetch(value, o.prefetch)) continue;
         else if (arg == "--configs") o.configs = value;
         else if (arg == "--ns-per-tick") o.ns_per_tick = std::strtod(value.c_str(), nullptr);
         else if (arg == "--histogram") o.histogram = value;
         else return usage("unrecognized option");
     }
     if (o.reps == 0 || o.checkpoint == 0) return usage("counts must be positive");
+    // At an open-loop arrival the next event has not been received yet, so it cannot be hinted.
+    if (o.mode == "openloop" && o.prefetch != Prefetch::None) return usage("open loop has no look-ahead to prefetch");
     if (o.cpu != ~std::uint64_t{0}) {
         cpu_set_t set;
         CPU_ZERO(&set);

@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from bflib.common import BfError
@@ -22,6 +24,21 @@ def test_evaluation_requires_an_intact_frozen_selection(tmp_path, monkeypatch):
     frozen.write_text('{"selection": {"swapped": true}, "selection_sha256": "0"}')
     with pytest.raises(BfError, match="intact"):
         select.evaluate("holdout")
+
+
+def test_an_evaluated_selection_is_never_replaced(tmp_path, monkeypatch):
+    screen = {"L001": [10.0, 20.0, 4096, 30.0], "L217": [12.0, 18.0, 4096, 31.0]}
+    race = {"regimes": {"balanced": {"screen": {"level3": screen}, "selected": {o: {"winner": "L001"} for o in select.METRICS}}}}
+    monkeypatch.setattr(select, "WORK", tmp_path)
+    monkeypatch.setattr(select, "FROZEN", tmp_path / "frozen.json")
+    monkeypatch.setattr(select, "RESULT", tmp_path / "result.json")
+    monkeypatch.setattr(select.registry, "initial_eight", lambda _: [select.LAYOUTS[i] for i in screen])
+    (tmp_path / "race.json").write_text(json.dumps(race))
+    first = select.freeze()
+    (tmp_path / "result.json").write_text("{}")
+    race["regimes"]["balanced"]["selected"]["p99"]["winner"] = "L217"
+    (tmp_path / "race.json").write_text(json.dumps(race))
+    assert select.freeze()["selection_sha256"] == first["selection_sha256"]
 
 
 def test_reserved_regime_uses_first_eligible_fallback():

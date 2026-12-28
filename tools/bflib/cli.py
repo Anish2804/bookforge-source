@@ -5,7 +5,7 @@ import sys
 
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
-# Commands the specification requires that have no implementation yet. They fail loudly.
+# Planned commands without an implementation. They fail loudly instead of pretending.
 PENDING = {"lab", "replay", "web", "package", "docs", "publish", "evidence"}
 
 
@@ -22,8 +22,9 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "sanitize", "coverage"))
     t.add_argument("--seeds", type=int, default=100)
+    sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
     a.add_argument("action", choices=("audit", "verify"))
     a.add_argument("--profile", default="lab", choices=("lab",))
@@ -77,7 +78,9 @@ def dispatch(args: argparse.Namespace) -> int:
         search.train(args.split) if args.action == "train" else search.race(args.split, args.resume)
         return 0
     from . import testing
-    if args.command == "build":
+    if args.command == "lint":
+        testing.lint()
+    elif args.command == "build":
         testing.build(args.preset)
     elif args.command == "test":
         if args.suite == "differential":

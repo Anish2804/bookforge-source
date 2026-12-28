@@ -351,7 +351,7 @@ private:
         }
         base_ = new_base;
         for (const Side s : {Side::Bid, Side::Ask}) {  // tails that now fall inside the window
-            std::uint32_t off = s == Side::Bid ? first_not_above(s, new_base + kWindow - 1) : first_not_below(s, new_base);
+            std::uint32_t off = first_from(s, s == Side::Bid ? new_base + kWindow - 1 : new_base);
             while (off != kNil && central(off)) {
                 const std::uint32_t following = tails_.next(s, off);
                 place(s, off, *tails_.find(s, off));
@@ -372,10 +372,9 @@ private:
         ++central_count_[k];
     }
     // Best tail level of the side that is not better than the bound.
-    [[nodiscard]] std::uint32_t first_not_above(Side s, std::uint32_t bound) const noexcept {
+    [[nodiscard]] std::uint32_t first_from(Side s, std::uint32_t bound) const noexcept {
         return tails_.find(s, bound) != nullptr ? bound : tails_.next(s, bound);
     }
-    [[nodiscard]] std::uint32_t first_not_below(Side s, std::uint32_t bound) const noexcept { return first_not_above(s, bound); }
 
     Level* centre_[2];
     Occupancy occupancy_[2];

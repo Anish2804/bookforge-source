@@ -1,0 +1,17 @@
+# Defect-finding checks. Style is left to review; exclusions name their reason.
+#   easily-swappable-parameters  domain types already prevent the mix-ups that matter
+#   narrowing-conversions        covered by -Wconversion -Werror
+#   exception-escape             command-line main() may terminate on bad_alloc
+#   optin.performance.Padding    query results are returned by value, never stored in bulk
+#   branch-clone                 enum mapping tables repeat return values on purpose
+Checks: >
+  -*,
+  bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-narrowing-conversions,-bugprone-exception-escape,-bugprone-branch-clone,
+  clang-analyzer-*,-clang-analyzer-optin.performance.Padding,
+  concurrency-*,
+  performance-*,
+  misc-unused-*,
+  readability-redundant-*,
+  modernize-use-override,modernize-use-nullptr
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(include/bookforge|bench)/.*'

@@ -104,16 +104,17 @@ private:
     }
     void unmark(std::size_t s, std::uint32_t p) noexcept {
         for (auto* tier : bits_[s]) {
-            if ((tier[p / 64] &= ~(std::uint64_t{1} << (p % 64))) != 0) return;
+            std::uint64_t& word = tier[p / 64];
+            word &= ~(std::uint64_t{1} << (p % 64));
+            if (word != 0) return;
             p /= 64;
         }
     }
     // Extreme occupied price of a non-empty side.
     [[nodiscard]] std::uint32_t extreme(std::size_t s) const noexcept {
-        std::uint32_t at = 0;
         std::size_t w = s == 0 ? top_words_ - 1 : 0;
         while (bits_[s][2][w] == 0) s == 0 ? --w : ++w;
-        at = static_cast<std::uint32_t>(w);
+        auto at = static_cast<std::uint32_t>(w);
         for (int t = 2; t >= 0; --t) {
             const std::uint64_t word = bits_[s][t][at];
             at = at * 64 + static_cast<std::uint32_t>(s == 0 ? 63 - std::countl_zero(word) : std::countr_zero(word));

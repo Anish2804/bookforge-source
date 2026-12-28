@@ -25,6 +25,11 @@ struct BookConfig {
     [[nodiscard]] constexpr std::uint32_t price_span() const noexcept {
         return static_cast<std::uint32_t>(std::int64_t{price_hi.v} - price_lo.v + 1);
     }
+    // Saturates at 2^64-1: the full 64-bit range has one more id than the type can count.
+    [[nodiscard]] constexpr std::uint64_t id_span() const noexcept {
+        const std::uint64_t last = id_hi.v - id_lo.v;
+        return last == std::numeric_limits<std::uint64_t>::max() ? last : last + 1;
+    }
     [[nodiscard]] const char* problem() const noexcept {
         if (max_orders == 0 || max_orders >= (1U << 31)) return "max_orders must be in [1, 2^31)";
         if (price_hi < price_lo) return "price_hi is below price_lo";

@@ -188,7 +188,7 @@ def outcome_row(block: int, position: int, r: dict) -> dict:
 
 def compare(c: Campaign, subjects: dict[str, tuple[Path, list[str]]], trace: Path, blocks: int, order_seed: int, reference: str) -> dict:
     """Randomized paired blocks. Returns rows, pooled histograms and per-subject statistics."""
-    rng, rows, pooled, scale = random.Random(order_seed), [], {}, {}
+    rng, rows, pooled, scale, brackets = random.Random(order_seed), [], {}, {}, []
     for block in range(blocks):
         order = list(subjects)
         rng.shuffle(order)
@@ -198,6 +198,7 @@ def compare(c: Campaign, subjects: dict[str, tuple[Path, list[str]]], trace: Pat
                 part = f"{name}-{block}.part.csv" if mode == "latency" else None
                 r = c.execute(name, exe, trace, mode, *extra, hist=part)
                 rows.append(outcome_row(block, position, r))
+                brackets.append(r["empty_bracket_ticks"]["p50"] * r["ns_per_tick"])
                 if part:
                     hist = read_histogram(c.dir / part)
                     for label, q in QUANTILES.items():
@@ -221,7 +222,7 @@ def compare(c: Campaign, subjects: dict[str, tuple[Path, list[str]]], trace: Pat
             "book_bytes": series(name, "throughput", "book_bytes")[0], "allocations": max(series(name, "throughput", "allocations")),
             "vs_" + reference: {"throughput_time": paired_ratio(speed, series(reference, "throughput", "ns_per_event")),
                                 "p99": paired_ratio(series(name, "latency", "p99_ns"), series(reference, "latency", "p99_ns"))}}
-    return {"rows": rows, "histograms": pooled, "stats": stats}
+    return {"rows": rows, "histograms": pooled, "stats": stats, "timer_bracket_ns": round(statistics.median(brackets), 1)}
 
 
 def table(stats: dict, reference: str) -> str:
@@ -247,7 +248,7 @@ def load_curve(c: Campaign, name: str, exe: Path, trace: Path, points: list[int]
         if r["samples"] != offered:
             raise BfError("open-loop reconciliation failed: offered != processed")
         curve.append({"load_percent": percent, "offered_per_s": rate, "completed_per_s": int(offered / spent * 1e9), "offered": offered,
-                      "processed": r["samples"], "dropped": 0, "pending_at_end": 0, "backlog_stable": spent / offered <= 1e9 / rate * 1.01,
+                      "processed": r["samples"], "backlog_stable": spent / offered <= 1e9 / rate * 1.01,
                       "stolen_percent": round(100 * sum(x["stalled_ns"] for x in r["reps"]) / spent, 3),
                       "longest_stall_us": round(max(x["longest_stall_ns"] for x in r["reps"]) / 1000, 1),
                       "latency_from_intended_arrival_ns": {k: round(v * r["ns_per_tick"]) for k, v in r["quantiles_ticks"].items()}})
@@ -273,9 +274,9 @@ def baseline(workload: str) -> dict:
         curve, load = load_curve(c, "B2", binary("B2"), trace, protocol["load_points_percent"], protocol["load_repeats"])
     stats = result["stats"]
     text = "\n".join([f"# {c.id}", "", f"Synthetic workload `{protocol['workload']}`, seed {protocol['seed']}, {protocol['events']:,} timed events after a "
-                      f"{meta['prefill']:,}-order opening state, {protocol['blocks']} randomized paired blocks. {c.before['cpu_model']}, one pinned core, "
-                      f"pinned to CPU {c.before['pinned_cpu']} (quietest core in an idle scan), governor {c.before['governor']}. Latency is nanoseconds per L3 mutation on decoded input, including about "
-                      "12 ns of timer bracket. Parsing, publication and networking are excluded.", "", table(stats, "B2"), "",
+                      f"{meta['prefill']:,}-order opening state, {protocol['blocks']} randomized paired blocks. {c.before['cpu_model']}, "
+                      f"pinned to CPU {c.before['pinned_cpu']} (quietest core in an idle scan), governor {c.before['governor']}. Latency is nanoseconds per L3 mutation on decoded input, including the "
+                      f"{result['timer_bracket_ns']} ns median empty timer bracket. Parsing, publication and networking are excluded.", "", table(stats, "B2"), "",
                       "## Open-loop load, B2", "", f"Capacity with per-event timing enabled: {load['instrumented_capacity_per_s'] / 1e6:.1f} M/s. "
                       f"Latency runs from intended arrival, {protocol['load_repeats']} repeats pooled. Stolen time is when interrupts or preemption kept "
                       "the pinned thread off its core; it is included in every latency.", "", "| Load | Stable | p50 | p99 | p99.9 | max | Stolen | Longest stall |", "|---:|---|---:|---:|---:|---:|---:|---:|",
@@ -283,7 +284,7 @@ def baseline(workload: str) -> dict:
                           f"{p['latency_from_intended_arrival_ns'][k]:,}" for k in ("p50", "p99", "p99.9", "max")) + f" | {p['stolen_percent']}% | {p['longest_stall_us']} µs |" for p in curve), ""])
     public = c.finish({"dataset": meta, "class": "synthetic"}, result["rows"], result["histograms"],
                       {"final_state_checked_in_every_trial": True, "trials": len(result["rows"]), "differential": "all baselines MATCH on this trace"},
-                      {"stats": stats, "load": load, "load_curve": curve}, text)
+                      {"stats": stats, "timer_bracket_ns": result["timer_bracket_ns"], "load": load, "load_curve": curve}, text)
     evidence("P04", "baseline", {"campaign": c.id, "report": str(public / "summary.md"), "stats": stats, "load": load}, c.started)
     print(text)
     return stats

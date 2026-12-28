@@ -84,9 +84,10 @@ int main(int argc, char** argv) {
     const double n = static_cast<double>(std::max<std::size_t>(1, live.size()));
     const auto share = [n](std::uint64_t c) { return static_cast<double>(c) / n; };
     std::printf("{\"events\":%zu,\"max_orders\":%u,\"price_span\":%u,\"id_span\":%llu,", live.size(), file->config.max_orders, file->config.price_span(),
-                static_cast<unsigned long long>(file->config.id_hi.v - file->config.id_lo.v + 1));
+                static_cast<unsigned long long>(file->config.id_span()));
+    const std::uint64_t observed_span = highest_id - lowest_id + 1;
     std::printf("\"levels_at_end\":%zu,\"ids_observed_span\":%llu,\"incomplete_lifetimes\":%zu,\"rejected\":%llu,", levels[0] + levels[1],
-                static_cast<unsigned long long>(highest_id - lowest_id + 1), born.size(), static_cast<unsigned long long>(rejected));
+                static_cast<unsigned long long>(observed_span), born.size(), static_cast<unsigned long long>(rejected));
     put("live_orders", live);
     put("distance_from_best", distance);
     put("gap_to_second_level_when_best_empties", next_gap);

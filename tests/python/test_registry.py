@@ -4,6 +4,7 @@ import pytest
 
 from bflib.common import ROOT
 from forge import registry
+from forge.builder import policy_cover
 
 LAYOUTS = registry.enumerate_all()
 PROFILE = {"max_orders": 65536, "price_span": 65536, "id_span": 1 << 20}
@@ -36,7 +37,14 @@ def test_budget_covers_the_recovery_copy():
     assert x.eligibility(PROFILE, 2 * need - 1)["code"] == "MEMORY_BUDGET"
 
 
-def test_annex_memory_arithmetic():
+def test_memory_model_matches_hand_arithmetic():
     """262,144 slots of 64 bytes are 16 MiB and 524,288 entries of 16 bytes are 8 MiB."""
     parts = registry.component_bytes(("OpenIds", "SortedPrices", "LinkedQueue", "JoinedRecords"), PROFILE | {"max_orders": 262144})
     assert parts["slots"] == 16 << 20 and parts["ids"] == 8 << 20
+
+
+def test_policy_cover_uses_every_policy_type():
+    layouts = registry.enumerate_all()
+    cover = policy_cover(layouts)
+    assert {p for x in cover for p in x.cpp} == {p for x in layouts if not x.rejection for p in x.cpp}
+    assert len(cover) <= 7

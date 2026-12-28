@@ -63,7 +63,10 @@ def freeze() -> dict:
             print(f"freeze: identity confirmed, selection {old['selection_sha256'][:12]} unchanged")
             return old
         if RESULT.exists():
-            raise BfError("a different selection is already evaluated on this holdout; archive it and acquire fresh holdout seeds first")
+            # Replacing it would be tuning on the holdout. A new selection needs fresh holdout seeds.
+            print(f"freeze: selection {old['selection_sha256'][:12]} is already evaluated and stands; "
+                  f"the current race would pick {record['selection_sha256'][:12]}")
+            return old
     record |= {"frozen_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "source": source_identity(),
                "pareto": {r: [{"layout": i, "ns_per_event": s[i][0], "p99_ns": s[i][1], "p99.9_ns": s[i][3], "book_bytes": s[i][2]}
                               for i in pareto({i: [v[0], v[1], v[3], v[2]] for i, v in s.items()})] for r, s in screens.items()},

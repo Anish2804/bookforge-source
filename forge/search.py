@@ -190,9 +190,8 @@ def train(split: str) -> dict:
     held = {}
     for regime in sorted(set(tags)):
         mask = np.array([t == regime for t in tags])
-        held[regime] = {"mape_percent": round(error(a[mask] @ model.fit(a[~mask], y[~mask]), y[mask]), 1),
-                        "spearman": round(model.spearman(list(a[mask] @ model.fit(a[~mask], y[~mask])), list(y[mask])), 3)}
-    # Best single layout on training data, as a fixed baseline for the search itself.
+        predicted = a[mask] @ model.fit(a[~mask], y[~mask])
+        held[regime] = {"mape_percent": round(error(predicted, y[mask]), 1), "spearman": round(model.spearman(list(predicted), list(y[mask])), 3)}
     report = {"observations": len(y), "features": dict(zip(model.FEATURES, np.round(coefficients, 4).tolist())),
               "fit_mape_percent": round(error(a @ coefficients, y), 1), "leave_one_regime_out": held, "primitives": primitives,
               "profiles": {f"{r}/{s}": profile(r, s, n) for r, s, n in data}, "drift": racer.drift_report(protocol()["drift_limit_percent"]),
@@ -229,11 +228,33 @@ def _decide(finals: dict[str, list[dict]], metric: Callable[[dict], float], byte
             "geometric_mean_ns": {i: round(math.exp(statistics.fmean(map(math.log, s))), 2) for i, s in series.items()}}
 
 
+def _final(racer: Racer, finalists: list[str], data: tuple[str, int, int], blocks: int, rng: Callable[[str], random.Random]) -> tuple[dict, dict]:
+    """Paired blocks of every finalist and every B2 variant."""
+    finals: dict[str, list[dict]] = {i: [] for i in finalists}
+    b2: dict[str, list[dict]] = {v: [] for v in B2_VARIANTS}
+    for block in range(blocks):
+        got = racer.round([LAYOUTS[i] for i in finalists], data, 1, block, "final", rng(f"final/{block}"))
+        order = rng(f"final/B2/{block}").sample(B2_VARIANTS, len(B2_VARIANTS))
+        for variant, result in racer.screen("B2", order, data, 1, block, "final/B2").items():
+            b2[variant].append(result)
+        for i in finalists:
+            finals[i].append(got[i])
+    return finals, b2
+
+
+def _against_b2(winner: list[dict], b2: dict[str, list[dict]], metric: Callable[[dict], float]) -> dict:
+    """The winner against stock B2 and against whichever B2 variant did best on this objective."""
+    mine = [metric(v) for v in winner]
+    tuned = min(b2, key=lambda k: statistics.fmean(math.log(metric(v)) for v in b2[k]))
+    return {"vs_B2": paired_ratio(mine, [metric(v) for v in b2["ordinary:none"]]), "tuned_B2": tuned,
+            "vs_tuned_B2": paired_ratio(mine, [metric(v) for v in b2[tuned]])}
+
+
 def race(split: str, resume: bool) -> dict:
     if split != "validation":
         raise BfError("the race may only use the validation split", 2)
     started = time.time()
-    spec, rules = protocol(), protocol()
+    spec = protocol()
     layouts = valid_layouts("level3") + valid_layouts("aggregate")
     build(layouts)
     if not resume and (WORK / "race.jsonl").exists():
@@ -271,29 +292,18 @@ def race(split: str, resume: bool) -> dict:
                 continue
             predicted = {i: float(np.dot(model.features(LAYOUTS[i], prof, fitted["primitives"]), fitted["coefficients"])) for i in results}
             entry["model"] = _model_quality(predicted, {i: time_of(v) for i, v in results.items()}, rng("random"))
-            keep = math.ceil(len(results) * rules["screen"]["promote_fraction_per_objective"])
+            keep = math.ceil(len(results) * spec["screen"]["promote_fraction_per_objective"])
             semis = _promote(results, keep)
         with machine(exclusive=True):
             semi = racer.round([LAYOUTS[i] for i in semis], m_data, spec["semifinal"]["reps"], 0, "semifinal", rng("semifinal"))
-            finalists = _promote(semi, rules["semifinal"]["finalists_per_objective"])
-            finals: dict[str, list[dict]] = {i: [] for i in finalists}
-            b2: dict[str, list[dict]] = {v: [] for v in B2_VARIANTS}
-            for block in range(spec["final"]["blocks"]):
-                got = racer.round([LAYOUTS[i] for i in finalists], f_data, 1, block, "final", rng(f"final/{block}"))
-                for v, got_b2 in racer.screen("B2", rng(f"final/B2/{block}").sample(B2_VARIANTS, 6), f_data, 1, block, "final/B2").items():
-                    b2[v].append(got_b2)
-                for i in finalists:
-                    finals[i].append(got[i])
+            finalists = _promote(semi, spec["semifinal"]["finalists_per_objective"])
+            finals, b2 = _final(racer, finalists, f_data, spec["final"]["blocks"], rng)
         size = lambda i: semi[i]["book_bytes"]
         entry["accounting"]["level3"] |= {"semifinalists": len(semis), "finalists": len(finalists)}
         entry["semifinalists"], entry["finalists"] = sorted(semis), {i: LAYOUTS[i].policy | {"book_bytes": size(i)} for i in finalists}
         entry["selected"] = {"throughput": _decide(finals, time_of, size), "p99": _decide(finals, p99_of, size)}
         for objective, metric in (("throughput", time_of), ("p99", p99_of)):
-            w = entry["selected"][objective]["winner"]
-            mine = [metric(v) for v in finals[w]]
-            tuned = min(b2, key=lambda k: statistics.fmean(math.log(metric(v)) for v in b2[k]))
-            entry["selected"][objective] |= {"vs_B2": paired_ratio(mine, [metric(v) for v in b2["ordinary:none"]]), "tuned_B2": tuned,
-                                             "vs_tuned_B2": paired_ratio(mine, [metric(v) for v in b2[tuned]])}
+            entry["selected"][objective] |= _against_b2(finals[entry["selected"][objective]["winner"]], b2, metric)
         entry["wall_s"] = round(time.time() - t0, 1)
         regimes[regime] = entry
         s = entry["selected"]

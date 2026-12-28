@@ -5,7 +5,7 @@ using enum OutcomeCode;
 
 static const BookConfig kConfig{4, {1}, {1000}, {1}, {100}};
 
-TEST(hand_checkable_book) {  // the annex's worked example
+TEST(hand_checkable_book) {
     ReferenceBook b(kConfig);
     CHECK(!b.top(Side::Bid).has_value());
     b.apply(make_add(1, 1, Side::Bid, 100, 70));
@@ -63,5 +63,9 @@ TEST(change_flags) {
     CHECK_EQ(int{b.apply(make_replace(6, 2, 4, 9, 1)).changed}, kLevelCreated | kLevelRemoved);
     CHECK_EQ(int{b.apply(make_simple(7, EventKind::Clear)).changed}, kOrderRemoved | kLevelRemoved | kBestChanged);
     CHECK_EQ(b.live_orders(), 0U);
+}
+TEST(id_span_saturates_instead_of_wrapping) {
+    CHECK_EQ((BookConfig{1, {0}, {1}, {5}, {9}}.id_span()), std::uint64_t{5});
+    CHECK_EQ((BookConfig{1, {0}, {1}, {0}, {~std::uint64_t{0}}}.id_span()), ~std::uint64_t{0});
 }
 BFTEST_MAIN()
