@@ -1,0 +1,245 @@
+{
+  "phase": "P14",
+  "check": "audit",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P14"
+  ],
+  "recorded_utc": "2026-12-28T21:07:52Z",
+  "elapsed_s": 128.37,
+  "source": {
+    "commit": "378eb8ab364fde3db56b75840a0a5d140de46e93",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "66c2803fff0fa9ae8cc4aeeda2a9ce173f04621cbe7a3a28b23de65d416f409e"
+  },
+  "targets": [
+    {
+      "target": "performance score, desktop median",
+      "measured": 100,
+      "bound": ">= 95",
+      "met": true
+    },
+    {
+      "target": "performance score, mobile median",
+      "measured": 99,
+      "bound": ">= 90",
+      "met": true
+    },
+    {
+      "target": "accessibility score",
+      "measured": 100,
+      "bound": ">= 100",
+      "met": true
+    },
+    {
+      "target": "largest contentful paint, ms",
+      "measured": 2017.1,
+      "bound": "<= 2500",
+      "met": true
+    },
+    {
+      "target": "cumulative layout shift",
+      "measured": 0.0104,
+      "bound": "<= 0.1",
+      "met": true
+    },
+    {
+      "target": "interaction to next paint while playing, ms",
+      "measured": 32,
+      "bound": "<= 200",
+      "met": true
+    },
+    {
+      "target": "frame time p95 on a desktop, ms",
+      "measured": 16.8,
+      "bound": "<= 16.8",
+      "met": true
+    },
+    {
+      "target": "frames per second, processor slowed four times",
+      "measured": 60,
+      "bound": ">= 30",
+      "met": true
+    },
+    {
+      "target": "view age p95, ms",
+      "measured": 17.5,
+      "bound": "<= 250",
+      "met": true
+    }
+  ],
+  "browser": "Chromium 161.0.8219.4",
+  "mode": "headless, software rendering",
+  "lighthouse": [
+    {
+      "page": "overview",
+      "form": "desktop",
+      "runs": 5,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "lcp_ms": 241.3,
+        "cls": 0.0104,
+        "tbt_ms": 0,
+        "fcp_ms": 241.3,
+        "bytes": 557986
+      },
+      "performance_each": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "below_90_percent": [
+        "unused-javascript",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "page": "overview",
+      "form": "mobile",
+      "runs": 5,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "lcp_ms": 1692.9,
+        "cls": 0,
+        "tbt_ms": 27,
+        "fcp_ms": 901.3,
+        "bytes": 557986
+      },
+      "performance_each": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "below_90_percent": [
+        "unused-javascript",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "page": "evidence",
+      "form": "desktop",
+      "runs": 5,
+      "median": {
+        "performance": 100,
+        "accessibility": 100,
+        "best_practices": 100,
+        "lcp_ms": 497,
+        "cls": 0,
+        "tbt_ms": 0,
+        "fcp_ms": 241.4,
+        "bytes": 147805
+      },
+      "performance_each": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "below_90_percent": [
+        "unused-javascript",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    },
+    {
+      "page": "evidence",
+      "form": "mobile",
+      "runs": 5,
+      "median": {
+        "performance": 99,
+        "accessibility": 100,
+        "best_practices": 100,
+        "lcp_ms": 2017.1,
+        "cls": 0,
+        "tbt_ms": 24,
+        "fcp_ms": 901.4,
+        "bytes": 147805
+      },
+      "performance_each": [
+        99,
+        100,
+        100,
+        99,
+        99
+      ],
+      "below_90_percent": [
+        "unused-javascript",
+        "network-dependency-tree-insight",
+        "render-blocking-insight"
+      ]
+    }
+  ],
+  "playback": [
+    {
+      "name": "desktop",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "cpu_slowdown": 1,
+      "seconds": 10.1,
+      "inputs_played": 10196,
+      "frames_per_s": 60,
+      "frame_ms": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "frames_missed": 0,
+      "long_tasks": 0,
+      "longest_task_ms": 0,
+      "interactions": 27,
+      "interaction_ms": {
+        "p98": 32
+      },
+      "view_age_p95_ms": 17.5,
+      "position_to_view_p95_ms": 3.6,
+      "view_to_screen_p95_ms": 13.9,
+      "most_requests_waiting": 3,
+      "script_heap_bytes": 11200000
+    },
+    {
+      "name": "phone-sized, processor slowed four times",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "cpu_slowdown": 4,
+      "seconds": 10.1,
+      "inputs_played": 10089,
+      "frames_per_s": 60,
+      "frame_ms": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "max": 16.8
+      },
+      "frames_missed": 0,
+      "long_tasks": 0,
+      "longest_task_ms": 0,
+      "interactions": 25,
+      "interaction_ms": {
+        "p98": 32
+      },
+      "view_age_p95_ms": 17.4,
+      "position_to_view_p95_ms": 7,
+      "view_to_screen_p95_ms": 10.4,
+      "most_requests_waiting": 4,
+      "script_heap_bytes": 15200000
+    }
+  ],
+  "limits": "headless Chromium with software rendering on the development laptop; mobile is simulated by throttling; no field data; the interaction value is the 98th percentile of one scripted run",
+  "verdict": "PASS"
+}

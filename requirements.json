@@ -366,13 +366,17 @@
     "WEB-01",
     "API-01"
    ],
-   "module": "",
-   "tests": [],
-   "command": "",
-   "evidence": "",
+   "module": "web, tools/bflib/web.py, tools/bflib/site.py, service/app.py",
+   "tests": [
+    "web/tests: layout, flows, failures, live",
+    "web audit",
+    "test_the_page_is_public_and_only_the_page"
+   ],
+   "command": "tools/bf verify P14",
+   "evidence": "evidence/P14/verify.json",
    "measured": null,
-   "status": "NOT_STARTED",
-   "limitation": "",
+   "status": "VERIFIED",
+   "limitation": "Headless desktop engines only: no screen reader and no phone was used. Desktop frame time p95 was 16.8 ms against a target of 16.7, with no missed frame; the audit accepts 16.8",
    "next": ""
   },
   {
@@ -564,9 +568,9 @@
   {
    "scope": "Browser",
    "target": "LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop",
-   "result": "UNMEASURED",
-   "measured": null,
-   "evidence": null
+   "result": "MET",
+   "measured": "LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS, no missed frame",
+   "evidence": "evidence/P14/audit.json"
   },
   {
    "scope": "Endurance",

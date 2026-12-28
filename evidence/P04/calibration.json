@@ -4,32 +4,32 @@
   "command": [
     "tools/bf",
     "verify",
-    "P13"
+    "P14"
   ],
-  "recorded_utc": "2026-12-28T19:20:36Z",
-  "elapsed_s": 11.12,
+  "recorded_utc": "2026-12-28T20:55:04Z",
+  "elapsed_s": 6.13,
   "source": {
-    "commit": "f3cbc22753cbcca219306f66e783453c68cdcad4",
+    "commit": "378eb8ab364fde3db56b75840a0a5d140de46e93",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f64ec791ac34fe14c44e6e76686094b73f335c5a11b582834b89926c295d8c3c"
+    "diff_sha256": "09ca9e1d9b861e84e7926fbd2690e751dd7f43ddfcd9af5e9bb7a595e18f61a5"
   },
   "usable": true,
   "processes": 5,
   "ns_per_tick": [
-    0.413359765,
-    0.413359763,
-    0.413359762,
-    0.413359756,
-    0.413359752
+    0.413359758,
+    0.413359764,
+    0.413359766,
+    0.413359761,
+    0.413359759
   ],
-  "between_process_drift_ppm": 0.031,
+  "between_process_drift_ppm": 0.019,
   "within_process_spread_ppm": [
-    0.06,
+    0.1,
     0.05,
-    0.06,
-    0.17,
-    0.08
+    0.1,
+    0.11,
+    0.11
   ],
   "empty_bracket_ns": {
     "p50": [
@@ -47,48 +47,48 @@
       12.8
     ],
     "max": [
-      12.8,
-      1474.9,
-      1522.0,
-      1753.1,
-      1162.4
+      1251.7,
+      2691.4,
+      75.6,
+      1154.1,
+      1247.5
     ]
   },
   "environment": {
     "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
     "microcode": "0xbe",
-    "pinned_cpu": 2,
+    "pinned_cpu": 1,
     "core_selection": {
-      "cpu": 2,
+      "cpu": 1,
       "rule": "least stolen time in an idle spin scan",
       "scan": [
         {
           "cpu": 0,
-          "stalls": 24,
-          "stolen_us": 2057.3,
-          "longest_us": 209.2
+          "stalls": 4,
+          "stolen_us": 145.0,
+          "longest_us": 119.2
         },
         {
           "cpu": 1,
-          "stalls": 12,
-          "stolen_us": 288.8,
-          "longest_us": 179.0
+          "stalls": 7,
+          "stolen_us": 131.4,
+          "longest_us": 73.0
         },
         {
           "cpu": 2,
-          "stalls": 10,
-          "stolen_us": 276.5,
-          "longest_us": 72.8
+          "stalls": 13,
+          "stolen_us": 467.7,
+          "longest_us": 60.6
         },
         {
           "cpu": 3,
-          "stalls": 10,
-          "stolen_us": 919.5,
-          "longest_us": 208.2
+          "stalls": 7,
+          "stolen_us": 203.7,
+          "longest_us": 118.5
         }
       ]
     },
-    "smt_siblings": "2,6",
+    "smt_siblings": "1,5",
     "caches": {
       "L1D": "48K",
       "L1I": "32K",
@@ -104,17 +104,17 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 90.0,
-      "SEN5": 50.05,
-      "SEN3": 87.05,
-      "SEN1": 62.05,
-      "TCPU": 90.05,
+      "x86_pkg_temp": 70.0,
+      "SEN5": 41.05,
+      "SEN3": 62.05,
+      "SEN1": 46.05,
+      "TCPU": 70.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      3.0859375,
-      4.9638671875,
-      4.251953125
+      1.017578125,
+      1.12451171875,
+      1.9140625
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   }
