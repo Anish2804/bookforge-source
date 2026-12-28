@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <set>
 
 #include "bftest.hpp"
 #include "bookforge/domain/event_file.hpp"
@@ -101,5 +102,59 @@ TEST(event_file_round_trip_and_corruption) {
     CHECK(rejects(bytes.substr(0, 10)));
     CHECK(!rejects(bytes));
     std::filesystem::remove(path);
+}
+TEST(every_kind_survives_a_json_round_trip) {
+    const std::string head = R"({"schema":"bf.event.v1","partition":"p","session":"s","seq":"7","event_id":"e","kind":")";
+    for (const std::string body : {R"(add","instrument":"X","order_id":"1","side":"ask","price":"-5","quantity":"9"})",
+                                   R"(reduce","instrument":"X","order_id":"1","reason":"execute","quantity":"9"})",
+                                   R"(delete","instrument":"X","order_id":"1"})",
+                                   R"(replace","instrument":"X","order_id":"1","new_order_id":"2","price":"5","quantity":"9"})",
+                                   R"(clear","instrument":"X"})", R"(status","instrument":"X","status":"halted"})",
+                                   R"(trade","instrument":"X","price":"5","quantity":"9"})", R"(heartbeat"})", R"(session_change"})"}) {
+        const auto parsed = parse_event_json(head + body);
+        REQUIRE(parsed.has_value());
+        CHECK_EQ(to_json(*parsed), head + body);
+    }
+}
+TEST(json_strings_escape_and_reject) {
+    const auto with_id = [](const std::string& id) {
+        return parse_event_json(R"({"schema":"bf.event.v1","partition":"p","session":"s","seq":"7","event_id":")" + id + R"(","kind":"heartbeat"})");
+    };
+    const auto escaped = with_id(R"(a\"b\\c)");
+    REQUIRE(escaped.has_value());
+    CHECK_EQ(escaped->event_id, std::string(R"(a"b\c)"));
+    const auto again = parse_event_json(to_json(*escaped));
+    REQUIRE(again.has_value());
+    CHECK_EQ(again->event_id, escaped->event_id);
+    CHECK(!with_id(R"(a\u0041)").has_value());
+    CHECK(!with_id("a\nb").has_value());
+    CHECK(!parse_event_json(R"({"schema":"unterminated)").has_value());
+    CHECK(!parse_event_json("{}").has_value());
+    CHECK(!parse_event_json("").has_value());
+}
+TEST(fields_foreign_to_a_kind_are_rejected) {
+    const auto rejects = [](Event e, auto change) {
+        change(e);
+        return validate_shape(e) != nullptr;
+    };
+    const Event beat = [] { Event e; e.kind = EventKind::Heartbeat; return e; }();
+    CHECK(validate_shape(beat) == nullptr);
+    CHECK(rejects(beat, [](Event& e) { e.order_id = {1}; }));
+    CHECK(rejects(beat, [](Event& e) { e.new_order_id = {1}; }));
+    CHECK(rejects(beat, [](Event& e) { e.price = {1}; }));
+    CHECK(rejects(beat, [](Event& e) { e.quantity = {1}; }));
+    CHECK(rejects(beat, [](Event& e) { e.side = Side::Ask; }));
+    CHECK(rejects(beat, [](Event& e) { e.side = static_cast<Side>(2); }));
+    CHECK(rejects(beat, [](Event& e) { e.reason = ReduceReason::Cancel; }));
+    CHECK(rejects(beat, [](Event& e) { e.reason = static_cast<ReduceReason>(3); }));
+    CHECK(rejects(beat, [](Event& e) { e.status = TradingStatus::Halted; }));
+    CHECK(rejects(beat, [](Event& e) { e.status = static_cast<TradingStatus>(5); }));
+    CHECK(rejects(beat, [](Event& e) { e.kind = static_cast<EventKind>(200); }));
+}
+TEST(error_codes_have_distinct_names) {
+    std::set<std::string> names;
+    for (int i = 0; i <= static_cast<int>(ErrorCode::InsufficientMemory); ++i) names.insert(to_string(static_cast<ErrorCode>(i)));
+    CHECK_EQ(names.size(), static_cast<std::size_t>(ErrorCode::InsufficientMemory) + 1);
+    CHECK(!names.contains("unknown_error"));
 }
 BFTEST_MAIN()
