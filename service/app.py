@@ -10,6 +10,7 @@ import logging
 import os
 import secrets
 import shutil
+import sqlite3
 import statistics
 import threading
 import time
@@ -196,6 +197,11 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
     @app.exception_handler(BadCursor)
     async def bad_cursor(request: Request, e: BadCursor) -> JSONResponse:
         return envelope(400, "invalid_cursor", str(e), rid(request))
+
+    @app.exception_handler(sqlite3.OperationalError)
+    async def storage_error(request: Request, e: sqlite3.OperationalError) -> JSONResponse:
+        log.error("storage failed", exc_info=e, extra={"request_id": rid(request)})
+        return envelope(503, "storage_unavailable", "the catalog cannot be read or written; check the free disk space", rid(request), retryable=True)
 
     # ---- access ----
 

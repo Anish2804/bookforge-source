@@ -1,4 +1,5 @@
 import json
+import resource
 import signal
 import subprocess
 import sys
@@ -9,7 +10,7 @@ import pytest
 from service import catalog, runner as rn, store as st
 
 from bflib.common import ROOT
-from bflib.service import JOB, alive, children, wait_for
+from bflib.service import CAMPAIGN, JOB, alive, children, wait_for
 
 
 def test_a_crash_ends_the_children_and_the_job_is_retried_once(server):
@@ -55,6 +56,20 @@ def test_a_changed_result_is_never_catalogued(server):
     again = server.finish(j["id"])
     assert (again["state"], again["error_code"], again["run_ids"]) == ("failed", "invalid_manifest", [])
     assert server.http.get("/api/v1/runs").json()["total"] == 0
+
+
+def test_a_full_disk_refuses_changes_and_keeps_answering(server):
+    finished = server.finish(server.submit("before-full1")["id"])
+    campaign = server.http.post("/api/v1/campaigns", json=CAMPAIGN).json()["id"]
+    limits = resource.prlimit(server.process.pid, resource.RLIMIT_FSIZE)
+    resource.prlimit(server.process.pid, resource.RLIMIT_FSIZE, (4096, limits[1]))  # writes beyond it fail, as on a full disk
+    refused = server.http.post(f"/api/v1/campaigns/{campaign}/jobs", json=JOB, headers={"Idempotency-Key": "during-full1"})
+    assert (refused.status_code, refused.json()["error"]["code"]) == (503, "storage_unavailable")
+    assert server.http.get("/health/live").status_code == 200
+    assert server.job(finished["id"]) == finished
+    resource.prlimit(server.process.pid, resource.RLIMIT_FSIZE, limits)
+    assert server.finish(server.submit("during-full1")["id"])["state"] == "succeeded"
+    assert server.http.get("/api/v1/runs").json()["total"] == 2
 
 
 def test_cancelling_a_running_job_stops_its_processes(server):

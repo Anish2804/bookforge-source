@@ -79,6 +79,7 @@ Logs are JSON lines on stderr with fixed fields. `trace_id` is created when a jo
 | `bookforge_job_heartbeat_age_seconds` > 10 | supervising thread is stuck | restart; the job is retried once |
 | `bookforge_jobs{state="queued"}` stays at 16 | jobs arrive faster than they run | cancel, or wait; new jobs get 503 with `Retry-After` |
 | `bookforge_disk_headroom_bytes` < 1 GiB | job files | move old `jobs/` directories away after a backup |
+| requests answer `storage_unavailable` | full disk or damaged catalog | free space, or restore a backup; nothing is written until then |
 | any `class="5xx"` increase | defect or damaged file | search the log for the response's `request_id` |
 
 `mains_power_required` on a job means the machine was on battery. Timings taken then would mislead, so none are.
