@@ -20,7 +20,10 @@ add_library(bf_core STATIC
     src/domain/event_json.cpp
     src/domain/event_file.cpp
     src/domain/canonical.cpp
-    src/book/reference_book.cpp)
+    src/book/hand_ladder.cpp
+    src/book/reference_book.cpp
+    src/platform/arena.cpp
+    src/platform/tsc.cpp)
 target_include_directories(bf_core PUBLIC include)
 target_link_libraries(bf_core PUBLIC bf_options)
 
@@ -28,6 +31,24 @@ add_executable(bf_replay apps/bf_replay.cpp)
 target_link_libraries(bf_replay PRIVATE bf_core)
 add_executable(bf_gen apps/bf_gen.cpp)
 target_link_libraries(bf_gen PRIVATE bf_core)
+foreach(app bf_profile bf_primitives)
+    add_executable(${app} apps/${app}.cpp)
+    target_link_libraries(${app} PRIVATE bf_core)
+endforeach()
 
 enable_testing()
 add_subdirectory(tests)
+
+# Baselines, plus whatever candidate translation units the generator wrote to BF_CANDIDATE_DIR.
+set(BF_CANDIDATE_DIR "" CACHE PATH "Directory of generated candidate sources")
+file(GLOB BF_BENCH_SOURCES CONFIGURE_DEPENDS bench/baselines/*.cpp)
+if(BF_CANDIDATE_DIR)
+    file(GLOB BF_CANDIDATE_SOURCES CONFIGURE_DEPENDS ${BF_CANDIDATE_DIR}/*.cpp)
+    list(APPEND BF_BENCH_SOURCES ${BF_CANDIDATE_SOURCES})
+endif()
+foreach(source ${BF_BENCH_SOURCES})
+    get_filename_component(name ${source} NAME_WE)
+    add_executable(${name} ${source})
+    target_include_directories(${name} PRIVATE bench)
+    target_link_libraries(${name} PRIVATE bf_core)
+endforeach()

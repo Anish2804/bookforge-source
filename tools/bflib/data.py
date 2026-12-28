@@ -160,19 +160,23 @@ def workload_args(name: str) -> list[str]:
     if not path.is_file():
         raise BfError(f"unknown workload {name}")
     spec = json.loads(path.read_text())
-    flat = {k: v for k, v in spec.items() if isinstance(v, int)} | spec["mix"] | {"near": int(spec["price_model"] == "near")}
+    flat = {k: v for k, v in spec.items() if isinstance(v, int) and k != "memory_budget_mib"} | spec["mix"] | {"near": int(spec["price_model"] == "near")}
     return [f"{k}={v}" for k, v in flat.items()]
 
 
 def generate(workload: str, seed: int, events: int) -> tuple[Path, dict]:
-    """Returns a cached dataset; the key covers the generator binary and every parameter."""
-    generator, args = BUILD / "release/bf_gen", workload_args(workload)
-    key = hashlib.sha256("|".join([sha256(generator), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
+    """Returns a cached dataset; the key covers the generator sources and every parameter."""
+    args = workload_args(workload)
+    sources = [ROOT / p for p in ("apps/bf_gen.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")]
+    key = hashlib.sha256("|".join([*map(sha256, sources), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
     out = ROOT / "data" / f"{workload}-s{seed}-n{events}-{key}.bfev"
     meta = out.with_suffix(".json")
     if not (out.exists() and meta.exists()):
         guard(need_disk=(events + 600_000) * 48)
         out.parent.mkdir(exist_ok=True)
+        generator = next((p for p in (BUILD / "forge/bf_gen", BUILD / "release/bf_gen") if p.exists()), None)
+        if generator is None:
+            raise BfError("bf_gen is not built")
         done = run([generator, "--out", out, "--seed", str(seed), "--events", str(events), *args], capture=True)
         meta.write_text(json.dumps(json.loads(done.stdout) | {"sha256": sha256(out), "workload": workload, "seed": seed}))
     return out, json.loads(meta.read_text())

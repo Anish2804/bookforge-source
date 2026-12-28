@@ -69,6 +69,16 @@
         "CMAKE_BUILD_TYPE": "Release",
         "BF_MARCH": "native"
       }
+    },
+    {
+      "name": "forge",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/forge",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BF_MARCH": "x86-64-v3",
+        "BF_CANDIDATE_DIR": "${sourceDir}/build/forge-src"
+      }
     }
   ],
   "buildPresets": [
@@ -103,6 +113,10 @@
     {
       "name": "native",
       "configurePreset": "native"
+    },
+    {
+      "name": "forge",
+      "configurePreset": "forge"
     }
   ]
 }

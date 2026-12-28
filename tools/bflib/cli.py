@@ -6,7 +6,7 @@ import sys
 from .common import EXIT_NOT_IMPLEMENTED, BfError
 
 # Commands the specification requires that have no implementation yet. They fail loudly.
-PENDING = {"bench", "forge", "lab", "replay", "web", "package", "docs", "publish", "evidence"}
+PENDING = {"lab", "replay", "web", "package", "docs", "publish", "evidence"}
 
 
 def main(argv: list[str]) -> int:
@@ -28,6 +28,13 @@ def main(argv: list[str]) -> int:
     a.add_argument("action", choices=("audit", "verify"))
     a.add_argument("--profile", default="lab", choices=("lab",))
     a.add_argument("--seed", type=int, default=73)
+    n = sub.add_parser("bench", help="native measurement under a frozen protocol")
+    n.add_argument("action", choices=("calibrate", "baseline"))
+    n.add_argument("--workload", default="W2")
+    f = sub.add_parser("forge", help="layout registry, builds and search")
+    f.add_argument("action", choices=("enumerate", "verify"))
+    f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
+    f.add_argument("--set", dest="which", choices=("initial-eight", "all"), default="initial-eight")
     sub.add_parser("trace", help="validate requirements.json and render docs/TRACEABILITY.md")
     v = sub.add_parser("verify", help="run the exact gate of a phase")
     v.add_argument("phase")
@@ -50,6 +57,14 @@ def dispatch(args: argparse.Namespace) -> int:
     if args.command == "trace":
         from .trace import render
         render()
+        return 0
+    if args.command == "bench":
+        from . import bench
+        bench.calibrate() if args.action == "calibrate" else bench.baseline(args.workload)
+        return 0
+    if args.command == "forge":
+        from forge import verify as gates
+        gates.enumerate_registry() if args.action == "enumerate" else gates.verify(args.which)
         return 0
     from . import testing
     if args.command == "build":

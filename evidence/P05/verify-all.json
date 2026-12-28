@@ -1,0 +1,445 @@
+{
+  "phase": "P05",
+  "check": "verify-all",
+  "command": [
+    "tools/bf",
+    "forge",
+    "verify",
+    "--set",
+    "all"
+  ],
+  "recorded_utc": "2026-12-28T14:10:27Z",
+  "elapsed_s": 151.91,
+  "source": {
+    "commit": "659194e65b9cbb8333454a0c7c8ac8e03617a70c",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "f86f04ac118c1a99bd7e958cb622a0a86e0150082c1930cf8fafe7c9eb787cb3"
+  },
+  "set": "all",
+  "layouts": 756,
+  "binaries": 111,
+  "workloads": [
+    "balanced",
+    "cancel_storm",
+    "distant",
+    "empty_transitions",
+    "execution_heavy",
+    "high_occupancy",
+    "large_working_set",
+    "narrow",
+    "replace_heavy",
+    "sparse_ids"
+  ],
+  "checks": {
+    "MATCH": 1038,
+    "INSUFFICIENT_RESOURCES": 72
+  },
+  "events_compared": 97134333,
+  "hot_loop_allocations": {
+    "B0": 10125
+  },
+  "insufficient_resources": [
+    [
+      "cand_DirectIds_BitmapScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_BitmapTree_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_CentredTree_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_DenseScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_DirectIds_SortedPrices_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_BitmapTree_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_CentredTree_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_DenseScan_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_ChunkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_ChunkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_LinkedQueue_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_LinkedQueue_SplitRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_TotalsOnly_JoinedRecords",
+      "sparse_ids"
+    ],
+    [
+      "cand_PagedIds_SortedPrices_TotalsOnly_SplitRecords",
+      "sparse_ids"
+    ]
+  ],
+  "bytes_on_balanced": {
+    "B0": 0,
+    "B1": 11010048,
+    "B2": 7356928,
+    "cand_DirectIds_DenseScan_TotalsOnly_JoinedRecords": 7602176,
+    "cand_DirectIds_DenseScan_TotalsOnly_SplitRecords": 6553600,
+    "cand_DirectIds_DenseScan_LinkedQueue_JoinedRecords": 7602176,
+    "cand_DirectIds_DenseScan_LinkedQueue_SplitRecords": 6553600,
+    "cand_DirectIds_DenseScan_ChunkedQueue_JoinedRecords": 11796480,
+    "cand_DirectIds_DenseScan_ChunkedQueue_SplitRecords": 10747904,
+    "cand_DirectIds_BitmapTree_TotalsOnly_JoinedRecords": 7618944,
+    "cand_DirectIds_BitmapTree_TotalsOnly_SplitRecords": 6570368,
+    "cand_DirectIds_BitmapTree_LinkedQueue_JoinedRecords": 7618944,
+    "cand_DirectIds_BitmapTree_LinkedQueue_SplitRecords": 6570368,
+    "cand_DirectIds_BitmapTree_ChunkedQueue_JoinedRecords": 11813248,
+    "cand_DirectIds_BitmapTree_ChunkedQueue_SplitRecords": 10764672,
+    "cand_DirectIds_SortedPrices_TotalsOnly_JoinedRecords": 9175040,
+    "cand_DirectIds_SortedPrices_TotalsOnly_SplitRecords": 8126464,
+    "cand_DirectIds_SortedPrices_LinkedQueue_JoinedRecords": 9175040,
+    "cand_DirectIds_SortedPrices_LinkedQueue_SplitRecords": 8126464,
+    "cand_DirectIds_SortedPrices_ChunkedQueue_JoinedRecords": 13369344,
+    "cand_DirectIds_SortedPrices_ChunkedQueue_SplitRecords": 12320768,
+    "cand_DirectIds_BitmapScan_TotalsOnly_JoinedRecords": 7618560,
+    "cand_DirectIds_BitmapScan_TotalsOnly_SplitRecords": 6569984,
+    "cand_DirectIds_BitmapScan_LinkedQueue_JoinedRecords": 7618560,
+    "cand_DirectIds_BitmapScan_LinkedQueue_SplitRecords": 6569984,
+    "cand_DirectIds_BitmapScan_ChunkedQueue_JoinedRecords": 11812864,
+    "cand_DirectIds_BitmapScan_ChunkedQueue_SplitRecords": 10764288,
+    "cand_DirectIds_CentredScan_TotalsOnly_JoinedRecords": 9634816,
+    "cand_DirectIds_CentredScan_TotalsOnly_SplitRecords": 8586240,
+    "cand_DirectIds_CentredScan_LinkedQueue_JoinedRecords": 9634816,
+    "cand_DirectIds_CentredScan_LinkedQueue_SplitRecords": 8586240,
+    "cand_DirectIds_CentredScan_ChunkedQueue_JoinedRecords": 13829120,
+    "cand_DirectIds_CentredScan_ChunkedQueue_SplitRecords": 12780544,
+    "cand_DirectIds_CentredTree_TotalsOnly_JoinedRecords": 9634944,
+    "cand_DirectIds_CentredTree_TotalsOnly_SplitRecords": 8586368,
+    "cand_DirectIds_CentredTree_LinkedQueue_JoinedRecords": 9634944,
+    "cand_DirectIds_CentredTree_LinkedQueue_SplitRecords": 8586368,
+    "cand_DirectIds_CentredTree_ChunkedQueue_JoinedRecords": 13829248,
+    "cand_DirectIds_CentredTree_ChunkedQueue_SplitRecords": 12780672,
+    "cand_OpenIds_DenseScan_TotalsOnly_JoinedRecords": 9437184,
+    "cand_OpenIds_DenseScan_TotalsOnly_SplitRecords": 8388608,
+    "cand_OpenIds_DenseScan_LinkedQueue_JoinedRecords": 9437184,
+    "cand_OpenIds_DenseScan_LinkedQueue_SplitRecords": 8388608,
+    "cand_OpenIds_DenseScan_ChunkedQueue_JoinedRecords": 13631488,
+    "cand_OpenIds_DenseScan_ChunkedQueue_SplitRecords": 12582912,
+    "cand_OpenIds_BitmapTree_TotalsOnly_JoinedRecords": 9453952,
+    "cand_OpenIds_BitmapTree_TotalsOnly_SplitRecords": 8405376,
+    "cand_OpenIds_BitmapTree_LinkedQueue_JoinedRecords": 9453952,
+    "cand_OpenIds_BitmapTree_LinkedQueue_SplitRecords": 8405376,
+    "cand_OpenIds_BitmapTree_ChunkedQueue_JoinedRecords": 13648256,
+    "cand_OpenIds_BitmapTree_ChunkedQueue_SplitRecords": 12599680,
+    "cand_OpenIds_SortedPrices_TotalsOnly_JoinedRecords": 11010048,
+    "cand_OpenIds_SortedPrices_TotalsOnly_SplitRecords": 9961472,
+    "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords": 11010048,
+    "cand_OpenIds_SortedPrices_LinkedQueue_SplitRecords": 9961472,
+    "cand_OpenIds_SortedPrices_ChunkedQueue_JoinedRecords": 15204352,
+    "cand_OpenIds_SortedPrices_ChunkedQueue_SplitRecords": 14155776,
+    "cand_OpenIds_BitmapScan_TotalsOnly_JoinedRecords": 9453568,
+    "cand_OpenIds_BitmapScan_TotalsOnly_SplitRecords": 8404992,
+    "cand_OpenIds_BitmapScan_LinkedQueue_JoinedRecords": 9453568,
+    "cand_OpenIds_BitmapScan_LinkedQueue_SplitRecords": 8404992,
+    "cand_OpenIds_BitmapScan_ChunkedQueue_JoinedRecords": 13647872,
+    "cand_OpenIds_BitmapScan_ChunkedQueue_SplitRecords": 12599296,
+    "cand_OpenIds_CentredScan_TotalsOnly_JoinedRecords": 11469824,
+    "cand_OpenIds_CentredScan_TotalsOnly_SplitRecords": 10421248,
+    "cand_OpenIds_CentredScan_LinkedQueue_JoinedRecords": 11469824,
+    "cand_OpenIds_CentredScan_LinkedQueue_SplitRecords": 10421248,
+    "cand_OpenIds_CentredScan_ChunkedQueue_JoinedRecords": 15664128,
+    "cand_OpenIds_CentredScan_ChunkedQueue_SplitRecords": 14615552,
+    "cand_OpenIds_CentredTree_TotalsOnly_JoinedRecords": 11469952,
+    "cand_OpenIds_CentredTree_TotalsOnly_SplitRecords": 10421376,
+    "cand_OpenIds_CentredTree_LinkedQueue_JoinedRecords": 11469952,
+    "cand_OpenIds_CentredTree_LinkedQueue_SplitRecords": 10421376,
+    "cand_OpenIds_CentredTree_ChunkedQueue_JoinedRecords": 15664256,
+    "cand_OpenIds_CentredTree_ChunkedQueue_SplitRecords": 14615680,
+    "cand_PagedIds_DenseScan_TotalsOnly_JoinedRecords": 7614464,
+    "cand_PagedIds_DenseScan_TotalsOnly_SplitRecords": 6565888,
+    "cand_PagedIds_DenseScan_LinkedQueue_JoinedRecords": 7614464,
+    "cand_PagedIds_DenseScan_LinkedQueue_SplitRecords": 6565888,
+    "cand_PagedIds_DenseScan_ChunkedQueue_JoinedRecords": 11808768,
+    "cand_PagedIds_DenseScan_ChunkedQueue_SplitRecords": 10760192,
+    "cand_PagedIds_BitmapTree_TotalsOnly_JoinedRecords": 7631232,
+    "cand_PagedIds_BitmapTree_TotalsOnly_SplitRecords": 6582656,
+    "cand_PagedIds_BitmapTree_LinkedQueue_JoinedRecords": 7631232,
+    "cand_PagedIds_BitmapTree_LinkedQueue_SplitRecords": 6582656,
+    "cand_PagedIds_BitmapTree_ChunkedQueue_JoinedRecords": 11825536,
+    "cand_PagedIds_BitmapTree_ChunkedQueue_SplitRecords": 10776960,
+    "cand_PagedIds_SortedPrices_TotalsOnly_JoinedRecords": 9187328,
+    "cand_PagedIds_SortedPrices_TotalsOnly_SplitRecords": 8138752,
+    "cand_PagedIds_SortedPrices_LinkedQueue_JoinedRecords": 9187328,
+    "cand_PagedIds_SortedPrices_LinkedQueue_SplitRecords": 8138752,
+    "cand_PagedIds_SortedPrices_ChunkedQueue_JoinedRecords": 13381632,
+    "cand_PagedIds_SortedPrices_ChunkedQueue_SplitRecords": 12333056,
+    "cand_PagedIds_BitmapScan_TotalsOnly_JoinedRecords": 7630848,
+    "cand_PagedIds_BitmapScan_TotalsOnly_SplitRecords": 6582272,
+    "cand_PagedIds_BitmapScan_LinkedQueue_JoinedRecords": 7630848,
+    "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords": 6582272,
+    "cand_PagedIds_BitmapScan_ChunkedQueue_JoinedRecords": 11825152,
+    "cand_PagedIds_BitmapScan_ChunkedQueue_SplitRecords": 10776576,
+    "cand_PagedIds_CentredScan_TotalsOnly_JoinedRecords": 9647104,
+    "cand_PagedIds_CentredScan_TotalsOnly_SplitRecords": 8598528,
+    "cand_PagedIds_CentredScan_LinkedQueue_JoinedRecords": 9647104,
+    "cand_PagedIds_CentredScan_LinkedQueue_SplitRecords": 8598528,
+    "cand_PagedIds_CentredScan_ChunkedQueue_JoinedRecords": 13841408,
+    "cand_PagedIds_CentredScan_ChunkedQueue_SplitRecords": 12792832,
+    "cand_PagedIds_CentredTree_TotalsOnly_JoinedRecords": 9647232,
+    "cand_PagedIds_CentredTree_TotalsOnly_SplitRecords": 8598656,
+    "cand_PagedIds_CentredTree_LinkedQueue_JoinedRecords": 9647232,
+    "cand_PagedIds_CentredTree_LinkedQueue_SplitRecords": 8598656,
+    "cand_PagedIds_CentredTree_ChunkedQueue_JoinedRecords": 13841536,
+    "cand_PagedIds_CentredTree_ChunkedQueue_SplitRecords": 12792960
+  }
+}

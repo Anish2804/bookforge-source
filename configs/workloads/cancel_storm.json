@@ -19,5 +19,6 @@
   },
   "mean_gap_ns": 1000,
   "burst_every": 20000,
-  "burst_length": 5000
+  "burst_length": 5000,
+  "memory_budget_mib": 64
 }

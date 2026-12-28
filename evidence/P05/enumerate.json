@@ -1,0 +1,31 @@
+{
+  "phase": "P05",
+  "check": "enumerate",
+  "command": [
+    "tools/bf",
+    "forge",
+    "enumerate",
+    "--all"
+  ],
+  "recorded_utc": "2026-12-28T14:05:02Z",
+  "elapsed_s": 0.06,
+  "source": {
+    "commit": "659194e65b9cbb8333454a0c7c8ac8e03617a70c",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "f3ff53a4dc5d242db1c1849123564830a56aaa36f57c6025766ac38f392162f4"
+  },
+  "raw": 864,
+  "structurally_rejected": {
+    "NO_PRICE_TO_BIT_MAPPING": 108
+  },
+  "valid": 756,
+  "valid_by_league": {
+    "level3": 504,
+    "aggregate": 252
+  },
+  "distinct_binaries": {
+    "level3": 72,
+    "aggregate": 36
+  }
+}
