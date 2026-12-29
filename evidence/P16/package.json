@@ -6,37 +6,37 @@
     "package",
     "--offline"
   ],
-  "recorded_utc": "2026-12-29T14:35:37Z",
-  "elapsed_s": 581.69,
+  "recorded_utc": "2026-12-29T19:26:34Z",
+  "elapsed_s": 627.13,
   "source": {
-    "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+    "commit": "95c35d9e53e97a04feb1585fb667601c2e876913",
     "branch": "feature/bookforge-core",
     "dirty": false,
     "diff_sha256": null
   },
-  "version": "0.1.0",
-  "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+  "version": "0.2.0",
+  "commit": "95c35d9e53e97a04feb1585fb667601c2e876913",
   "clean_builds_s": [
-    275,
-    279
+    297,
+    301
   ],
-  "files_identical": 314,
+  "files_identical": 377,
   "outputs": {
     "package": {
-      "file": "bookforge-0.1.0-linux-x86_64.tar.gz",
-      "sha256": "7260f1afbb06f5a593b57bce793de652357843e1927b88c76aac10c1544914b4",
-      "bytes": 11534565
+      "file": "bookforge-0.2.0-linux-x86_64.tar.gz",
+      "sha256": "3ded91727c1095d5f9b8cb21bd026ead58121e2cf3be5af5e37ac904dd289e06",
+      "bytes": 11216812
     },
     "site": {
-      "file": "bookforge-0.1.0-site.tar.gz",
-      "sha256": "8f2eca5111f5aa8730bfe872d88d059af7f8d14e815146acf9a553091eb8f411",
-      "bytes": 738740
+      "file": "bookforge-0.2.0-site.tar.gz",
+      "sha256": "77f6d3c7e9cc1949d4ac9dbc570e2576ecca4983497f50d330b6280200e8a942",
+      "bytes": 742317
     }
   },
   "image": {
-    "tag": "bookforge:0.1.0",
-    "id": "sha256:e199e492a31aa19b69ba7d04b3b577457f85b8991d703c8b4bae7b345135ab06",
-    "bytes": 129535463,
+    "tag": "bookforge:0.2.0",
+    "id": "sha256:3f5c841e56b0da44a1781541998a28f6800d577e363b84bda5061205dff0e4f9",
+    "bytes": 129206581,
     "user": "10001:10001"
   },
   "sbom_components": 21,
