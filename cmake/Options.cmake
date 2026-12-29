@@ -9,7 +9,10 @@ if(BF_WERROR)
     target_compile_options(bf_options INTERFACE -Werror)
 endif()
 # No path of the build machine ends up in a binary, so two checkouts give the same bytes.
-target_compile_options(bf_options INTERFACE -ffile-prefix-map=${PROJECT_SOURCE_DIR}=.)
+# Coverage reports name sources by their full path.
+if(NOT BF_COVERAGE)
+    target_compile_options(bf_options INTERFACE -ffile-prefix-map=${PROJECT_SOURCE_DIR}=.)
+endif()
 if(BF_LTO)
     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
 endif()
