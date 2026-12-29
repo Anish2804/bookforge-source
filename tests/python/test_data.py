@@ -1,3 +1,7 @@
+import os
+import subprocess
+import sys
+
 import copy
 import json
 
@@ -33,3 +37,13 @@ def test_classifier_names_each_fault():
 def test_malformed_itch_is_rejected(data):
     with pytest.raises(BfError):
         decode_itch(data)
+
+
+def test_processes_that_need_the_same_new_trace_agree_on_it(tmp_path):
+    code = "import sys; sys.path[:0] = ['tools', '.']; from bflib.data import generate, sha256; p, m = generate('balanced', 5, 200_000); assert sha256(p) == m['sha256']; print(m['sha256'])"
+    for attempt in range(3):
+        env = os.environ | {"BF_STATE": str(tmp_path / str(attempt))}
+        running = [subprocess.Popen([sys.executable, "-c", code], cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(6)]
+        answers = [p.communicate(timeout=60) for p in running]
+        assert not any(p.returncode for p in running), [e[-300:] for _, e in answers if e]
+        assert len({out for out, _ in answers}) == 1

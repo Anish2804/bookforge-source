@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import resource
@@ -174,14 +175,20 @@ def generate(workload: str, seed: int, events: int, directory: str = "workloads"
     key = hashlib.sha256("|".join([*map(sha256, sources), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
     out = DATA / f"{workload}-s{seed}-n{events}-{key}.bfev"
     meta = out.with_suffix(".json")
-    if not (out.exists() and meta.exists()):
-        guard(need_disk=(events + 600_000) * 48)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        generator = next((p for p in (BUILD / "forge/bf_gen", BUILD / "release/bf_gen") if p.exists()), None)
-        if generator is None:
-            raise BfError("bf_gen is not built")
-        done = run([generator, "--out", out, "--seed", str(seed), "--events", str(events), *args], capture=True)
-        meta.write_text(json.dumps(json.loads(done.stdout) | {"sha256": sha256(out), "workload": workload, "seed": seed}))
+    if meta.exists() and out.exists():
+        return out, json.loads(meta.read_text())
+    guard(need_disk=(events + 600_000) * 48)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out.with_suffix(".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)  # two processes writing one trace could record the digest of half a file
+        if not (meta.exists() and out.exists()):
+            generator = next((p for p in (BUILD / "forge/bf_gen", BUILD / "release/bf_gen") if p.exists()), None)
+            if generator is None:
+                raise BfError("bf_gen is not built")
+            done = run([generator, "--out", out, "--seed", str(seed), "--events", str(events), *args], capture=True)
+            partial = meta.with_suffix(".json.partial")
+            partial.write_text(json.dumps(json.loads(done.stdout) | {"sha256": sha256(out), "workload": workload, "seed": seed}))
+            partial.replace(meta)
     return out, json.loads(meta.read_text())
 
 
