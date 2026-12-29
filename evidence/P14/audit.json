@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P15"
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T00:56:34Z",
-  "elapsed_s": 128.98,
+  "recorded_utc": "2026-12-29T07:13:36Z",
+  "elapsed_s": 128.39,
   "source": {
-    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "3cef329764a9151265247df23f54af03fd066b402b7181889be405a618887e7e"
+    "diff_sha256": "599966d84fca92c38ce7dbbf0b77a2320a0c681f63096c7fba75c8a83703b4ab"
   },
   "targets": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "target": "largest contentful paint, ms",
-      "measured": 2016.3,
+      "measured": 2017.4,
       "bound": "<= 2500",
       "met": true
     },
@@ -53,7 +53,7 @@
     },
     {
       "target": "frame time p95 on a desktop, ms",
-      "measured": 16.8,
+      "measured": 16.7,
       "bound": "<= 16.8",
       "met": true
     },
@@ -65,7 +65,7 @@
     },
     {
       "target": "view age p95, ms",
-      "measured": 17.8,
+      "measured": 17.1,
       "bound": "<= 250",
       "met": true
     }
@@ -85,7 +85,7 @@
         "cls": 0.0104,
         "tbt_ms": 0,
         "fcp_ms": 241.2,
-        "bytes": 559359
+        "bytes": 559447
       },
       "performance_each": [
         100,
@@ -108,11 +108,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 1692.1,
+        "lcp_ms": 1692.8,
         "cls": 0,
-        "tbt_ms": 24,
+        "tbt_ms": 26,
         "fcp_ms": 901.3,
-        "bytes": 559359
+        "bytes": 559447
       },
       "performance_each": [
         100,
@@ -135,11 +135,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 497.5,
+        "lcp_ms": 497.9,
         "cls": 0,
         "tbt_ms": 0,
-        "fcp_ms": 241,
-        "bytes": 148344
+        "fcp_ms": 241.3,
+        "bytes": 145949
       },
       "performance_each": [
         100,
@@ -162,16 +162,16 @@
         "performance": 99,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 2016.3,
+        "lcp_ms": 2017.4,
         "cls": 0,
-        "tbt_ms": 38,
-        "fcp_ms": 901.3,
-        "bytes": 148344
+        "tbt_ms": 22,
+        "fcp_ms": 900.9,
+        "bytes": 145949
       },
       "performance_each": [
         99,
-        99,
         100,
+        99,
         100,
         99
       ],
@@ -191,11 +191,11 @@
       },
       "cpu_slowdown": 1,
       "seconds": 10.1,
-      "inputs_played": 10172,
+      "inputs_played": 10156,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
-        "p95": 16.8,
+        "p95": 16.7,
         "max": 16.8
       },
       "frames_missed": 0,
@@ -205,9 +205,9 @@
       "interaction_ms": {
         "p98": 16
       },
-      "view_age_p95_ms": 17.2,
-      "position_to_view_p95_ms": 3.4,
-      "view_to_screen_p95_ms": 13.8,
+      "view_age_p95_ms": 17.1,
+      "position_to_view_p95_ms": 3.5,
+      "view_to_screen_p95_ms": 13.6,
       "most_requests_waiting": 3,
       "script_heap_bytes": 11200000
     },
@@ -218,12 +218,12 @@
         "height": 844
       },
       "cpu_slowdown": 4,
-      "seconds": 10.5,
-      "inputs_played": 10474,
+      "seconds": 10.3,
+      "inputs_played": 10290,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
-        "p95": 16.7,
+        "p95": 16.8,
         "max": 16.8
       },
       "frames_missed": 0,
@@ -233,11 +233,11 @@
       "interaction_ms": {
         "p98": 32
       },
-      "view_age_p95_ms": 17.8,
-      "position_to_view_p95_ms": 7.4,
-      "view_to_screen_p95_ms": 10.4,
+      "view_age_p95_ms": 17.1,
+      "position_to_view_p95_ms": 6.9,
+      "view_to_screen_p95_ms": 10.2,
       "most_requests_waiting": 4,
-      "script_heap_bytes": 10000000
+      "script_heap_bytes": 14300000
     }
   ],
   "limits": "headless Chromium with software rendering on the development laptop; mobile is simulated by throttling; no field data; the interaction value is the 98th percentile of one scripted run",

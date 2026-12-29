@@ -1,0 +1,88 @@
+{
+  "phase": "P16",
+  "check": "deploy-local",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P16"
+  ],
+  "recorded_utc": "2026-12-29T10:40:51Z",
+  "elapsed_s": 138.23,
+  "source": {
+    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "0fffd8baff777afe184b11cdf1de5d989a3d567987ee2d697c535f5799b92a25"
+  },
+  "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+  "native": {
+    "release": "0.1.0-4ae467e20049",
+    "stop_s": 0.16
+  },
+  "offline_copy": {
+    "offline copy, chromium": 18,
+    "offline copy, firefox": 18,
+    "offline copy, webkit": 18
+  },
+  "containers": {
+    "healthy_after_s": 17.0,
+    "limits": {
+      "service": {
+        "user": "10001:10001",
+        "read_only": true,
+        "capabilities_dropped": [
+          "ALL"
+        ],
+        "privileged": false,
+        "memory_bytes": 1073741824,
+        "pids": 200,
+        "published_on": [
+          "127.0.0.1"
+        ],
+        "host_directories_writable": []
+      },
+      "viewer": {
+        "user": "10001:10001",
+        "read_only": true,
+        "capabilities_dropped": [
+          "ALL"
+        ],
+        "privileged": false,
+        "memory_bytes": 268435456,
+        "pids": 200,
+        "published_on": [
+          "127.0.0.1"
+        ],
+        "host_directories_writable": []
+      },
+      "monitor": {
+        "user": "10001:10001",
+        "read_only": true,
+        "capabilities_dropped": [
+          "ALL"
+        ],
+        "privileged": false,
+        "memory_bytes": 536870912,
+        "pids": 200,
+        "published_on": [
+          "127.0.0.1"
+        ],
+        "host_directories_writable": []
+      }
+    },
+    "alerts": [
+      "ServiceDown",
+      "JobStuck",
+      "QueueFull",
+      "DiskLow",
+      "ServerErrors"
+    ],
+    "page": {
+      "viewer, chromium": 18,
+      "service, chromium": 18
+    },
+    "stop_s": 0.4,
+    "lab": "cut-datagrams           multicast  complete 0/5  sent 64455  received 64455  kernel drops 0  lost on both 1164"
+  },
+  "limits": "one machine; the images were not pushed to a registry; container timings are not performance evidence"
+}

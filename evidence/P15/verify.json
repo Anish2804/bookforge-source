@@ -4,18 +4,18 @@
   "command": [
     "tools/bf",
     "verify",
-    "P15"
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T05:26:45Z",
-  "elapsed_s": 16210.89,
+  "recorded_utc": "2026-12-29T10:24:00Z",
+  "elapsed_s": 11424.21,
   "source": {
-    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "bd8a46526b3702888f2fb9e10cd00c12d60f1f5d974974fdcd06fc439ac0a4ec"
+    "diff_sha256": "c7a653de81701afed4aa8944742bd50100f69edd3fac6c0a1fece84de37aa2d5"
   },
   "profile": "local",
-  "source_digest": "98de05ea1fbb0ec5604b5749a5f755532f1cd7d3a688d81431466551eaa68ef1",
+  "source_digest": "fbd64ca54443f3f999aa47b0925a6e714d1935e29863aa70edfbfd47a4f54f2f",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "coverage"
       ],
       "exit_code": 0,
-      "elapsed_s": 55.91
+      "elapsed_s": 55.45
     },
     {
       "command": [
@@ -33,7 +33,7 @@
         "mutants"
       ],
       "exit_code": 0,
-      "elapsed_s": 152.86
+      "elapsed_s": 151.43
     },
     {
       "command": [
@@ -42,7 +42,7 @@
         "overload"
       ],
       "exit_code": 0,
-      "elapsed_s": 34.36
+      "elapsed_s": 34.31
     },
     {
       "command": [
@@ -51,7 +51,7 @@
         "stream"
       ],
       "exit_code": 0,
-      "elapsed_s": 75.73
+      "elapsed_s": 75.47
     },
     {
       "command": [
@@ -60,7 +60,7 @@
         "sanitizers"
       ],
       "exit_code": 0,
-      "elapsed_s": 127.54
+      "elapsed_s": 217.85
     },
     {
       "command": [
@@ -72,7 +72,7 @@
         "--resume"
       ],
       "exit_code": 0,
-      "elapsed_s": 3649.86
+      "elapsed_s": 3629.62
     },
     {
       "command": [
@@ -83,7 +83,7 @@
         "2h"
       ],
       "exit_code": 0,
-      "elapsed_s": 12062.95
+      "elapsed_s": 7203.28
     },
     {
       "command": [
@@ -92,7 +92,7 @@
         "security"
       ],
       "exit_code": 0,
-      "elapsed_s": 51.68
+      "elapsed_s": 56.79
     }
   ],
   "verdict": "PASS"

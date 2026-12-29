@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P15"
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T01:00:03Z",
-  "elapsed_s": 152.79,
+  "recorded_utc": "2026-12-29T07:17:03Z",
+  "elapsed_s": 151.36,
   "source": {
-    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "bd8a46526b3702888f2fb9e10cd00c12d60f1f5d974974fdcd06fc439ac0a4ec"
+    "diff_sha256": "d71ee16be23ddbddca501e54c30f8a8f6680e87fda78a01ed9b12178c907b78e"
   },
   "planted": 28,
   "survived": [],
@@ -23,7 +23,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "17 vs 12",
-      "elapsed_s": 18.7
+      "elapsed_s": 18.5
     },
     {
       "name": "old-snapshot-accepted",
@@ -31,7 +31,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "e.on_snapshot(attempt, 220, encode_snapshot(s)) == expected",
-      "elapsed_s": 18.6
+      "elapsed_s": 18.5
     },
     {
       "name": "obsolete-snapshot-reply-accepted",
@@ -39,7 +39,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "e.on_snapshot(attempt - 1, 220, encode_snapshot(good)) == SnapshotError::Superseded",
-      "elapsed_s": 18.7
+      "elapsed_s": 18.6
     },
     {
       "name": "retired-session-forgotten",
@@ -47,7 +47,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "0 vs 1",
-      "elapsed_s": 18.6
+      "elapsed_s": 18.5
     },
     {
       "name": "silence-tolerated",
@@ -55,7 +55,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "2 vs 3",
-      "elapsed_s": 19.1
+      "elapsed_s": 19.0
     },
     {
       "name": "history-claimed-after-a-snapshot",
@@ -71,7 +71,7 @@
       "test": "unit_recovery",
       "outcome": "crashed",
       "first_check": "READY vs REBUILDING",
-      "elapsed_s": 20.1
+      "elapsed_s": 20.0
     },
     {
       "name": "partial-order-size-lost-in-a-checkpoint",
@@ -79,7 +79,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "other.book(k).order({id}) == e.book(k).order({id})",
-      "elapsed_s": 19.2
+      "elapsed_s": 19.0
     },
     {
       "name": "disputed-copy-delivered",
@@ -87,7 +87,7 @@
       "test": "unit_merger",
       "outcome": "failed checks",
       "first_check": "101 102  vs 101 ",
-      "elapsed_s": 16.8
+      "elapsed_s": 16.7
     },
     {
       "name": "ring-alias-taken-for-a-duplicate",
@@ -95,7 +95,7 @@
       "test": "unit_merger",
       "outcome": "failed checks",
       "first_check": "0 vs 1",
-      "elapsed_s": 16.8
+      "elapsed_s": 16.7
     },
     {
       "name": "window-off-by-one",
@@ -103,7 +103,7 @@
       "test": "unit_merger",
       "outcome": "failed checks",
       "first_check": " vs 1 2 ",
-      "elapsed_s": 16.8
+      "elapsed_s": 16.6
     },
     {
       "name": "skew-limit-exclusive",
@@ -111,7 +111,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "none none clock_skew none vs none none none none",
-      "elapsed_s": 5.3
+      "elapsed_s": 5.2
     },
     {
       "name": "decision-outlives-its-inputs",
@@ -127,7 +127,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "g.revalidate(d, 10'050) == Refusal::Expired",
-      "elapsed_s": 5.3
+      "elapsed_s": 5.2
     },
     {
       "name": "snapshot-total-unchecked",
@@ -159,7 +159,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "!stopped->append(timer(2)).has_value() && !stopped->commit().has_value()",
-      "elapsed_s": 11.9
+      "elapsed_s": 12.0
     },
     {
       "name": "checkpoint-of-other-inputs-used",
@@ -167,7 +167,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "r->skipped > 0 && !r->restored",
-      "elapsed_s": 13.1
+      "elapsed_s": 10.4
     },
     {
       "name": "declared-memory-unchecked",
@@ -175,7 +175,7 @@
       "test": "unit_replay",
       "outcome": "crashed",
       "first_check": "",
-      "elapsed_s": 9.5
+      "elapsed_s": 8.4
     },
     {
       "name": "price-limit-off-by-one",
@@ -215,7 +215,7 @@
       "test": "unit_layouts",
       "outcome": "failed checks",
       "first_check": "",
-      "elapsed_s": 18.4
+      "elapsed_s": 18.5
     },
     {
       "name": "best-level-change-unreported",
@@ -223,15 +223,15 @@
       "test": "unit_layouts",
       "outcome": "failed checks",
       "first_check": "",
-      "elapsed_s": 18.4
+      "elapsed_s": 18.6
     },
     {
       "name": "torn-view-accepted",
       "file": "include/bookforge/concurrent/published.hpp",
       "test": "unit_concurrency",
       "outcome": "failed checks",
-      "first_check": "37714 vs 0",
-      "elapsed_s": 17.6
+      "first_check": "38947 vs 0",
+      "elapsed_s": 17.8
     },
     {
       "name": "full-ring-overwrites",

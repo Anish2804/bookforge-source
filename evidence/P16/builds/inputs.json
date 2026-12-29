@@ -1,0 +1,42 @@
+{
+  "datasets": {
+    "balanced": {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 49991,
+      "id_hi": "1048576",
+      "final_state_crc32": 2381223900,
+      "mix": {
+        "add": 449910,
+        "cancel_full": 100054,
+        "delete": 200062,
+        "execute_full": 99803,
+        "reduce": 100455,
+        "replace": 99716
+      },
+      "sha256": "c47c9d95a9be6db64706d3587011b15c736831d470604614745e421b976bb4ab",
+      "workload": "balanced",
+      "seed": 201
+    },
+    "distant": {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 49644,
+      "id_hi": "1048576",
+      "final_state_crc32": 2154673521,
+      "mix": {
+        "add": 450189,
+        "cancel_full": 100469,
+        "delete": 200464,
+        "execute_full": 99612,
+        "far_prices": 27405,
+        "reduce": 99617,
+        "replace": 99649
+      },
+      "sha256": "f286a92e6e0458fd54ef45948ea221456fc2707362eb0eb3cfb1897288e8e3d3",
+      "workload": "distant",
+      "seed": 201
+    }
+  },
+  "class": "synthetic"
+}

@@ -72,14 +72,14 @@ The gate run, on an i5-1135G7. Full tables: `evidence/P15/overload/summary.md` a
 |---|---|
 | Coverage | Core 99.7% of 3,116 lines and 89.6% of 3,364 branches |
 | Planted defects | 28 of 28 caught |
-| Fuzzing, 30 minutes per target | 800 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
-| Soak, 2 hours | 738 million messages, 16,293 recoveries, 340 million positions and 759 whole books equal to the reference, 44 journals replayed. Memory +0.55%. Uncertain for 161 ms at most, READY 98.1% of the time |
-| Security | No secret in 49 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
-| Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 13 and 30 ms (median), 36 ms at worst |
-| 100 times capacity for 0.5 ms, projected | 368,000 messages waiting, 79 ms to drain. Draining within 10 ms would need 39 M messages/s |
-| 100 M messages in one engine | 9.8 M messages/s, last tenth 0.2% faster than the first. A change of session costs 3.8 ms with 50,000 open orders |
+| Fuzzing, 30 minutes per target | 861 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
+| Soak, 2 hours | 737 million messages, 16,333 recoveries, 339 million positions and 754 whole books equal to the reference, 43 journals replayed. Memory +0.22%. Uncertain for 161 ms at most, READY 98.1% of the time |
+| Security | No secret in 56 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
+| Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 13 and 30 ms (median), 31 ms at worst |
+| 100 times capacity for 0.5 ms, projected | 369,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s |
+| 100 M messages in one engine | 9.5 M messages/s, last tenth 0.1% slower than the first. A change of session costs 3.9 ms with 50,000 open orders |
 
-The laptop was suspended for 81 minutes in the middle of the soak. The two hours count running time only, and the pause is in the evidence. It is one run with an interruption, not two uninterrupted hours.
+The two hours are uninterrupted. An earlier soak, on the source of the hardening phase, passed too, but the laptop was suspended for 81 minutes in the middle of it.
 
 ## Limits
 

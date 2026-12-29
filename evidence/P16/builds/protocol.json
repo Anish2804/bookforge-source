@@ -1,0 +1,39 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "build-variants-v1",
+  "frozen": "2026-12-29",
+  "variants": [
+    "release",
+    "lto",
+    "pgo"
+  ],
+  "training": {
+    "workloads": [
+      "balanced",
+      "narrow",
+      "distant",
+      "high_occupancy"
+    ],
+    "seeds": [
+      101,
+      102
+    ],
+    "events": 1000000,
+    "source": "the train split only"
+  },
+  "judged_on": {
+    "workloads": [
+      "balanced",
+      "distant"
+    ],
+    "seed": 201,
+    "events": 1000000,
+    "source": "the validation split"
+  },
+  "blocks": 10,
+  "order_seed": 20261232,
+  "metric": "closed loop, one message per datagram, time per message through the engine to the published view",
+  "rule": "a variant is faster when the whole 95 percent interval of its paired ratio to release is below 1 on every judged workload. The unit tests must pass in every variant",
+  "consequence": "none on published numbers: the engine evidence of P11 and P15 describes the release build",
+  "power": "mains only, checked before and after"
+}

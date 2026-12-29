@@ -65,7 +65,7 @@ Native repair time, on the machine described in `evidence/P04`, once the last mi
 
 | Case | p50 | p99 | Target (p99) |
 |---|---:|---:|---:|
-| 1 to 64 missing, up to 1,024 waiting | 36 µs | 73 µs | 1 ms |
+| 1 to 64 missing, up to 1,024 waiting | 36 µs | 70 µs | 1 ms |
 | 100,000-order snapshot | 3.0 ms | 3.2 ms | 500 ms |
 
 ## Limits

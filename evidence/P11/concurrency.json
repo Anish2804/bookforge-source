@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P15"
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T00:31:40Z",
-  "elapsed_s": 6.05,
+  "recorded_utc": "2026-12-29T06:47:51Z",
+  "elapsed_s": 78.5,
   "source": {
-    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "9c61663aa4754e17456b65eb5e3436dee1255a7bce776102158cada020e7d1e3"
+    "diff_sha256": "8716a80c8d71500d47f10c26cd96eb04429e32df2f33acdf5c050511ceaf8d10"
   },
   "native": {
     "binaries": 1,
