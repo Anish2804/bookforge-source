@@ -37,19 +37,19 @@ Aspirations are tracked separately from requirements. A miss is a finding, not a
 
 | Scope | Target | Result | Measured | Evidence |
 |---|---|---|---|---|
-| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.6, p95 76.5, p99 113.3, p99.9 286.5, p99.99 503.9 ns, 10M samples | evidence/P04/baseline.json |
-| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 32.03M/s | evidence/P04/baseline.json |
-| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 138 ns, p95 194 ns, p99 2.0 µs, p99.9 15.0 µs against a 10 µs limit, at 50% of 7.4 M messages/s; in four gate runs p99 was 1.1 to 7.3 µs and p99.9 15 to 135 µs | evidence/P11/matrix.json |
-| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 4.8 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
+| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.6, p95 76.5, p99 117.8, p99.9 288.9, p99.99 527.0 ns, 10M samples | evidence/P04/baseline.json |
+| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 32.04M/s | evidence/P04/baseline.json |
+| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 137 ns, p95 179 ns, p99 0.4 µs, p99.9 13.3 µs against a 10 µs limit, at 50% of 7.4 M messages/s; in five gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs | evidence/P11/matrix.json |
+| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 4.9 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
 | Selection quality | held-out p99 within 5% of best eligible baseline; median regret ≤5% | MISSED | p99 within 5% in 6 of 10 held-out regimes; median regret 3.6% time per update, 18.1% p99 | evidence/P07/holdout.json |
 | Hot-loop allocations | 0 after warm-up | MET | 0 for B1, B2 and all 108 candidate binaries | evidence/P05/verify-all.json |
 | Incremental bytes per live order | ≤128 | MISSED | 146.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders | evidence/P11/matrix.json |
 | Cycles per mutation vs B2 | ≥10% fewer in a declared regime | UNMEASURED |  |  |
-| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.81x on two cores, 2.85x on four | evidence/P11/matrix.json |
-| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 7.57x (95% interval 5.87 to 9.76), playing page 7.4x (4.6 to 12.0); sampled observer against a thread that only wakes up 1.06x (0.93 to 1.20) | evidence/P11/matrix.json |
-| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 70.1 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms | evidence/P09/recovery.json |
+| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.83x on two cores, 2.87x on four | evidence/P11/matrix.json |
+| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 9.56x (95% interval 6.55 to 13.94), playing page 21.6x (13.4 to 34.9); sampled observer against a thread that only wakes up 0.97x (0.84 to 1.12) | evidence/P11/matrix.json |
+| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 65.3 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.1 ms | evidence/P09/recovery.json |
 | Seek | p95 <100 ms on the 100k trace | MET | p99 6.4 ms over 1,000 seeks on the 100,008-message trace, checkpoint every 2,000 inputs, files in the page cache | evidence/P10/verify-seeks.json |
-| Journal drain | ≥1.25x input rate | MET | worst run 1.78x a configured 1 M messages/s (51.8 MB/s) | evidence/P11/matrix.json |
-| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 29.3 ms, p99 35.7 ms; 20 readers at 10 requests/s each: p95 13.2 ms, p99 20.9 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
+| Journal drain | ≥1.25x input rate | MET | worst run 1.76x a configured 1 M messages/s (51.8 MB/s) | evidence/P11/matrix.json |
+| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 29.2 ms, p99 35.3 ms; 20 readers at 10 requests/s each: p95 14.0 ms, p99 21.8 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
 | Browser | LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop | MET | LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS, no missed frame | evidence/P14/audit.json |
-| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 737M messages, memory +0.22%, every checked state equal to the reference | evidence/P15/soak-2h.json |
+| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 737M messages, memory +0.90%, every checked state equal to the reference | evidence/P15/soak-2h.json |

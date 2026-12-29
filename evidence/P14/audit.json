@@ -6,13 +6,13 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-29T07:13:36Z",
-  "elapsed_s": 128.39,
+  "recorded_utc": "2026-12-29T11:55:55Z",
+  "elapsed_s": 129.04,
   "source": {
-    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "599966d84fca92c38ce7dbbf0b77a2320a0c681f63096c7fba75c8a83703b4ab"
+    "diff_sha256": "e9e2dbfd81d486233a8df054335761fd7a4c861fb787aca22f01710e418d551d"
   },
   "targets": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "target": "largest contentful paint, ms",
-      "measured": 2017.4,
+      "measured": 2018.1,
       "bound": "<= 2500",
       "met": true
     },
@@ -65,7 +65,7 @@
     },
     {
       "target": "view age p95, ms",
-      "measured": 17.1,
+      "measured": 17.4,
       "bound": "<= 250",
       "met": true
     }
@@ -85,7 +85,7 @@
         "cls": 0.0104,
         "tbt_ms": 0,
         "fcp_ms": 241.2,
-        "bytes": 559447
+        "bytes": 559614
       },
       "performance_each": [
         100,
@@ -108,11 +108,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 1692.8,
+        "lcp_ms": 1692.7,
         "cls": 0,
         "tbt_ms": 26,
         "fcp_ms": 901.3,
-        "bytes": 559447
+        "bytes": 559614
       },
       "performance_each": [
         100,
@@ -138,8 +138,8 @@
         "lcp_ms": 497.9,
         "cls": 0,
         "tbt_ms": 0,
-        "fcp_ms": 241.3,
-        "bytes": 145949
+        "fcp_ms": 241,
+        "bytes": 148271
       },
       "performance_each": [
         100,
@@ -162,18 +162,18 @@
         "performance": 99,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 2017.4,
+        "lcp_ms": 2018.1,
         "cls": 0,
-        "tbt_ms": 22,
-        "fcp_ms": 900.9,
-        "bytes": 145949
+        "tbt_ms": 17,
+        "fcp_ms": 901.3,
+        "bytes": 148271
       },
       "performance_each": [
         99,
-        100,
         99,
-        100,
-        99
+        99,
+        99,
+        100
       ],
       "below_90_percent": [
         "unused-javascript",
@@ -191,7 +191,7 @@
       },
       "cpu_slowdown": 1,
       "seconds": 10.1,
-      "inputs_played": 10156,
+      "inputs_played": 10171,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
@@ -205,11 +205,11 @@
       "interaction_ms": {
         "p98": 16
       },
-      "view_age_p95_ms": 17.1,
-      "position_to_view_p95_ms": 3.5,
-      "view_to_screen_p95_ms": 13.6,
+      "view_age_p95_ms": 17.4,
+      "position_to_view_p95_ms": 3.6,
+      "view_to_screen_p95_ms": 13.8,
       "most_requests_waiting": 3,
-      "script_heap_bytes": 11200000
+      "script_heap_bytes": 10600000
     },
     {
       "name": "phone-sized, processor slowed four times",
@@ -219,11 +219,11 @@
       },
       "cpu_slowdown": 4,
       "seconds": 10.3,
-      "inputs_played": 10290,
+      "inputs_played": 10323,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
-        "p95": 16.8,
+        "p95": 16.7,
         "max": 16.8
       },
       "frames_missed": 0,
@@ -233,11 +233,11 @@
       "interaction_ms": {
         "p98": 32
       },
-      "view_age_p95_ms": 17.1,
+      "view_age_p95_ms": 17.3,
       "position_to_view_p95_ms": 6.9,
-      "view_to_screen_p95_ms": 10.2,
+      "view_to_screen_p95_ms": 10.4,
       "most_requests_waiting": 4,
-      "script_heap_bytes": 14300000
+      "script_heap_bytes": 10000000
     }
   ],
   "limits": "headless Chromium with software rendering on the development laptop; mobile is simulated by throttling; no field data; the interaction value is the 98th percentile of one scripted run",

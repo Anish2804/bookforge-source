@@ -1,0 +1,51 @@
+{
+  "phase": "P17",
+  "check": "dry-run",
+  "command": [
+    "tools/bf",
+    "publish",
+    "--dry-run"
+  ],
+  "recorded_utc": "2026-12-29T11:27:32Z",
+  "elapsed_s": 10.29,
+  "source": {
+    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "70f2a701fef88b9016ec04ea62dd3a8b0f9526be2e30d9e3718d84bc224d72cc"
+  },
+  "target": {
+    "repository": "Anish2804/bookforge-demo",
+    "url": "https://anish2804.github.io/bookforge-demo/",
+    "description": "BookForge demo: order-book layouts and feed recovery, running in the browser. Synthetic data."
+  },
+  "version": "0.1.0",
+  "source_commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+  "site_sha256": "14068fc0f99000dab6c7d724b17d1ed03640e46bc371e505cf3826d4f40ba9e4",
+  "files": 38,
+  "bytes": 2992187,
+  "private_content": [],
+  "staging": {
+    "releases": 2,
+    "rolled_back_to": "0.0.0-staging",
+    "commits_kept": 3,
+    "verdict": "PASS"
+  },
+  "browsers_under_public_path": {
+    "chromium": {
+      "version": "161.0.8219.4",
+      "passed": 18
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "passed": 18
+    },
+    "webkit": {
+      "version": "27.2",
+      "passed": 18
+    }
+  },
+  "repository_now": "absent, would be created",
+  "changed_remotely": false,
+  "verdict": "PASS"
+}

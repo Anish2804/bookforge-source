@@ -83,7 +83,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "p50 138 ns, p99 2.0 µs, p99.9 15.0 µs",
+   "shown": "p50 137 ns, p99 0.4 µs, p99.9 13.3 µs",
    "holds": {
     "a": [
      0,
@@ -120,7 +120,7 @@
    "files": [
     "README.md"
    ],
-   "shown": "within 138 ns and 99% within 2.0 µs. The target for the slowest 0.1% is missed",
+   "shown": "within 137 ns and 99% within 0.4 µs. The target for the slowest 0.1% is missed",
    "holds": {
     "d": [
      10,
@@ -160,7 +160,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "0.14, 0.19, 2.0, 15 µs",
+   "shown": "0.14, 0.18, 0.4, 13 µs",
    "holds": {
     "a": [
      0,
@@ -216,7 +216,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "p50 138 ns, p95 194 ns, p99 2.0 µs, p99.9 15.0 µs against a 10 µs limit, at 50% of 7.4 M messages/s",
+   "shown": "p50 137 ns, p95 179 ns, p99 0.4 µs, p99.9 13.3 µs against a 10 µs limit, at 50% of 7.4 M messages/s",
    "holds": {
     "a": [
      0,
@@ -260,7 +260,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B0, sorted maps and lists | 152 ns | 152 ns | 404 ns | 662 ns |"
+   "shown": "| B0, sorted maps and lists | 153 ns | 153 ns | 426 ns | 686 ns |"
   },
   {
    "id": "baseline-B1",
@@ -290,7 +290,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B1, sorted arrays | 90.8 ns | 102 ns | 242 ns | 471 ns |"
+   "shown": "| B1, sorted arrays | 90.6 ns | 102 ns | 246 ns | 478 ns |"
   },
   {
    "id": "baseline-B2",
@@ -320,7 +320,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B2, hand-written bitmap ladder | 31.2 ns | 50 ns | 113 ns | 286 ns |"
+   "shown": "| B2, hand-written bitmap ladder | 31.2 ns | 50 ns | 118 ns | 289 ns |"
   },
   {
    "id": "baseline-target",
@@ -355,7 +355,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "B2: p50 49.6, p95 76.5, p99 113.3, p99.9 286.5, p99.99 503.9 ns, 10M samples",
+   "shown": "B2: p50 49.6, p95 76.5, p99 117.8, p99.9 288.9, p99.99 527.0 ns, 10M samples",
    "holds": {
     "a": [
      0,
@@ -392,7 +392,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "B2: 32.03M/s",
+   "shown": "B2: 32.04M/s",
    "holds": {
     "r": [
      5,
@@ -415,7 +415,7 @@
     "docs/engine.md",
     "requirements.json"
    ],
-   "shown": "4.8 µs at 250,000 datagrams/s",
+   "shown": "4.9 µs at 250,000 datagrams/s",
    "holds": {
     "x": [
      0,
@@ -441,7 +441,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "1.81 and 2.85 | Met",
+   "shown": "1.83 and 2.87 | Met",
    "holds": {
     "a": [
      1.6,
@@ -471,7 +471,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "reach 1.81 times one, four reach 2.85 times"
+   "shown": "reach 1.83 times one, four reach 2.87 times"
   },
   {
    "id": "scaling-handbook-2",
@@ -486,7 +486,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "to 2.85 times on four cores"
+   "shown": "to 2.87 times on four cores"
   },
   {
    "id": "scaling-target",
@@ -506,7 +506,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "1.81x on two cores, 2.85x on four",
+   "shown": "1.83x on two cores, 2.87x on four",
    "holds": {
     "a": [
      1.6,
@@ -556,7 +556,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "p99 7.6 times higher at half load, interval 5.9 to 9.8. Playing page: 7.4 times, 4.6 to 12.0",
+   "shown": "p99 9.6 times higher at half load, interval 6.5 to 13.9. Playing page: 21.6 times, 13.4 to 34.9",
    "holds": {
     "l": [
      1.02,
@@ -621,7 +621,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "sampled observer 7.57x (95% interval 5.87 to 9.76), playing page 7.4x (4.6 to 12.0); sampled observer against a thread that only wakes up 1.06x (0.93 to 1.20)",
+   "shown": "sampled observer 9.56x (95% interval 6.55 to 13.94), playing page 21.6x (13.4 to 34.9); sampled observer against a thread that only wakes up 0.97x (0.84 to 1.12)",
    "holds": {
     "l": [
      1.02,
@@ -660,7 +660,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 at half load 7.2 times (5.6 to 9.1)",
+   "shown": "raises p99 at half load 9.9 times (6.4 to 15.2)",
    "holds": {
     "l": [
      1.5,
@@ -706,7 +706,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "the ratio is 1.06 at p99 (0.93 to 1.20) and 1.13 at p99.9 (0.74 to 1.72)",
+   "shown": "the ratio is 0.97 at p99 (0.84 to 1.12) and 0.77 at p99.9 (0.52 to 1.13)",
    "holds": {
     "al": [
      0,
@@ -753,7 +753,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 from 7.0 to 25 µs at half load, and 1.61 times (1.51 to 1.72) back to back",
+   "shown": "raises p99 from 1.5 to 24 µs at half load, and 1.63 times (1.59 to 1.67) back to back",
    "holds": {
     "l": [
      1.02,
@@ -780,7 +780,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "leaves most of it: 18 µs and 1.50 times",
+   "shown": "leaves most of it: 18 µs and 1.52 times",
    "holds": {
     "r": [
      1.02,
@@ -808,7 +808,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 from 2.0 to 18 µs at this load",
+   "shown": "raises p99 from 0.4 to 21 µs at this load",
    "holds": {
     "b": [
      5,
@@ -859,7 +859,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "| 1.78 in the worst run | Met |",
+   "shown": "| 1.76 in the worst run | Met |",
    "holds": {
     "x": [
      1.25,
@@ -880,7 +880,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "worst run 1.78x a configured 1 M messages/s",
+   "shown": "worst run 1.76x a configured 1 M messages/s",
    "holds": {
     "x": [
      1.25,
@@ -908,7 +908,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "p99 70.1 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms",
+   "shown": "p99 65.3 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.1 ms",
    "holds": {
     "a": [
      0,
@@ -940,7 +940,7 @@
    "files": [
     "docs/recovery.md"
    ],
-   "shown": "| 36 µs | 70 µs | 1 ms |",
+   "shown": "| 33 µs | 65 µs | 1 ms |",
    "holds": {
     "b": [
      0,
@@ -968,7 +968,7 @@
    "files": [
     "docs/recovery.md"
    ],
-   "shown": "| 3.0 ms | 3.2 ms | 500 ms |",
+   "shown": "| 3.0 ms | 3.1 ms | 500 ms |",
    "holds": {
     "b": [
      0,
@@ -1055,7 +1055,7 @@
    "files": [
     "docs/replay.md"
    ],
-   "shown": "| 8,000 | 5.8 MB | 1.9 ms | 7.6 ms |"
+   "shown": "| 8,000 | 5.8 MB | 1.9 ms | 7.5 ms |"
   },
   {
    "id": "seek-2000",
@@ -1111,7 +1111,7 @@
    "files": [
     "docs/replay.md"
    ],
-   "shown": "| 500 | 78.3 MB | 0.8 ms | 6.1 ms |"
+   "shown": "| 500 | 78.3 MB | 0.8 ms | 6.0 ms |"
   },
   {
    "id": "seek-target",
@@ -1163,7 +1163,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "20 saturated readers: p95 29.3 ms, p99 35.7 ms; 20 readers at 10 requests/s each: p95 13.2 ms, p99 20.9 ms",
+   "shown": "20 saturated readers: p95 29.2 ms, p99 35.3 ms; 20 readers at 10 requests/s each: p95 14.0 ms, p99 21.8 ms",
    "holds": {
     "a": [
      0,
@@ -1244,7 +1244,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "7,201 s without interruption: 737M messages, memory +0.22%",
+   "shown": "7,201 s without interruption: 737M messages, memory +0.90%",
    "holds": {
     "z": [
      0,
@@ -1310,7 +1310,7 @@
    "files": [
     "docs/hardening.md"
    ],
-   "shown": "737 million messages, 16,333 recoveries, 339 million positions and 754 whole books equal to the reference, 43 journals replayed. Memory +0.22%. Uncertain for 161 ms at most, READY 98.1% of the time",
+   "shown": "737 million messages, 16,116 recoveries, 339 million positions and 748 whole books equal to the reference, 43 journals replayed. Memory +0.90%. Uncertain for 142 ms at most, READY 98.2% of the time",
    "holds": {
     "g": [
      0,
@@ -1470,7 +1470,7 @@
    "files": [
     "docs/hardening.md"
    ],
-   "shown": "No secret in 56 commits"
+   "shown": "No secret in 59 commits"
   },
   {
    "id": "bursts",
@@ -1500,7 +1500,7 @@
    "files": [
     "docs/hardening.md"
    ],
-   "shown": "Drained in 3, 13 and 30 ms (median), 31 ms at worst"
+   "shown": "Drained in 3, 13 and 30 ms (median), 32 ms at worst"
   },
   {
    "id": "projection-hardening",
@@ -1527,7 +1527,7 @@
    "files": [
     "docs/hardening.md"
    ],
-   "shown": "369,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s"
+   "shown": "370,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s"
   },
   {
    "id": "projection-handbook",
@@ -1548,7 +1548,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "leaves 369,000 messages waiting and needs 78 ms to clear"
+   "shown": "leaves 370,000 messages waiting and needs 78 ms to clear"
   },
   {
    "id": "stream",
@@ -1574,7 +1574,7 @@
    "files": [
     "docs/hardening.md"
    ],
-   "shown": "9.5 M messages/s over 100 million. A change of session costs 3.9 ms with 50,000 open orders",
+   "shown": "9.4 M messages/s over 100 million. A change of session costs 3.9 ms with 50,000 open orders",
    "holds": {
     "l": [
      -2,
@@ -1601,7 +1601,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "and 100 M at 9.5 M, with no slowdown",
+   "shown": "and 100 M at 9.4 M, with no slowdown",
    "holds": {
     "l": [
      -2,
@@ -1623,7 +1623,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "saves the engine 15% of its time per message",
+   "shown": "saves the engine 16% of its time per message",
    "holds": {
     "x": [
      2,
@@ -1645,10 +1645,152 @@
    "files": [
     "README.md"
    ],
-   "shown": "which takes about 15% less time per message in the engine",
+   "shown": "which takes about 16% less time per message in the engine",
    "holds": {
     "x": [
      2,
+     50
+    ]
+   }
+  },
+  {
+   "id": "observer-closed",
+   "text": "Running back to back, the ratio is {x} at p99 ({l} to {h})",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "observer_attribution/closed loop/sampled vs wake/p99/ratio",
+     ".2f"
+    ],
+    "l": [
+     "P11/matrix",
+     "observer_attribution/closed loop/sampled vs wake/p99/ci95/0",
+     ".2f"
+    ],
+    "h": [
+     "P11/matrix",
+     "observer_attribution/closed loop/sampled vs wake/p99/ci95/1",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "Running back to back, the ratio is 1.01 at p99 (1.00 to 1.02)",
+   "holds": {
+    "x": [
+     0.9,
+     1.05
+    ]
+   }
+  },
+  {
+   "id": "page-still",
+   "text": "nothing measurable back to back, {x} times ({l} to {h}), but {y} times ({m} to {n}) at half load",
+   "values": {
+    "x": [
+     "P11/page-observer",
+     "against_off/closed loop/paused/p99/ratio",
+     ".2f"
+    ],
+    "l": [
+     "P11/page-observer",
+     "against_off/closed loop/paused/p99/ci95/0",
+     ".2f"
+    ],
+    "h": [
+     "P11/page-observer",
+     "against_off/closed loop/paused/p99/ci95/1",
+     ".2f"
+    ],
+    "y": [
+     "P11/page-observer",
+     "against_off/half load/paused/p99/ratio",
+     ".1f"
+    ],
+    "m": [
+     "P11/page-observer",
+     "against_off/half load/paused/p99/ci95/0",
+     ".1f"
+    ],
+    "n": [
+     "P11/page-observer",
+     "against_off/half load/paused/p99/ci95/1",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "nothing measurable back to back, 1.01 times (0.99 to 1.02), but 1.8 times (1.1 to 2.8) at half load",
+   "holds": {
+    "l": [
+     0,
+     1
+    ],
+    "h": [
+     1,
+     1.1
+    ],
+    "m": [
+     1,
+     99
+    ]
+   }
+  },
+  {
+   "id": "avx2-engine",
+   "text": "is {x}% slower on the balanced workload and {y}% slower on the distant one",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "isa/balanced/avx2_vs_scalar_time/ratio",
+     "less",
+     "*-1",
+     ".1f"
+    ],
+    "y": [
+     "P11/matrix",
+     "isa/distant/avx2_vs_scalar_time/ratio",
+     "less",
+     "*-1",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "is 2.9% slower on the balanced workload and 3.7% slower on the distant one",
+   "holds": {
+    "x": [
+     0.1,
+     50
+    ],
+    "y": [
+     0.1,
+     50
+    ]
+   }
+  },
+  {
+   "id": "avx2-handbook",
+   "text": "It is slower, {x}% on the balanced workload",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "isa/balanced/avx2_vs_scalar_time/ratio",
+     "less",
+     "*-1",
+     ".1f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "It is slower, 2.9% on the balanced workload",
+   "holds": {
+    "x": [
+     0.1,
      50
     ]
    }

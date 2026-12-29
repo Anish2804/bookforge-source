@@ -6,13 +6,13 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-29T07:17:03Z",
-  "elapsed_s": 151.36,
+  "recorded_utc": "2026-12-29T11:59:24Z",
+  "elapsed_s": 152.41,
   "source": {
-    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "d71ee16be23ddbddca501e54c30f8a8f6680e87fda78a01ed9b12178c907b78e"
+    "diff_sha256": "460d658d0ca93ee953fb2514fc1aff49338b2ebf998661855c9fa742b597f08b"
   },
   "planted": 28,
   "survived": [],
@@ -55,7 +55,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "2 vs 3",
-      "elapsed_s": 19.0
+      "elapsed_s": 19.8
     },
     {
       "name": "history-claimed-after-a-snapshot",
@@ -63,7 +63,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "0 vs 12000",
-      "elapsed_s": 19.1
+      "elapsed_s": 20.0
     },
     {
       "name": "late-conflict-ignored",
@@ -71,7 +71,7 @@
       "test": "unit_recovery",
       "outcome": "crashed",
       "first_check": "READY vs REBUILDING",
-      "elapsed_s": 20.0
+      "elapsed_s": 20.9
     },
     {
       "name": "partial-order-size-lost-in-a-checkpoint",
@@ -79,7 +79,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "other.book(k).order({id}) == e.book(k).order({id})",
-      "elapsed_s": 19.0
+      "elapsed_s": 20.0
     },
     {
       "name": "disputed-copy-delivered",
@@ -103,7 +103,7 @@
       "test": "unit_merger",
       "outcome": "failed checks",
       "first_check": " vs 1 2 ",
-      "elapsed_s": 16.6
+      "elapsed_s": 16.7
     },
     {
       "name": "skew-limit-exclusive",
@@ -111,7 +111,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "none none clock_skew none vs none none none none",
-      "elapsed_s": 5.2
+      "elapsed_s": 5.3
     },
     {
       "name": "decision-outlives-its-inputs",
@@ -127,7 +127,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "g.revalidate(d, 10'050) == Refusal::Expired",
-      "elapsed_s": 5.2
+      "elapsed_s": 5.3
     },
     {
       "name": "snapshot-total-unchecked",
@@ -135,7 +135,7 @@
       "test": "unit_recovery",
       "outcome": "failed checks",
       "first_check": "resealed(48 + 19 + 11, std::byte{0xFF}) == SnapshotError::Malformed",
-      "elapsed_s": 5.3
+      "elapsed_s": 5.4
     },
     {
       "name": "journal-record-unchecked",
@@ -143,7 +143,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "!j.has_value()",
-      "elapsed_s": 11.9
+      "elapsed_s": 12.0
     },
     {
       "name": "damage-before-a-commit-accepted",
@@ -151,7 +151,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "!j.has_value()",
-      "elapsed_s": 12.0
+      "elapsed_s": 12.1
     },
     {
       "name": "failed-writer-goes-on",
@@ -159,7 +159,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "!stopped->append(timer(2)).has_value() && !stopped->commit().has_value()",
-      "elapsed_s": 12.0
+      "elapsed_s": 11.9
     },
     {
       "name": "checkpoint-of-other-inputs-used",
@@ -167,7 +167,7 @@
       "test": "unit_replay",
       "outcome": "failed checks",
       "first_check": "r->skipped > 0 && !r->restored",
-      "elapsed_s": 10.4
+      "elapsed_s": 10.5
     },
     {
       "name": "declared-memory-unchecked",
@@ -183,7 +183,7 @@
       "test": "unit_wire",
       "outcome": "failed checks",
       "first_check": "A vs ?",
-      "elapsed_s": 2.1
+      "elapsed_s": 2.0
     },
     {
       "name": "end-of-session-count-sent-as-data",
@@ -230,7 +230,7 @@
       "file": "include/bookforge/concurrent/published.hpp",
       "test": "unit_concurrency",
       "outcome": "failed checks",
-      "first_check": "38947 vs 0",
+      "first_check": "49415 vs 0",
       "elapsed_s": 17.8
     },
     {

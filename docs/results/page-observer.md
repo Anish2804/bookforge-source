@@ -18,7 +18,7 @@ What an open browser costs the engine on the same laptop. Protocol: `configs/pro
 - Sharing the physical core explains a minor part. The rest was not separated: the processors share a clock and power budget, the last cache level and memory, and hardware counters are blocked.
 - The page does not talk to the engine here. This is the cost of a busy browser on the same machine, so a slow page cannot hold the engine back, but it does compete for the hardware.
 
-For timing, close the page or leave it still. To watch a live engine without this cost, run the browser on another machine; that was not measured.
+For timing, close the page. A second run on the same day found a cost for the still screen too: 1.77 times (1.11–2.83) at half load, none back to back. To watch a live engine without this cost, run the browser on another machine; that was not measured.
 
 ## Limits
 

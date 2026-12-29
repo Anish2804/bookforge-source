@@ -6,18 +6,18 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-29T10:40:51Z",
-  "elapsed_s": 138.23,
+  "recorded_utc": "2026-12-29T14:21:40Z",
+  "elapsed_s": 146.06,
   "source": {
-    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "0fffd8baff777afe184b11cdf1de5d989a3d567987ee2d697c535f5799b92a25"
+    "diff_sha256": "a3db80544ecbec86b960decb896c64c5ae6eef00bbf77add4ce60a97ca822f12"
   },
-  "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+  "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
   "native": {
-    "release": "0.1.0-4ae467e20049",
-    "stop_s": 0.16
+    "release": "0.1.0-ae3708fa6409",
+    "stop_s": 0.17
   },
   "offline_copy": {
     "offline copy, chromium": 18,
@@ -25,7 +25,7 @@
     "offline copy, webkit": 18
   },
   "containers": {
-    "healthy_after_s": 17.0,
+    "healthy_after_s": 17.2,
     "limits": {
       "service": {
         "user": "10001:10001",
