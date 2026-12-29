@@ -353,8 +353,8 @@ TEST(a_journal_that_needs_too_much_memory_is_refused) {
     refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.id_hi = {1ULL << 40U}; });
     refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.id_hi = {~0ULL}; });
     refused([](JournalConfig& c) { c.partitions[0].instruments[0].book.max_orders = (1U << 31U) - 1; });
-    refused([](JournalConfig& c) { c.partitions.assign(255, c.partitions[0]); c.limits.window = 1U << 24U; });
-    refused([](JournalConfig& c) { c.partitions.assign(255, c.partitions[0]); c.limits.executions_kept = 1U << 24U; });
+    refused([](JournalConfig& c) { c.partitions = std::vector(255, c.partitions[0]); c.limits.window = 1U << 24U; });
+    refused([](JournalConfig& c) { c.partitions = std::vector(255, c.partitions[0]); c.limits.executions_kept = 1U << 24U; });
     const Scratch dir;
     record_session(dir.path);
     CHECK(Timeline::open(dir.path).has_value());
@@ -548,6 +548,7 @@ TEST(checkpoints_that_do_not_belong_are_passed_over) {
     CHECK_EQ(t->checkpoints().size(), (count + 7) / 8 - 1);
     CHECK_EQ(t->seek(17)->replayed, 9U);
 }
+#ifndef __EMSCRIPTEN__  // its file system has no size limit to set
 // A file size limit makes write() fail part way, as a full disk does, without filling one.
 class FullDisk {
 public:
@@ -646,4 +647,5 @@ TEST(a_full_disk_stops_checkpoints_and_rotation_but_not_reading) {
     CHECK(Journal::open(other.path)->size() >= 1);
     CHECK_EQ(failure(JournalWriter::create("/proc/bookforge", config())), std::string("io_error"));
 }
+#endif
 BFTEST_MAIN()
