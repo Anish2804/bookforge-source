@@ -3,19 +3,19 @@
   "check": "docs",
   "command": [
     "tools/bf",
-    "verify",
-    "P17"
+    "docs",
+    "verify"
   ],
-  "recorded_utc": "2026-12-29T14:38:01Z",
-  "elapsed_s": 0.63,
+  "recorded_utc": "2026-12-29T14:39:44Z",
+  "elapsed_s": 0.93,
   "source": {
-    "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+    "commit": "d6199709ea7c0f4582518b7887a4947931e84ea4",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "2b6d4402484a4d98f6a8bf92055c5a1528d50a3b72450a92c23a3ff8b9335f6f"
+    "diff_sha256": "88e48820d95839c2100307d58d8285118e1cb2d64a7c2e09985bbd84a9451907"
   },
   "documents": 41,
-  "words": 27209,
+  "words": 27217,
   "claims": 58,
   "problems": [],
   "verdict": "PASS"

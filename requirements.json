@@ -476,11 +476,11 @@
     "tests/python/test_audit.py"
    ],
    "command": "tools/bf evidence audit",
-   "evidence": "",
+   "evidence": "evidence/P18/audit.json",
    "measured": null,
-   "status": "NOT_STARTED",
-   "limitation": "Waits for the public page",
-   "next": "Run after P17"
+   "status": "VERIFIED",
+   "limitation": "Runs on the machine that produced the evidence. It finds mistakes and changed files, not a consistent forgery of raw data",
+   "next": ""
   }
  ],
  "targets": [
