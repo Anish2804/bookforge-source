@@ -28,6 +28,6 @@ Kernel work moves between processors. With a still screen, processor 3 had 19 of
 
 ## Consequences
 
-- A next protocol has to be fixed before it runs. It needs longer runs, the start reported apart from the rest, and the time that other work took from the engine beside every tail.
+- The next protocol, `configs/protocols/tail-v1.json`, was fixed before its first judged run. It has longer runs, reports the start apart from the rest, and charges every late message to a cause ([measuring](../engine.md#measuring)).
 - Naming the driver behind the kernel work needs tracing with root.
 - Keeping other work off a processor needs a kernel boot option, a system change that was not made.

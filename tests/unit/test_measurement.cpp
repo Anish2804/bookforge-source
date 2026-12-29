@@ -3,6 +3,7 @@
 
 #include "bftest.hpp"
 #include "bookforge/platform/arena.hpp"
+#include "bookforge/platform/delay_blame.hpp"
 #include "bookforge/platform/histogram.hpp"
 #include "bookforge/platform/tsc.hpp"
 using namespace bf;
@@ -66,5 +67,46 @@ TEST(arena_is_zeroed_aligned_and_sized) {
     }
     Arena ordinary(8U << 20U, PagePolicy::Ordinary);
     CHECK_EQ(ordinary.huge_backed_bytes(), 0U);
+}
+TEST(late_messages_are_charged_to_the_hole_before_them) {
+    DelayBlame b(50, 100, 2);
+    b.served(0, 10, 500);  // cold start
+    b.waited(49);          // too short to count
+    b.served(5, 10, 101);
+    CHECK_EQ(b.late(Blame::Start), 1U);
+    CHECK_EQ(b.late(Blame::Slow), 1U);
+    b.waited(400);
+    b.served(6, 10, 400);
+    b.served(7, 10, 300);  // still waiting for the same hole
+    b.served(8, 10, 100);  // at the limit is not late
+    CHECK_EQ(b.late(Blame::Outside), 2U);
+    b.caught_up();
+    b.served(9, 10, 200);  // a new busy period does not inherit the hole
+    CHECK_EQ(b.late(Blame::Slow), 2U);
+    CHECK_EQ(b.holes()[0], 1U);
+    CHECK_EQ(b.lost()[0], 400U);
+    CHECK_EQ(b.longest()[0], 400U);
+}
+TEST(a_hole_is_not_charged_with_more_than_its_length) {
+    DelayBlame b(50, 100, 0);
+    b.waited(60);
+    b.served(0, 10, 160);  // without the hole it would have been on time
+    b.served(1, 10, 161);
+    CHECK_EQ(b.late(Blame::Outside), 1U);
+    CHECK_EQ(b.late(Blame::Slow), 1U);
+    b.served(2, 70, 230);  // both holes together are just enough
+    b.served(3, 10, 231);
+    CHECK_EQ(b.late(Blame::Inside), 1U);
+    CHECK_EQ(b.late(Blame::Slow), 2U);
+    CHECK_EQ(b.lost()[1], 70U);
+    CHECK_EQ(b.late(Blame::Start), 0U);
+}
+TEST(a_hole_in_the_cold_start_stays_with_the_start) {
+    DelayBlame b(50, 100, 2);
+    b.waited(500);
+    b.served(1, 10, 500);
+    b.served(2, 10, 480);
+    CHECK_EQ(b.late(Blame::Start), 1U);
+    CHECK_EQ(b.late(Blame::Outside), 1U);
 }
 BFTEST_MAIN()

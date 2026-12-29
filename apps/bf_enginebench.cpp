@@ -1,6 +1,8 @@
 // bf_enginebench: the engine as deployed, from datagram bytes to published view.
 //
 //   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|wake|counters|sampled|stalled] [--live SOCKET]
+//   bf_enginebench TRACE.bfev tail    --rate N --start N --hole-ns N --limit-ns N   load, with every late message charged to a cause;
+//                                 --book control serves the schedule with plain memory accesses and no engine
 //   bf_enginebench TRACE.bfev udp     --rate N
 //   bf_enginebench TRACE.bfev scale   --cpus A,B,...        one partition and one thread per CPU
 //   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY   record every input, committing at intervals
@@ -8,7 +10,7 @@
 //   bf_enginebench A.bfev,B.bfev,... stream [--laps N] [--rate N]   one trace in memory at a time
 //   bf_enginebench TRACE.bfev memory
 //   bf_enginebench TRACE.bfev idle                          event-driven wait with no traffic
-// Options: --book engine|hand, --batch MESSAGES_PER_DATAGRAM, --reps N, --cpus LIST, --histogram FILE
+// Options: --book engine|hand|control, --batch MESSAGES_PER_DATAGRAM, --reps N, --cpus LIST, --histogram FILE
 //
 // Rates are messages per second. Arrivals follow a fixed schedule that never waits for completions,
 // and latency runs from the scheduled arrival of a datagram to the return of publish(). A datagram
@@ -38,6 +40,7 @@
 #include "bookforge/engine/publisher.hpp"
 #include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
+#include "bookforge/platform/delay_blame.hpp"
 #include "bookforge/platform/histogram.hpp"
 #include "bookforge/platform/tsc.hpp"
 #include "bookforge/replay/journal.hpp"
@@ -60,7 +63,7 @@ constexpr std::size_t kMaxDatagram = 1400;
 
 struct Options {
     std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir, live;
-    std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, burst_rate = 0, burst_messages = 0, burst_every = 0;
+    std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, burst_rate = 0, burst_messages = 0, burst_every = 0, start = 0, hole_ns = 0, limit_ns = 0;
     bool simulated = false;
     std::vector<int> cpus;
 };
@@ -372,6 +375,96 @@ void run_load(const Input& in, const Options& o, const TscCalibration& cal) {
     print_quantiles("latency", latency);
     if (wait.count() != 0) print_quantiles("queue_wait", wait);
     write_histogram(o, latency);
+}
+
+// How long this thread was ready but not running, and how often it was put aside, since it began.
+struct Displaced {
+    std::uint64_t waited_ns = 0;
+    long times = 0;
+};
+Displaced displaced() {
+    Displaced d;
+    std::uint64_t ran = 0;
+    std::ifstream stat("/proc/thread-self/schedstat");
+    rusage usage{};
+    if (!(stat >> ran >> d.waited_ns) || getrusage(RUSAGE_THREAD, &usage) != 0) throw Failure("the scheduler's statistics are not readable");
+    d.times = usage.ru_nivcsw;
+    return d;
+}
+
+// The direct path of load() with one more look at the clock per message, so that a stretch without
+// progress is seen where it happens. load() stays as it is: its numbers have to remain comparable.
+constexpr std::size_t kWindow = 10'000;  // messages over which a slower processor shows in the mean time of the work
+template <class Work>
+void time_tail(const Input& in, const Options& o, const TscCalibration& cal, Work&& work) {
+    const std::size_t n = in.timed.count();
+    if (o.rate == 0 || o.hole_ns == 0 || o.limit_ns == 0 || o.start >= n || n < kWindow) throw Failure("tail needs --rate, --hole-ns, --limit-ns and a --start inside the trace");
+    pin(cpu_at(o, 0));
+    const auto ticks = [&](std::uint64_t ns) { return static_cast<std::uint64_t>(static_cast<double>(ns) / cal.ns_per_tick); };
+    const double interval = 1e9 / static_cast<double>(o.rate) / cal.ns_per_tick * static_cast<double>(o.batch);
+    Histogram whole, start, rest;
+    DelayBlame blame(ticks(o.hole_ns), ticks(o.limit_ns), o.start);
+    const Displaced before = displaced();
+    const std::uint64_t allocated = allocations;
+    const std::uint64_t begin = tsc_begin() + 10'000;
+    std::uint64_t seen = begin, work_ticks = 0, window = 0, slowest = 0;
+    for (std::size_t i = 0; i < n; ++i) {
+        const std::uint64_t due = begin + static_cast<std::uint64_t>(interval * static_cast<double>(i));
+        std::uint64_t now = __rdtsc();
+        for (;; now = __rdtsc()) {
+            blame.waited(now > seen ? now - seen : 0);
+            seen = now;
+            if (now >= due) break;
+            blame.caught_up();
+            _mm_pause();
+        }
+        work(i + 2, in.timed[i]);
+        seen = tsc_end();
+        const std::uint64_t latency = seen - due;
+        blame.served(i, seen - now, latency);
+        window += seen - now;
+        if ((i + 1) % kWindow == 0) {
+            work_ticks += window;
+            slowest = std::max(slowest, window);
+            window = 0;
+        }
+        whole.record(latency);
+        (i < o.start ? start : rest).record(latency);
+    }
+    const std::uint64_t counted = allocations - allocated;
+    const Displaced after = displaced();
+    const auto us = [&](std::uint64_t t) { return static_cast<double>(t) * cal.ns_per_tick / 1000; };
+    std::printf("\"datagrams\":%zu,\"ns\":%.0f,\"allocations\":%llu,\"put_aside\":%ld,\"put_aside_us\":%.1f,\"holes\":{", n, us(seen - begin) * 1000, static_cast<unsigned long long>(counted), after.times - before.times,
+                static_cast<double>(after.waited_ns - before.waited_ns) / 1000);
+    for (const std::size_t k : {0U, 1U})
+        std::printf("%s\"%s\":{\"count\":%llu,\"us\":%.1f,\"longest_us\":%.1f}", k == 0 ? "" : ",", k == 0 ? "outside" : "inside", static_cast<unsigned long long>(blame.holes()[k]), us(blame.lost()[k]), us(blame.longest()[k]));
+    std::printf("},\"late\":{\"start\":%llu,\"outside\":%llu,\"inside\":%llu,\"slow\":%llu}", static_cast<unsigned long long>(blame.late(Blame::Start)), static_cast<unsigned long long>(blame.late(Blame::Outside)),
+                static_cast<unsigned long long>(blame.late(Blame::Inside)), static_cast<unsigned long long>(blame.late(Blame::Slow)));
+    std::printf(",\"work_ns\":{\"mean\":%.1f,\"slowest_window\":%.1f}", us(work_ticks) * 1000 / static_cast<double>(n - n % kWindow), us(slowest) * 1000 / static_cast<double>(kWindow));
+    print_quantiles("latency", whole);
+    if (start.count() != 0) print_quantiles("start", start);
+    print_quantiles("rest", rest);
+    write_histogram(o, whole);
+}
+template <class Book>
+void run_tail(const Input& in, const Options& o, const TscCalibration& cal) {
+    Engine<Book> engine(in, nullptr);
+    time_tail(in, o, cal, [&](std::uint64_t now, wire::Bytes datagram) { engine.take(now, datagram); });
+    engine.check(in);
+}
+// About as long as a message, over about as much memory as a book, without any code of the engine.
+void run_control(const Input& in, const Options& o, const TscCalibration& cal) {
+    std::vector<std::uint64_t> memory(1U << 20U, 1);
+    std::uint64_t x = 88172645463325252ULL;
+    time_tail(in, o, cal, [&](std::uint64_t, wire::Bytes) {
+        for (int k = 0; k < 7; ++k) {
+            x ^= x << 13U;
+            x ^= x >> 7U;
+            x ^= x << 17U;
+            memory[x % memory.size()] ^= x;
+        }
+    });
+    if (std::ranges::all_of(memory, [](std::uint64_t v) { return v == 1; })) throw Failure("the control did no work");
 }
 
 // Loopback sockets, sender and engine on different CPUs. The schedule is shared memory, so a
@@ -708,7 +801,9 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
     if (o.mode == "stream") return run_stream<Book>(trace, o, cal);
     const Input in = prepare(trace, o.batch);
     std::printf("\"messages\":%llu,", static_cast<unsigned long long>(in.messages));
-    if (o.mode == "load") run_load<Book>(in, o, cal);
+    if (o.book == "control") run_control(in, o, cal);
+    else if (o.mode == "load") run_load<Book>(in, o, cal);
+    else if (o.mode == "tail") run_tail<Book>(in, o, cal);
     else if (o.mode == "udp") run_udp<Book>(in, o, cal);
     else if (o.mode == "burst") run_burst<Book>(in, o, cal);
     else if (o.mode == "journal") run_journal(in, o, cal);
@@ -718,11 +813,11 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
 
 int main_checked(int argc, char** argv) {
     const auto usage = [](const char* problem) { return std::fprintf(stderr, "bf_enginebench: %s\n", problem), 2; };
-    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|udp|scale|burst|stream|journal|memory|idle [--option value]...");
+    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|tail|udp|scale|burst|stream|journal|memory|idle [--option value]...");
     Options o;
     o.mode = argv[2];
     const auto one_of = [](const std::string& v, std::initializer_list<const char*> allowed) { return std::ranges::find(allowed, v) != allowed.end(); };
-    if (!one_of(o.mode, {"load", "udp", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
+    if (!one_of(o.mode, {"load", "tail", "udp", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
     for (int i = 3; i < argc; i += 2) {
         const std::string name = argv[i], value = argv[i + 1];
         const auto n = parse_u64(value);
@@ -733,10 +828,13 @@ int main_checked(int argc, char** argv) {
         else if (name == "--burst-rate" && n) o.burst_rate = *n;
         else if (name == "--burst-messages" && n) o.burst_messages = *n;
         else if (name == "--burst-every" && n) o.burst_every = *n;
+        else if (name == "--start" && n) o.start = *n;
+        else if (name == "--hole-ns" && n) o.hole_ns = *n;
+        else if (name == "--limit-ns" && n) o.limit_ns = *n;
         else if (name == "--virtual" && n && *n < 2) o.simulated = *n == 1;
         else if (name == "--path" && one_of(value, {"direct", "ring"})) o.path = value;
         else if (name == "--observer" && one_of(value, {"off", "wake", "counters", "sampled", "stalled"})) o.observer = value;
-        else if (name == "--book" && one_of(value, {"engine", "hand"})) o.book = value;
+        else if (name == "--book" && one_of(value, {"engine", "hand", "control"})) o.book = value;
         else if (name == "--histogram") o.histogram = value;
         else if (name == "--dir") o.dir = value;
         else if (name == "--live") o.live = value;
@@ -750,6 +848,7 @@ int main_checked(int argc, char** argv) {
         } else return usage(("invalid option " + name).c_str());
     }
     if (!o.live.empty() && (o.mode != "load" || o.observer != "sampled")) return usage("--live needs load and --observer sampled");
+    if (o.book == "control" && o.mode != "tail") return usage("--book control needs tail");
     const auto cal = calibrate_tsc();
     if (!cal.usable) return usage("the time-stamp counter is not usable here");
     std::printf("{\"mode\":\"%s\",\"book\":\"%s\",\"batch\":%llu,\"rate\":%llu,\"path\":\"%s\",\"observer\":\"%s\",\"ns_per_tick\":%.9f,", o.mode.c_str(), o.book.c_str(),

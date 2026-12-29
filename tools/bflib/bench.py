@@ -41,16 +41,21 @@ def machine(exclusive: bool):
 _core: dict = {}
 
 
+def quietest_cpu() -> tuple[int, list[dict]]:
+    """The physical core that loses least time to other work right now, and what every core lost."""
+    firsts = sorted({int(re.split(r"[,-]", p.read_text())[0]) for p in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology/thread_siblings_list")})
+    scan = json.loads(run([ROOT / "build/forge/bf_corescan", "400", *map(str, firsts)], capture=True).stdout)
+    return min(scan, key=lambda c: c["stolen_us"])["cpu"], scan
+
+
 def bench_cpu() -> int:
     """Quietest physical core for this process's campaign, or BF_BENCH_CPU when set."""
     if "cpu" not in _core:
         if value := os.environ.get("BF_BENCH_CPU"):
             _core.update(cpu=int(value), rule="BF_BENCH_CPU", scan=None)
         else:
-            firsts = sorted({int(re.split(r"[,-]", p.read_text())[0])
-                             for p in Path("/sys/devices/system/cpu").glob("cpu[0-9]*/topology/thread_siblings_list")})
-            scan = json.loads(run([ROOT / "build/forge/bf_corescan", "400", *map(str, firsts)], capture=True).stdout)
-            _core.update(cpu=min(scan, key=lambda c: c["stolen_us"])["cpu"], rule="least stolen time in an idle spin scan", scan=scan)
+            cpu, scan = quietest_cpu()
+            _core.update(cpu=cpu, rule="least stolen time in an idle spin scan", scan=scan)
     return _core["cpu"]
 
 

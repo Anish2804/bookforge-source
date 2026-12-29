@@ -1,0 +1,39 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "tail-v1",
+  "frozen": "2026-12-29",
+  "question": "How late are the slowest messages at half load once a run is long enough that its beginning and a single pause cannot decide p99.9 alone, and what were they waiting for?",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 10000000,
+  "blocks": 12,
+  "order_seed": 20261234,
+  "subjects": {
+    "engine": "the engine as shipped",
+    "hand": "the same engine with the hand-written book",
+    "control": "the same schedule served by plain memory accesses that take about as long as a message, without any code of the engine. It shows which holes the machine makes by itself. It is no lower bound: its accesses are more scattered than the engine's"
+  },
+  "order": "independent random permutation of the subjects within each block, one process per run",
+  "processor": "before each block the physical core that lost least time to other work in a 0.4 s scan. All subjects of a block use it. The scan knows nothing about the results",
+  "capacity": {
+    "runs": 5,
+    "rule": "median closed-loop rate of the engine on this trace, one message per datagram"
+  },
+  "half_load_percent": 50,
+  "view_target_ns": {
+    "p50": 500,
+    "p95": 1500,
+    "p99": 3000,
+    "p99.9": 10000
+  },
+  "rule": "MET when for the engine the median over blocks of every quantile is within its limit, with all messages counted, the start and every pause included. The limits are those of matrix-v2",
+  "start_messages": 10000,
+  "hole_ns": 5000,
+  "late_ns": 10000,
+  "causes": "a message later than late_ns is charged to the start when it is among the first start_messages; else to holes outside, stretches of hole_ns or longer without progress between messages of the same busy period, when their sum covers the time beyond late_ns; else to holes inside when those during messages make up the difference; else it is slow, because taking a hole away shortens a wait by at most its length",
+  "decides_nothing": "the start, the rest, the causes, the hand-written book and the control are reported beside the verdict and never change it",
+  "known_before": "the experiments of docs/results/half-load-pauses.md, and trials of the tool on a busy desktop with this trace at 4.45 M messages/s, in which p99.9 of the engine lay between 27 and 177 µs and once at 13 ms. They served to correct the tool, not to choose a limit. No run on a still machine was made before the protocol was fixed",
+  "exclusions": "none: every run and every message is kept; a wrong final book fails the campaign",
+  "power": "mains only, checked before and after",
+  "beside": "the matrix keeps its own half-load figure over 1,000,000 messages. Both are published"
+}

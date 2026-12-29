@@ -25,11 +25,20 @@ The engine uses layout L167, which the frozen selection picked for the balanced 
 ```
 tools/bf test concurrency
 tools/bf bench matrix --profile native --resume
+tools/bf bench tail
 ```
 
 The protocol is `configs/protocols/matrix-v2.json`. Results are in `evidence/P11/engine-matrix/summary.md`. `--resume` reuses groups that an interrupted run completed on the same source. Every timing command refuses to run on battery.
 
 Arrivals follow a schedule that never waits for the engine, so queueing is part of every latency. A datagram is published once, after its last message.
+
+`bench tail` has a protocol of its own, `configs/protocols/tail-v1.json`, fixed before its first judged run. **It has not been run yet.** The limits are those of the matrix, but a run has 10 M messages instead of 1 M.
+
+- The verdict uses every message, the cold start and all pauses included. The first 10,000 messages and the rest are also shown apart.
+- Each message later than 10 µs is charged to one cause: the start, holes between messages, holes inside messages, or slow work. A hole is at least 5 µs without progress. Taking a hole away shortens a wait by at most its length, so a wait is charged to holes only if they are long enough to explain it.
+- A hole inside a message could be the engine's own doing. A control therefore serves the same schedule with plain memory accesses and no engine, and shows the holes the machine makes by itself. It is a comparison and no lower bound.
+- The report gives the time the scheduler kept the thread waiting. Interrupts do not appear there, only as holes.
+- The quietest processor is chosen again before each of the 12 blocks.
 
 ## Results
 

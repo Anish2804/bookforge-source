@@ -296,7 +296,7 @@
    "measured": null,
    "status": "PARTIAL",
    "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load about 6 times, a page showing the running engine about 31 times. No counter profile of the engine",
-   "next": "Fix a protocol with longer runs that reports the start and the time lost to other work apart from the tail"
+   "next": "Run the tail protocol, which reports the start and the holes left by other work beside the tail, on a still machine"
   },
   {
    "id": "PRF-02",
