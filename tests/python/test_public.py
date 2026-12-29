@@ -25,6 +25,13 @@ def test_private_content_is_found(site, text, what):
     assert [x.split(": ")[1] for x in public.private_content(site)] == [what]
 
 
+def test_only_the_loader_constant_is_exempt_from_the_home_directory_rule(site):
+    (site / "a.mjs").write_text('HOME:"/home/web_user"')
+    assert public.private_content(site) == []
+    (site / "a.mjs").write_text('"/home/web_user2/x"')
+    assert len(public.private_content(site)) == 1
+
+
 def test_sources_are_not_publishable(site):
     (site / "book.hpp").write_text("struct Book;")
     assert public.private_content(site) == ["book.hpp: a source or data file"]

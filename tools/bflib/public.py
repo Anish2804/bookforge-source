@@ -77,7 +77,8 @@ def write_manifest(out: Path, version: str, commit: str, site_sha256: str) -> di
 def private_content(out: Path) -> list[str]:
     """What must never be public: this machine, its user, addresses, keys, sources and lab data."""
     home, user = str(Path.home()), Path.home().name
-    patterns = {"a home directory": rf"{re.escape(home)}|/home/[a-z]|/Users/[A-Za-z]", "the user or host": rf"\b{re.escape(user)}@|\b{re.escape(socket.gethostname())}\b", "a key": r"-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|AKIA[0-9A-Z]{16}",
+    # /home/web_user is the home of Emscripten's in-memory file system, a constant of its loader.
+    patterns = {"a home directory": rf"{re.escape(home)}|/home/(?!web_user\b)[a-z]|/Users/[A-Za-z]", "the user or host": rf"\b{re.escape(user)}@|\b{re.escape(socket.gethostname())}\b", "a key": r"-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{30}|AKIA[0-9A-Z]{16}",
                 "an e-mail address": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", "a private network": r"\b(?:192\.168|10\.\d+)\.\d+\.\d+\b"}
     found = []
     for p in sorted(x for x in out.rglob("*") if x.is_file()):
