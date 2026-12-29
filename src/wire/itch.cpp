@@ -1,37 +1,23 @@
 #include "bookforge/wire/itch.hpp"
 
 #include <algorithm>
+#include <initializer_list>
 #include <string_view>
+#include <utility>
 
 namespace bf::wire {
 namespace {
 
 // Total length by type, from the specification's field tables. 0 marks an unsupported type.
-constexpr std::size_t length_of(char type) noexcept {
-    switch (type) {
-        case 'S': return 12;
-        case 'R': return 39;
-        case 'H': return 25;
-        case 'Y': return 20;
-        case 'L': return 26;
-        case 'V': return 35;
-        case 'W': return 12;
-        case 'K': return 28;
-        case 'A': return 36;
-        case 'F': return 40;
-        case 'E': return 31;
-        case 'C': return 36;
-        case 'X': return 23;
-        case 'D': return 19;
-        case 'U': return 35;
-        case 'P': return 44;
-        case 'Q': return 40;
-        case 'B': return 19;
-        case 'I': return 50;
-        case 'N': return 20;
-        default: return 0;
-    }
-}
+constexpr std::array<std::uint8_t, 256> kLengths = [] {
+    std::array<std::uint8_t, 256> lengths{};
+    for (const auto& [type, length] : std::initializer_list<std::pair<char, std::uint8_t>>{
+             {'S', 12}, {'R', 39}, {'H', 25}, {'Y', 20}, {'L', 26}, {'V', 35}, {'W', 12}, {'K', 28}, {'A', 36}, {'F', 40},
+             {'E', 31}, {'C', 36}, {'X', 23}, {'D', 19}, {'U', 35}, {'P', 44}, {'Q', 40}, {'B', 19}, {'I', 50}, {'N', 20}})
+        lengths[static_cast<unsigned char>(type)] = length;
+    return lengths;
+}();
+constexpr std::size_t length_of(char type) noexcept { return kLengths[static_cast<unsigned char>(type)]; }
 Symbol symbol_at(Bytes b, std::size_t at) noexcept {
     Symbol s;
     for (std::size_t i = 0; i < s.size(); ++i) s[i] = text(b, at + i);

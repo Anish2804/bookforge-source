@@ -3,8 +3,10 @@
 // The writer never waits and cannot be delayed by a reader. A reader that overlaps a write gets
 // nothing and may try again. The payload is stored as atomic words, so an overlap is well defined.
 #pragma once
+#include <algorithm>
 #include <array>
 #include <atomic>
+#include <cstddef>
 #include <cstring>
 #include <type_traits>
 
@@ -19,12 +21,15 @@ class alignas(kCacheLine) Published {
 
 public:
     void store(const T& value) noexcept {
-        Words w{};
-        std::memcpy(w.data(), &value, sizeof(T));
         const std::uint64_t v = version_.load(std::memory_order_relaxed);
         version_.store(v + 1, std::memory_order_relaxed);
         // Release on every word: a reader that sees any new word also sees the odd version.
-        for (std::size_t i = 0; i < w.size(); ++i) words_[i].store(w[i], std::memory_order_release);
+        for (std::size_t i = 0; i < words_.size(); ++i) {
+            // Word by word: one wide copy would wait for the caller's narrower stores to retire.
+            std::uint64_t word = 0;
+            std::memcpy(&word, reinterpret_cast<const std::byte*>(&value) + i * sizeof word, std::min(sizeof word, sizeof(T) - i * sizeof word));
+            words_[i].store(word, std::memory_order_release);
+        }
         version_.store(v + 2, std::memory_order_release);
     }
     // False when nothing was stored yet or a write overlapped.
