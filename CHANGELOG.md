@@ -1,5 +1,10 @@
 # Changes
 
+## Unreleased
+
+- Layouts for unfamiliar workloads follow from a session's declared limits. Evaluated once on 24 new regimes, with three p99 targets missed.
+- A half-load tail protocol with runs of 10 M messages that names what late messages waited for.
+
 ## 0.1.0, 29 December 2026
 
 First release.

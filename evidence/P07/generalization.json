@@ -1,0 +1,3329 @@
+{
+  "phase": "P07",
+  "check": "generalization",
+  "command": [
+    "tools/bf",
+    "forge",
+    "evaluate",
+    "--split",
+    "generalization"
+  ],
+  "recorded_utc": "2026-12-29T17:59:44Z",
+  "elapsed_s": 969.42,
+  "source": {
+    "commit": "0c3d6e2c633145f42e1cb510c9720d1a47de9235",
+    "branch": "feature/bookforge-core",
+    "dirty": false,
+    "diff_sha256": null
+  },
+  "rules_sha256": "0a19e8ca3c75be2505eab92039b1e25fa3d696da98198b403cb5e332e1b84443",
+  "frozen_utc": "2026-12-29T17:41:57Z",
+  "frozen_commit": "0c3d6e2c633145f42e1cb510c9720d1a47de9235",
+  "protocol": {
+    "schema": "bf.protocol.v1",
+    "name": "generalization-v1",
+    "frozen": "2026-12-29",
+    "question": "Does a selector that sees only a session's declared limits and one earlier session of its kind choose well for workloads nobody picked by hand, and does it stay safe where it has no experience?",
+    "why_new": "the holdout of holdout-v1 is spent: its result suggested the change tested here. Its seeds are not used again",
+    "draw": {
+      "seed": 20261229,
+      "rule": "every parameter is a hash of seed, regime and parameter name, so nobody chose a regime. The first draw stands. No regime is redrawn or left out",
+      "development": 24,
+      "within": 12,
+      "beyond": 2,
+      "ranges": {
+        "live": [
+          64,
+          60000
+        ],
+        "spare_capacity": [
+          1,
+          2,
+          4
+        ],
+        "price_bits": [
+          12,
+          20
+        ],
+        "half_width": [
+          16,
+          16384
+        ],
+        "far_share": 0.3,
+        "far_permille": [
+          10,
+          100
+        ],
+        "sparse_share": 0.5,
+        "stride_bits": [
+          1,
+          20
+        ],
+        "execute_full": [
+          20,
+          200
+        ],
+        "replace": [
+          0,
+          300
+        ],
+        "reduce": [
+          0,
+          150
+        ],
+        "delete_share": [
+          0.2,
+          0.8
+        ],
+        "budget_factor": [
+          1,
+          2,
+          4,
+          8
+        ]
+      },
+      "beyond_ranges": {
+        "tiny": {
+          "live": [
+            1,
+            16
+          ]
+        },
+        "large": {
+          "live": [
+            100000,
+            400000
+          ]
+        },
+        "quotes": {
+          "replace": [
+            500,
+            800
+          ],
+          "reduce": [
+            0,
+            100
+          ],
+          "execute_full": [
+            20,
+            40
+          ]
+        },
+        "takers": {
+          "execute_full": [
+            250,
+            400
+          ],
+          "replace": [
+            0,
+            60
+          ],
+          "reduce": [
+            0,
+            60
+          ]
+        }
+      },
+      "budget": "two of the smallest level-3 books for the declared limits, rounded up to a power of two of at least 16 MiB, times the drawn factor, at most 512 MiB"
+    },
+    "development": {
+      "may_use": "the drawn development regimes, and the train and validation regimes of configs/splits.json with their own seeds",
+      "seeds": [
+        501,
+        502
+      ],
+      "observation_seed": 503
+    },
+    "holdout": {
+      "groups": {
+        "within": "drawn from the same ranges as development, but other draws",
+        "beyond": "drawn with one property outside the development ranges, two regimes of each kind",
+        "known": "the four reserved regimes of holdout-v1 with new seeds. Their earlier result shaped this work, so they show whether the known failure is repaired and prove nothing about new workloads"
+      },
+      "known": [
+        "replace_heavy",
+        "execution_heavy",
+        "empty_transitions",
+        "large_working_set"
+      ],
+      "seeds": [
+        401,
+        402
+      ],
+      "observation_seed": 403,
+      "untouched": "no holdout session is generated, profiled or timed before the selector is frozen and committed. Afterwards it is evaluated once"
+    },
+    "selector_input": {
+      "declared": [
+        "max_orders",
+        "price_span",
+        "id_span",
+        "memory budget"
+      ],
+      "observed": "the profile of the first 100,000 updates of another session of the same regime, with the observation seed",
+      "observation_events": 100000,
+      "never": "the name or the group of the regime, or any timing on the regime"
+    },
+    "answers": "a level-3 layout, or the hand-written book B2 as the conservative answer. An answer that does not fit the budget counts as a failure",
+    "measurement": {
+      "events": 500000,
+      "blocks_per_seed": 5,
+      "order_seed": 9101,
+      "subjects": "the answer for each objective, the answer of selection 0ecc986acb4e by its fallback rule, B0, B1, B2 in six page and prefetch variants, and the hindsight best",
+      "hindsight_best": "all eligible level-3 layouts are screened once on 100,000 updates of the first holdout seed. The fastest of each objective joins the trials as a subject, so regret comes from the trials and not from a lucky screening"
+    },
+    "objectives": {
+      "throughput": "mean ns per update",
+      "p99": "p99 ns per update"
+    },
+    "strongest_baseline": "chosen with hindsight in the trials among B0, B1 and the B2 variants that fit the budget. This favours the baseline",
+    "targets": {
+      "safe": "in no regime is the 95% interval of the answer's time against the stock B2, or against the strongest baseline where B2 does not fit, entirely above 1.05",
+      "useful": "over the within regimes, the geometric mean of the ratio against the strongest baseline has a 95% interval below 1",
+      "better_than_before": "over beyond and known regimes together, the geometric mean of the ratio against the answer of 0ecc986acb4e has a 95% interval below 1",
+      "regret": "the median regret against the hindsight best is at most 5%"
+    },
+    "verdicts": "each target is judged for throughput and for p99, MET or MISSED. All eight are published",
+    "statistics": "paired log-ratio 95% t interval over the trials of a regime; for a group, a t interval over the regimes' mean log ratios",
+    "exclusions": "none. A stage in which the interleaved B2 drifts more than 15% is measured again, up to three times, and every discarded attempt is reported"
+  },
+  "regimes": {
+    "in01": {
+      "group": "within",
+      "budget_mib": 32,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9035,
+            "ci95": [
+              0.8952,
+              0.9118
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8968,
+            "ci95": [
+              0.8891,
+              0.9046
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.7673,
+            "ci95": [
+              0.76,
+              0.7748
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L015",
+          "vs_best": {
+            "ratio": 1.0164,
+            "ci95": [
+              1.0054,
+              1.0275
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 74.0,
+            "B1": 37.0,
+            "B2": 17.8,
+            "B2/ordinary:next": 17.8,
+            "B2/ordinary:window": 17.9,
+            "B2/huge:none": 17.7,
+            "B2/huge:next": 17.6,
+            "B2/huge:window": 17.7,
+            "L015": 15.6,
+            "L167": 15.9,
+            "L527": 20.6
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 0.8991,
+            "ci95": [
+              0.8914,
+              0.907
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.881,
+            "ci95": [
+              0.8489,
+              0.9144
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8687,
+            "ci95": [
+              0.864,
+              0.8734
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L015",
+          "vs_best": {
+            "ratio": 0.9881,
+            "ci95": [
+              0.9821,
+              0.9941
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 188.9,
+            "B1": 96.9,
+            "B2": 52.9,
+            "B2/ordinary:next": 53.7,
+            "B2/ordinary:window": 52.9,
+            "B2/huge:none": 52.9,
+            "B2/huge:next": 52.9,
+            "B2/huge:window": 52.9,
+            "L015": 47.9,
+            "L167": 47.5,
+            "L527": 54.6
+          }
+        }
+      }
+    },
+    "in02": {
+      "group": "within",
+      "budget_mib": 64,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.6504,
+            "ci95": [
+              0.6432,
+              0.6576
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.584,
+            "ci95": [
+              0.579,
+              0.5891
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.5895,
+            "ci95": [
+              0.5835,
+              0.5957
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L023",
+          "vs_best": {
+            "ratio": 0.9905,
+            "ci95": [
+              0.9827,
+              0.9984
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 100.8,
+            "B1": 66.7,
+            "B2": 25.7,
+            "B2/ordinary:next": 24.0,
+            "B2/ordinary:window": 25.8,
+            "B2/huge:none": 24.1,
+            "B2/huge:next": 22.9,
+            "B2/huge:window": 24.0,
+            "L023": 15.2,
+            "L167": 15.0,
+            "L527": 25.5
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9207,
+            "ci95": [
+              0.8855,
+              0.9573
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8641,
+            "ci95": [
+              0.8352,
+              0.894
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8926,
+            "ci95": [
+              0.8535,
+              0.9334
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 197.6,
+            "B1": 156.2,
+            "B2": 89.3,
+            "B2/ordinary:next": 85.0,
+            "B2/ordinary:window": 90.1,
+            "B2/huge:none": 89.3,
+            "B2/huge:next": 83.9,
+            "B2/huge:window": 87.2,
+            "L023": 75.2,
+            "L167": 76.5,
+            "L527": 86.4
+          }
+        }
+      }
+    },
+    "in03": {
+      "group": "within",
+      "budget_mib": 128,
+      "eligible_layouts": 336,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9889,
+            "ci95": [
+              0.9817,
+              0.9962
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9686,
+            "ci95": [
+              0.9609,
+              0.9764
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8357,
+            "ci95": [
+              0.8304,
+              0.8411
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L606",
+          "vs_best": {
+            "ratio": 1.0038,
+            "ci95": [
+              0.9949,
+              1.0127
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 91.0,
+            "B1": 43.1,
+            "B2": 20.4,
+            "B2/ordinary:next": 20.4,
+            "B2/ordinary:window": 20.5,
+            "B2/huge:none": 20.2,
+            "B2/huge:next": 20.0,
+            "B2/huge:window": 20.3,
+            "L455": 19.8,
+            "L527": 23.7,
+            "L606": 19.8,
+            "L737": 20.4
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0074,
+            "ci95": [
+              1.0003,
+              1.0146
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9763,
+            "ci95": [
+              0.9669,
+              0.9859
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.925,
+            "ci95": [
+              0.9197,
+              0.9305
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L737",
+          "vs_best": {
+            "ratio": 1.1409,
+            "ci95": [
+              1.1167,
+              1.1657
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 215.8,
+            "B1": 114.9,
+            "B2": 64.9,
+            "B2/ordinary:next": 64.9,
+            "B2/ordinary:window": 65.7,
+            "B2/huge:none": 63.7,
+            "B2/huge:next": 63.5,
+            "B2/huge:window": 63.7,
+            "L455": 63.7,
+            "L527": 69.0,
+            "L606": 63.7,
+            "L737": 55.4
+          }
+        }
+      }
+    },
+    "in04": {
+      "group": "within",
+      "budget_mib": 32,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.8223,
+            "ci95": [
+              0.8124,
+              0.8323
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8044,
+            "ci95": [
+              0.7935,
+              0.8156
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0435,
+            "ci95": [
+              0.0429,
+              0.0441
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L166",
+          "vs_best": {
+            "ratio": 0.9929,
+            "ci95": [
+              0.9703,
+              1.016
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 136.2,
+            "B1": 101.8,
+            "B2": 24.3,
+            "B2/ordinary:next": 24.2,
+            "B2/ordinary:window": 24.4,
+            "B2/huge:none": 24.0,
+            "B2/huge:next": 23.8,
+            "B2/huge:window": 24.0,
+            "L054": 20.8,
+            "L166": 19.5,
+            "L167": 19.4,
+            "L527": 450.8
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2",
+          "vs_strongest": {
+            "ratio": 1.4305,
+            "ci95": [
+              1.4072,
+              1.4542
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 1.4305,
+            "ci95": [
+              1.4072,
+              1.4542
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0136,
+            "ci95": [
+              0.0135,
+              0.0138
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L054",
+          "vs_best": {
+            "ratio": 1.0166,
+            "ci95": [
+              1.0025,
+              1.0309
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 324.3,
+            "B1": 269.5,
+            "B2": 79.8,
+            "B2/ordinary:next": 79.4,
+            "B2/ordinary:window": 80.2,
+            "B2/huge:none": 81.8,
+            "B2/huge:next": 84.5,
+            "B2/huge:window": 83.1,
+            "L054": 112.8,
+            "L166": 113.3,
+            "L167": 113.9,
+            "L527": 8381.0
+          }
+        }
+      }
+    },
+    "in05": {
+      "group": "within",
+      "budget_mib": 64,
+      "eligible_layouts": 168,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/ordinary:window",
+          "vs_strongest": {
+            "ratio": 0.9953,
+            "ci95": [
+              0.9888,
+              1.0018
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9899,
+            "ci95": [
+              0.9837,
+              0.9961
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8802,
+            "ci95": [
+              0.8747,
+              0.8857
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L316",
+          "vs_best": {
+            "ratio": 1.024,
+            "ci95": [
+              1.0152,
+              1.0328
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 83.0,
+            "B1": 58.3,
+            "B2": 26.0,
+            "B2/ordinary:next": 26.3,
+            "B2/ordinary:window": 25.9,
+            "B2/huge:none": 26.0,
+            "B2/huge:next": 26.2,
+            "B2/huge:window": 26.0,
+            "L316": 25.0,
+            "L455": 25.7,
+            "L459": 25.7,
+            "L527": 29.3
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.031,
+            "ci95": [
+              1.0249,
+              1.0372
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 1.0151,
+            "ci95": [
+              1.0053,
+              1.0249
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.9569,
+            "ci95": [
+              0.9517,
+              0.9621
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L459",
+          "vs_best": {
+            "ratio": 1.0154,
+            "ci95": [
+              1.0063,
+              1.0246
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 197.6,
+            "B1": 162.0,
+            "B2": 95.3,
+            "B2/ordinary:next": 95.1,
+            "B2/ordinary:window": 94.7,
+            "B2/huge:none": 94.2,
+            "B2/huge:next": 94.2,
+            "B2/huge:window": 94.2,
+            "L316": 94.2,
+            "L455": 96.9,
+            "L459": 95.1,
+            "L527": 101.7
+          }
+        }
+      }
+    },
+    "in06": {
+      "group": "within",
+      "budget_mib": 32,
+      "eligible_layouts": 408,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9951,
+            "ci95": [
+              0.9908,
+              0.9994
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9676,
+            "ci95": [
+              0.9614,
+              0.9739
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0325,
+            "ci95": [
+              0.0319,
+              0.0331
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L737",
+          "vs_best": {
+            "ratio": 1.2868,
+            "ci95": [
+              1.2742,
+              1.2994
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 143.9,
+            "B1": 113.3,
+            "B2": 32.6,
+            "B2/ordinary:next": 32.2,
+            "B2/ordinary:window": 32.7,
+            "B2/huge:none": 32.1,
+            "B2/huge:next": 31.7,
+            "B2/huge:window": 32.1,
+            "L455": 31.6,
+            "L527": 971.3,
+            "L737": 24.4
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.041,
+            "ci95": [
+              1.0356,
+              1.0464
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 1.0134,
+            "ci95": [
+              1.0079,
+              1.0188
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0051,
+            "ci95": [
+              0.0051,
+              0.0052
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L737",
+          "vs_best": {
+            "ratio": 1.8127,
+            "ci95": [
+              1.8026,
+              1.8229
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 343.7,
+            "B1": 323.9,
+            "B2": 110.0,
+            "B2/ordinary:next": 108.9,
+            "B2/ordinary:window": 110.0,
+            "B2/huge:none": 108.3,
+            "B2/huge:next": 107.0,
+            "B2/huge:window": 108.3,
+            "L455": 111.6,
+            "L527": 21679.1,
+            "L737": 61.6
+          }
+        }
+      }
+    },
+    "in07": {
+      "group": "within",
+      "budget_mib": 64,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.7457,
+            "ci95": [
+              0.7378,
+              0.7536
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6695,
+            "ci95": [
+              0.6573,
+              0.6819
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.3112,
+            "ci95": [
+              0.309,
+              0.3133
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L179",
+          "vs_best": {
+            "ratio": 1.0033,
+            "ci95": [
+              0.9978,
+              1.0089
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 149.0,
+            "B1": 106.2,
+            "B2": 30.6,
+            "B2/ordinary:next": 29.1,
+            "B2/ordinary:window": 30.5,
+            "B2/huge:none": 28.3,
+            "B2/huge:next": 27.5,
+            "B2/huge:window": 28.2,
+            "L167": 20.6,
+            "L179": 20.6,
+            "L527": 66.2
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/ordinary:next",
+          "vs_strongest": {
+            "ratio": 0.6396,
+            "ci95": [
+              0.6349,
+              0.6442
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6139,
+            "ci95": [
+              0.6005,
+              0.6275
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.2077,
+            "ci95": [
+              0.2064,
+              0.2089
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 288.9,
+            "B1": 388.8,
+            "B2": 91.6,
+            "B2/ordinary:next": 88.9,
+            "B2/ordinary:window": 92.2,
+            "B2/huge:none": 91.8,
+            "B2/huge:next": 88.9,
+            "B2/huge:window": 91.0,
+            "L167": 57.0,
+            "L179": 66.1,
+            "L527": 273.9
+          }
+        }
+      }
+    },
+    "in08": {
+      "group": "within",
+      "budget_mib": 128,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/ordinary:window",
+          "vs_strongest": {
+            "ratio": 0.8991,
+            "ci95": [
+              0.8926,
+              0.9056
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8977,
+            "ci95": [
+              0.8937,
+              0.9018
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.7387,
+            "ci95": [
+              0.7358,
+              0.7415
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L160",
+          "vs_best": {
+            "ratio": 1.0167,
+            "ci95": [
+              1.006,
+              1.0275
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 67.7,
+            "B1": 37.1,
+            "B2": 16.7,
+            "B2/ordinary:next": 16.9,
+            "B2/ordinary:window": 16.6,
+            "B2/huge:none": 16.7,
+            "B2/huge:next": 16.9,
+            "B2/huge:window": 16.6,
+            "L160": 14.6,
+            "L166": 14.7,
+            "L167": 15.0,
+            "L527": 20.2
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 0.8109,
+            "ci95": [
+              0.8012,
+              0.8207
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8059,
+            "ci95": [
+              0.7995,
+              0.8124
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.7541,
+            "ci95": [
+              0.7484,
+              0.7599
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L166",
+          "vs_best": {
+            "ratio": 0.9855,
+            "ci95": [
+              0.9647,
+              1.0067
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 172.4,
+            "B1": 98.4,
+            "B2": 52.1,
+            "B2/ordinary:next": 52.1,
+            "B2/ordinary:window": 52.1,
+            "B2/huge:none": 52.1,
+            "B2/huge:next": 52.1,
+            "B2/huge:window": 52.1,
+            "L160": 44.6,
+            "L166": 42.2,
+            "L167": 42.0,
+            "L527": 55.4
+          }
+        }
+      }
+    },
+    "in09": {
+      "group": "within",
+      "budget_mib": 16,
+      "eligible_layouts": 72,
+      "baselines_that_fit": [
+        "B0",
+        "B1"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L527",
+          "strongest_baseline": "B1",
+          "vs_strongest": {
+            "ratio": 0.5421,
+            "ci95": [
+              0.5364,
+              0.5479
+            ],
+            "n": 10
+          },
+          "reference": "B1",
+          "vs_reference": {
+            "ratio": 0.5421,
+            "ci95": [
+              0.5364,
+              0.5479
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L534",
+          "vs_best": {
+            "ratio": 1.0156,
+            "ci95": [
+              1.009,
+              1.0222
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 81.2,
+            "B1": 53.9,
+            "B2": 26.4,
+            "B2/ordinary:next": 26.4,
+            "B2/ordinary:window": 26.4,
+            "B2/huge:none": 26.4,
+            "B2/huge:next": 26.5,
+            "B2/huge:window": 26.3,
+            "L527": 29.0,
+            "L531": 28.5,
+            "L534": 28.6
+          }
+        },
+        "p99": {
+          "answer": "L527",
+          "strongest_baseline": "B1",
+          "vs_strongest": {
+            "ratio": 0.6338,
+            "ci95": [
+              0.6264,
+              0.6412
+            ],
+            "n": 10
+          },
+          "reference": "B1",
+          "vs_reference": {
+            "ratio": 0.6338,
+            "ci95": [
+              0.6264,
+              0.6412
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L531",
+          "vs_best": {
+            "ratio": 1.0037,
+            "ci95": [
+              0.9911,
+              1.0166
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 206.7,
+            "B1": 158.7,
+            "B2": 94.9,
+            "B2/ordinary:next": 95.9,
+            "B2/ordinary:window": 95.7,
+            "B2/huge:none": 95.3,
+            "B2/huge:next": 95.9,
+            "B2/huge:window": 95.7,
+            "L527": 100.0,
+            "L531": 100.0,
+            "L534": 99.2
+          }
+        }
+      }
+    },
+    "in10": {
+      "group": "within",
+      "budget_mib": 16,
+      "eligible_layouts": 84,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9596,
+            "ci95": [
+              0.9395,
+              0.9801
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.837,
+            "ci95": [
+              0.8242,
+              0.85
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.9055,
+            "ci95": [
+              0.8915,
+              0.9197
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L455",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 160.0,
+            "B1": 100.3,
+            "B2": 38.3,
+            "B2/ordinary:next": 35.2,
+            "B2/ordinary:window": 38.4,
+            "B2/huge:none": 35.9,
+            "B2/huge:next": 33.6,
+            "B2/huge:window": 35.8,
+            "L311": 32.7,
+            "L455": 31.9,
+            "L527": 35.4
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0393,
+            "ci95": [
+              1.0144,
+              1.0648
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9349,
+            "ci95": [
+              0.9163,
+              0.9538
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.9663,
+            "ci95": [
+              0.9549,
+              0.9778
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L311",
+          "vs_best": {
+            "ratio": 1.0375,
+            "ci95": [
+              1.0114,
+              1.0643
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 429.0,
+            "B1": 272.0,
+            "B2": 132.9,
+            "B2/ordinary:next": 126.1,
+            "B2/ordinary:window": 133.1,
+            "B2/huge:none": 124.2,
+            "B2/huge:next": 120.3,
+            "B2/huge:window": 125.5,
+            "L311": 121.1,
+            "L455": 124.0,
+            "L527": 128.2
+          }
+        }
+      }
+    },
+    "in11": {
+      "group": "within",
+      "budget_mib": 512,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.8428,
+            "ci95": [
+              0.829,
+              0.8568
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6243,
+            "ci95": [
+              0.6177,
+              0.631
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4757,
+            "ci95": [
+              0.4727,
+              0.4787
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L059",
+          "vs_best": {
+            "ratio": 0.979,
+            "ci95": [
+              0.9735,
+              0.9845
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 154.7,
+            "B1": 112.5,
+            "B2": 34.7,
+            "B2/ordinary:next": 30.0,
+            "B2/ordinary:window": 34.7,
+            "B2/huge:none": 28.0,
+            "B2/huge:next": 25.7,
+            "B2/huge:window": 27.9,
+            "L059": 22.1,
+            "L167": 21.7,
+            "L527": 45.5
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.8344,
+            "ci95": [
+              0.7827,
+              0.8895
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6039,
+            "ci95": [
+              0.5774,
+              0.6315
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4463,
+            "ci95": [
+              0.4194,
+              0.475
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 408.4,
+            "B1": 434.9,
+            "B2": 170.5,
+            "B2/ordinary:next": 154.6,
+            "B2/ordinary:window": 169.5,
+            "B2/huge:none": 138.3,
+            "B2/huge:next": 126.5,
+            "B2/huge:window": 138.6,
+            "L059": 102.5,
+            "L167": 102.1,
+            "L527": 230.9
+          }
+        }
+      }
+    },
+    "in12": {
+      "group": "within",
+      "budget_mib": 32,
+      "eligible_layouts": 336,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9747,
+            "ci95": [
+              0.9564,
+              0.9934
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9291,
+            "ci95": [
+              0.9106,
+              0.948
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8316,
+            "ci95": [
+              0.8234,
+              0.8398
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L593",
+          "vs_best": {
+            "ratio": 1.0452,
+            "ci95": [
+              1.038,
+              1.0524
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 79.6,
+            "B1": 41.5,
+            "B2": 21.2,
+            "B2/ordinary:next": 20.7,
+            "B2/ordinary:window": 21.1,
+            "B2/huge:none": 20.7,
+            "B2/huge:next": 20.2,
+            "B2/huge:window": 20.5,
+            "L455": 19.8,
+            "L527": 23.7,
+            "L593": 18.9
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0659,
+            "ci95": [
+              1.0465,
+              1.0857
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 1.0259,
+            "ci95": [
+              1.0094,
+              1.0427
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.9804,
+            "ci95": [
+              0.9605,
+              1.0007
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L593",
+          "vs_best": {
+            "ratio": 1.2737,
+            "ci95": [
+              1.2497,
+              1.2981
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 204.8,
+            "B1": 118.0,
+            "B2": 72.3,
+            "B2/ordinary:next": 71.5,
+            "B2/ordinary:window": 73.4,
+            "B2/huge:none": 70.7,
+            "B2/huge:next": 69.4,
+            "B2/huge:window": 71.3,
+            "L455": 74.0,
+            "L527": 75.6,
+            "L593": 58.1
+          }
+        }
+      }
+    },
+    "tiny1": {
+      "group": "beyond",
+      "budget_mib": 32,
+      "eligible_layouts": 168,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 0.9709,
+            "ci95": [
+              0.9676,
+              0.9742
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9683,
+            "ci95": [
+              0.964,
+              0.9726
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8521,
+            "ci95": [
+              0.8429,
+              0.8613
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L445",
+          "vs_best": {
+            "ratio": 1.0235,
+            "ci95": [
+              1.0192,
+              1.0279
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 76.6,
+            "B1": 38.3,
+            "B2": 25.2,
+            "B2/ordinary:next": 25.4,
+            "B2/ordinary:window": 25.2,
+            "B2/huge:none": 25.2,
+            "B2/huge:next": 25.4,
+            "B2/huge:window": 25.2,
+            "L445": 23.9,
+            "L450": 24.0,
+            "L455": 24.5,
+            "L527": 28.6
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 1.0037,
+            "ci95": [
+              0.9986,
+              1.0088
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9963,
+            "ci95": [
+              0.9914,
+              1.0013
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8905,
+            "ci95": [
+              0.8826,
+              0.8985
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L450",
+          "vs_best": {
+            "ratio": 1.0277,
+            "ci95": [
+              1.0208,
+              1.0346
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 205.0,
+            "B1": 116.6,
+            "B2": 79.4,
+            "B2/ordinary:next": 79.4,
+            "B2/ordinary:window": 79.8,
+            "B2/huge:none": 79.0,
+            "B2/huge:next": 79.0,
+            "B2/huge:window": 79.0,
+            "L445": 77.3,
+            "L450": 77.3,
+            "L455": 79.0,
+            "L527": 88.5
+          }
+        }
+      }
+    },
+    "tiny2": {
+      "group": "beyond",
+      "budget_mib": 32,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:window",
+          "vs_strongest": {
+            "ratio": 0.9295,
+            "ci95": [
+              0.9234,
+              0.9356
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9207,
+            "ci95": [
+              0.9096,
+              0.9319
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.3708,
+            "ci95": [
+              0.3669,
+              0.3748
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L157",
+          "vs_best": {
+            "ratio": 1.0227,
+            "ci95": [
+              1.0161,
+              1.0294
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 55.9,
+            "B1": 31.0,
+            "B2": 21.7,
+            "B2/ordinary:next": 22.0,
+            "B2/ordinary:window": 21.7,
+            "B2/huge:none": 21.6,
+            "B2/huge:next": 21.9,
+            "B2/huge:window": 21.7,
+            "L086": 29.9,
+            "L157": 19.7,
+            "L167": 20.1,
+            "L527": 54.6
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 1.6872,
+            "ci95": [
+              1.6393,
+              1.7365
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 1.4739,
+            "ci95": [
+              1.3586,
+              1.599
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0971,
+            "ci95": [
+              0.0965,
+              0.0978
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L086",
+          "vs_best": {
+            "ratio": 1.5197,
+            "ci95": [
+              1.5058,
+              1.5336
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 144.2,
+            "B1": 80.4,
+            "B2": 75.2,
+            "B2/ordinary:next": 78.5,
+            "B2/ordinary:window": 85.3,
+            "B2/huge:none": 69.2,
+            "B2/huge:next": 72.5,
+            "B2/huge:window": 71.5,
+            "L086": 76.5,
+            "L157": 121.9,
+            "L167": 116.4,
+            "L527": 1199.2
+          }
+        }
+      }
+    },
+    "large1": {
+      "group": "beyond",
+      "budget_mib": 512,
+      "eligible_layouts": 168,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0142,
+            "ci95": [
+              1.0101,
+              1.0184
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.7569,
+            "ci95": [
+              0.7539,
+              0.7599
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0095,
+            "ci95": [
+              0.0093,
+              0.0098
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L455",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 402.5,
+            "B1": 155.1,
+            "B2": 68.8,
+            "B2/ordinary:next": 54.7,
+            "B2/ordinary:window": 68.5,
+            "B2/huge:none": 62.9,
+            "B2/huge:next": 51.3,
+            "B2/huge:window": 62.6,
+            "L341": 54.2,
+            "L455": 52.0,
+            "L527": 5460.6
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0742,
+            "ci95": [
+              1.0689,
+              1.0796
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8044,
+            "ci95": [
+              0.8013,
+              0.8074
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.0015,
+            "ci95": [
+              0.0015,
+              0.0015
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L341",
+          "vs_best": {
+            "ratio": 0.9895,
+            "ci95": [
+              0.9835,
+              0.9956
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 1001.2,
+            "B1": 595.2,
+            "B2": 440.2,
+            "B2/ordinary:next": 341.8,
+            "B2/ordinary:window": 440.2,
+            "B2/huge:none": 435.3,
+            "B2/huge:next": 329.6,
+            "B2/huge:window": 436.9,
+            "L341": 357.8,
+            "L455": 353.6,
+            "L527": 235766.8
+          }
+        }
+      }
+    },
+    "large2": {
+      "group": "beyond",
+      "budget_mib": 512,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.6406,
+            "ci95": [
+              0.6238,
+              0.658
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.4727,
+            "ci95": [
+              0.4556,
+              0.4905
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4772,
+            "ci95": [
+              0.4639,
+              0.4908
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L059",
+          "vs_best": {
+            "ratio": 1.012,
+            "ci95": [
+              0.9822,
+              1.0427
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 237.1,
+            "B1": 145.4,
+            "B2": 56.7,
+            "B2/ordinary:next": 44.7,
+            "B2/ordinary:window": 56.5,
+            "B2/huge:none": 51.8,
+            "B2/huge:next": 42.1,
+            "B2/huge:window": 51.5,
+            "L059": 26.6,
+            "L167": 26.6,
+            "L527": 56.4
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.6394,
+            "ci95": [
+              0.6315,
+              0.6475
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.4541,
+            "ci95": [
+              0.4485,
+              0.4597
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4487,
+            "ci95": [
+              0.4418,
+              0.4558
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L059",
+          "vs_best": {
+            "ratio": 0.9884,
+            "ci95": [
+              0.9662,
+              1.0111
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 755.2,
+            "B1": 567.1,
+            "B2": 419.1,
+            "B2/ordinary:next": 318.7,
+            "B2/ordinary:window": 418.7,
+            "B2/huge:none": 412.9,
+            "B2/huge:next": 297.6,
+            "B2/huge:window": 411.7,
+            "L059": 191.2,
+            "L167": 189.9,
+            "L527": 423.7
+          }
+        }
+      }
+    },
+    "quotes1": {
+      "group": "beyond",
+      "budget_mib": 32,
+      "eligible_layouts": 252,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.7141,
+            "ci95": [
+              0.7062,
+              0.7221
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6365,
+            "ci95": [
+              0.6307,
+              0.6424
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.6673,
+            "ci95": [
+              0.6613,
+              0.6734
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L059",
+          "vs_best": {
+            "ratio": 0.9864,
+            "ci95": [
+              0.9817,
+              0.9911
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 147.9,
+            "B1": 92.9,
+            "B2": 25.5,
+            "B2/ordinary:next": 23.4,
+            "B2/ordinary:window": 25.4,
+            "B2/huge:none": 24.1,
+            "B2/huge:next": 22.8,
+            "B2/huge:window": 24.3,
+            "L059": 16.5,
+            "L161": 17.1,
+            "L167": 16.3,
+            "L527": 24.4
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.8617,
+            "ci95": [
+              0.8518,
+              0.8716
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6466,
+            "ci95": [
+              0.5887,
+              0.7103
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4946,
+            "ci95": [
+              0.4743,
+              0.5158
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L161",
+          "vs_best": {
+            "ratio": 0.9545,
+            "ci95": [
+              0.9394,
+              0.9699
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 254.2,
+            "B1": 213.7,
+            "B2": 71.1,
+            "B2/ordinary:next": 61.6,
+            "B2/ordinary:window": 96.2,
+            "B2/huge:none": 62.2,
+            "B2/huge:next": 56.2,
+            "B2/huge:window": 62.8,
+            "L059": 49.6,
+            "L161": 50.4,
+            "L167": 48.8,
+            "L527": 95.9
+          }
+        }
+      }
+    },
+    "quotes2": {
+      "group": "beyond",
+      "budget_mib": 64,
+      "eligible_layouts": 168,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 0.9482,
+            "ci95": [
+              0.9428,
+              0.9536
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9254,
+            "ci95": [
+              0.9211,
+              0.9296
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.4603,
+            "ci95": [
+              0.4576,
+              0.463
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L306",
+          "vs_best": {
+            "ratio": 1.0157,
+            "ci95": [
+              1.0115,
+              1.02
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 190.3,
+            "B1": 160.6,
+            "B2": 44.0,
+            "B2/ordinary:next": 44.1,
+            "B2/ordinary:window": 43.8,
+            "B2/huge:none": 42.9,
+            "B2/huge:next": 43.0,
+            "B2/huge:window": 42.9,
+            "L306": 40.1,
+            "L310": 39.9,
+            "L455": 40.7,
+            "L527": 88.3
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:none",
+          "vs_strongest": {
+            "ratio": 1.0665,
+            "ci95": [
+              1.0626,
+              1.0705
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9806,
+            "ci95": [
+              0.9772,
+              0.9841
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.651,
+            "ci95": [
+              0.6482,
+              0.6539
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L310",
+          "vs_best": {
+            "ratio": 1.0059,
+            "ci95": [
+              1.0027,
+              1.0092
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 312.1,
+            "B1": 284.0,
+            "B2": 158.7,
+            "B2/ordinary:next": 160.0,
+            "B2/ordinary:window": 158.7,
+            "B2/huge:none": 145.9,
+            "B2/huge:next": 146.3,
+            "B2/huge:window": 146.3,
+            "L306": 155.0,
+            "L310": 154.6,
+            "L455": 155.4,
+            "L527": 238.5
+          }
+        }
+      }
+    },
+    "takers1": {
+      "group": "beyond",
+      "budget_mib": 128,
+      "eligible_layouts": 168,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.0523,
+            "ci95": [
+              1.0417,
+              1.063
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8959,
+            "ci95": [
+              0.8807,
+              0.9113
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8772,
+            "ci95": [
+              0.8629,
+              0.8918
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L311",
+          "vs_best": {
+            "ratio": 0.9627,
+            "ci95": [
+              0.9334,
+              0.993
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 109.9,
+            "B1": 53.0,
+            "B2": 28.6,
+            "B2/ordinary:next": 26.3,
+            "B2/ordinary:window": 28.8,
+            "B2/huge:none": 26.5,
+            "B2/huge:next": 24.5,
+            "B2/huge:window": 26.4,
+            "L311": 26.6,
+            "L347": 26.7,
+            "L455": 25.7,
+            "L527": 29.2
+          }
+        },
+        "p99": {
+          "answer": "L455",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 1.4086,
+            "ci95": [
+              1.3957,
+              1.4216
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9337,
+            "ci95": [
+              0.9127,
+              0.9552
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.9657,
+            "ci95": [
+              0.9551,
+              0.9764
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L347",
+          "vs_best": {
+            "ratio": 0.9954,
+            "ci95": [
+              0.9803,
+              1.0108
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 369.6,
+            "B1": 222.0,
+            "B2": 135.4,
+            "B2/ordinary:next": 115.8,
+            "B2/ordinary:window": 134.8,
+            "B2/huge:none": 96.9,
+            "B2/huge:next": 89.7,
+            "B2/huge:window": 97.8,
+            "L311": 127.9,
+            "L347": 127.7,
+            "L455": 125.7,
+            "L527": 130.6
+          }
+        }
+      }
+    },
+    "takers2": {
+      "group": "beyond",
+      "budget_mib": 16,
+      "eligible_layouts": 318,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9193,
+            "ci95": [
+              0.906,
+              0.9328
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8776,
+            "ci95": [
+              0.8717,
+              0.8835
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8185,
+            "ci95": [
+              0.808,
+              0.8291
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 87.4,
+            "B1": 43.7,
+            "B2": 21.9,
+            "B2/ordinary:next": 21.3,
+            "B2/ordinary:window": 21.9,
+            "B2/huge:none": 21.1,
+            "B2/huge:next": 20.8,
+            "B2/huge:window": 21.1,
+            "L167": 19.1,
+            "L527": 23.4
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9319,
+            "ci95": [
+              0.9259,
+              0.938
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.8771,
+            "ci95": [
+              0.8687,
+              0.8856
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8766,
+            "ci95": [
+              0.8628,
+              0.8906
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 225.1,
+            "B1": 131.4,
+            "B2": 57.9,
+            "B2/ordinary:next": 56.2,
+            "B2/ordinary:window": 58.5,
+            "B2/huge:none": 55.4,
+            "B2/huge:next": 54.6,
+            "B2/huge:window": 55.8,
+            "L167": 51.3,
+            "L527": 58.3
+          }
+        }
+      }
+    },
+    "replace_heavy": {
+      "group": "known",
+      "budget_mib": 64,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.6782,
+            "ci95": [
+              0.6733,
+              0.6831
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6018,
+            "ci95": [
+              0.5983,
+              0.6052
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.6678,
+            "ci95": [
+              0.6636,
+              0.6721
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L023",
+          "vs_best": {
+            "ratio": 1.0066,
+            "ci95": [
+              0.9992,
+              1.0141
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 216.1,
+            "B1": 133.3,
+            "B2": 35.7,
+            "B2/ordinary:next": 33.0,
+            "B2/ordinary:window": 35.7,
+            "B2/huge:none": 33.5,
+            "B2/huge:next": 31.6,
+            "B2/huge:window": 33.6,
+            "L023": 21.3,
+            "L167": 21.4,
+            "L527": 32.1
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.7089,
+            "ci95": [
+              0.6924,
+              0.7257
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.5753,
+            "ci95": [
+              0.5662,
+              0.5844
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.6685,
+            "ci95": [
+              0.6501,
+              0.6873
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L023",
+          "vs_best": {
+            "ratio": 1.0067,
+            "ci95": [
+              0.9875,
+              1.0264
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 437.3,
+            "B1": 277.4,
+            "B2": 120.3,
+            "B2/ordinary:next": 112.8,
+            "B2/ordinary:window": 121.7,
+            "B2/huge:none": 103.3,
+            "B2/huge:next": 98.0,
+            "B2/huge:window": 104.6,
+            "L023": 69.0,
+            "L167": 69.9,
+            "L527": 105.0
+          }
+        }
+      }
+    },
+    "execution_heavy": {
+      "group": "known",
+      "budget_mib": 64,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.7364,
+            "ci95": [
+              0.7339,
+              0.7389
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.6532,
+            "ci95": [
+              0.6497,
+              0.6567
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.6873,
+            "ci95": [
+              0.6845,
+              0.6901
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L167",
+          "vs_best": {
+            "ratio": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 104.9,
+            "B1": 57.9,
+            "B2": 30.3,
+            "B2/ordinary:next": 27.8,
+            "B2/ordinary:window": 30.3,
+            "B2/huge:none": 28.6,
+            "B2/huge:next": 26.9,
+            "B2/huge:window": 28.6,
+            "L167": 19.8,
+            "L239": 22.8,
+            "L527": 28.8
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.7046,
+            "ci95": [
+              0.6818,
+              0.7282
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.5983,
+            "ci95": [
+              0.5736,
+              0.6241
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.6722,
+            "ci95": [
+              0.6516,
+              0.6934
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L239",
+          "vs_best": {
+            "ratio": 1.07,
+            "ci95": [
+              1.0311,
+              1.1103
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 324.5,
+            "B1": 200.1,
+            "B2": 108.3,
+            "B2/ordinary:next": 101.7,
+            "B2/ordinary:window": 108.8,
+            "B2/huge:none": 95.1,
+            "B2/huge:next": 92.2,
+            "B2/huge:window": 95.9,
+            "L167": 64.5,
+            "L239": 60.6,
+            "L527": 96.3
+          }
+        }
+      }
+    },
+    "empty_transitions": {
+      "group": "known",
+      "budget_mib": 64,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:window",
+          "vs_strongest": {
+            "ratio": 0.9167,
+            "ci95": [
+              0.9104,
+              0.923
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9158,
+            "ci95": [
+              0.9119,
+              0.9197
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8055,
+            "ci95": [
+              0.8021,
+              0.8089
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L162",
+          "vs_best": {
+            "ratio": 1.0293,
+            "ci95": [
+              1.0243,
+              1.0344
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 61.5,
+            "B1": 33.2,
+            "B2": 21.0,
+            "B2/ordinary:next": 21.2,
+            "B2/ordinary:window": 21.1,
+            "B2/huge:none": 21.0,
+            "B2/huge:next": 21.2,
+            "B2/huge:window": 21.0,
+            "L162": 18.7,
+            "L167": 19.2,
+            "L527": 23.9
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:window",
+          "vs_strongest": {
+            "ratio": 0.9445,
+            "ci95": [
+              0.9382,
+              0.9508
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.9406,
+            "ci95": [
+              0.9319,
+              0.9494
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.8672,
+            "ci95": [
+              0.8609,
+              0.8736
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L162",
+          "vs_best": {
+            "ratio": 1.0258,
+            "ci95": [
+              1.0183,
+              1.0334
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 159.6,
+            "B1": 83.9,
+            "B2": 58.1,
+            "B2/ordinary:next": 58.7,
+            "B2/ordinary:window": 58.3,
+            "B2/huge:none": 57.9,
+            "B2/huge:next": 58.7,
+            "B2/huge:window": 57.9,
+            "L162": 53.7,
+            "L167": 54.6,
+            "L527": 63.2
+          }
+        }
+      }
+    },
+    "large_working_set": {
+      "group": "known",
+      "budget_mib": 512,
+      "eligible_layouts": 504,
+      "baselines_that_fit": [
+        "B0",
+        "B1",
+        "B2",
+        "B2/ordinary:next",
+        "B2/ordinary:window",
+        "B2/huge:none",
+        "B2/huge:next",
+        "B2/huge:window"
+      ],
+      "objectives": {
+        "throughput": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.769,
+            "ci95": [
+              0.7667,
+              0.7714
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.5672,
+            "ci95": [
+              0.5616,
+              0.5729
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.3705,
+            "ci95": [
+              0.3689,
+              0.3722
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L023",
+          "vs_best": {
+            "ratio": 0.9512,
+            "ci95": [
+              0.947,
+              0.9555
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 317.2,
+            "B1": 172.3,
+            "B2": 73.1,
+            "B2/ordinary:next": 56.8,
+            "B2/ordinary:window": 72.7,
+            "B2/huge:none": 68.2,
+            "B2/huge:next": 53.8,
+            "B2/huge:window": 67.8,
+            "L017": 44.5,
+            "L023": 43.4,
+            "L167": 41.4,
+            "L527": 111.7
+          }
+        },
+        "p99": {
+          "answer": "L167",
+          "strongest_baseline": "B2/huge:next",
+          "vs_strongest": {
+            "ratio": 0.9072,
+            "ci95": [
+              0.897,
+              0.9176
+            ],
+            "n": 10
+          },
+          "reference": "B2",
+          "vs_reference": {
+            "ratio": 0.7036,
+            "ci95": [
+              0.6971,
+              0.7103
+            ],
+            "n": 10
+          },
+          "earlier_answer": "L527",
+          "vs_earlier": {
+            "ratio": 0.65,
+            "ci95": [
+              0.6432,
+              0.657
+            ],
+            "n": 10
+          },
+          "hindsight_best": "L017",
+          "vs_best": {
+            "ratio": 0.995,
+            "ci95": [
+              0.9849,
+              1.0051
+            ],
+            "n": 10
+          },
+          "median_ns": {
+            "B0": 838.3,
+            "B1": 539.0,
+            "B2": 447.9,
+            "B2/ordinary:next": 381.3,
+            "B2/ordinary:window": 447.2,
+            "B2/huge:none": 455.7,
+            "B2/huge:next": 347.4,
+            "B2/huge:window": 456.1,
+            "L017": 317.2,
+            "L023": 336.1,
+            "L167": 314.1,
+            "L527": 485.3
+          }
+        }
+      }
+    }
+  },
+  "targets": {
+    "throughput": {
+      "safe": {
+        "unsafe_regimes": [],
+        "verdict": "MET"
+      },
+      "useful": {
+        "ratio": 0.8466,
+        "ci95": [
+          0.7494,
+          0.9564
+        ],
+        "n": 12,
+        "verdict": "MET"
+      },
+      "better_than_before": {
+        "ratio": 0.4329,
+        "ci95": [
+          0.1965,
+          0.9533
+        ],
+        "n": 12,
+        "without_an_earlier_answer": [],
+        "verdict": "MET"
+      },
+      "regret": {
+        "median_percent": 0.52,
+        "max_percent": 28.68,
+        "verdict": "MET"
+      }
+    },
+    "p99": {
+      "safe": {
+        "unsafe_regimes": [
+          "in04",
+          "tiny2"
+        ],
+        "verdict": "MISSED"
+      },
+      "useful": {
+        "ratio": 0.9243,
+        "ci95": [
+          0.8004,
+          1.0675
+        ],
+        "n": 12,
+        "verdict": "MISSED"
+      },
+      "better_than_before": {
+        "ratio": 0.3551,
+        "ci95": [
+          0.1112,
+          1.1339
+        ],
+        "n": 12,
+        "without_an_earlier_answer": [],
+        "verdict": "MISSED"
+      },
+      "regret": {
+        "median_percent": 0.48,
+        "max_percent": 81.27,
+        "verdict": "MET"
+      }
+    }
+  },
+  "drift": {
+    "b2_spread_percent": {
+      "screen/in01": 2.5,
+      "trials/401/in01": 1.8,
+      "trials/402/in01": 1.1,
+      "screen/in02": 3.8,
+      "trials/401/in02": 1.6,
+      "trials/402/in02": 0.8,
+      "screen/in03": 3.7,
+      "trials/401/in03": 1.2,
+      "trials/402/in03": 1.7,
+      "screen/in04": 1.9,
+      "trials/401/in04": 1.0,
+      "trials/402/in04": 1.3,
+      "screen/in05": 1.7,
+      "trials/401/in05": 1.2,
+      "trials/402/in05": 1.2,
+      "screen/in06": 3.3,
+      "trials/401/in06": 1.8,
+      "trials/402/in06": 1.0,
+      "screen/in07": 4.4,
+      "trials/401/in07": 1.0,
+      "trials/402/in07": 7.4,
+      "screen/in08": 3.8,
+      "trials/401/in08": 1.4,
+      "trials/402/in08": 0.7,
+      "trials/401/in09": 4.4,
+      "trials/402/in09": 6.9,
+      "trials/401/in10": 8.8,
+      "trials/402/in10": 2.9,
+      "screen/in11": 5.5,
+      "trials/401/in11": 1.6,
+      "trials/402/in11": 3.6,
+      "screen/in12": 11.1,
+      "trials/401/in12": 1.1,
+      "trials/402/in12": 9.5,
+      "screen/tiny1": 0.4,
+      "trials/401/tiny1": 0.9,
+      "trials/402/tiny1": 1.6,
+      "screen/tiny2": 9.1,
+      "trials/401/tiny2": 5.3,
+      "trials/402/tiny2": 2.8,
+      "screen/large1": 0.9,
+      "trials/401/large1": 1.0,
+      "trials/402/large1": 1.4,
+      "screen/large2": 2.9,
+      "trials/401/large2": 0.9,
+      "trials/402/large2": 8.4,
+      "screen/quotes1": 4.8,
+      "trials/401/quotes1": 3.2,
+      "trials/402/quotes1": 2.9,
+      "screen/quotes2": 2.0,
+      "trials/401/quotes2": 0.9,
+      "trials/402/quotes2": 1.0,
+      "screen/takers1": 0.6,
+      "trials/401/takers1": 5.1,
+      "trials/402/takers1": 2.1,
+      "screen/takers2": 4.7,
+      "trials/401/takers2": 1.1,
+      "trials/402/takers2": 1.1,
+      "screen/replace_heavy": 2.2,
+      "trials/401/replace_heavy": 0.9,
+      "trials/402/replace_heavy": 0.7,
+      "screen/execution_heavy": 3.7,
+      "trials/401/execution_heavy": 1.1,
+      "trials/402/execution_heavy": 1.9,
+      "screen/empty_transitions": 1.2,
+      "trials/401/empty_transitions": 1.0,
+      "trials/402/empty_transitions": 1.0,
+      "screen/large_working_set": 3.9,
+      "trials/401/large_working_set": 3.4,
+      "trials/402/large_working_set": 2.5
+    },
+    "limit_percent": 15,
+    "exceeded": [],
+    "discarded_attempts": [
+      {
+        "stage": "screen/in11",
+        "attempt": 1,
+        "b2_spread_percent": 15.7
+      },
+      {
+        "stage": "trials/402/large2",
+        "attempt": 1,
+        "b2_spread_percent": 20.3
+      }
+    ]
+  },
+  "environment": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "microcode": "0xbe",
+    "pinned_cpu": 1,
+    "core_selection": {
+      "cpu": 1,
+      "rule": "least stolen time in an idle spin scan",
+      "scan": [
+        {
+          "cpu": 0,
+          "stalls": 10,
+          "stolen_us": 93.7,
+          "longest_us": 30.4
+        },
+        {
+          "cpu": 1,
+          "stalls": 7,
+          "stolen_us": 59.6,
+          "longest_us": 12.2
+        },
+        {
+          "cpu": 2,
+          "stalls": 21,
+          "stolen_us": 1223.8,
+          "longest_us": 209.2
+        },
+        {
+          "cpu": 3,
+          "stalls": 6,
+          "stolen_us": 265.5,
+          "longest_us": 228.2
+        }
+      ]
+    },
+    "smt_siblings": "1,5",
+    "caches": {
+      "L1D": "48K",
+      "L1I": "32K",
+      "L2U": "1280K",
+      "L3U": "8192K"
+    },
+    "governor": "powersave",
+    "energy_preference": "balance_performance",
+    "turbo_disabled": "0",
+    "kernel": "7.0.0-56-generic",
+    "on_ac_power": "1",
+    "transparent_hugepage": "always [madvise] never",
+    "temperatures_c": {
+      "SEN2": 0.05,
+      "INT3400 Thermal": 20.0,
+      "x86_pkg_temp": 63.0,
+      "SEN5": 45.05,
+      "SEN3": 72.05,
+      "SEN1": 55.05,
+      "TCPU": 64.05,
+      "SEN4": 0.05
+    },
+    "loadavg": [
+      1.08349609375,
+      1.0361328125,
+      0.9462890625
+    ],
+    "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
+  },
+  "runs": {
+    "executed": 4217,
+    "reused": 0
+  }
+}

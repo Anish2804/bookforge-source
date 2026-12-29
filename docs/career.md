@@ -28,9 +28,9 @@ For the owner's applications. Each row links a skill to code, a test and evidenc
 
 **For a recruiter.** A performance and reliability project from the world of trading systems. The program finds a fast way to store live prices and notices when data is missing. There is a public demo that runs in the browser.
 
-**For an engineer.** Policy-based C++23 book templates raced under paired blocks with a frozen holdout; single-writer partitions with A/B arbitration, snapshots and generation-checked readiness; input journal with byte-exact seeks; the same core as WebAssembly. The fallback selection failed on unseen regimes, and the report says why.
+**For an engineer.** Policy-based C++23 book templates raced under paired blocks with a frozen holdout; single-writer partitions with A/B arbitration, snapshots and generation-checked readiness; input journal with byte-exact seeks; the same core as WebAssembly. The first fallback selection failed on unseen regimes. The second won 21 of 24 on time per update and lost 10 at p99, and the reports say why.
 
-**LinkedIn.** I wanted to know whether a program can choose a better memory layout for an order book than I can by hand. For workloads it had seen, yes: 0.33 to 0.94 times the time per update of the best baseline. For four new kinds it never won, because my fallback rule filtered on memory limits that did not apply. The demo lets you lose a market-data message and watch the recovery. Synthetic data, one laptop, all evidence recorded.
+**LinkedIn.** I wanted to know whether a program can choose a better memory layout for an order book than I can by hand. For workloads it had seen, yes: 0.33 to 0.94 times the time per update of the best baseline. For four new kinds it never won, because my fallback rule filtered on memory limits that did not apply. A second rule won 21 of 24 new ones on average time, but only 13 at p99. The demo lets you lose a market-data message and watch the recovery. Synthetic data, one laptop, all evidence recorded.
 
 **Title for an application.** Low-latency C++ and market data systems (portfolio project)
 
@@ -42,6 +42,7 @@ Each names its run. Repeat the command before relying on a number, because it be
 |---|---|---|
 | Built and verified 756 order-book layouts in C++23 against two independent references, with no mismatch | `evidence/P05/verify-all.json` | `tools/bf forge verify --set all` |
 | Reduced time per update by 6% to 67% against the best baseline of equal memory on six known synthetic workloads, and documented the loss on four unseen ones | `evidence/P07/holdout.json` | `tools/bf forge evaluate --split holdout` |
+| Preregistered a second selection rule on 24 drawn workloads: faster than the best baseline in 21 on time per update, three of four p99 targets missed | `evidence/P07/generalization.json` | `tools/bf forge evaluate --split generalization` |
 | Processed 8.9 million messages per second per core, decoding and publishing included, without allocation | `evidence/P11/matrix.json` | `tools/bf bench matrix --profile native` |
 | Rebuilt books after injected loss, conflicts and restarts, with no unsafe decision in 11.8 million checks | `evidence/P09/recovery.json` | `tools/bf test recovery` |
 | Ran the same C++ core in three browser engines with byte-identical answers | `evidence/P13/wasm-parity.json` | `tools/bf test wasm-parity` |

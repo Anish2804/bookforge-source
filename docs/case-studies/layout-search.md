@@ -50,6 +50,8 @@ tools/bf forge race --split validation --resume
 tools/bf forge evaluate --split holdout   # confirms the recorded evaluation, never repeats it
 ```
 
-## Next test
+## The next test
 
-Rank layouts only on validation workloads in which they were allowed, and state the memory limit of the new session as an input. This needs new test seeds, because the present ones have been used.
+A second rule orders layouts by their measured time against the hand-written book, wherever each could run, and takes the memory limit of the new session as an input. It was frozen before 24 new test workloads were generated.
+
+It repaired this failure and won 21 of 24 on time per update. At p99 it lost 10 and missed three of four targets. [The full result](../results/selection-generalization-v1.md)

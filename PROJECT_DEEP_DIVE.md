@@ -477,7 +477,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 ### Negative findings
 
-- The fallback for unknown workloads lost to the hand-written book.
+- The first fallback for unknown workloads lost to the hand-written book. The [second](docs/results/selection-generalization-v1.md) wins on time per update and missed three of four targets at p99.
 - The vector bitmap scan is slower than the plain one.
 - A page that plays a recording on the same laptop raises p99 at half load several times.
 - Link-time optimization saves the engine 13% of its time per message. The release preset uses it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
@@ -576,9 +576,9 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 ### Scripts
 
-**30 seconds.** An exchange feed has to be turned into an order book, fast and correctly. BookForge generates 756 memory layouts for that book, checks all of them against a reference and picks one for a workload and memory budget. It also rebuilds the book after lost messages and tells each strategy whether it may act. The most useful result is a failure: the choice did not carry over to new kinds of workload, and I can show why.
+**30 seconds.** An exchange feed has to be turned into an order book, fast and correctly. BookForge generates 756 memory layouts for that book, checks all of them against a reference and picks one for a workload and memory budget. It also rebuilds the book after lost messages and tells each strategy whether it may act. The most useful result is a failure: the choice did not carry over to new kinds of workload, and I can show why. A second rule repaired the average, but not the slowest 1%.
 
-**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. The engine handles about 8.9 million messages per second on one laptop core.
+**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. A second rule, tested on 24 newly drawn workloads, was faster than the best baseline in 21 on average time, and lost 10 of 24 at p99. The engine handles about 8.9 million messages per second on one laptop core.
 
 **2 minutes.** Add recovery: Two lines carry the same messages. If one is lost on both, the partition stops, asks for it again, and after three tries loads a snapshot. The interesting part is that a snapshot repairs the book but not the history. A strategy that counts trades must wait longer. In one recorded run, ignoring this allowed 452 decisions on wrong counts.
 

@@ -34,7 +34,7 @@ Ratios below 1 mean the selected layout took less time. Brackets are 95% interva
 
 The rule ranked only layouts that were eligible in every validation regime. `sparse_ids` and `distant` have memory limits that exclude the direct ID table and full-range ladder, so the surviving list was led by compact hash-based designs. All 504 level-3 layouts were eligible in each of the four unseen regimes, so the restriction bought nothing there. The same rule picked a sorted price vector in the eight-layout subset, although a bitmap ladder was up to four times faster.
 
-A better rule would condition on the session's declared constraints: rank layouts using only validation regimes in which they were eligible. That is a hypothesis. This holdout is spent, so testing it needs new seeds and a new frozen selection. The result above stays as recorded.
+A better rule would condition on the session's declared constraints: rank layouts using only validation regimes in which they were eligible. That is a hypothesis. This holdout is spent, so testing it needs new seeds and a new frozen selection. The result above stays as recorded. The [test on new data](selection-generalization-v1.md) followed.
 
 ## Limits
 

@@ -204,16 +204,18 @@
    "depends": [
     "SEL-01"
    ],
-   "module": "forge/select.py",
+   "module": "forge/{select,generalize,draw}.py",
    "tests": [
-    "tests/python/test_select.py"
+    "tests/python/test_select.py",
+    "tests/python/test_generalize.py",
+    "tests/python/test_draw.py"
    ],
    "command": "tools/bf verify P07",
    "evidence": "evidence/P07/holdout.json",
    "measured": null,
    "status": "VERIFIED",
-   "limitation": "The fallback for unseen regimes lost to B2; see docs/results/selection-holdout-v1.md",
-   "next": "Constraint-aware fallback on fresh holdout seeds"
+   "limitation": "The second rule wins on time per update for unseen regimes but is unsafe at p99 in 2 of 24; see docs/results/selection-generalization-v1.md",
+   "next": "A rule that notices thin books with distant prices, on a new draw"
   },
   {
    "id": "NET-01",
@@ -519,7 +521,7 @@
    "scope": "Selection quality",
    "target": "held-out p99 within 5% of best eligible baseline; median regret ≤5%",
    "result": "MISSED",
-   "measured": "p99 within 5% in 6 of 10 held-out regimes; median regret 3.6% time per update, 18.1% p99",
+   "measured": "p99 within 5% in 6 of 10 held-out regimes; median regret 3.6% time per update, 18.1% p99. The second rule on 24 new regimes: 18 of 24, median regret 0.5% for both",
    "evidence": "evidence/P07/holdout.json"
   },
   {

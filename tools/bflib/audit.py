@@ -146,18 +146,41 @@ def numbers(root: Path) -> Findings:
             yield f"stream {name}: {stream['ns'][name]} ns published, {_rank(pairs, q) * tick:.0f} from the raw data"
 
 
+def _committed_in_order(what: str, *paths: str) -> Findings:
+    """Every file was final before the next one appeared, and the last was written once."""
+    history = [git("log", "--reverse", "--format=%H", "--", p).splitlines() for p in paths]
+    if not all(history) or any(a[-1] == b[0] or git("merge-base", a[-1], b[0]) != a[-1] for a, b in zip(history, history[1:])):
+        yield f"{what} was not committed before its evaluation"
+    if len(history[-1]) != 1:
+        yield f"{paths[-1]} was written {len(history[-1])} times"
+
+
+def generalization(root: Path) -> Findings:
+    """The second rule follows from its development timings and was fixed, after its protocol, before the one evaluation."""
+    from forge import draw, generalize
+
+    rule, result, times = (_json(root / f"evidence/P07/{n}.json") for n in ("generalization-rule", "generalization", "development-times"))
+    if not generalize.digest_of(generalize.fit(times["regimes"])) == generalize.digest_of(rule["rules"]) == rule["rules_sha256"] == result["rules_sha256"]:
+        yield "the evaluated rule is not the one that the development timings give"
+    protocol = _json(draw.PROTOCOL)
+    if result["protocol"] != protocol:
+        yield "the generalization protocol changed after the evaluation"
+    if set(result["regimes"]) != {r for r, _, _ in generalize.holdout_sessions(protocol)}:
+        yield "the evaluation does not cover every held-out regime"
+    if set(times["regimes"]) & set(result["regimes"]):
+        yield "a held-out regime was used in development"
+    if result["targets"] != {o: generalize.verdicts({r: e | e["objectives"][o] for r, e in result["regimes"].items()}) for o in generalize.METRICS}:
+        yield "a published verdict does not follow from the measured ratios"
+    yield from _committed_in_order("the rule", "configs/protocols/generalization-v1.json", "evidence/P07/generalization-rule.json", "evidence/P07/generalization.json")
+
+
 def selection(root: Path) -> Findings:
     """The frozen choice is unchanged, was committed before its evaluation, and used no reserved session early."""
     frozen, holdout = _json(root / "evidence/P07/frozen.json"), _json(root / "evidence/P07/holdout.json")
     digest = hashlib.sha256(json.dumps(frozen["selection"], sort_keys=True).encode()).hexdigest()
     if not digest == frozen["selection_sha256"] == holdout["selection_sha256"]:
         yield "the evaluated selection is not the frozen one"
-    history = lambda p: git("log", "--reverse", "--format=%H", "--", p).splitlines()
-    first = {k: history(f"evidence/P07/{k}.json") for k in ("frozen", "holdout")}
-    if not all(first.values()) or git("merge-base", first["frozen"][-1], first["holdout"][0]) != first["frozen"][-1] or first["frozen"][-1] == first["holdout"][0]:
-        yield "the selection was not committed before its evaluation"
-    if len(first["holdout"]) != 1:
-        yield f"the holdout result was written {len(first['holdout'])} times"
+    yield from _committed_in_order("the selection", "evidence/P07/frozen.json", "evidence/P07/holdout.json")
     splits = _json(ROOT / "configs/splits.json")
     race = _json(root / "evidence/P06/race.json")["regimes"]
     if early := set(race) & set(splits["reserved_regimes"]):
@@ -285,7 +308,7 @@ def online(root: Path) -> Findings:
                 yield f"{u} is gone"
 
 
-CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, counters, fixtures, statements, privacy, release, online)}
+CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, generalization, counters, fixtures, statements, privacy, release, online)}
 
 
 def audit() -> dict:

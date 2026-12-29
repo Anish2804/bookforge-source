@@ -64,8 +64,15 @@ def test_a_swapped_selection_is_noticed(copy):
     assert new(audit.selection, copy, lambda: edit(copy / "evidence/P07/frozen.json", swap)) == ["the evaluated selection is not the frozen one"]
 
 
+def test_a_changed_rule_timing_or_verdict_is_noticed(copy):
+    at = lambda name, change: lambda: edit(copy / f"evidence/P07/{name}.json", change)
+    assert new(audit.generalization, copy, at("generalization", lambda r: r["targets"]["p99"]["safe"].update(verdict="MET"))) == ["a published verdict does not follow from the measured ratios"]
+    slower = lambda r: [e["times"]["p99"].update(L167=[999.0, 999.0]) for e in r["regimes"].values() if "L167" in e["times"]["p99"]]
+    assert new(audit.generalization, copy, at("development-times", slower)) == ["the evaluated rule is not the one that the development timings give"]
+
+
 def test_the_undamaged_evidence_has_none_of_these_problems(copy):
-    for check in (audit.files_intact, audit.numbers, audit.selection):
+    for check in (audit.files_intact, audit.numbers, audit.selection, audit.generalization):
         assert list(check(copy)) == []
 
 

@@ -1,6 +1,6 @@
 # 16. Trust a layout only where it was measured to win
 
-Status: accepted, awaiting its one evaluation on held-out sessions
+Status: accepted for mean time. For p99 it missed three of four targets on held-out sessions ([result](../results/selection-generalization-v1.md))
 
 ## Decision
 
@@ -24,8 +24,8 @@ Each was judged by hiding one development regime at a time, and by hiding whole 
 
 ## Limits
 
-One processor, synthetic sessions. The 8 MiB limit rests on a single regime beyond it. A machine with another cache needs its own development run.
+The size of the id table is the only thing that triggers caution. Thin books with distant prices need it too, which the evaluation showed. One processor, synthetic sessions. The 8 MiB limit rests on a single regime beyond it. A machine with another cache needs its own development run.
 
 ## What would change this
 
-A MISSED verdict in the evaluation under `configs/protocols/generalization-v1.json`.
+A rule that also looks at the distance between occupied prices, if it holds on a new draw. The present one, under `configs/protocols/generalization-v1.json`, is spent.
