@@ -315,8 +315,7 @@ Result<bool> JournalWriter::drain() {
 
 Result<std::uint64_t> JournalWriter::append(const Input& input) {
     if (failed_) return fail(ErrorCode::IoError, "the journal writer stopped after an earlier error");
-    if (input.kind < InputKind::Datagram || input.kind > InputKind::Rebuild || input.at_ns < last_at_ || input.bytes.size() > kMaxInputBytes)
-        return fail(ErrorCode::InvalidField, "input has an unknown kind, runs back in time or is too large");
+    if (!acceptable(input, last_at_)) return fail(ErrorCode::InvalidField, kUnacceptableInput);
     const std::size_t size = kOverhead + input.bytes.size();
     if (!buffer_.empty() && buffer_.size() + size > options_.buffer_bytes) {
         if (options_.mode == CaptureMode::Sampled) {

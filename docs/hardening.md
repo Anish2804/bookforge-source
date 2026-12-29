@@ -35,7 +35,7 @@ Coverage leaves out `net` and `platform`, which wrap system calls, and `portable
 | Lost tail | Heartbeat reveals it, repair or snapshot follows | `heartbeat_reveals_a_lost_tail`, soak |
 | Burst replacement | Books stay correct, readiness is withdrawn during the gap | recovery lab scenarios, soak |
 | Stale snapshot | Refused, the old book stays | `bad_snapshots_leave_the_old_book_alone`, soak |
-| Restart at each publication step | Nothing acknowledged is lost, nothing is published twice | `every_torn_write_leaves_a_readable_prefix`, 96 SIGKILLs in `test journal-faults`, `test_work_finished_before_a_crash_is_published_not_repeated` |
+| Restart at each publication step | Nothing acknowledged is lost, nothing is published twice | `every_torn_write_leaves_a_readable_prefix`, 192 SIGKILLs in `test journal-faults`, half of them with the background writer, `test_work_finished_before_a_crash_is_published_not_repeated` |
 | Damaged index or checkpoint | Rebuilt or skipped, same state | `damaged_checkpoints_and_index_cost_time_not_correctness` |
 | Full disk | The writer stops and only `resume` may continue. The service answers `storage_unavailable` and stays readable | `a_full_disk_loses_only_what_was_never_committed`, `test_a_full_disk_refuses_changes_and_keeps_answering` |
 | Killed process | Job is retried once, children end | `test_a_crash_ends_the_children_and_the_job_is_retried_once`, soak |

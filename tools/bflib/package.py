@@ -25,7 +25,7 @@ NAME = f"bookforge-{VERSION}-linux-x86_64"
 OUT = ARTIFACTS / "release"
 IMAGE = f"bookforge:{VERSION}"
 EMSCRIPTEN = "7.0.5"
-PROGRAMS = ("bf_replay", "bf_gen", "bf_profile", "bf_portable", "bf_primitives", "bf_corescan", "bf_wire", "bf_feedlab", "bf_recoverylab", "bf_recoverybench", "bf_timetravel", "bf_enginebench", "bf_soak")
+PROGRAMS = ("bf_replay", "bf_gen", "bf_profile", "bf_portable", "bf_primitives", "bf_corescan", "bf_wire", "bf_feedlab", "bf_recoverylab", "bf_recoverybench", "bf_timetravel", "bf_enginebench", "bf_soak", "bf_reflect")
 # Sources a running release reads. Tests, C++ and page sources stay in the repository.
 TREES = ("configs", "deploy", "docs", "forge", "reference", "schemas", "service", "tools", "evidence/P04/calibration.json", "evidence/P07/frozen.json", "tests/golden/traces/fifo_demo.jsonl",
          "pyproject.toml", "uv.lock", "requirements.json", "README.md", "LICENSE", *GENERATOR)

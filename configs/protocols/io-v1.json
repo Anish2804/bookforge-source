@@ -1,0 +1,37 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "io-v1",
+  "frozen": "2026-12-29",
+  "question": "Does leaving the disk to a second thread keep the engine's thread from waiting for it, and is one system call for many datagrams cheaper than one call for each?",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 2000000,
+  "blocks": 12,
+  "order_seed": 20261235,
+  "order": "independent random permutation of the subjects within each block, one process per run",
+  "processor": "the quietest physical core, chosen before each block without knowledge of the results. The journal's thread runs on the next physical core",
+  "journal": {
+    "subjects": {
+      "direct": "the caller writes and syncs",
+      "ring": "a second thread writes and syncs"
+    },
+    "rate_per_s": 1000000,
+    "commit_every": 20000,
+    "adopt": "MET when the longest append of the background journal is under limit_ns in every run, no append found the ring full, and both subjects left the same bytes on disk",
+    "limit_ns": 1000000,
+    "reported": "append, commit and, for the background journal, the time until a requested commit is durable"
+  },
+  "receive": {
+    "backlogs": [
+      1,
+      32,
+      256
+    ],
+    "batch": 32,
+    "adopt": "MET when the 95% interval of batch over single lies below 1 at backlogs of 32 and 256 and does not exceed 1.05 at a backlog of 1. Otherwise the engine keeps receiving one at a time",
+    "timed": "receiving, applying and publishing a backlog that the kernel already holds, on one thread"
+  },
+  "known_before": "trials on a busy desktop: longest append 12.2 ms direct against 36 µs in the background, one of them two blocks of this tool; batch over single about 1.5 at a backlog of 1 and 0.94 at 32 and 256; sendmmsg saved about 3% of sending on loopback and was not pursued",
+  "exclusions": "none: a run that loses a datagram or leaves a wrong book fails the campaign",
+  "power": "mains only, checked before and after"
+}

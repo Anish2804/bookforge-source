@@ -29,6 +29,15 @@ A directory of numbered segments of up to 8 MiB. Each holds a header with the fu
 
 Existing bytes are never changed. A restarted writer syncs the old tail and opens a new segment.
 
+`JournalWriter` syncs inside `append` when a segment is full, four times in all, so its caller waits for the disk. `BackgroundJournal` gives this work to a thread of its own, for callers that must not wait. The files are the same byte for byte.
+
+| | `JournalWriter` | `BackgroundJournal` |
+|---|---|---|
+| `append` | Writes and syncs when its turn comes | Copies into a 16 MiB ring. Waits only if the ring is full or the input exceeds half of it, and counts that |
+| Commit | `commit()` returns once the inputs are durable | `request_commit()` returns at once, and `durable()` tells what is safe. `commit()` waits |
+| Lost in a crash | Everything after the last commit | The same, with up to a ring more waiting to be written |
+| A failed disk | Reported by the call that met it | Reported by a later call, and final |
+
 | Mode | When the buffer is full |
 |---|---|
 | Lossless | `append` writes it out before returning. The stall is counted |

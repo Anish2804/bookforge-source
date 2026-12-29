@@ -26,6 +26,7 @@ The engine uses layout L167, which the frozen selection picked for the balanced 
 tools/bf test concurrency
 tools/bf bench matrix --profile native --resume
 tools/bf bench tail
+tools/bf bench io
 ```
 
 The protocol is `configs/protocols/matrix-v2.json`. Results are in `evidence/P11/engine-matrix/summary.md`. `--resume` reuses groups that an interrupted run completed on the same source. Every timing command refuses to run on battery.
@@ -39,6 +40,21 @@ Arrivals follow a schedule that never waits for the engine, so queueing is part 
 - A hole inside a message could be the engine's own doing. A control therefore serves the same schedule with plain memory accesses and no engine, and shows the holes the machine makes by itself. It is a comparison and no lower bound.
 - The report gives the time the scheduler kept the thread waiting. Interrupts do not appear there, only as holes.
 - The quietest processor is chosen again before each of the 12 blocks.
+
+`bench io` compares two ways of writing the journal and two ways of receiving. Its protocol is `configs/protocols/io-v1.json`, and [ADR 17](adr/0017-the-disk-gets-its-own-thread.md) holds the reasons.
+
+### Over a real network
+
+No physical network has been measured. Every UDP figure here is from loopback. This is how to measure one with two machines and a cable or switch between them:
+
+1. On the second machine: `bf_reflect --listen SECOND:9001 --to FIRST:9002`. It returns every datagram.
+2. On the first: `bf_enginebench TRACE udp --rate N --cpus 1,2 --via SECOND:9001 --listen FIRST:9002`.
+3. Repeat with rising rates up to the first loss, then at half the highest rate without loss. Repeat that rate in several runs.
+4. Run both programs on the first machine over loopback, with the same rate, for comparison.
+
+One clock takes both times, so the machines need no common time. The latency covers both crossings, the reflector and the engine. Half of it is not a one-way latency: that needs synchronized clocks and time stamps from the network card. `lost` counts both directions. `kernel_drops`, printed by both programs, shows what the two sockets lost. The rest was lost in the cards, the drivers or on the way (`ethtool -S`). The datagrams are neither encrypted nor authenticated, so use a network of your own.
+
+The two programs have been run together on loopback only.
 
 ## Results
 

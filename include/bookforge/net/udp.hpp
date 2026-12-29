@@ -1,9 +1,10 @@
-// Nonblocking IPv4 UDP for the local feed laboratory. Senders default to the loopback interface and
-// multicast uses TTL 0, so laboratory traffic never leaves the host.
+// Nonblocking IPv4 UDP. Endpoints default to the loopback interface and multicast uses TTL 0, so
+// traffic leaves the host only when a caller names another machine's unicast address.
 #pragma once
 #include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <utility>
 
 #include "bookforge/domain/result.hpp"
@@ -35,6 +36,9 @@ struct Endpoint {
     std::string address = "127.0.0.1";
     std::uint16_t port = 0;  // 0 lets the kernel choose; read it back with local()
 };
+
+// "ADDRESS:PORT". The address is checked when a socket uses it.
+[[nodiscard]] Result<Endpoint> parse_endpoint(std::string_view text);
 
 struct Datagram {
     std::size_t size = 0;    // bytes written to the buffer

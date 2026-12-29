@@ -3,9 +3,13 @@
 //   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|wake|counters|sampled|stalled] [--live SOCKET]
 //   bf_enginebench TRACE.bfev tail    --rate N --start N --hole-ns N --limit-ns N   load, with every late message charged to a cause;
 //                                 --book control serves the schedule with plain memory accesses and no engine
-//   bf_enginebench TRACE.bfev udp     --rate N
+//   bf_enginebench TRACE.bfev udp     --rate N [--receive N]    up to N datagrams per system call; 1 uses recv()
+//                                 [--via ADDRESS:PORT --listen ADDRESS:PORT]   send to bf_reflect on another machine, which
+//                                 returns everything to --listen, so that one clock times both crossings
+//   bf_enginebench TRACE.bfev drain   --backlog N [--receive N]   the time to catch up with N datagrams the kernel holds
 //   bf_enginebench TRACE.bfev scale   --cpus A,B,...        one partition and one thread per CPU
-//   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY   record every input, committing at intervals
+//   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY [--rate N] [--path ring]   record every input, committing at intervals;
+//                                 ring leaves the disk to a second thread, on the second of --cpus
 //   bf_enginebench TRACE.bfev burst   --rate N --burst-rate N --burst-messages N --burst-every N [--virtual 1]
 //   bf_enginebench A.bfev,B.bfev,... stream [--laps N] [--rate N]   one trace in memory at a time
 //   bf_enginebench TRACE.bfev memory
@@ -26,10 +30,12 @@
 
 #include <barrier>
 #include <cstdlib>
+#include <deque>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <new>
+#include <optional>
 #include <thread>
 
 #include "bookforge/book/hand_ladder.hpp"
@@ -40,10 +46,11 @@
 #include "bookforge/engine/publisher.hpp"
 #include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
+#include "udp_batch.hpp"
 #include "bookforge/platform/delay_blame.hpp"
 #include "bookforge/platform/histogram.hpp"
 #include "bookforge/platform/tsc.hpp"
-#include "bookforge/replay/journal.hpp"
+#include "bookforge/replay/background_journal.hpp"
 
 static thread_local std::uint64_t allocations = 0;
 [[gnu::noinline]] void* operator new(std::size_t n) {
@@ -63,7 +70,8 @@ constexpr std::size_t kMaxDatagram = 1400;
 
 struct Options {
     std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir, live;
-    std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, burst_rate = 0, burst_messages = 0, burst_every = 0, start = 0, hole_ns = 0, limit_ns = 0;
+    std::optional<net::Endpoint> via, listen;
+    std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, receive = 1, backlog = 0, burst_rate = 0, burst_messages = 0, burst_every = 0, start = 0, hole_ns = 0, limit_ns = 0;
     bool simulated = false;
     std::vector<int> cpus;
 };
@@ -467,7 +475,7 @@ void run_control(const Input& in, const Options& o, const TscCalibration& cal) {
     if (std::ranges::all_of(memory, [](std::uint64_t v) { return v == 1; })) throw Failure("the control did no work");
 }
 
-// Loopback sockets, sender and engine on different CPUs. The schedule is shared memory, so a
+// Sender and engine on different CPUs, joined by loopback or by a reflector elsewhere. The schedule is shared memory, so a
 // datagram's intended time is known without sending it.
 template <class Book>
 void run_udp(const Input& in, const Options& o, const TscCalibration& cal) {
@@ -475,12 +483,12 @@ void run_udp(const Input& in, const Options& o, const TscCalibration& cal) {
     Histogram latency, late;
     const double interval = 1e9 / static_cast<double>(o.rate) / cal.ns_per_tick * static_cast<double>(o.batch);
     const std::uint64_t offered = in.timed.count() * o.reps;
-    std::uint64_t lost = 0, kernel = 0;
+    std::uint64_t lost = 0, kernel = 0, calls = 0, empty = 0;
     double ns = 0;
     for (std::uint64_t rep = 0; rep < o.reps; ++rep) {
-        auto receiver = net::UdpReceiver::open({}, 1 << 22);
+        auto receiver = net::UdpReceiver::open(o.listen.value_or(net::Endpoint{}), 1 << 22);
         if (!receiver) throw Failure(receiver.error().detail);
-        auto sender = net::UdpSender::connect(receiver->local());
+        auto sender = net::UdpSender::connect(o.via.value_or(receiver->local()));
         if (!sender) throw Failure(sender.error().detail);
         pin(cpu_at(o, 0));
         Engine<Book> engine(in, nullptr);
@@ -503,25 +511,34 @@ void run_udp(const Input& in, const Options& o, const TscCalibration& cal) {
         const std::uint64_t t = start.load();
         const std::uint64_t first = engine.partition().view().next;
         std::array<std::byte, 2048> buffer{};
+        net::BatchReceiver batch(o.receive, 2048);
         std::uint64_t received = 0, quiet = 0;
-        while (received < n) {
-            const auto got = receiver->receive(buffer);
-            if (!got) throw Failure(got.error().detail);
-            const auto& datagram = *got;
-            if (!datagram) {
-                const std::uint64_t now = __rdtsc();
-                if (!sent.load(std::memory_order_acquire)) quiet = now;
-                else if (static_cast<double>(now - quiet) * cal.ns_per_tick > 5e7) break;  // 50 ms after the last send
-                continue;
-            }
-            wire::Frame f;
-            const wire::Bytes bytes{buffer.data(), datagram->size};
+        const auto take = [&](wire::Bytes bytes) {
             engine.take(received + 2, bytes);
             const std::uint64_t end = tsc_end();
+            wire::Frame f;
             if (wire::parse_frame(bytes, f) != wire::FrameError::None) throw Failure("a datagram arrived damaged");
             const std::uint64_t index = (f.first - first) / o.batch;
             latency.record(end - (t + static_cast<std::uint64_t>(interval * static_cast<double>(index))));
             ++received;
+        };
+        while (received < n) {
+            const std::uint64_t before = received;
+            ++calls;
+            if (o.receive == 1) {
+                const auto got = receiver->receive(buffer);
+                if (!got) throw Failure(got.error().detail);
+                if (const auto& datagram = *got) take({buffer.data(), datagram->size});
+            } else {
+                const auto got = batch.receive(*receiver);
+                if (!got) throw Failure(got.error().detail);
+                for (const auto& datagram : *got) take(datagram.bytes);
+            }
+            if (received != before) continue;
+            ++empty;
+            const std::uint64_t now = __rdtsc();
+            if (!sent.load(std::memory_order_acquire)) quiet = now;
+            else if (static_cast<double>(now - quiet) * cal.ns_per_tick > 5e7) break;  // 50 ms after the last send
         }
         ns += static_cast<double>(tsc_end() - t) * cal.ns_per_tick;
         const auto drops = receiver->kernel_drops();
@@ -530,11 +547,57 @@ void run_udp(const Input& in, const Options& o, const TscCalibration& cal) {
         kernel += *drops;
         if (received == n) engine.check(in);
     }
-    std::printf("\"datagrams\":%zu,\"offered\":%llu,\"lost\":%llu,\"kernel_drops\":%llu,\"ns\":%.0f", in.timed.count(), static_cast<unsigned long long>(offered),
-                static_cast<unsigned long long>(lost), static_cast<unsigned long long>(kernel), ns);
+    std::printf("\"datagrams\":%zu,\"offered\":%llu,\"lost\":%llu,\"kernel_drops\":%llu,\"reflected\":%s,\"receive\":%llu,\"filled_calls\":%llu,\"empty_calls\":%llu,\"ns\":%.0f", in.timed.count(), static_cast<unsigned long long>(offered),
+                static_cast<unsigned long long>(lost), static_cast<unsigned long long>(kernel), o.via ? "true" : "false", static_cast<unsigned long long>(o.receive), static_cast<unsigned long long>(calls - empty),
+                static_cast<unsigned long long>(empty), ns);
     print_quantiles("latency", latency);
     print_quantiles("sender_lateness", late);
     write_histogram(o, latency);
+}
+
+// One thread: loopback queues a datagram before send() returns, so the backlog is complete when the
+// clock starts. What is timed is receiving, applying and publishing all of it.
+template <class Book>
+void run_drain(const Input& in, const Options& o, const TscCalibration& cal) {
+    if (o.backlog == 0 || o.backlog > in.timed.count()) throw Failure("drain needs a --backlog no longer than the trace");
+    auto receiver = net::UdpReceiver::open({}, 1 << 22);
+    if (!receiver) throw Failure(receiver.error().detail);
+    auto sender = net::UdpSender::connect(receiver->local());
+    if (!sender) throw Failure(sender.error().detail);
+    pin(cpu_at(o, 0));
+    Engine<Book> engine(in, nullptr);
+    std::array<std::byte, 2048> buffer{};
+    net::BatchReceiver batch(o.receive, 2048);
+    Histogram drains;
+    std::uint64_t calls = 0, done = 0, ticks = 0;
+    while (done < in.timed.count()) {
+        const std::uint64_t until = std::min<std::uint64_t>(done + o.backlog, in.timed.count());
+        const bool whole = until - done == o.backlog;
+        for (std::uint64_t i = done; i < until; ++i)
+            if (!sender->send(in.timed[i])) throw Failure("cannot send");
+        const std::uint64_t start = tsc_begin();
+        while (done < until) {
+            const std::uint64_t before = done;
+            ++calls;
+            if (o.receive == 1) {
+                const auto got = receiver->receive(buffer);
+                if (!got) throw Failure(got.error().detail);
+                if (const auto& datagram = *got) engine.take(++done + 1, {buffer.data(), datagram->size});
+            } else {
+                const auto got = batch.receive(*receiver);
+                if (!got) throw Failure(got.error().detail);
+                for (const auto& datagram : *got) engine.take(++done + 1, datagram.bytes);
+            }
+            if (done == before) throw Failure("the kernel dropped part of the backlog; use a shorter one");
+        }
+        const std::uint64_t took = tsc_end() - start;
+        ticks += took;
+        if (whole) drains.record(took);
+    }
+    engine.check(in);
+    std::printf("\"datagrams\":%zu,\"backlog\":%llu,\"receive\":%llu,\"calls\":%llu,\"ns_per_datagram\":%.1f", in.timed.count(), static_cast<unsigned long long>(o.backlog),
+                static_cast<unsigned long long>(o.receive), static_cast<unsigned long long>(calls), static_cast<double>(ticks) * cal.ns_per_tick / static_cast<double>(done));
+    print_quantiles("drain", drains);
 }
 
 // Independent partitions share nothing but the last-level cache and memory: each worker has its own
@@ -720,35 +783,65 @@ void run_stream(const std::string& traces, const Options& o, const TscCalibratio
     write_histogram(o, latency);
 }
 
-void run_journal(const Input& in, const Options& o, const TscCalibration& cal) {
-    if (o.dir.empty()) throw Failure("journal needs --dir");
+// Without --rate the inputs come as fast as the journal takes them. With it they follow a schedule, and
+// an append that waits for the disk shows how long the engine would have stood still.
+template <class Journal>
+void time_journal(const Input& in, const Options& o, const TscCalibration& cal, Journal& journal) {
     constexpr std::size_t kCommitEvery = 20'000;  // datagrams at risk between commits
-    pin(cpu_at(o, 0));
-    const replay::JournalConfig config{.id = 1, .limits = {}, .partitions = {{kSession, 1, {{kSymbol, in.config}}}}};
+    constexpr bool kBackground = std::is_same_v<Journal, replay::BackgroundJournal>;
     const auto must = [](const auto& r) {
         if (!r) throw Failure(r.error().detail);
     };
-    auto writer = replay::JournalWriter::create(o.dir, config);
-    must(writer);
-    Histogram commits, appends;
+    const double interval = o.rate == 0 ? 0 : 1e9 / static_cast<double>(o.rate) / cal.ns_per_tick * static_cast<double>(o.batch);
+    Histogram commits, appends, durable;
+    struct Asked {
+        std::uint64_t at, inputs;
+    };
+    std::deque<Asked> waiting;
     const std::uint64_t start = tsc_begin();
     for (std::size_t i = 0; i < in.timed.count(); ++i) {
+        const std::uint64_t due = start + static_cast<std::uint64_t>(interval * static_cast<double>(i));
+        while (__rdtsc() < due) _mm_pause();
         const std::uint64_t before = tsc_begin();
-        must(writer->append({.kind = replay::InputKind::Datagram, .at_ns = i, .bytes = in.timed[i]}));
+        must(journal.append({.kind = replay::InputKind::Datagram, .at_ns = i, .bytes = in.timed[i]}));
         appends.record(tsc_end() - before);
-        if ((i + 1) % kCommitEvery == 0) {
-            const std::uint64_t t = tsc_begin();
-            must(writer->commit());
-            commits.record(tsc_end() - t);
+        const bool commit = (i + 1) % kCommitEvery == 0;
+        const std::uint64_t t = tsc_begin();
+        if constexpr (kBackground) {
+            if (commit) {
+                must(journal.request_commit());
+                waiting.push_back({t, journal.next()});
+            }
+            while (!waiting.empty() && journal.durable() >= waiting.front().inputs) {
+                durable.record(tsc_end() - waiting.front().at);
+                waiting.pop_front();
+            }
+        } else if (commit) {
+            must(journal.commit());
         }
+        if (commit) commits.record(tsc_end() - t);
     }
-    must(writer->close());
+    const double taken = static_cast<double>(tsc_end() - start) * cal.ns_per_tick;
+    must(journal.close());
     const double ns = static_cast<double>(tsc_end() - start) * cal.ns_per_tick;
     std::uintmax_t bytes = 0;
     for (const auto& f : std::filesystem::directory_iterator(o.dir)) bytes += f.file_size();
-    std::printf("\"datagrams\":%zu,\"input_bytes\":%zu,\"journal_bytes\":%ju,\"commit_every\":%zu,\"ns\":%.0f", in.timed.count(), in.timed.bytes(), bytes, kCommitEvery, ns);
+    std::printf("\"datagrams\":%zu,\"input_bytes\":%zu,\"journal_bytes\":%ju,\"commit_every\":%zu,\"stalls\":%llu,\"taken_ns\":%.0f,\"ns\":%.0f", in.timed.count(), in.timed.bytes(), bytes, kCommitEvery,
+                static_cast<unsigned long long>(journal.stalls()), taken, ns);
     if (commits.count() != 0) print_quantiles("commit", commits);
+    if (durable.count() != 0) print_quantiles("until_durable", durable);
     print_quantiles("append", appends);
+}
+void run_journal(const Input& in, const Options& o, const TscCalibration& cal) {
+    if (o.dir.empty()) throw Failure("journal needs --dir");
+    const replay::JournalConfig config{.id = 1, .limits = {}, .partitions = {{kSession, 1, {{kSymbol, in.config}}}}};
+    const auto run_with = [&](auto journal) {
+        if (!journal) throw Failure(journal.error().detail);
+        pin(cpu_at(o, 0));
+        time_journal(in, o, cal, *journal);
+    };
+    if (o.path == "ring") run_with(replay::BackgroundJournal::create(o.dir, config, {.cpu = cpu_at(o, 1)}));
+    else run_with(replay::JournalWriter::create(o.dir, config));
 }
 
 template <class Book>
@@ -805,6 +898,7 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
     else if (o.mode == "load") run_load<Book>(in, o, cal);
     else if (o.mode == "tail") run_tail<Book>(in, o, cal);
     else if (o.mode == "udp") run_udp<Book>(in, o, cal);
+    else if (o.mode == "drain") run_drain<Book>(in, o, cal);
     else if (o.mode == "burst") run_burst<Book>(in, o, cal);
     else if (o.mode == "journal") run_journal(in, o, cal);
     else if (o.mode == "memory") run_memory<Book>(in);
@@ -813,17 +907,19 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
 
 int main_checked(int argc, char** argv) {
     const auto usage = [](const char* problem) { return std::fprintf(stderr, "bf_enginebench: %s\n", problem), 2; };
-    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|tail|udp|scale|burst|stream|journal|memory|idle [--option value]...");
+    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|tail|udp|drain|scale|burst|stream|journal|memory|idle [--option value]...");
     Options o;
     o.mode = argv[2];
     const auto one_of = [](const std::string& v, std::initializer_list<const char*> allowed) { return std::ranges::find(allowed, v) != allowed.end(); };
-    if (!one_of(o.mode, {"load", "tail", "udp", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
+    if (!one_of(o.mode, {"load", "tail", "udp", "drain", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
     for (int i = 3; i < argc; i += 2) {
         const std::string name = argv[i], value = argv[i + 1];
         const auto n = parse_u64(value);
         if (name == "--rate" && n) o.rate = *n;
         else if (name == "--batch" && n && *n > 0) o.batch = *n;
         else if (name == "--reps" && n && *n > 0) o.reps = *n;
+        else if (name == "--receive" && n && *n > 0 && *n <= 1024) o.receive = *n;
+        else if (name == "--backlog" && n) o.backlog = *n;
         else if (name == "--laps" && n && *n > 0) o.laps = *n;
         else if (name == "--burst-rate" && n) o.burst_rate = *n;
         else if (name == "--burst-messages" && n) o.burst_messages = *n;
@@ -838,7 +934,11 @@ int main_checked(int argc, char** argv) {
         else if (name == "--histogram") o.histogram = value;
         else if (name == "--dir") o.dir = value;
         else if (name == "--live") o.live = value;
-        else if (name == "--cpus") {
+        else if (name == "--via" || name == "--listen") {
+            auto e = net::parse_endpoint(value);
+            if (!e) return usage(e.error().detail.c_str());
+            (name == "--via" ? o.via : o.listen) = std::move(*e);
+        } else if (name == "--cpus") {
             std::stringstream list(value);
             for (std::string item; std::getline(list, item, ',');) {
                 const auto cpu = parse_u64(item);
@@ -848,6 +948,7 @@ int main_checked(int argc, char** argv) {
         } else return usage(("invalid option " + name).c_str());
     }
     if (!o.live.empty() && (o.mode != "load" || o.observer != "sampled")) return usage("--live needs load and --observer sampled");
+    if (o.via.has_value() != o.listen.has_value() || (o.via && o.mode != "udp")) return usage("--via and --listen belong together and to udp");
     if (o.book == "control" && o.mode != "tail") return usage("--book control needs tail");
     const auto cal = calibrate_tsc();
     if (!cal.usable) return usage("the time-stamp counter is not usable here");

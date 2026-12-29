@@ -46,14 +46,14 @@ def _check_contents(directory: Path, at_least: int) -> int:
     return seen
 
 
-def _kill_loop(job: tuple[int, Path]) -> dict:
+def _kill_loop(job: tuple[int, Path, tuple[str, ...]]) -> dict:
     """Kills the writer without warning, checks what it had acknowledged, resumes, repeats."""
-    seed, root = job
-    rng, directory = random.Random(seed), root / f"killed-{seed}"
+    seed, root, how = job
+    rng, directory = random.Random(f"{seed}{how}"), root / f"killed-{seed}{''.join(how)}"
     acknowledged = kills = torn = 0
     for attempt in range(12):
         resume = ["--resume"] if (directory / "segment-00000000.bfj").exists() else []
-        p = subprocess.Popen([str(WRITER), str(directory), "100000000", str(rng.randrange(1, 40)), *resume], stdout=subprocess.PIPE, text=True)
+        p = subprocess.Popen([str(WRITER), str(directory), "100000000", str(rng.randrange(1, 40)), *resume, *how], stdout=subprocess.PIPE, text=True)
         time.sleep(rng.uniform(0.005, 0.15))
         p.send_signal(signal.SIGKILL)
         out, _ = p.communicate()
@@ -63,18 +63,18 @@ def _kill_loop(job: tuple[int, Path]) -> dict:
         if (directory / "segment-00000000.bfj").exists():
             _check_contents(directory, acknowledged)
             torn += _tool("info", directory)["interrupted_tail_bytes"] > 0
-    return {"kills": kills, "acknowledged": acknowledged, "runs_ending_in_a_torn_record": torn}
+    return {"writer": "background" if how else "direct", "kills": kills, "acknowledged": acknowledged, "runs_ending_in_a_torn_record": torn}
 
 
-def _full_disk(root: Path) -> dict:
+def _full_disk(root: Path, *how: str) -> dict:
     """A file size limit makes write() fail part way, as a full disk does. Nothing real is filled."""
-    directory = root / "full"
-    done = subprocess.run([str(WRITER), str(directory), "5000", "7", "--file-limit", "9000"], capture_output=True, text=True, check=False)
+    directory = root / f"full{''.join(how)}"
+    done = subprocess.run([str(WRITER), str(directory), "5000", "7", "--file-limit", "9000", *how], capture_output=True, text=True, check=False)
     acks = [int(line.split()[1]) for line in done.stdout.splitlines() if line.startswith("ack ")]
     if done.returncode != 3 or "cannot append" not in done.stderr or not acks:
         raise BfError(f"the full disk was not reported: exit {done.returncode}, {done.stderr!r}")
     kept = _check_contents(directory, acks[-1])
-    run([WRITER, directory, "5000", "7", "--resume"], capture=True, timeout=30)  # space is back
+    run([WRITER, directory, "5000", "7", "--resume", *how], capture=True, timeout=30)  # space is back
     return {"error": done.stderr.strip(), "acknowledged": acks[-1], "readable": kept, "after_resume": _check_contents(directory, 5000)}
 
 
@@ -86,8 +86,8 @@ def journal_faults() -> dict:
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:
         root = Path(tmp)
         with ThreadPoolExecutor(jobs()) as pool:
-            killed = list(pool.map(_kill_loop, [(s, root) for s in range(8)]))
-        disk = _full_disk(root)
+            killed = list(pool.map(_kill_loop, [(s, root, how) for how in ((), ("--background",)) for s in range(8)]))
+        disk = {"direct": _full_disk(root), "background": _full_disk(root, "--background")}
         lossless = run([WRITER, root / "lossless", "20000", "1000"], capture=True, timeout=30).stdout.splitlines()[-1]
         sampled = run([WRITER, root / "sampled", "2000", "1000", "--sampled"], capture=True, timeout=30).stdout.splitlines()[-1]
         _check_contents(root / "lossless", 20000)
@@ -95,11 +95,11 @@ def journal_faults() -> dict:
     if " dropped 0 " not in lossless or " dropped 0 " in sampled or "sampled journal" not in refused.stderr:
         raise BfError(f"capture modes: {lossless!r} {sampled!r} {refused.stderr!r}")
     kills = sum(k["kills"] for k in killed)
-    if not any(k["acknowledged"] for k in killed):
+    if not all(any(k["acknowledged"] for k in killed if k["writer"] == w) for w in ("direct", "background")):
         raise BfError("no writer lived long enough to commit")
     report = {"unit": unit, "kills": kills, "kill_runs": killed, "full_disk": disk, "lossless": lossless, "sampled": sampled}
     evidence("P10", "journal-faults", report, started)
-    print(f"journal-faults: {kills} kills, {sum(k['acknowledged'] for k in killed)} acknowledged inputs all intact, full disk: {disk['error']}")
+    print(f"journal-faults: {kills} kills, {sum(k['acknowledged'] for k in killed)} acknowledged inputs all intact, full disk: {disk['direct']['error']}")
     return report
 
 

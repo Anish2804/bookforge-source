@@ -3,16 +3,16 @@
   "check": "journal-faults",
   "command": [
     "tools/bf",
-    "verify",
-    "P11"
+    "test",
+    "journal-faults"
   ],
-  "recorded_utc": "2026-12-29T16:18:27Z",
-  "elapsed_s": 12.5,
+  "recorded_utc": "2026-12-29T18:23:58Z",
+  "elapsed_s": 17.95,
   "source": {
-    "commit": "d27ed2207e08864c348ffbb2cfced49061000c8f",
+    "commit": "790cf604efd386877325640c113f28c8ceee6606",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "a48121195be4165a582a8f30b0389b7276a8ef377b78ef570ba2ac50934a8313"
+    "diff_sha256": "0ca6c05edcaf138482841c18ac8d11b15c2785c600d7163bc1ff9ffac6e78651"
   },
   "unit": {
     "binaries": 1,
@@ -20,54 +20,118 @@
     "failed": 0,
     "checks": 14670
   },
-  "kills": 96,
+  "kills": 192,
   "kill_runs": [
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 3720,
+      "acknowledged": 2895,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 2142,
+      "acknowledged": 2898,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 3906,
+      "acknowledged": 2479,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 2278,
+      "acknowledged": 2322,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 2236,
+      "acknowledged": 3168,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 2930,
+      "acknowledged": 3663,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "direct",
       "kills": 12,
-      "acknowledged": 3660,
+      "acknowledged": 2627,
+      "runs_ending_in_a_torn_record": 2
+    },
+    {
+      "writer": "direct",
+      "kills": 12,
+      "acknowledged": 2220,
       "runs_ending_in_a_torn_record": 0
     },
     {
+      "writer": "background",
       "kills": 12,
-      "acknowledged": 2584,
+      "acknowledged": 3084,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2737,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 3468,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2052,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 1392,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2448,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2400,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2060,
       "runs_ending_in_a_torn_record": 0
     }
   ],
   "full_disk": {
-    "error": "cannot append to segment-00000000.bfj: File too large",
-    "acknowledged": 63,
-    "readable": 64,
-    "after_resume": 5000
+    "direct": {
+      "error": "cannot append to segment-00000000.bfj: File too large",
+      "acknowledged": 63,
+      "readable": 64,
+      "after_resume": 5000
+    },
+    "background": {
+      "error": "cannot append to segment-00000000.bfj: File too large",
+      "acknowledged": 63,
+      "readable": 64,
+      "after_resume": 5000
+    }
   },
   "lossless": "closed 20000 dropped 0 stalls 1370",
   "sampled": "closed 2000 dropped 6500 stalls 0"

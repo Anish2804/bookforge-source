@@ -21,14 +21,17 @@ TOOL = BUILD / "release/bf_enginebench"
 def concurrency() -> None:
     """The threaded and ISA tests, natively and under ThreadSanitizer."""
     started = time.time()
-    native = ctest("release", "^unit_concurrency$")
+    native = ctest("release", "^unit_(concurrency|background_journal)$")
     build("tsan")
     # This kernel's address randomization exceeds what GCC 13's runtime can map, so it is off for this process only.
-    done = run(["setarch", "-R", BUILD / "tsan/tests/unit_concurrency"], capture=True, check=False, timeout=300)
-    if done.returncode != 0 or "ThreadSanitizer" in done.stderr:
-        raise BfError(f"ThreadSanitizer:\n{done.stderr[:4000]}")
-    evidence("P11", "concurrency", {"native": native, "thread_sanitizer": json.loads(done.stdout.split("BFTEST ", 1)[1])}, started)
-    print("tsan unit_concurrency: no reports")
+    watched = {}
+    for name in ("unit_concurrency", "unit_background_journal"):
+        done = run(["setarch", "-R", BUILD / "tsan/tests" / name], capture=True, check=False, timeout=300)
+        if done.returncode != 0 or "ThreadSanitizer" in done.stderr:
+            raise BfError(f"ThreadSanitizer, {name}:\n{done.stderr[:4000]}")
+        watched[name] = json.loads(done.stdout.split("BFTEST ", 1)[1])
+    evidence("P11", "concurrency", {"native": native, "thread_sanitizer": watched}, started)
+    print(f"tsan {' and '.join(watched)}: no reports")
 
 
 def physical_cpus() -> list[int]:

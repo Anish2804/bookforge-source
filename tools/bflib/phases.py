@@ -20,7 +20,7 @@ PHASES: dict[str, dict] = {
     "P08": {"needs": ["P03"], "commands": [["test", "wire"], ["lab", "network", "--scenario", "dual-line"]]},
     "P09": {"needs": ["P08"], "commands": [["test", "recovery"], ["lab", "compare-pause"]]},
     "P10": {"needs": ["P09"], "commands": [["test", "journal-faults"], ["replay", "verify-seeks", "--count", "1000"]]},
-    "P11": {"needs": ["P07", "P10"], "commands": [["test", "concurrency"], ["bench", "matrix", "--profile", "native", "--resume"], ["bench", "tail"], ["web", "build"], ["bench", "page"], ["bench", "page-live"]]},
+    "P11": {"needs": ["P07", "P10"], "commands": [["test", "concurrency"], ["bench", "matrix", "--profile", "native", "--resume"], ["bench", "tail"], ["bench", "io"], ["web", "build"], ["bench", "page"], ["bench", "page-live"]]},
     "P12": {"needs": ["P10"], "commands": [["test", "api"], ["test", "storage-restore"], ["bench", "service"]]},
     "P13": {"needs": ["P07", "P10"], "commands": [["build", "--preset", "wasm"], ["test", "wasm-parity"]]},
     "P14": {"needs": ["P12", "P13"], "commands": [["web", "build"], ["test", "browser"], ["web", "audit"]]},

@@ -1,11 +1,13 @@
 #include "bftest.hpp"
 #include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
+#include "udp_batch.hpp"
 
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <cstring>
 using namespace bf;
 using namespace bf::net;
@@ -40,6 +42,32 @@ static void delivers(const char* address) {
 }
 TEST(unicast_preserves_boundaries_and_reports_truncation) { delivers("127.0.0.1"); }
 TEST(multicast_reaches_a_local_member) { delivers("239.255.77.9"); }
+TEST(a_batch_takes_what_is_waiting_and_keeps_order_and_length) {
+    const auto receiver = UdpReceiver::open({}, 1 << 16);
+    REQUIRE(receiver.has_value());
+    const auto sender = UdpSender::connect(receiver->local());
+    REQUIRE(sender.has_value());
+    BatchReceiver batch(4, 100);
+    const auto idle = batch.receive(*receiver);
+    CHECK(idle.has_value() && idle->empty());
+    for (const std::size_t n : {10U, 0U, 101U, 30U, 100U}) CHECK(sender->send(payload(n)));
+    CHECK(readable(*receiver, 1000));
+    const auto first = batch.receive(*receiver);
+    REQUIRE(first.has_value() && first->size() == 4);
+    CHECK((*first)[0].bytes.size() == 10 && (*first)[1].bytes.empty() && (*first)[3].bytes.size() == 30);
+    CHECK((*first)[2].truncated && (*first)[2].bytes.size() == 100);
+    CHECK(!(*first)[0].truncated && !(*first)[3].truncated && std::ranges::equal((*first)[3].bytes, payload(30)));
+    const auto rest = batch.receive(*receiver);
+    REQUIRE(rest.has_value() && rest->size() == 1);
+    CHECK((*rest)[0].bytes.size() == 100 && !(*rest)[0].truncated);  // nothing is left over from the batch before
+    CHECK(batch.receive(*receiver)->empty());
+}
+TEST(an_endpoint_is_an_address_and_a_port) {
+    const auto e = parse_endpoint("192.0.2.7:9000");
+    REQUIRE(e.has_value());
+    CHECK(e->address == "192.0.2.7" && e->port == 9000);
+    for (const char* bad : {"", "192.0.2.7", "192.0.2.7:", "192.0.2.7:0", "192.0.2.7:65536", "192.0.2.7:9x"}) CHECK(!parse_endpoint(bad).has_value());
+}
 TEST(kernel_drops_are_counted) {
     const auto receiver = UdpReceiver::open({}, 4096);
     REQUIRE(receiver.has_value());

@@ -269,7 +269,8 @@
    ],
    "module": "include/bookforge/replay, src/replay, reference/journal.py",
    "tests": [
-    "unit_replay"
+    "unit_replay",
+    "unit_background_journal"
    ],
    "command": "tools/bf verify P10",
    "evidence": "evidence/P10/verify.json",

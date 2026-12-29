@@ -58,6 +58,10 @@ struct WriterOptions {
     std::size_t buffer_bytes = 1U << 16U;
 };
 inline constexpr std::size_t kMaxInputBytes = 1U << 26U;
+inline constexpr const char* kUnacceptableInput = "input has an unknown kind, runs back in time or is too large";
+[[nodiscard]] inline bool acceptable(const Input& input, std::uint64_t last_at_ns) noexcept {
+    return input.kind >= InputKind::Datagram && input.kind <= InputKind::Rebuild && input.at_ns >= last_at_ns && input.bytes.size() <= kMaxInputBytes;
+}
 
 // Closes on destruction.
 class File {
@@ -93,6 +97,7 @@ public:
     Result<bool> drain();
 
     [[nodiscard]] std::uint64_t next() const noexcept { return next_; }
+    [[nodiscard]] std::uint64_t last_at() const noexcept { return last_at_; }
     [[nodiscard]] std::uint64_t stalls() const noexcept { return stalls_; }
     [[nodiscard]] std::uint64_t dropped() const noexcept { return dropped_; }
 

@@ -4,7 +4,8 @@
 //
 // Three threads share only the queues production uses. The publisher generates two instruments,
 // packs them into two redundant lines and damages the transport. The engine recovers, publishes and
-// at times records a journal. The auditor drains observer samples and replays finished journals.
+// at times records a journal, whose disk work has a thread of its own. The auditor drains observer
+// samples and replays finished journals.
 //
 // Truth is the publisher's own ReferenceBook. Whenever the engine is READY its best levels must
 // equal the truth at its cursor, and at the end of a session the whole books must. Occupancy is held
@@ -23,6 +24,7 @@
 #include "bookforge/domain/decimal.hpp"
 #include "bookforge/engine/engine_book.hpp"
 #include "bookforge/engine/publisher.hpp"
+#include "bookforge/replay/background_journal.hpp"
 #include "bookforge/replay/timeline.hpp"
 
 namespace {
@@ -452,7 +454,7 @@ private:
             s_.n.restarts.add();
             if (number_ % kJournalEvery == 2) {
                 const auto dir = s_.o.dir / ("journal-" + std::to_string(number_));
-                auto w = replay::JournalWriter::create(dir, {.id = number_, .limits = {}, .partitions = {{name, 1, instruments(s_.o)}}});
+                auto w = replay::BackgroundJournal::create(dir, {.id = number_, .limits = {}, .partitions = {{name, 1, instruments(s_.o)}}});
                 if (!w) return s_.fail("journal: " + w.error().detail);
                 journal_.emplace(std::move(*w));
                 journal_dir_ = dir;
@@ -479,7 +481,7 @@ private:
         if (journal_) {
             if (const auto r = journal_->append(in); !r) return s_.fail("journal: " + r.error().detail);
             if (in.at_ns - committed_at_ > 1'000'000'000) {
-                if (const auto r = journal_->commit(); !r) return s_.fail("journal: " + r.error().detail);
+                if (const auto r = journal_->request_commit(); !r) return s_.fail("journal: " + r.error().detail);
                 committed_at_ = in.at_ns;
             }
         }
@@ -551,7 +553,7 @@ private:
     std::mt19937_64 rng_;
     std::unique_ptr<Engine> partition_;
     std::unique_ptr<engine::Publisher> publisher_;
-    std::optional<replay::JournalWriter> journal_;
+    std::optional<replay::BackgroundJournal> journal_;
     fs::path journal_dir_;
     std::uint64_t number_ = 0, started_ = 0, committed_at_ = 0, behind_since_ = 0, uncertain_since_ = 0;
 };
