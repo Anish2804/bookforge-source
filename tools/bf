@@ -6,6 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VENV = ROOT / ".venv/bin/python"
+if (ROOT / "release.json").exists():
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"  # a release never changes its own directory
+    sys.dont_write_bytecode = True
 if VENV.exists() and Path(sys.prefix) != VENV.parent.parent:
     os.execv(VENV, [str(VENV), *sys.argv])  # locked dependencies when available
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]

@@ -23,7 +23,7 @@ tools/bf release rollback --root ~/bookforge     # stop the service first
 
 Needs Ubuntu 24.04 or another x86-64 Linux with glibc 2.38, uv, and Python 3.12. The timing binaries need AVX2.
 
-A package is unpacked next to the running release, checked against its digests and started once. Only then does the link `current` change, in one step. If anything fails, `current` stays as it was. The catalog is backed up before every switch.
+A package is unpacked next to the running release, checked against its digests and started once. Only then does the link `current` change, in one step. The first start on a machine generates the datasets into `work/`, about 600 MB. If anything fails, `current` stays as it was. The catalog is backed up before every switch.
 
 A rollback checks the earlier release again and lets it open the catalog. If the catalog has a newer schema, the backup of the switch returns, and results finished since then are added from their manifests. Drafts and failed jobs created since the switch are lost; the replaced catalog stays in `state/replaced-*`.
 
@@ -35,7 +35,7 @@ docker compose -f deploy/compose.yaml --profile service up -d --wait      # http
 docker compose -f deploy/compose.yaml --profile viewer up -d --wait       # http://127.0.0.1:8734, static page only
 docker compose -f deploy/compose.yaml --profile monitoring up -d --wait   # service and Prometheus on http://127.0.0.1:9090
 docker compose -f deploy/compose.yaml --profile lab run --rm lab          # the two-line feed laboratory, no network
-docker compose -f deploy/compose.yaml exec service cat artifacts/run/session.json   # the token for the page's sign-in
+docker compose -f deploy/compose.yaml exec service cat /state/run/session.json   # the token for the page's sign-in
 docker compose -f deploy/compose.yaml --profile "*" down                  # keeps the volume; add --volumes to delete the data
 ```
 

@@ -26,7 +26,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants", "deploy-local", "rollback"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants", "deploy-local", "rollback", "clean-ci"))
     t.add_argument("--seeds", type=int, default=100)
     t.add_argument("--profile", choices=("smoke", "release"), default="smoke", help="fuzz: 60 s or 30 min per target")
     t.add_argument("--resume", action="store_true", help="fuzz: count shards already run on the same source")
@@ -182,9 +182,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "mutants":
             from . import mutants
             mutants.mutants()
-        elif args.suite in ("deploy-local", "rollback"):
+        elif args.suite in ("deploy-local", "rollback", "clean-ci"):
             from . import delivery
-            delivery.deploy_local() if args.suite == "deploy-local" else delivery.rollback()
+            {"deploy-local": delivery.deploy_local, "rollback": delivery.rollback, "clean-ci": delivery.clean_ci}[args.suite]()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":

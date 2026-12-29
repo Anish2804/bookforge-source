@@ -3,6 +3,7 @@
 ROOT/releases/<id>   unpacked and verified, never changed afterwards
 ROOT/current         symbolic link; replacing it is the whole switch
 ROOT/state           data of the service, shared by all releases
+ROOT/work            generated datasets and scratch files, can be deleted
 ROOT/backups         the catalog as it was before each switch
 """
 
@@ -14,7 +15,10 @@ import os
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from .common import BfError
@@ -46,6 +50,29 @@ def _smoke(release: Path) -> None:
     _tool(release, "--version")
     if not all((release / "build/web" / n).is_file() for n in ("index.html", "engine/bookforge.wasm")):
         raise BfError(f"{release.name}: the page is incomplete")
+    with tempfile.TemporaryDirectory() as tmp, open(Path(tmp) / "log", "w+") as log:
+        service = subprocess.Popen([str(release / "tools/bf"), "service", "--data", f"{tmp}/data", "run", "--port", "0", "--session-file", f"{tmp}/session"], cwd=release, stdout=subprocess.PIPE, stderr=log, text=True)
+        try:
+            line = service.stdout.readline()
+            if not line or not _ready(json.loads(line)["url"]):
+                raise BfError(f"{release.name}: the service does not start here: {(Path(tmp) / 'log').read_text()[-600:]}")
+        finally:
+            service.terminate()
+            service.wait(20)
+            service.stdout.close()
+    check_sums(release)  # running it changed nothing
+
+
+def _ready(url: str) -> bool:
+    for _ in range(50):
+        try:
+            with urllib.request.urlopen(f"{url}/health/ready", timeout=3) as r:
+                return r.status == 200
+        except urllib.error.HTTPError:
+            return False
+        except OSError:
+            time.sleep(0.1)
+    return False
 
 
 def current(root: Path) -> Path | None:

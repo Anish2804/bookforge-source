@@ -82,7 +82,7 @@ def journal_faults() -> dict:
     started = time.time()
     unit = ctest("debug", "^unit_replay$")
     build("release")
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:
         root = Path(tmp)
         with ThreadPoolExecutor(jobs()) as pool:
@@ -174,7 +174,7 @@ def record_burst(directory: Path) -> dict:
 def verify_seeks(count: int = 1000) -> dict:
     started = time.time()
     build("release")
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     traces(1)  # generated once, before the scenarios share them
     with tempfile.TemporaryDirectory(dir=ARTIFACTS) as tmp:
         root = Path(tmp)

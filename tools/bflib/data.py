@@ -12,11 +12,14 @@ from pathlib import Path
 
 from reference import oracle
 
-from .common import ARTIFACTS, BUILD, LAB, ROOT, BfError, evidence, guard, jobs, run
+from .common import ARTIFACTS, BUILD, DATA, LAB, ROOT, BfError, evidence, guard, jobs, run
 
 SCHEMA = {"stream": "large_string", "sequence": "int64", "timestamp_ns": "int64", "symbol": "large_string",
           "price_ticks": "int64", "quantity": "int64"}
 SCENARIOS = ("normal", "high_volatility", "traffic_burst", "out_of_order", "duplicates", "missing_events", "recovery_events")
+
+# What decides the content of a generated trace. A release carries these files, so its datasets have the same names.
+GENERATOR = ("src/lab/generator.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")
 
 
 def sha256(path: Path) -> str:
@@ -167,13 +170,13 @@ def workload_args(name: str, directory: str = "workloads") -> list[str]:
 def generate(workload: str, seed: int, events: int, directory: str = "workloads") -> tuple[Path, dict]:
     """Returns a cached dataset; the key covers the generator sources and every parameter."""
     args = workload_args(workload, directory)
-    sources = [ROOT / p for p in ("src/lab/generator.cpp", "src/book/reference_book.cpp", "src/domain/event_file.cpp")]
+    sources = [ROOT / p for p in GENERATOR]
     key = hashlib.sha256("|".join([*map(sha256, sources), *args, str(seed), str(events)]).encode()).hexdigest()[:16]
-    out = ROOT / "data" / f"{workload}-s{seed}-n{events}-{key}.bfev"
+    out = DATA / f"{workload}-s{seed}-n{events}-{key}.bfev"
     meta = out.with_suffix(".json")
     if not (out.exists() and meta.exists()):
         guard(need_disk=(events + 600_000) * 48)
-        out.parent.mkdir(exist_ok=True)
+        out.parent.mkdir(parents=True, exist_ok=True)
         generator = next((p for p in (BUILD / "forge/bf_gen", BUILD / "release/bf_gen") if p.exists()), None)
         if generator is None:
             raise BfError("bf_gen is not built")

@@ -60,7 +60,7 @@ Protected: the ability to run jobs, recorded sessions, and the integrity of resu
 
 | Threat | Defence |
 |---|---|
-| Another machine | listens on 127.0.0.1 only |
+| Another machine | listens on 127.0.0.1 only. In a container it listens on that container's network, and compose publishes the port on 127.0.0.1 |
 | Another local user | random token in a 0600 file under the user's runtime directory; never on a command line, in a URL or in the log |
 | A web page in the user's browser | exact `Host` and `Origin` checks, `SameSite=Strict` `HttpOnly` cookie, CSRF token for changes, no cross-origin permission |
 | Paths or commands in requests | identifiers with fixed patterns, unknown fields refused, artifacts resolved inside the data directory after following symlinks |

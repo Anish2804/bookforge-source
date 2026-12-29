@@ -32,7 +32,7 @@ def machine(exclusive: bool):
     """Timing takes the machine exclusively; builds and correctness sweeps share it."""
     if exclusive and not on_mains():
         raise BfError("running on battery: the CPU is power-limited, so nothing is timed. Connect mains power and run this again")
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     with open(ARTIFACTS / ".machine.lock", "w") as f:
         fcntl.flock(f, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
         yield

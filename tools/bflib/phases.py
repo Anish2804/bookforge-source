@@ -6,7 +6,7 @@ import hashlib
 import json
 import time
 
-from .common import EXIT_NOT_IMPLEMENTED, ROOT, BfError, evidence, git
+from .common import EXIT_NOT_IMPLEMENTED, RELEASE, ROOT, BfError, evidence, git
 
 PHASES: dict[str, dict] = {
     "P00": {"needs": [], "commands": [["doctor", "--read-only"]]},
@@ -26,12 +26,14 @@ PHASES: dict[str, dict] = {
     "P14": {"needs": ["P12", "P13"], "commands": [["web", "build"], ["test", "browser"], ["web", "audit"]]},
     "P15": {"needs": ["P11", "P14"], "commands": [["test", "coverage"], ["test", "mutants"], ["bench", "overload"], ["bench", "stream"], ["test", "sanitizers"],
                                                   ["test", "fuzz", "--profile", "release", "--resume"], ["test", "soak", "--duration", "2h"], ["test", "security"]]},
-    "P16": {"needs": ["P15"], "commands": [["bench", "builds"], ["package", "--offline"], ["test", "deploy-local"], ["test", "rollback"]]},
+    "P16": {"needs": ["P15"], "commands": [["bench", "builds"], ["package", "--offline"], ["test", "deploy-local"], ["test", "rollback"], ["test", "clean-ci"]]},
 }
 
 
 def source_digest() -> str:
     """Identity of everything that can change a result: tracked and new files, minus prose and evidence."""
+    if RELEASE:
+        return RELEASE["source_digest"]
     h = hashlib.sha256()
     for name in sorted(git("ls-files", "-co", "--exclude-standard").splitlines()):
         path = ROOT / name

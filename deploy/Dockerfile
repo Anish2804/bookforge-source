@@ -9,9 +9,9 @@ RUN cd /opt/bookforge && sha256sum --quiet --check SHA256SUMS && rm -rf build/fo
 FROM python:3.12-slim-trixie@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
 COPY --from=check /opt/site-packages /opt/site-packages
 COPY --from=check /opt/bookforge /opt/bookforge
-# Everything above belongs to root. Only these two may be written, and compose mounts volumes over them.
-COPY --from=check --chown=10001:10001 /state /opt/bookforge
-ENV PYTHONPATH=/opt/site-packages PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 BF_CONTAINER=1
+# Everything above belongs to root. Only this directory may be written, and compose mounts a volume over it.
+COPY --from=check --chown=10001:10001 /state /state
+ENV PYTHONPATH=/opt/site-packages PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 BF_CONTAINER=1 BF_STATE=/state
 WORKDIR /opt/bookforge
 USER 10001:10001
 STOPSIGNAL SIGTERM

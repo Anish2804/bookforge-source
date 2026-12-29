@@ -403,7 +403,7 @@ def _browsers(archive: Path, journal: Path, large: Path, large_journal: Path) ->
 def wasm_parity() -> dict:
     started = time.time()
     guard(need_disk=1 << 30, need_mem=1 << 30)
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     build("release")
     unit = ctest("wasm", "^unit_")
     parity = _parity()

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
+import re
 import shutil
 import socket
 import subprocess
@@ -74,7 +76,7 @@ def _restricted(name: str) -> dict:
 
 
 def _token() -> dict[str, str]:
-    text = _compose("exec", "-T", "service", "python", "-c", "print(open('/opt/bookforge/artifacts/run/session.json').read())").stdout
+    text = _compose("exec", "-T", "service", "python", "-c", "print(open('/state/run/session.json').read())").stdout
     return {"Authorization": f"Bearer {json.loads(text)['token']}"}
 
 
@@ -99,7 +101,7 @@ def _containers() -> dict:
     report: dict = {}
     try:
         started = time.monotonic()
-        _compose("--profile", "monitoring", "--profile", "viewer", "up", "--detach", "--wait", "--wait-timeout", "90")
+        _compose("--profile", "monitoring", "--profile", "viewer", "up", "--detach", "--wait", "--wait-timeout", "240")
         report["healthy_after_s"] = round(time.monotonic() - started, 1)
         report["limits"] = {n: _restricted(n) for n in ("service", "viewer", "monitor")}
         inside = _compose("exec", "-T", "service", "python", "-c",
@@ -125,7 +127,8 @@ def _containers() -> dict:
         started = time.monotonic()
         _compose("stop", "service")
         report["stop_s"] = round(time.monotonic() - started, 1)
-        _need(_inspect("service")["State"]["ExitCode"] == 0, f"the service did not stop cleanly: {_inspect('service')['State']}")
+        # The server repeats the signal to itself after an orderly shutdown, so 143 alone would not tell it from a kill.
+        _need(_inspect("service")["State"]["ExitCode"] == 143 and "Application shutdown complete" in _compose("logs", "--tail", "5", "service").stdout, "the service did not stop in order")
         lab = _compose("--profile", "lab", "run", "--rm", "lab")
         report["lab"] = lab.stdout.strip().splitlines()[-1][:300]
     except BaseException:
@@ -158,6 +161,24 @@ def _plain_server(directory: Path):
     finally:
         p.terminate()
         p.wait(10)
+
+
+def clean_ci() -> dict:
+    """The steps of the hosted workflow, read from its file, in a fresh clone."""
+    started = time.time()
+    steps = re.findall(r"^      - run: (.+)$", (ROOT / ".github/workflows/checks.yml").read_text(), re.M)
+    _need(steps == ["uv sync --locked", "tools/bf ci"], f"the workflow runs something else: {steps}")
+    with tempfile.TemporaryDirectory(dir=ARTIFACTS, prefix="ci-") as tmp:
+        clone = Path(tmp) / "repository"
+        run(["git", "clone", "--quiet", "--no-hardlinks", ROOT, clone])
+        env = {"PATH": os.environ["PATH"], "HOME": str(Path.home()), "CI": "true"}
+        for step in steps:
+            done = subprocess.run(step.split(), cwd=clone, env=env, capture_output=True, text=True, timeout=1200, check=False)
+            _need(done.returncode == 0, f"{step}:\n{(done.stdout + done.stderr)[-3000:]}")
+    lines = done.stdout.splitlines()
+    evidence("P16", "clean-ci", {"steps": steps, "output": lines, "hosted_run": "none: the free allowance could not be read"}, started)
+    print(f"clean-ci: {len(steps)} steps passed in {time.time() - started:.0f} s; {lines[-1]}")
+    return {"steps": steps}
 
 
 def deploy_local() -> dict:
@@ -264,7 +285,7 @@ def rollback() -> dict:
 def _one_job(root: Path, key: str, runs: int) -> None:
     server = Server(root / "state", **_program(root))
     try:
-        _need(server.finish(server.submit(key)["id"])["state"] == "succeeded", f"the {key} job failed")
+        _need(server.finish(server.submit(f"rollback-{key}")["id"])["state"] == "succeeded", f"the {key} job failed")
         _served(server, runs)
     finally:
         server.stop()

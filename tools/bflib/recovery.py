@@ -123,7 +123,7 @@ def _case(job: tuple[str, int, str]) -> dict:
 
 def _run(names: list[str], seeds: int) -> list[dict]:
     build("release")
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     for seed in range(1, seeds + 1):
         traces(seed)  # generated once, before the cases share them
     work = [(n, s, m) for n in names for s in range(1, seeds + 1) for m in (REFUSED if n == "snapshot-damaged" else ("crc",))]

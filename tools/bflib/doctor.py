@@ -9,7 +9,7 @@ import resource
 import shutil
 from pathlib import Path
 
-from .common import GIB, HOME_RESERVE, LAB, ROOT, ROOT_RESERVE, mem_available, run
+from .common import GIB, HOME_RESERVE, LAB, ROOT, RELEASE, ROOT_RESERVE, mem_available, run, source_identity
 
 TOOLS = {"git": "--version", "gh": "--version", "g++": "--version", "clang++": "--version", "cmake": "--version",
          "ninja": "--version", "uv": "--version", "node": "--version", "npm": "--version", "docker": "--version",
@@ -55,7 +55,7 @@ def inspect() -> dict:
                  "hardware_counters": "AVAILABLE" if counters else "BLOCKED"},
         "tools": tools,
         "repository": {"origin": origin, "origin_expected": origin.lower().removesuffix(".git").endswith("anish2804/bookforge"),
-                       "branch": run(["git", "branch", "--show-current"], capture=True).stdout.strip()},
+                       "branch": source_identity()["branch"]},
         "lab": {"scenarios": sorted(p.name for p in scenarios.glob("*.parquet")) if scenarios.is_dir() else None,
                 "itch_fixture": (LAB / "phase29/datasets/bookforge/synthetic_itch.bin").is_file()},
     }
@@ -79,5 +79,5 @@ def _render(r: dict) -> str:
         f"disk       root {r['disk']['root_free_gib']} GiB, repo {r['disk']['repo_free_gib']} GiB free, reserves {'ok' if r['disk']['reserves_ok'] else 'VIOLATED'}",
         f"counters   {r['perf']['hardware_counters']} (perf_event_paranoid={r['perf']['event_paranoid']})",
         f"missing    {', '.join(missing) or 'none'}",
-        f"origin     {'verified' if r['repository']['origin_expected'] else 'UNEXPECTED'}  branch {r['repository']['branch']}",
+        f"release    {RELEASE['name']}, commit {RELEASE['source']['commit'][:12]}" if RELEASE else f"origin     {'verified' if r['repository']['origin_expected'] else 'UNEXPECTED'}  branch {r['repository']['branch']}",
         f"lab        {len(r['lab']['scenarios'] or [])} scenarios, itch fixture {'present' if r['lab']['itch_fixture'] else 'absent'}"])

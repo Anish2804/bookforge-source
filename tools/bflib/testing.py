@@ -265,7 +265,7 @@ def differential(seeds: int) -> dict:
     """Every transition, full state, Python oracle against C++ reference, sharded across cores."""
     started = time.time()
     build("debug")
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(jobs()) as pool:
         results = list(pool.map(_seed, range(1, seeds + 1), chunksize=4))
     bad = [r for r in results if not r["ok"]]

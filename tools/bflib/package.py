@@ -18,6 +18,7 @@ import tomllib
 from pathlib import Path
 
 from .common import ARTIFACTS, GIB, ROOT, VERSION, BfError, evidence, git, guard, run
+from .data import GENERATOR
 from .service import ACCEPTED, licence
 
 NAME = f"bookforge-{VERSION}-linux-x86_64"
@@ -26,7 +27,7 @@ IMAGE = f"bookforge:{VERSION}"
 PROGRAMS = ("bf_replay", "bf_gen", "bf_profile", "bf_portable", "bf_primitives", "bf_corescan", "bf_wire", "bf_feedlab", "bf_recoverylab", "bf_recoverybench", "bf_timetravel", "bf_enginebench", "bf_soak")
 # Sources a running release reads. Tests, C++ and page sources stay in the repository.
 TREES = ("configs", "deploy", "docs", "forge", "reference", "schemas", "service", "tools", "evidence/P04/calibration.json", "evidence/P07/frozen.json", "tests/golden/traces/fifo_demo.jsonl",
-         "pyproject.toml", "uv.lock", "requirements.json", "README.md", "LICENSE")
+         "pyproject.toml", "uv.lock", "requirements.json", "README.md", "LICENSE", *GENERATOR)
 # Every client that could download is pointed at a closed port, so a build that needs the network fails.
 OFFLINE = {k: "http://127.0.0.1:9" for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY")} | {"UV_OFFLINE": "1", "npm_config_offline": "true", "PIP_NO_INDEX": "1"}
 
@@ -97,8 +98,9 @@ def _assemble(clone: Path, out: Path, commit: str, stamp: int) -> None:
         shutil.copy2(clone / "build/forge" / BASELINES.get(key, key), out / "build/forge")
     shutil.copytree(clone / "build/web", out / "build/web", ignore=shutil.ignore_patterns(".vite"))
     (out / "sbom.cdx.json").write_text(json.dumps(bill_of_materials(commit), indent=1) + "\n")
+    digest = run([clone / ".venv/bin/python", "-c", "import sys; sys.path[:0] = ['tools', '.']; from bflib.phases import source_digest; print(source_digest())"], capture=True, cwd=clone).stdout.strip()
     # The commit is the identity. The branch it was built on is not, and neither is the time of the build.
-    (out / "release.json").write_text(json.dumps({"schema": "bf.release.v1", "name": NAME, "version": VERSION, "committed_unix": stamp, "source": {"commit": commit, "branch": "", "dirty": False, "diff_sha256": None}}, indent=1) + "\n")
+    (out / "release.json").write_text(json.dumps({"schema": "bf.release.v1", "name": NAME, "version": VERSION, "committed_unix": stamp, "source_digest": digest, "source": {"commit": commit, "branch": "", "dirty": False, "diff_sha256": None}}, indent=1) + "\n")
     names = sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())
     (out / "SHA256SUMS").write_text("".join(f"{sha(out / n)}  {n}\n" for n in names))
 

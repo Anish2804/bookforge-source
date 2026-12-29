@@ -188,7 +188,7 @@ def storage_restore() -> dict:
         if not ok:
             problems.append(what)
 
-    ARTIFACTS.mkdir(exist_ok=True)
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ARTIFACTS, prefix="restore-") as tmp:
         base = Path(tmp)
         server = Server(base / "live")

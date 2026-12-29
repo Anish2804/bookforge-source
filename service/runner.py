@@ -29,6 +29,8 @@ KEEP_EVENTS = 200
 PROGRESS_PER_SECOND, PROGRESS_BURST = 10, 20
 MAX_ATTEMPTS = 2
 STORAGE_LIMIT = 2 << 30
+# The environment of a worker. PYTHONPATH and BF_STATE say where a container keeps its packages and files.
+PASSED_ON = ("PATH", "HOME", "LANG", "PYTHONPATH", "PYTHONDONTWRITEBYTECODE", "BF_LAB", "BF_BENCH_CPU", "BF_STATE", "BF_CONTAINER", "BF_SYSTEM_RESERVE_GIB", "BF_DATA_RESERVE_GIB")
 EXIT_ERRORS = {10: "mains_power_required", 11: "insufficient_resources", -signal.SIGKILL: "killed", 143: "terminated", -signal.SIGTERM: "terminated"}
 
 
@@ -136,7 +138,7 @@ class Runner:
         fields = {"job_id": job["id"], "trace_id": job["trace_id"]}
         with open(directory / "worker.log", "wb") as errors:
             child = subprocess.Popen([sys.executable, "-m", "service.worker", str(directory)], cwd=Path(__file__).resolve().parents[1], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                     stderr=errors, start_new_session=True, env={k: v for k, v in os.environ.items() if k in ("PATH", "HOME", "LANG", "BF_LAB", "BF_BENCH_CPU")} | {"BF_SUPERVISOR": str(os.getpid())})
+                                     stderr=errors, start_new_session=True, env={k: v for k, v in os.environ.items() if k in PASSED_ON} | {"BF_SUPERVISOR": str(os.getpid())})
         with self._child_lock:
             self._child = (job["id"], child)
         log.info("job started", extra=fields | {"attempt": job["attempt"]})

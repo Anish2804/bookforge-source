@@ -17,7 +17,10 @@ from typing import Any, Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build"
-ARTIFACTS = ROOT / "artifacts"
+# Everything a command writes, except builds and evidence. An installed release (ROOT/releases/<id>) must stay as it was signed off,
+# so its working files lie beside all releases.
+STATE = Path(os.environ["BF_STATE"]) if "BF_STATE" in os.environ else ROOT.parents[1] / "work" if ROOT.parent.name == "releases" else ROOT
+ARTIFACTS, DATA = STATE / "artifacts", STATE / "data"
 LAB = Path(os.environ.get("BF_LAB", Path.home() / "benchmark-lab"))
 GIB = 1 << 30
 ROOT_RESERVE, HOME_RESERVE = (int(os.environ.get(name, usual)) * GIB for name, usual in (("BF_SYSTEM_RESERVE_GIB", 15), ("BF_DATA_RESERVE_GIB", 5)))
@@ -105,7 +108,7 @@ def source_identity() -> dict[str, Any]:
 def redact(value: Any) -> Any:
     """Removes host paths from anything written into committed evidence."""
     if isinstance(value, str):
-        return value.replace(str(ROOT), "$REPO").replace(str(LAB), "$LAB").replace(str(Path.home()), "$HOME")
+        return value.replace(str(ROOT), "$REPO").replace(str(STATE), "$STATE").replace(str(LAB), "$LAB").replace(str(Path.home()), "$HOME")
     if isinstance(value, dict):
         return {k: redact(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
