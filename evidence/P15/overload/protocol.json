@@ -1,0 +1,44 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "overload-v1",
+  "frozen": "2026-12-29",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "order_seed": 20261231,
+  "blocks": 5,
+  "capacity": "median messages/s of the closed loop over `blocks` runs, measured first in the same campaign; every rate below is relative to it",
+  "base_load": 0.5,
+  "bursts": {
+    "factors": [
+      2,
+      5,
+      10
+    ],
+    "duration_ms": 2,
+    "repeats": 5
+  },
+  "period": "a burst starts every burst_messages + spare * the arrivals expected while it drains",
+  "spare": 1.5,
+  "simulated": {
+    "factors": [
+      2,
+      5,
+      10
+    ],
+    "extreme": {
+      "factor": 100,
+      "duration_ms": 0.5
+    },
+    "agreement_percent": 25
+  },
+  "required_capacity_for_drain_ms": [
+    1,
+    10,
+    100
+  ],
+  "rule": "an offered burst passes when every one of them drains before the next begins and the final book is right. The 100x result is arithmetic over measured service times; it is trusted only if the same arithmetic reproduces the median drain time of the offered bursts within agreement_percent",
+  "expected": "with service at capacity C, load b*C and a burst of f*C for d, the backlog peaks at (f-1)*C*d and drains in (f-1)*d/(1-b)",
+  "not_covered": "bursts through the network path, where the socket buffer bounds the backlog and loses the rest; bf_soak covers loss under bursts",
+  "power": "mains only, checked before and after"
+}

@@ -1,0 +1,59 @@
+{
+  "phase": "P15",
+  "check": "security",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P15"
+  ],
+  "recorded_utc": "2026-12-29T05:26:45Z",
+  "elapsed_s": 51.62,
+  "source": {
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "bd8a46526b3702888f2fb9e10cd00c12d60f1f5d974974fdcd06fc439ac0a4ec"
+  },
+  "checks": {
+    "secrets in history": {
+      "commits": 49,
+      "problems": []
+    },
+    "python packages": {
+      "packages": 27,
+      "licences": 26,
+      "problems": []
+    },
+    "javascript packages": {
+      "packages": 146,
+      "problems": []
+    },
+    "source and workflows": {
+      "files": 388,
+      "problems": []
+    },
+    "service access and faults": {
+      "suites": [
+        {
+          "suite": "api",
+          "exit_code": 0,
+          "result": "39 passed, 1 warning in 1.22s",
+          "elapsed_s": 1.6
+        },
+        {
+          "suite": "streams",
+          "exit_code": 0,
+          "result": "21 passed in 24.50s",
+          "elapsed_s": 24.7
+        },
+        {
+          "suite": "jobs",
+          "exit_code": 0,
+          "result": "16 passed in 24.96s",
+          "elapsed_s": 25.2
+        }
+      ],
+      "problems": []
+    }
+  }
+}

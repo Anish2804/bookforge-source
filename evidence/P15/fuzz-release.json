@@ -1,0 +1,154 @@
+{
+  "phase": "P15",
+  "check": "fuzz-release",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P15"
+  ],
+  "recorded_utc": "2026-12-29T02:04:51Z",
+  "elapsed_s": 3649.8,
+  "source": {
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "bd8a46526b3702888f2fb9e10cd00c12d60f1f5d974974fdcd06fc439ac0a4ec"
+  },
+  "profile": "release",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "seconds_per_target": 1800,
+  "fuzzed_source": "c047bfd0c7d1f358",
+  "targets": {
+    "wire": {
+      "seconds": 1800,
+      "executions": 453649791,
+      "edges_by_shard": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ],
+      "features": 579,
+      "corpus_inputs": 154,
+      "corpus_sha256": "2fec4d3ad8ba21e4df5d8cb80bdf4fcb1c2c246a72b9e4cf0eb12239847f5b2d",
+      "regressions_replayed": 0
+    },
+    "event_json": {
+      "seconds": 1800,
+      "executions": 132396287,
+      "edges_by_shard": [
+        663,
+        663,
+        663,
+        663,
+        663,
+        663
+      ],
+      "features": 1790,
+      "corpus_inputs": 368,
+      "corpus_sha256": "2ba8afcddd61179069e47585221af6d6f6fb7768018c257f656d080a37489140",
+      "regressions_replayed": 0
+    },
+    "event_file": {
+      "seconds": 1800,
+      "executions": 59229200,
+      "edges_by_shard": [
+        242,
+        241,
+        241,
+        242,
+        242,
+        242
+      ],
+      "features": 467,
+      "corpus_inputs": 77,
+      "corpus_sha256": "b55e4c3dbdef2c7f01bb33e4026d2324785cc8da1e0fe83ab52904488172a72c",
+      "regressions_replayed": 0
+    },
+    "book": {
+      "seconds": 1800,
+      "executions": 1788482,
+      "edges_by_shard": [
+        1088,
+        1088,
+        1088,
+        1088,
+        1088,
+        1122
+      ],
+      "features": 6539,
+      "corpus_inputs": 644,
+      "corpus_sha256": "0eb59b5e8ae91cecc1475a65a7e6e55fd8f66d760765aa98a43e76fc8ea57a0f",
+      "regressions_replayed": 0
+    },
+    "snapshot": {
+      "seconds": 1800,
+      "executions": 151354234,
+      "edges_by_shard": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "features": 538,
+      "corpus_inputs": 77,
+      "corpus_sha256": "b01cbd8220848565ee59b1f7d64951cf39a842315bf69ba5545ceaefdf3e5080",
+      "regressions_replayed": 0
+    },
+    "recovery": {
+      "seconds": 1800,
+      "executions": 175580,
+      "edges_by_shard": [
+        1090,
+        1090,
+        1090,
+        1090,
+        1090,
+        1090
+      ],
+      "features": 6182,
+      "corpus_inputs": 414,
+      "corpus_sha256": "977af1af812cfde478071e80cda2fc443a2a37bae442d81fd9a106e1763ec41f",
+      "regressions_replayed": 0
+    },
+    "journal": {
+      "seconds": 1800,
+      "executions": 104537,
+      "edges_by_shard": [
+        1790,
+        1802,
+        1812,
+        1822,
+        1823,
+        1833
+      ],
+      "features": 7150,
+      "corpus_inputs": 421,
+      "corpus_sha256": "93d812a80c8926864a912e0508eb895c336f3969518e9d3aec5b666080359b13",
+      "regressions_replayed": 0
+    },
+    "command": {
+      "seconds": 1800,
+      "executions": 892638,
+      "edges_by_shard": [
+        4517,
+        4521,
+        4578,
+        4580,
+        4580,
+        4585
+      ],
+      "features": 16605,
+      "corpus_inputs": 1017,
+      "corpus_sha256": "b05bf35ca4deac6baf67e6dffbdd97f84ddbb6307a714006f7e66f0132035e3c",
+      "regressions_replayed": 0
+    }
+  }
+}

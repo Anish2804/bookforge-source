@@ -4,25 +4,25 @@
   "command": [
     "tools/bf",
     "verify",
-    "P14"
+    "P15"
   ],
-  "recorded_utc": "2026-12-28T21:35:32Z",
-  "elapsed_s": 12.33,
+  "recorded_utc": "2026-12-29T00:46:20Z",
+  "elapsed_s": 12.29,
   "source": {
-    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "fd9cb1e309de398e3fd909972160d9c813cb810503ae17252c693743c4cfa563"
+    "diff_sha256": "ac129b8d61ac44395b9269a063334bf58cf815acb62f18b84a78faedb4d04a65"
   },
   "simulated_failure": [
     "Simulated failure: the service is killed with SIGKILL and its database files are deleted.",
     "The job directories survive. Disk loss, file system damage and power failure are not simulated."
   ],
-  "rto_s": 1.83,
+  "rto_s": 1.81,
   "rebuild_only_s": 0.45,
-  "backup_s": 0.47,
+  "backup_s": 0.46,
   "rpo": {
-    "backup_age_s": 3.24,
+    "backup_age_s": 3.18,
     "lost": [
       "one draft campaign created after the backup"
     ],
@@ -44,10 +44,10 @@
     "incident": 45
   },
   "digests": {
-    "run": "40e835ee32e3743be823f6b64c32580d7ea2911a4c7bc773f1a327ee9ce51425",
-    "metric": "c80a3328d316d22e508616cb1444930e87a4f5a2be73ca1a9c6f1a54d389efa7",
-    "artifact": "e5e874e9536aef2f9779987a056a675eda1db0d168aae95824a6512dbe08b6ce",
-    "incident": "9cbb94435d8f75e0eee49e6f7687a9011d09901967f35cda5bcea7f967e6f3bc",
+    "run": "f6a5b3188afc23487e58d2501dd8f2d1b61436a17224ec0a244dceb3739884eb",
+    "metric": "cf7f55c77ab57725f682abe70ded90e888b6260c3f11113aa52997fe515311f4",
+    "artifact": "8d6ef1473515904a3588616f578d944f38740b80e0cc249b61cb2f1237ddeaf0",
+    "incident": "bb89a0e0d0c167f5d7122f50d8dbfc4adcbc9c503d46335f57b01f59d082509d",
     "decision": "09e90596ca4cf2c6be9f778d2f40bd4b74cab4784027b05bd1a1a0ddb7eed10a",
     "dataset": "63d002b6be808a72c6e9c8d6502576acc183ff819a5e38d371456d1cfa14db77",
     "candidate": "15458a5647ba94405b1a229159ffbf65439a433c49afd051a7ecc646da373fdc"

@@ -64,7 +64,22 @@ A full disk is simulated with a file size limit. The disk of the host is never f
 
 `bench stream` runs 10 million messages per repetition and 100 million through one engine. A trace that long does not fit in memory, so it is cut into sessions of one million. The cost of changing session is reported apart from the rate.
 
-Results: `evidence/P15/overload/summary.md` and `evidence/P15/stream/summary.md`.
+## Results
+
+The gate run, on an i5-1135G7. Full tables: `evidence/P15/overload/summary.md` and `evidence/P15/stream/summary.md`.
+
+| Check | Result |
+|---|---|
+| Coverage | Core 99.7% of 3,116 lines and 89.6% of 3,364 branches |
+| Planted defects | 28 of 28 caught |
+| Fuzzing, 30 minutes per target | 800 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
+| Soak, 2 hours | 738 million messages, 16,293 recoveries, 340 million positions and 759 whole books equal to the reference, 44 journals replayed. Memory +0.55%. Uncertain for 161 ms at most, READY 98.1% of the time |
+| Security | No secret in 49 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
+| Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 13 and 30 ms (median), 36 ms at worst |
+| 100 times capacity for 0.5 ms, projected | 368,000 messages waiting, 79 ms to drain. Draining within 10 ms would need 39 M messages/s |
+| 100 M messages in one engine | 9.8 M messages/s, last tenth 0.2% faster than the first. A change of session costs 3.8 ms with 50,000 open orders |
+
+The laptop was suspended for 81 minutes in the middle of the soak. The two hours count running time only, and the pause is in the evidence. It is one run with an interruption, not two uninterrupted hours.
 
 ## Limits
 

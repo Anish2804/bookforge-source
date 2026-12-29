@@ -4,40 +4,40 @@
   "command": [
     "tools/bf",
     "verify",
-    "P14"
+    "P15"
   ],
-  "recorded_utc": "2026-12-28T21:35:20Z",
-  "elapsed_s": 26.12,
+  "recorded_utc": "2026-12-29T00:46:07Z",
+  "elapsed_s": 26.6,
   "source": {
-    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "40c4aa5d35caf2168636b09e6e833f662cbb72fec2fa6b4e56ce0cebbe2d38b9"
+    "diff_sha256": "b55dc52f9bec1e8665c9ba8a023b3b21ba737c44c9874623254f710a5a56c952"
   },
   "suites": [
     {
       "suite": "store",
       "exit_code": 0,
-      "result": "21 passed in 1.59s",
+      "result": "21 passed in 1.57s",
       "elapsed_s": 1.9
     },
     {
       "suite": "api",
       "exit_code": 0,
-      "result": "39 passed, 1 warning in 1.57s",
-      "elapsed_s": 2.0
+      "result": "39 passed, 1 warning in 1.53s",
+      "elapsed_s": 1.9
     },
     {
       "suite": "jobs",
       "exit_code": 0,
-      "result": "14 passed in 21.78s",
-      "elapsed_s": 22.0
+      "result": "16 passed in 26.25s",
+      "elapsed_s": 26.5
     },
     {
       "suite": "streams",
       "exit_code": 0,
-      "result": "21 passed in 25.78s",
-      "elapsed_s": 26.0
+      "result": "21 passed in 25.62s",
+      "elapsed_s": 25.9
     }
   ],
   "dependencies": [
@@ -72,19 +72,9 @@
       "licence": "BSD-3-Clause"
     },
     {
-      "name": "colorlog",
-      "version": "6.12.0",
-      "licence": "MIT License"
-    },
-    {
       "name": "fastapi",
       "version": "0.170.0",
       "licence": "MIT"
-    },
-    {
-      "name": "gcovr",
-      "version": "8.9",
-      "licence": "BSD-3-Clause"
     },
     {
       "name": "h11",
@@ -110,21 +100,6 @@
       "name": "iniconfig",
       "version": "2.3.1",
       "licence": "MIT"
-    },
-    {
-      "name": "Jinja2",
-      "version": "3.1.6",
-      "licence": "BSD License"
-    },
-    {
-      "name": "lxml",
-      "version": "6.2.1",
-      "licence": "BSD-3-Clause"
-    },
-    {
-      "name": "MarkupSafe",
-      "version": "3.0.4",
-      "licence": "BSD-3-Clause"
     },
     {
       "name": "numpy",

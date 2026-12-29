@@ -4,18 +4,18 @@
   "command": [
     "tools/bf",
     "verify",
-    "P11"
+    "P15"
   ],
-  "recorded_utc": "2026-12-28T21:16:57Z",
-  "elapsed_s": 0.44,
+  "recorded_utc": "2026-12-29T00:28:12Z",
+  "elapsed_s": 1.19,
   "source": {
-    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "dcf25cbd16d28502c0c842b92687e12ae373e891406860de20b8cf4a6791ff6a"
+    "diff_sha256": "513f4c03bbc9017f965eaf6b3572290ca4624231ceb1b2a60905e926d77e6c80"
   },
   "profile": "local",
-  "source_digest": "a7c438ae8ae99faffb8971605fc3e0d3656ee8fc164b5345fcc74f70d540ec7a",
+  "source_digest": "98de05ea1fbb0ec5604b5749a5f755532f1cd7d3a688d81431466551eaa68ef1",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "--read-only"
       ],
       "exit_code": 0,
-      "elapsed_s": 0.26
+      "elapsed_s": 0.94
     }
   ],
   "verdict": "PASS"

@@ -1,0 +1,185 @@
+{
+  "dataset": [
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50619,
+      "id_hi": "1048576",
+      "final_state_crc32": 340789233,
+      "mix": {
+        "add": 450377,
+        "cancel_full": 99383,
+        "delete": 200430,
+        "execute_full": 99945,
+        "reduce": 100039,
+        "replace": 99826
+      },
+      "sha256": "b48bf71f54c3abd9189e2c7fb3e22d697375d839f6e1b80dc50386ea452bc39f",
+      "workload": "balanced",
+      "seed": 7301
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50774,
+      "id_hi": "1048576",
+      "final_state_crc32": 2272579001,
+      "mix": {
+        "add": 450024,
+        "cancel_full": 99357,
+        "delete": 199635,
+        "execute_full": 100258,
+        "reduce": 100358,
+        "replace": 100368
+      },
+      "sha256": "58cc37a7d8b4d553db20ee2cec23483427531977536708c53ed449af02c45622",
+      "workload": "balanced",
+      "seed": 7302
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 49406,
+      "id_hi": "1048576",
+      "final_state_crc32": 3156343238,
+      "mix": {
+        "add": 449965,
+        "cancel_full": 99648,
+        "delete": 200379,
+        "execute_full": 100532,
+        "reduce": 99696,
+        "replace": 99780
+      },
+      "sha256": "0225e36365f9e9e80fe3073c36f6f1ddf2c048aff5b3752c31be6f9c2eb91cf0",
+      "workload": "balanced",
+      "seed": 7303
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50807,
+      "id_hi": "1048576",
+      "final_state_crc32": 3951681383,
+      "mix": {
+        "add": 450235,
+        "cancel_full": 99647,
+        "delete": 199589,
+        "execute_full": 100192,
+        "reduce": 99871,
+        "replace": 100466
+      },
+      "sha256": "53f789c9b27d01d7e1e9c91fb7aab8f51fb4e8a7637ed7c60185ca895219c3fb",
+      "workload": "balanced",
+      "seed": 7304
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50365,
+      "id_hi": "1048576",
+      "final_state_crc32": 1366410253,
+      "mix": {
+        "add": 449730,
+        "cancel_full": 100138,
+        "delete": 199734,
+        "execute_full": 99493,
+        "reduce": 100650,
+        "replace": 100255
+      },
+      "sha256": "f8dcec5d4bae16f2055abff19b78d796cee87af61fce18bd77d5eb171e83edd5",
+      "workload": "balanced",
+      "seed": 7305
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50557,
+      "id_hi": "1048576",
+      "final_state_crc32": 1189634711,
+      "mix": {
+        "add": 450321,
+        "cancel_full": 99575,
+        "delete": 199104,
+        "execute_full": 101085,
+        "reduce": 100109,
+        "replace": 99806
+      },
+      "sha256": "59a4fdfea8b7fae7ab9f50718b1f75033ab6e5b0c7218095509130923da9660d",
+      "workload": "balanced",
+      "seed": 7306
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 49051,
+      "id_hi": "1048576",
+      "final_state_crc32": 2392438475,
+      "mix": {
+        "add": 449476,
+        "cancel_full": 100076,
+        "delete": 200213,
+        "execute_full": 100136,
+        "reduce": 99965,
+        "replace": 100134
+      },
+      "sha256": "5c17acd98cc505f8690ee5d115b4c7678c358cc36b21c3ba35df9b30dcc2fdf3",
+      "workload": "balanced",
+      "seed": 7307
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 49739,
+      "id_hi": "1048576",
+      "final_state_crc32": 321818657,
+      "mix": {
+        "add": 449731,
+        "cancel_full": 99982,
+        "delete": 199859,
+        "execute_full": 100151,
+        "reduce": 100207,
+        "replace": 100070
+      },
+      "sha256": "9fd21c6ee02110de244b16afab3b09467292a56df305994be15221274282a07d",
+      "workload": "balanced",
+      "seed": 7308
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50323,
+      "id_hi": "1048576",
+      "final_state_crc32": 3047894421,
+      "mix": {
+        "add": 450220,
+        "cancel_full": 100392,
+        "delete": 199895,
+        "execute_full": 99610,
+        "reduce": 99659,
+        "replace": 100224
+      },
+      "sha256": "31d1dc9a3e1f59bc84f76bf00317020321681aa826dfb5bc1cad8f1cbb62a796",
+      "workload": "balanced",
+      "seed": 7309
+    },
+    {
+      "events": 1050000,
+      "prefill": 50000,
+      "live_orders": 50145,
+      "id_hi": "1048576",
+      "final_state_crc32": 1367514844,
+      "mix": {
+        "add": 450197,
+        "cancel_full": 99840,
+        "delete": 200210,
+        "execute_full": 100002,
+        "reduce": 100092,
+        "replace": 99659
+      },
+      "sha256": "2c0adc15c6da34505eae87cd6adcc04a25baad7b12757f092c33ac79f9668b38",
+      "workload": "balanced",
+      "seed": 7310
+    }
+  ],
+  "class": "synthetic"
+}

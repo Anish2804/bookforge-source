@@ -1,0 +1,116 @@
+{
+  "phase": "P15",
+  "check": "fuzz-smoke",
+  "command": [
+    "tools/bf",
+    "test",
+    "fuzz",
+    "--profile",
+    "smoke"
+  ],
+  "recorded_utc": "2026-12-28T22:39:44Z",
+  "elapsed_s": 317.55,
+  "source": {
+    "commit": "1ff1bf356d7ccd90079d3128a3d7ae213a4ea4d8",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "520803a907f5d966a13879201a88fe2922b9890fab26327a9736dffa45120852"
+  },
+  "profile": "smoke",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "seconds_per_target": 60,
+  "fuzzed_source": "4dc6300ed81a68e9",
+  "targets": {
+    "wire": {
+      "seconds": 60,
+      "executions": 14073400,
+      "edges_by_shard": [
+        143
+      ],
+      "features": 524,
+      "corpus_inputs": 125,
+      "corpus_sha256": "8b8c7c7cdaad6e29d505b553c1e1b2e3c1402053cc16a4ceade59e7a646bcedd",
+      "regressions_replayed": 0
+    },
+    "event_json": {
+      "seconds": 60,
+      "executions": 3849747,
+      "edges_by_shard": [
+        661
+      ],
+      "features": 1717,
+      "corpus_inputs": 347,
+      "corpus_sha256": "530b0be0db5fcb9ea8147e326c82744589ad71d2513b821e5a321b7e5ac968c6",
+      "regressions_replayed": 0
+    },
+    "event_file": {
+      "seconds": 60,
+      "executions": 1768438,
+      "edges_by_shard": [
+        242
+      ],
+      "features": 455,
+      "corpus_inputs": 64,
+      "corpus_sha256": "e337d552476590eb0cd1b13c74b01c473c1105a4a29c223f51b074259015d069",
+      "regressions_replayed": 0
+    },
+    "book": {
+      "seconds": 60,
+      "executions": 55085,
+      "edges_by_shard": [
+        1088
+      ],
+      "features": 5738,
+      "corpus_inputs": 431,
+      "corpus_sha256": "b79d58beed62cfcad373c96281f1082de99a1427a10c6b65a4f80302dc3a7b91",
+      "regressions_replayed": 0
+    },
+    "snapshot": {
+      "seconds": 60,
+      "executions": 4699773,
+      "edges_by_shard": [
+        200
+      ],
+      "features": 528,
+      "corpus_inputs": 78,
+      "corpus_sha256": "e7ad17888d7c640b1f4a7001d4591272b65cc3d92bdf3cf447cda60644e8d15b",
+      "regressions_replayed": 0
+    },
+    "recovery": {
+      "seconds": 60,
+      "executions": 6341,
+      "edges_by_shard": [
+        1090
+      ],
+      "features": 5797,
+      "corpus_inputs": 329,
+      "corpus_sha256": "031997cb87ef262fc33e5c9dc819f699b8694d100f0bb66f9d1ebf9b51d579aa",
+      "regressions_replayed": 0
+    },
+    "journal": {
+      "seconds": 60,
+      "executions": 3227,
+      "edges_by_shard": [
+        1751
+      ],
+      "features": 6403,
+      "corpus_inputs": 269,
+      "corpus_sha256": "c9d3134dfd90f7a395d2fff1f93a671531756d539389691728facad80635eca9",
+      "regressions_replayed": 0
+    },
+    "command": {
+      "seconds": 60,
+      "executions": 48061,
+      "edges_by_shard": [
+        4490
+      ],
+      "features": 11244,
+      "corpus_inputs": 459,
+      "corpus_sha256": "9e259c59eb640aadba74857774b1d2f694154ec07e0fe9fbeac5c3eff8ed2e58",
+      "regressions_replayed": 0
+    }
+  }
+}

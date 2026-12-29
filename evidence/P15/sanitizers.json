@@ -1,0 +1,37 @@
+{
+  "phase": "P15",
+  "check": "sanitizers",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P15"
+  ],
+  "recorded_utc": "2026-12-29T01:04:01Z",
+  "elapsed_s": 127.47,
+  "source": {
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "bd8a46526b3702888f2fb9e10cd00c12d60f1f5d974974fdcd06fc439ac0a4ec"
+  },
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "thread_sanitizer": "bf_feedlab, unicast and multicast",
+  "soak_s": {
+    "address": 45,
+    "thread": 45
+  },
+  "valgrind": [
+    "unit_decimal",
+    "unit_event",
+    "unit_wire",
+    "unit_merger",
+    "unit_reference"
+  ],
+  "binaries": 20,
+  "tests": 171,
+  "failed": 0,
+  "checks": 1939104
+}

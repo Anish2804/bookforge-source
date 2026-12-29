@@ -4,62 +4,62 @@
   "command": [
     "tools/bf",
     "verify",
-    "P11"
+    "P15"
   ],
-  "recorded_utc": "2026-12-28T21:20:04Z",
-  "elapsed_s": 13.13,
+  "recorded_utc": "2026-12-29T00:31:23Z",
+  "elapsed_s": 12.67,
   "source": {
-    "commit": "9159801f21c53b9697e7c66d911ce1a00c42451d",
+    "commit": "bd6e867da6c998b207999d325b664aa462e424ae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "b5242c31c573cb9faa107bb806255fe26d0c390fd6e666eab9feb272b4daebe8"
+    "diff_sha256": "3842bd55de7d89c5e51a853e1bdeebba4602196b4a79a6820d0c78f1288a1999"
   },
   "unit": {
     "binaries": 1,
-    "tests": 11,
+    "tests": 21,
     "failed": 0,
-    "checks": 12131
+    "checks": 14670
   },
   "kills": 96,
   "kill_runs": [
     {
       "kills": 12,
-      "acknowledged": 3520,
+      "acknowledged": 3380,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 2086,
+      "acknowledged": 1988,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 3696,
+      "acknowledged": 3591,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 2142,
+      "acknowledged": 2108,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 2015,
+      "acknowledged": 2002,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 2600,
+      "acknowledged": 2490,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 3276,
+      "acknowledged": 3300,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "kills": 12,
-      "acknowledged": 2318,
+      "acknowledged": 2394,
       "runs_ending_in_a_torn_record": 0
     }
   ],

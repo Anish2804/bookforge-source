@@ -1,33 +1,33 @@
-# page-observer-20261228T212637Z
+# page-observer-20261229T003724Z
 
-Engine on CPU 0 of a 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, governor powersave, mains power, 30 paired blocks. Browser: headless Chromium with software rendering, which costs more processor time than a graphics card would leave. Kept apart means CPUs 1,2,3,5,6,7.
+Engine on CPU 3 of a 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, governor powersave, mains power, 30 paired blocks. Browser: headless Chromium with software rendering, which costs more processor time than a graphics card would leave. Kept apart means CPUs 0,1,2,4,5,6.
 
 ## Half load
 
 | Beside the engine | p50 | p95 | p99 | p99.9 | p99.99 | max | p99 against off | | p99.9 against off | |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| off | 136 | 189 | 1,200 | 21,702 | 110,052 | 122,490 | | | | |
-| blank | 136 | 184 | 788 | 14,993 | 25,790 | 33,284 | 0.68 (0.40–1.16) | INCONCLUSIVE | 0.68 (0.41–1.11) | INCONCLUSIVE |
-| paused | 137 | 203 | 1,471 | 23,870 | 37,672 | 42,663 | 1.55 (0.68–3.50) | INCONCLUSIVE | 0.89 (0.51–1.56) | INCONCLUSIVE |
-| playing | 151 | 15,953 | 31,640 | 61,269 | 72,592 | 78,775 | 19.61 (12.30–31.28) | MISSED | 1.91 (1.29–2.84) | MISSED |
-| playing apart | 149 | 5,101 | 18,191 | 40,635 | 125,502 | 135,503 | 12.31 (7.65–19.80) | MISSED | 1.72 (1.06–2.79) | MISSED |
+| off | 138 | 203 | 3,721 | 19,148 | 31,058 | 37,199 | | | | |
+| blank | 138 | 206 | 3,685 | 18,228 | 32,222 | 43,215 | 1.36 (0.63–2.91) | INCONCLUSIVE | 1.25 (0.65–2.41) | INCONCLUSIVE |
+| paused | 138 | 208 | 4,164 | 20,869 | 33,862 | 41,178 | 0.98 (0.52–1.85) | INCONCLUSIVE | 0.99 (0.60–1.66) | INCONCLUSIVE |
+| playing | 150 | 10,475 | 24,712 | 40,582 | 52,963 | 56,294 | 6.90 (4.32–11.02) | MISSED | 1.79 (1.17–2.73) | MISSED |
+| playing apart | 149 | 5,416 | 18,502 | 26,775 | 38,518 | 42,731 | 4.87 (3.09–7.69) | MISSED | 1.32 (1.00–1.73) | INCONCLUSIVE |
 
-- paused vs blank: p99 2.29 (1.14–4.58), p99.9 1.31 (0.79–2.18)
-- playing vs blank: p99 29.00 (19.49–43.14), p99.9 2.83 (1.81–4.41)
-- playing apart vs playing: p99 0.63 (0.53–0.74), p99.9 0.90 (0.61–1.31)
+- paused vs blank: p99 0.72 (0.32–1.63), p99.9 0.80 (0.41–1.55)
+- playing vs blank: p99 5.08 (2.54–10.15), p99.9 1.43 (0.79–2.60)
+- playing apart vs playing: p99 0.71 (0.63–0.80), p99.9 0.74 (0.53–1.02)
 
 ## Closed loop
 
 | Beside the engine | p50 | p95 | p99 | p99.9 | p99.99 | max | p99 against off | | p99.9 against off | |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| off | 113 | 143 | 216 | 445 | 1,823 | 17,926 | | | | |
-| blank | 113 | 142 | 215 | 444 | 1,887 | 25,027 | 0.99 (0.97–1.01) | MET | 0.99 (0.96–1.02) | MET |
-| paused | 113 | 144 | 217 | 457 | 1,946 | 18,579 | 1.03 (0.97–1.08) | INCONCLUSIVE | 1.03 (0.98–1.09) | INCONCLUSIVE |
-| playing | 117 | 256 | 380 | 643 | 8,724 | 26,568 | 1.75 (1.69–1.81) | MISSED | 1.45 (1.39–1.51) | MISSED |
-| playing apart | 116 | 231 | 348 | 612 | 8,247 | 125,715 | 1.60 (1.56–1.63) | MISSED | 1.36 (1.32–1.39) | MISSED |
+| off | 113 | 142 | 214 | 443 | 1,852 | 23,864 | | | | |
+| blank | 113 | 142 | 214 | 441 | 2,025 | 22,207 | 1.00 (0.99–1.01) | MET | 0.99 (0.98–1.01) | MET |
+| paused | 113 | 143 | 215 | 447 | 1,993 | 20,512 | 1.01 (1.00–1.02) | INCONCLUSIVE | 1.01 (1.00–1.03) | MET |
+| playing | 117 | 229 | 338 | 609 | 8,641 | 22,525 | 1.57 (1.56–1.59) | MISSED | 1.37 (1.35–1.38) | MISSED |
+| playing apart | 116 | 221 | 327 | 596 | 8,539 | 19,881 | 1.53 (1.51–1.54) | MISSED | 1.34 (1.32–1.36) | MISSED |
 
-- paused vs blank: p99 1.04 (0.99–1.09), p99.9 1.04 (0.99–1.10)
-- playing vs blank: p99 1.77 (1.72–1.82), p99.9 1.47 (1.41–1.52)
-- playing apart vs playing: p99 0.91 (0.89–0.94), p99.9 0.93 (0.90–0.97)
+- paused vs blank: p99 1.01 (1.00–1.03), p99.9 1.02 (1.00–1.04)
+- playing vs blank: p99 1.57 (1.56–1.59), p99.9 1.37 (1.36–1.39)
+- playing apart vs playing: p99 0.97 (0.96–0.98), p99.9 0.98 (0.97–0.99)
 
 Latencies in ns, medians over blocks. Ratios carry paired 95% intervals. Not covered: a page streaming a native run through the local service, other browsers, a visible window.
