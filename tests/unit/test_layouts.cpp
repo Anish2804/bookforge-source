@@ -4,6 +4,7 @@
 #include "bftest.hpp"
 #include "bookforge/book/hand_ladder.hpp"
 #include "bookforge/book/layout/book.hpp"
+#include "bookforge/book/layout/packed_ids.hpp"
 #include "bookforge/book/reference_book.hpp"
 using namespace bf;
 using namespace bf::layout;

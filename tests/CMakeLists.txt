@@ -26,7 +26,7 @@ if(NOT EMSCRIPTEN)
 endif()
 # These audit the whole structure after every event. Optimizing them keeps the full matrix fast
 # without dropping a check; sanitizer instrumentation still applies.
-foreach(ids DirectIds OpenIds PagedIds)
+foreach(ids DirectIds OpenIds PagedIds PackedIds)
     foreach(queue LinkedQueue ChunkedQueue TotalsOnly)
         set(name unit_layouts_${ids}_${queue})
         bf_test(${name} unit/test_layouts.cpp)

@@ -14,7 +14,8 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/release",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "BF_LTO": "ON"
       }
     },
     {
@@ -101,12 +102,11 @@
       }
     },
     {
-      "name": "lto",
+      "name": "plain",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/lto",
+      "binaryDir": "${sourceDir}/build/plain",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release",
-        "BF_LTO": "ON"
+        "CMAKE_BUILD_TYPE": "Release"
       }
     },
     {
@@ -176,8 +176,8 @@
       "configurePreset": "wasm"
     },
     {
-      "name": "lto",
-      "configurePreset": "lto"
+      "name": "plain",
+      "configurePreset": "plain"
     },
     {
       "name": "pgo-train",
