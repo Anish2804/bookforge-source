@@ -84,6 +84,21 @@ export default async function live(suite, browser, { command }) {
       await button('Stop').click();
       return page.waitForFunction(() => document.querySelectorAll('.rows li').length >= 2);
     });
+    await suite.check('a running engine can be watched to its end', async () => {
+      await visit('system');
+      await button('Watch the running engine').click();
+      await page.getByText('Waiting for an engine').waitFor();
+      const engine = spawn(command[0], [command[1], 'watch', '--session-file', service.session_file, '--seconds', '10', '--rate', '100000'], { stdio: 'ignore' });
+      const done = new Promise((r) => engine.once('exit', r));
+      await page.getByText('● Running').waitFor({ timeout: 30000 });
+      const at = () => page.locator('#live-next').textContent().then((t) => Number(t.replaceAll(',', '')));
+      const first = await at();
+      await page.waitForFunction((n) => Number(document.querySelector('#live-next').textContent.replaceAll(',', '')) > n, first);
+      equal(await done, 0);
+      await page.getByText('■ Ended').waitFor();
+      await button('Stop watching').click();
+      await button('Watch the running engine').waitFor();
+    });
     await suite.check('a lost service is reported, and a new one is found again', async () => {
       await visit('recovery');
       await button('Open its live view').click();

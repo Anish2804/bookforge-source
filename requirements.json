@@ -288,14 +288,15 @@
    "module": "include/bookforge/engine, include/bookforge/concurrent, apps/bf_enginebench.cpp, tools/bflib/page_bench.py",
    "tests": [
     "unit_concurrency",
-    "bench page"
+    "bench page",
+    "bench page-live"
    ],
    "command": "tools/bf verify P11",
    "evidence": "evidence/P11/verify.json",
    "measured": null,
    "status": "PARTIAL",
    "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load, and a playing page raises it about 20 times. No counter profile. A page streaming a native run was not measured",
-   "next": "Measure a page that streams a native run"
+   "next": "Record the live page campaign with the gate"
   },
   {
    "id": "PRF-02",
@@ -305,14 +306,16 @@
    "depends": [
     "BEN-01"
    ],
-   "module": "",
-   "tests": [],
-   "command": "perf stat",
+   "module": "tools/bflib/counters.py, apps/bf_bookcounters.cpp",
+   "tests": [
+    "tests/python/test_counters.py"
+   ],
+   "command": "tools/bf bench counters",
    "evidence": "",
    "measured": null,
    "status": "BLOCKED",
-   "limitation": "perf_event_paranoid=4 blocks unprivileged counters and must not be lowered",
-   "next": "Owner may run a supplied sudo perf command"
+   "limitation": "The kernel refuses counters to ordinary users (perf_event_paranoid=4) and that setting stays. The command is ready and tested with a stand-in for perf; no real count exists yet",
+   "next": "The owner runs the command in a terminal and gives sudo their password"
   },
   {
    "id": "API-01",

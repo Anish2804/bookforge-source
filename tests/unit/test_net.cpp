@@ -1,5 +1,12 @@
 #include "bftest.hpp"
+#include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
+
+#include <sys/socket.h>
+#include <sys/un.h>
+#include <unistd.h>
+
+#include <cstring>
 using namespace bf;
 using namespace bf::net;
 
@@ -55,5 +62,26 @@ TEST(bad_addresses_fail_cleanly) {
     CHECK(!UdpReceiver::open({"localhost", 0}, 4096).has_value());
     CHECK(!UdpSender::connect({"300.1.1.1", 9}).has_value());
     CHECK(!UdpReceiver::open({"192.0.2.1", 0}, 4096).has_value());  // not a local address
+}
+TEST(a_local_link_never_waits_for_its_receiver) {
+    const std::string path = "/tmp/bf-link-" + std::to_string(::getpid());
+    CHECK(!LocalLink::connect(path).has_value());  // nobody there
+    CHECK(!LocalLink::connect(std::string(200, 'x')).has_value());
+    sockaddr_un at{};
+    at.sun_family = AF_UNIX;
+    std::memcpy(at.sun_path, path.c_str(), path.size() + 1);
+    std::optional<UniqueFd> receiver(UniqueFd(::socket(AF_UNIX, SOCK_DGRAM | SOCK_NONBLOCK, 0)));
+    REQUIRE(::bind(receiver->get(), reinterpret_cast<const sockaddr*>(&at), sizeof at) == 0);
+    const auto link = LocalLink::connect(path);
+    REQUIRE(link.has_value());
+    CHECK(link->send("one view"));
+    std::array<char, 64> buffer{};
+    CHECK_EQ(::recv(receiver->get(), buffer.data(), buffer.size(), 0), 8);
+    int taken = 0;
+    while (taken < 100'000 && link->send("a view that nobody reads")) ++taken;
+    CHECK(taken < 100'000);  // refused, not blocked
+    receiver.reset();
+    CHECK(!link->send("after the receiver left"));
+    ::unlink(path.c_str());
 }
 BFTEST_MAIN()

@@ -58,7 +58,7 @@ if(EMSCRIPTEN)
     return()
 endif()
 
-target_sources(bf_core PRIVATE src/net/udp.cpp src/platform/tsc.cpp)
+target_sources(bf_core PRIVATE src/net/udp.cpp src/net/local_link.cpp src/platform/tsc.cpp)
 
 add_executable(bf_replay apps/bf_replay.cpp)
 target_link_libraries(bf_replay PRIVATE bf_lab)
@@ -68,6 +68,10 @@ foreach(app bf_profile bf_primitives bf_corescan bf_wire bf_feedlab bf_recoveryl
     add_executable(${app} apps/${app}.cpp)
     target_link_libraries(${app} PRIVATE bf_core)
 endforeach()
+
+add_executable(bf_bookcounters apps/bf_bookcounters.cpp)
+target_include_directories(bf_bookcounters PRIVATE bench)
+target_link_libraries(bf_bookcounters PRIVATE bf_core)
 
 target_link_libraries(bf_recoverylab PRIVATE bf_lab)
 target_link_libraries(bf_profile PRIVATE bf_lab)

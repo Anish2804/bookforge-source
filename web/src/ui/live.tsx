@@ -6,6 +6,7 @@ import { fixed, whole, words } from '../lib/format';
 import { type Dataset, type Frame, type Job, cancelJob, datasets, detect, followJob, job as readJob, jobs, live, recoveryRuns, repeatJob, runMetrics, signIn, startJob } from '../lib/live';
 import { choose, settings } from '../lib/settings';
 import { useStore } from '../lib/store';
+import { type Draw, Drawing } from './canvas';
 import { Choice, Facts, Failed, Field, Meter, Notice, Ready, Scroll } from './kit';
 import { StateMark, causeText } from './stage';
 
@@ -209,6 +210,84 @@ export function Views() {
         </div>
       )}
     </section>
+  );
+}
+
+interface Watched { schema: string; engine: number; sequence: number; sent_ms: number; next: number; state: string; bid: [number, number] | null; ask: [number, number] | null; offered: number; dropped: number; refused: number; ended: boolean }
+const KEPT = 240; // views in the picture, twelve seconds at full speed
+
+/** An engine that runs now, as its observer samples it. Nothing here can slow the engine by waiting. */
+export function Watch() {
+  const phase = useStore(live, (l) => l.phase);
+  const [views, setViews] = useState<readonly Watched[]>([]);
+  const [status, setStatus] = useState<'closed' | 'open' | 'lost'>('closed');
+  const [age, setAge] = useState(0);
+  const socket = useRef<WebSocket | null>(null);
+  const stop = useCallback(() => { const s = socket.current; socket.current = null; s?.close(); setStatus('closed'); }, []);
+  const watch = (): void => {
+    stop();
+    const url = new URL('api/v1/live', document.baseURI);
+    url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:';
+    const s = new WebSocket(url);
+    socket.current = s;
+    s.onopen = () => setStatus('open');
+    s.onmessage = ({ data }) => {
+      const v = JSON.parse(data as string) as Watched;
+      if (v.schema !== 'bf.live.v1') return s.close();
+      setAge(Date.now() - v.sent_ms);
+      setViews((old) => [...(old.at(-1)?.engine === v.engine ? old.slice(1 - KEPT) : []), v]);
+    };
+    s.onclose = () => { if (socket.current === s) setStatus('lost'); };
+  };
+  useEffect(() => () => { const s = socket.current; socket.current = null; s?.close(); }, []);
+  const v = views.at(-1);
+  useEffect(() => {
+    if (!v || status !== 'open') return;
+    const timer = setInterval(() => setAge(Date.now() - v.sent_ms), 500);
+    return () => clearInterval(timer);
+  }, [v, status]);
+  const draw = useCallback<Draw>((g, width, height, ink) => {
+    const prices = views.flatMap((x) => [x.bid, x.ask]).flatMap((l) => (l ? [l[0]] : []));
+    if (prices.length === 0) return;
+    const low = Math.min(...prices);
+    const span = Math.max(1, Math.max(...prices) - low);
+    const x = (i: number): number => (i / (KEPT - 1)) * width;
+    const y = (p: number): number => height - 12 - ((p - low) / span) * (height - 24);
+    for (const [side, colour, dash] of [['bid', 's1', []], ['ask', 's2', [6, 4]]] as const) {
+      g.strokeStyle = ink(colour);
+      g.lineWidth = 2;
+      g.setLineDash([...dash]);
+      g.beginPath();
+      let pen = false;
+      views.forEach((w, i) => {
+        const level = w[side];
+        if (!level) { pen = false; return; }
+        if (pen) g.lineTo(x(i), y(level[0])); else g.moveTo(x(i), y(level[0]));
+        pen = true;
+      });
+      g.stroke();
+    }
+    g.setLineDash([]);
+  }, [views]);
+  if (phase !== 'connected') return null;
+  const quiet = v !== undefined && !v.ended && age > 1000;
+  return (
+    <div role="region" aria-label="Running engine">
+      <div className="actions">
+        {status === 'open' ? <button onClick={stop}>Stop watching</button> : <button className="primary" onClick={watch}>{status === 'lost' ? 'Watch again' : 'Watch the running engine'}</button>}
+      </div>
+      {status === 'lost' && <Notice tone="warn" alert title="The live view stopped">Reason: the connection ended or its time limit was reached. {v ? 'The last view stays below.' : 'No view had arrived.'}</Notice>}
+      {status === 'open' && !v && <Notice title="Waiting for an engine">Reason: none has reported since the service started. Start one with <code>tools/bf service watch</code>.</Notice>}
+      {v && (
+        <>
+          <p className="small"><strong>{v.ended ? '■ Ended' : quiet ? '◐ No recent view' : status === 'open' ? '● Running' : '‖ Not watched'}</strong>. Synthetic messages. The newest view was taken from the engine {fixed(Math.max(0, age) / 1000, 1)} s ago.</p>
+          <Drawing draw={draw} height={120} label={`Best bid and best ask in the last ${views.length} views`} />
+          <p className="fine muted">Solid: best bid. Dashed: best ask. Prices in ticks, oldest view left.</p>
+          <Facts rows={[['State', words(v.state)], ['Next message', <output key="n" id="live-next">{whole(v.next)}</output>], ['Best bid', v.bid ? `${whole(v.bid[0])}, quantity ${whole(v.bid[1])}` : 'none'], ['Best ask', v.ask ? `${whole(v.ask[0])}, quantity ${whole(v.ask[1])}` : 'none'],
+            ['Samples taken', whole(v.offered - v.dropped)], ['Samples dropped', `${whole(v.dropped)}, so that the engine never waits`], ['Views not delivered', whole(v.refused)]]} />
+        </>
+      )}
+    </div>
   );
 }
 

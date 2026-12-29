@@ -93,7 +93,7 @@ Native measurement under a frozen protocol.
 
 | Argument | |
 |---|---|
-| `action` | `calibrate` or `baseline` or `matrix` or `page` or `service` or `overload` or `stream` or `builds` |
+| `action` | `calibrate` or `baseline` or `matrix` or `page` or `page-live` or `counters` or `service` or `overload` or `stream` or `builds` |
 | `--workload` | default `W2` |
 | `--profile` | `native`; default `native` |
 | `--resume` | matrix: reuse groups an interrupted run completed on the same source |
@@ -181,6 +181,18 @@ Serve API v1 on 127.0.0.1 until interrupted.
 | `--session-file` | where to write the private session token |
 | `--scrape-token-file` | where to write a token that can only read /metrics |
 | `--also-host` | accept this name in the Host header, for a monitor in another container |
+| `--data` | data directory |
+
+## `tools/bf service watch`
+
+Run an engine on synthetic messages that a page of the running service can watch live.
+
+| Argument | |
+|---|---|
+| `--port` | port of the running service; default `8733` |
+| `--session-file` | session file of the running service, if it was given one |
+| `--rate` | messages per second; `100000` or `1000000` or `3000000`; default `1000000` |
+| `--seconds` | `10` or `60` or `300`; default `60` |
 | `--data` | data directory |
 
 ## `tools/bf service backup`

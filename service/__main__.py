@@ -15,7 +15,7 @@ from typing import Any
 sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "tools"), str(Path(__file__).resolve().parents[1])]
 
 import uvicorn  # noqa: E402
-from bflib.common import ARTIFACTS, CONTAINER, BfError  # noqa: E402
+from bflib.common import ARTIFACTS, CONTAINER, BfError, run  # noqa: E402
 
 from service import catalog  # noqa: E402
 from service.app import create_app  # noqa: E402
@@ -49,6 +49,26 @@ class Server(uvicorn.Server):
         self.config.app.state.service.closing.set()
 
 
+def live_path(session_file: Path) -> Path:
+    return session_file.with_suffix(".live")
+
+
+def watch(session_file: Path, rate: int, seconds: int) -> None:
+    """An engine that a page of the running service can watch. For looking, not for measuring."""
+    from bflib.data import generate
+    from bflib.matrix import TOOL, physical_cpus
+
+    link, cpus = live_path(session_file), physical_cpus()
+    if not link.is_socket():
+        raise BfError(f"no service receives at {link}; start one with tools/bf service run", 2)
+    if len(cpus) < 2:
+        raise BfError("this needs two processor cores, one for the engine and one for its observer")
+    trace, meta = generate("balanced", 73, 1_000_000)
+    print(f"{rate:,} messages a second for about {seconds} s. Open System and choose Watch.", flush=True)
+    run([TOOL, trace, "load", "--rate", rate, "--reps", max(1, round(seconds * rate / 1_000_000)), "--observer", "sampled", "--live", link, "--cpus", f"{cpus[-1]},{cpus[0]},{cpus[0]}"], capture=True, timeout=2 * seconds + 60)
+    print("ended; the final book equals the reference")
+
+
 def serve(directory: Path, port: int, session_file: Path | None, bind: str, names: tuple[str, ...], scrape_file: Path | None) -> None:
     handler = logging.StreamHandler(sys.stderr)
     handler.setFormatter(JsonLines())
@@ -62,8 +82,8 @@ def serve(directory: Path, port: int, session_file: Path | None, bind: str, name
     listener.bind((bind, port))
     port = listener.getsockname()[1]
     session = Session()
-    app = create_app(directory, session, port, names)
     path = session_file or session_path(port)
+    app = create_app(directory, session, port, names, live_path(path))
     session.publish(path, scrape_file)
     config = uvicorn.Config(app, log_config=None, access_log=False, server_header=False, proxy_headers=False, timeout_graceful_shutdown=8, timeout_keep_alive=15, ws_max_size=4096,
                             ws_ping_interval=20, ws_ping_timeout=20, ws_per_message_deflate=False)
@@ -80,6 +100,11 @@ def parser() -> argparse.ArgumentParser:
     r.add_argument("--session-file", type=Path, help="where to write the private session token")
     r.add_argument("--scrape-token-file", type=Path, help="where to write a token that can only read /metrics")
     r.add_argument("--also-host", action="append", default=[], metavar="NAME", help="accept this name in the Host header, for a monitor in another container")
+    w = sub.add_parser("watch", help="run an engine on synthetic messages that a page of the running service can watch live")
+    w.add_argument("--port", type=int, default=DEFAULT_PORT, help="port of the running service")
+    w.add_argument("--session-file", type=Path, help="session file of the running service, if it was given one")
+    w.add_argument("--rate", type=int, default=1_000_000, choices=(100_000, 1_000_000, 3_000_000), help="messages per second")
+    w.add_argument("--seconds", type=int, default=60, choices=(10, 60, 300))
     b = sub.add_parser("backup", help="copy the catalog; works while the service runs")
     b.add_argument("target", type=Path)
     x = sub.add_parser("restore", help="create a data directory's catalog from a backup")
@@ -93,6 +118,8 @@ def main(argv: list[str]) -> int:
     try:
         if args.action == "run":
             serve(args.data, args.port, args.session_file, "0.0.0.0" if CONTAINER else "127.0.0.1", tuple(args.also_host), args.scrape_token_file)
+        elif args.action == "watch":
+            watch(args.session_file or session_path(args.port), args.rate, args.seconds)
         elif args.action == "backup":
             Store.copy(args.data / "catalog.db", args.target)
             print(f"backup: {args.target}")

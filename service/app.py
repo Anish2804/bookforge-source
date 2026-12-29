@@ -32,6 +32,7 @@ from bflib import site
 from bflib.common import BUILD, CONTAINER, HOME_RESERVE, ROOT, ROOT_RESERVE, VERSION, source_identity
 
 from . import catalog, schemas as s, views
+from .live import LiveFeed
 from .runner import QUEUE_LIMIT, STORAGE_LIMIT, TERMINAL, Runner, add_event
 from .security import COOKIE, Bucket, Session
 from .store import BadCursor, Store, canonical, digest, new_id, now
@@ -152,16 +153,21 @@ def _token(request: Request | WebSocket) -> tuple[str | None, bool]:
     return request.cookies.get(COOKIE), True
 
 
-def create_app(directory: Path, session: Session, port: int, names: tuple[str, ...] = ()) -> FastAPI:
+def create_app(directory: Path, session: Session, port: int, names: tuple[str, ...] = (), live_socket: Path | None = None) -> FastAPI:
     svc = Service(directory, session, port, names)
+    feed = LiveFeed(live_socket, lambda outcome: svc.count("frames", outcome)) if live_socket else None
     revision = source_identity()["commit"]
 
     @contextlib.asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         anyio.to_thread.current_default_thread_limiter().total_tokens = HANDLER_THREADS
         await asyncio.to_thread(svc.runner.start)
+        if feed:
+            feed.open()
         yield
         svc.closing.set()
+        if feed:
+            feed.close()
         await asyncio.to_thread(svc.close)
 
     errors = {code: {"model": s.ErrorEnvelope} for code in (400, 401, 403, 404, 409, 413, 422, 429, 500, 503)}
@@ -306,7 +312,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
         with svc._lock:
             counters = dict(svc.counters)
         emit("http_requests_total", "counter", "Responses by class", [(f'{{class="{k[1]}"}}', v) for k, v in sorted(counters.items()) if k[0] == "requests"])
-        emit("view_frames_total", "counter", "View frames by outcome", [(f'{{outcome="{x}"}}', counters.get(("frames", x), 0)) for x in ("sent", "dropped")])
+        emit("view_frames_total", "counter", "View frames by outcome", [(f'{{outcome="{x}"}}', counters.get(("frames", x), 0)) for x in ("sent", "dropped", "refused")])
         totals = {r["name"]: r["v"] for r in svc.store.all("SELECT name, sum(value) v FROM metric WHERE source_class = 'simulated' GROUP BY name")}
         emit("catalogued_engine_events", "gauge", "Engine event counts summed over catalogued recovery runs",
              [(f'{{event="{x}"}}', totals.get(x, 0)) for x in ("applied", "conflicts", "retransmits_requested", "snapshots_requested", "snapshots_applied", "obsolete_replies", "unsafe_decisions")])
@@ -628,12 +634,25 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
             "Runs from different jobs. Conditions may have changed between them, so no interval is given."
         return s.Comparison(kind="paired" if paired else "exploratory", explanation=text, dataset_id=a["dataset_id"], metrics=out)
 
-    @app.websocket("/api/v1/runs/{run_id}/views")
-    async def run_views(socket: WebSocket, run_id: s.RunId, refresh: Annotated[int, Query(ge=0, lt=2**53)] = 0) -> None:
+    def welcome(socket: WebSocket) -> bool:
         origin = socket.headers.get("origin")
         token, from_cookie = _token(socket)
-        if socket.headers.get("host") not in svc.hosts or not svc.session.valid(token) or (origin not in svc.origins if from_cookie or origin is not None else False):
+        return socket.headers.get("host") in svc.hosts and svc.session.valid(token) and (origin in svc.origins if from_cookie or origin is not None else True)
+
+    @app.websocket("/api/v1/live")
+    async def live_view(socket: WebSocket) -> None:
+        if not welcome(socket) or feed is None:
             return await socket.close(1008)  # before accept: the client sees 403
+        if svc.views.locked():
+            return await socket.close(1013)
+        async with svc.views:
+            await socket.accept()
+            await feed.stream(socket, svc.closing)
+
+    @app.websocket("/api/v1/runs/{run_id}/views")
+    async def run_views(socket: WebSocket, run_id: s.RunId, refresh: Annotated[int, Query(ge=0, lt=2**53)] = 0) -> None:
+        if not welcome(socket):
+            return await socket.close(1008)
         if svc.views.locked():
             return await socket.close(1013)
         async with svc.views:

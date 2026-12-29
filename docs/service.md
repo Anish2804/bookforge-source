@@ -4,6 +4,7 @@ A single-user HTTP service on `127.0.0.1`. It catalogues datasets, layouts, camp
 
 ```bash
 tools/bf service run                       # prints the address and the session file as one JSON line
+tools/bf service watch                     # an engine on synthetic messages for the page to show while it runs
 tools/bf service backup /path/catalog.db   # safe while the service runs
 ```
 
@@ -53,6 +54,8 @@ tools/bf service --data NEW_DIR rebuild                    # adds results found 
 **Job events** (`GET /jobs/{id}/stream`, server-sent events). Ids are consecutive per job. A client that reconnects with `Last-Event-ID` gets what it missed. If that history is gone (200 events are kept) or the id was never issued, it gets one `snapshot` event with the current job instead.
 
 **Views** (`WS /runs/{id}/views`). Each frame is a complete state of a recorded session, at most 20 per second in playback. A slow client loses frames, counted in `dropped`, and never sees a partial one. `refresh` is the position to reconnect with. Commands: `play` with `percent` of recorded speed, `pause`, `seek`, `step`. A frame shows a recording and cannot authorize anything; readiness for an action is decided only in the engine, see [recovery](recovery.md).
+
+**Running engine** (`WS /live`). The service opens a Unix datagram socket beside its session file, readable by the same user only. An engine started with `--observer sampled --live SOCKET` sends its newest sampled view there, 20 times a second, from the observer's thread. Sending never blocks: a view that the service cannot take is counted in `refused`. The service checks every field, keeps the newest view and passes it to signed-in pages. Views are samples for looking at, not a record. `tools/bf bench page-live` measures what watching costs the engine.
 
 ## Threat model
 

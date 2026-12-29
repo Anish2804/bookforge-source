@@ -2,16 +2,24 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import random
+import signal
 import statistics
 import subprocess
+import sys
+import tempfile
 import threading
+from collections.abc import Iterator
 from pathlib import Path
+
+from service.__main__ import live_path
 
 from .bench import QUANTILES, Campaign, machine, on_mains, paired_ratio
 from .common import ROOT, BfError, evidence, redact, run
-from .matrix import TOOL, _ns, verdict
+from .matrix import TOOL, _ns, physical_cpus, verdict
+from .service import Server
 from .testing import build
 from .web import WEB, Site, install
 
@@ -19,9 +27,9 @@ from .web import WEB, Site, install
 class Watcher:
     """A browser in a helper process, optionally confined to some processors."""
 
-    def __init__(self, url: str, settle_ms: int, cpus: str | None = None):
+    def __init__(self, url: str, settle_ms: int, cpus: str | None = None, session_file: Path | None = None):
         prefix = ["taskset", "-c", cpus] if cpus else []
-        self.process = subprocess.Popen([*prefix, "node", str(WEB / "tests/watch.mjs"), json.dumps({"url": url, "settle_ms": settle_ms})], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, cwd=WEB)
+        self.process = subprocess.Popen([*prefix, "node", str(WEB / "tests/watch.mjs"), json.dumps({"url": url, "settle_ms": settle_ms, "session_file": session_file and str(session_file)})], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, cwd=WEB)
 
     def tell(self, line: str) -> dict:
         assert self.process.stdin and self.process.stdout
@@ -86,6 +94,78 @@ def bench_page() -> dict:
         if not on_mains():
             raise BfError("mains power was lost during the campaign, so it is discarded")
 
+    return _finish(c, p, rows, meta, {"browser_cpus_when_apart": apart, "engine_cpu": cpu}, "page-observer")
+
+
+def bench_page_live() -> dict:
+    """The engine under measurement is the one the page shows, through the real service."""
+    from .data import generate
+
+    p = json.loads((ROOT / "configs/protocols/page-live-v1.json").read_text())
+    build("release")
+    install()
+    trace, meta = generate(p["workload"], p["seed"], p["events"])
+    rates = {"half load": p["rate_per_s"], "closed loop": 0}
+    rng, rows = random.Random(p["order_seed"]), []
+    with machine(exclusive=True), tempfile.TemporaryDirectory(prefix="bf-live-") as tmp:
+        c = Campaign("P11", "page-live", p)
+        c.cli = ("bench", "page-live")
+        cpu = c.before["pinned_cpu"]
+        apart = _other_cpus(cpu)
+        others = [x for x in physical_cpus() if x != cpu]
+        cpus = f"{cpu},{others[0]},{others[1]}"  # engine, unused producer, observer
+        with _service(Path(tmp) / "free", None) as free, _service(Path(tmp) / "apart", apart) as confined:
+            watchers = {s: Watcher(s.url, p["settle_ms"], a, s.session_file) for s, a in ((free, None), (confined, apart))}
+            try:
+                for block in range(p["blocks"]):
+                    for subject in rng.sample(list(p["subjects"]), len(p["subjects"])):
+                        service = confined if subject == "page apart" else free
+                        w, watched, linked = watchers[service], subject.startswith("page"), subject in ("service", "page", "page apart")
+                        if linked:
+                            service.process.send_signal(signal.SIGCONT)
+                        w.tell("watching" if watched else "off")
+                        for condition in rng.sample(list(rates), len(rates)):
+                            command = [TOOL, trace, "load", "--rate", rates[condition], "--reps", p["repetitions_per_run"], "--cpus", cpus]
+                            if subject != "off":
+                                command += ["--observer", "sampled"]
+                            if linked:
+                                command += ["--live", live_path(service.session_file)]
+                            r = json.loads(run(command, capture=True, timeout=120).stdout)
+                            c.commands.append(redact(" ".join(map(str, command))).replace(tmp, "$TMP"))
+                            if watched:
+                                r["page"] = w.tell(f"shown {r['live']['next']}")
+                                if r["page"] != {"next": r["live"]["next"], "ended": True}:
+                                    raise BfError(f"block {block}: the page shows {r['page']}, the engine ended at {r['live']['next']}")
+                            rows.append(r | {"condition": condition, "subject": subject, "block": block})
+                        w.tell("leave")
+                        if linked:
+                            service.process.send_signal(signal.SIGSTOP)
+                    print(f"block {block + 1} of {p['blocks']}", flush=True)
+            finally:
+                for w in watchers.values():
+                    w.close()
+        if not on_mains():
+            raise BfError("mains power was lost during the campaign, so it is discarded")
+    seen = [r["live"] for r in rows if "live" in r]
+    return _finish(c, p, rows, meta, {"browser_cpus_when_apart": apart, "engine_cpu": cpu, "observer_cpu": others[1],
+                                      "views": {"sent": sum(x["sent"] for x in seen), "refused": sum(x["refused"] for x in seen)}}, "page-live")
+
+
+@contextlib.contextmanager
+def _service(data: Path, cpus: str | None) -> Iterator[Server]:
+    """A real service that is stopped by signal whenever nobody measures it."""
+    s = Server(data, (*(("taskset", "-c", cpus) if cpus else ()), sys.executable, "-m", "service"))
+    try:
+        s.process.send_signal(signal.SIGSTOP)
+        yield s
+    finally:
+        s.process.send_signal(signal.SIGCONT)
+        s.stop()
+
+
+def _finish(c: Campaign, p: dict, rows: list[dict], meta: dict, about: dict, name: str) -> dict:
+    conditions = list(p["conditions"])
+
     def pick(condition: str, subject: str) -> list[dict]:
         return [r for r in rows if r["condition"] == condition and r["subject"] == subject]  # appended in block order
 
@@ -94,15 +174,15 @@ def bench_page() -> dict:
         return {q: r | ({"verdict": verdict(r, p["limits_percent"][q])} if q in p["limits_percent"] else {}) for q, r in ratio.items()}
 
     summary = {
-        "median_of_blocks_ns": {w: {s: {q: round(statistics.median(_ns(r, q) for r in pick(w, s))) for q in (*QUANTILES, "max")} for s in p["subjects"]} for w in rates},
-        "against_off": {w: {s: against(w, s, "off") for s in p["subjects"] if s != "off"} for w in rates},
-        "attribution": {w: {f"{s} vs {base}": against(w, s, base) for base, names in p["attribution"].items() for s in names} for w in rates},
-        "browser_cpus_when_apart": apart, "engine_cpu": cpu,
+        "median_of_blocks_ns": {w: {s: {q: round(statistics.median(_ns(r, q) for r in pick(w, s))) for q in (*QUANTILES, "max")} for s in p["subjects"]} for w in conditions},
+        "against_off": {w: {s: against(w, s, "off") for s in p["subjects"] if s != "off"} for w in conditions},
+        "attribution": {w: {f"{s} vs {base}": against(w, s, base) for base, names in p["attribution"].items() for s in names} for w in conditions},
+        **about,
     }
     keys = ("condition", "subject", "block")
     outcomes = [{k: r[k] for k in keys} | {"result": json.dumps({k: v for k, v in r.items() if k not in keys})} for r in rows]
     public = c.finish({"dataset": meta, "class": "synthetic"}, outcomes, {}, {"final_state_checked_in_every_run": True, "runs": len(rows)}, summary, _report(c, p, summary))
-    evidence("P11", "page-observer", {"campaign": c.id, "report": f"{public.relative_to(ROOT)}/summary.md", **summary}, c.started)
+    evidence("P11", name, {"campaign": c.id, "report": f"{public.relative_to(ROOT)}/summary.md", **summary}, c.started)
     print((public / "summary.md").read_text())
     return summary
 

@@ -67,3 +67,21 @@ def test_a_swapped_selection_is_noticed(copy):
 def test_the_undamaged_evidence_has_none_of_these_problems(copy):
     for check in (audit.files_intact, audit.numbers, audit.selection):
         assert list(check(copy)) == []
+
+
+def test_counter_evidence_must_fit_its_programs_trials_and_interval(tmp_path):
+    rows = [f'{b},balanced,work,{book},"{{""cycles"": {c}}}"' for b in range(2) for book, c in (("B2", 100.0), ("L167", 80.0))]
+    d = tmp_path / "evidence/P11/book-counters"
+    d.mkdir(parents=True)
+    (d / "outcomes.csv").write_text("block,regime,pass,book,per_event\n" + "\n".join(rows) + "\n")
+    (d / "protocol.json").write_text(json.dumps({"blocks": 2, "target_ratio": 0.9}))
+    sha = lambda n: hashlib.sha256((ROOT / "build/forge" / n).read_bytes()).hexdigest() if (ROOT / "build/forge" / n).is_file() else pytest.skip("needs the forge build")
+    good = {"program_sha256": sha("bf_bookcounters"), "B2_sha256": sha("b2_hand_ladder"), "declared_regime": "balanced", "verdict": "MET", "regimes": {"balanced": {"cycles_vs_B2": {"ratio": 0.8, "ci95": [0.79, 0.81]}}}}
+    record = tmp_path / "evidence/P11/counters.json"
+    assert list(audit.counters(tmp_path)) == []  # absent is allowed
+    record.write_text(json.dumps(good))
+    assert list(audit.counters(tmp_path)) == []
+    record.write_text(json.dumps(good | {"verdict": "MISSED", "program_sha256": "0" * 64}))
+    assert len(list(audit.counters(tmp_path))) == 2
+    record.write_text(json.dumps(good | {"regimes": {"balanced": {"cycles_vs_B2": {"ratio": 0.7, "ci95": [0.69, 0.71]}}}}))
+    assert "from 2 blocks" in list(audit.counters(tmp_path))[0]

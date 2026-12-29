@@ -1,6 +1,6 @@
 // bf_enginebench: the engine as deployed, from datagram bytes to published view.
 //
-//   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|wake|counters|sampled|stalled]
+//   bf_enginebench TRACE.bfev load    [--rate N] [--path direct|ring] [--observer off|wake|counters|sampled|stalled] [--live SOCKET]
 //   bf_enginebench TRACE.bfev udp     --rate N
 //   bf_enginebench TRACE.bfev scale   --cpus A,B,...        one partition and one thread per CPU
 //   bf_enginebench TRACE.bfev journal --dir NEW_DIRECTORY   record every input, committing at intervals
@@ -16,6 +16,7 @@
 // `burst` raises the arrival rate for the first messages of every --burst-every. With --virtual the
 // arrivals are not offered: measured service times are queued against the schedule by arithmetic.
 // --cpus gives the engine's CPU first, then the producer's, then the observer's.
+// --live makes the sampling observer send its newest view to a local viewer 20 times a second.
 // Prints one JSON object. A run whose final book differs from the reference reports nothing.
 #include <pthread.h>
 #include <sched.h>
@@ -35,6 +36,7 @@
 #include "bookforge/domain/event_file.hpp"
 #include "bookforge/engine/engine_book.hpp"
 #include "bookforge/engine/publisher.hpp"
+#include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
 #include "bookforge/platform/histogram.hpp"
 #include "bookforge/platform/tsc.hpp"
@@ -57,7 +59,7 @@ constexpr wire::Symbol kSymbol{'S', 'I', 'M', 'A'};
 constexpr std::size_t kMaxDatagram = 1400;
 
 struct Options {
-    std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir;
+    std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir, live;
     std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, burst_rate = 0, burst_messages = 0, burst_every = 0;
     bool simulated = false;
     std::vector<int> cpus;
@@ -151,6 +153,11 @@ public:
         publisher_.publish(partition_);
     }
     [[nodiscard]] const recovery::Partition<Book>& partition() const { return partition_; }
+    [[nodiscard]] engine::InstrumentView view() const {
+        engine::InstrumentView v;
+        if (!publisher_.view(0).try_load(v)) throw Failure("no view although nobody writes");
+        return v;
+    }
     void check(const Input& in) const {
         engine::InstrumentView v;
         const bool ok = partition_.view().state == recovery::FeedState::Ready && partition_.view().next == in.next && partition_.book(0).export_canonical() == in.expected &&
@@ -167,12 +174,67 @@ struct Rep {
     std::uint64_t ticks = 0, allocations = 0, offered = 0, dropped = 0, received = 0;
 };
 
+// Tells a local viewer what the engine published. Only the observer's thread, or the main thread
+// after the timed part, uses it, so the partition never waits for a viewer.
+class LiveLink {
+public:
+    explicit LiveLink(const std::string& path) : link_(connect(path)), engine_(static_cast<std::uint64_t>(::getpid())) {}
+    void show(const engine::InstrumentView& v, const engine::ObserverFeed& feed) {
+        const auto now = std::chrono::steady_clock::now();
+        if (now - last_ < std::chrono::milliseconds(50)) return;
+        last_ = now;
+        if (!send(v, feed, false)) ++refused_;
+    }
+    // The last view has to arrive, so this one waits for the viewer, at most two seconds.
+    void end(const engine::InstrumentView& v, const engine::ObserverFeed& feed) {
+        const auto give_up = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+        while (!send(v, feed, true)) {
+            if (std::chrono::steady_clock::now() > give_up) throw Failure("the viewer did not take the last view");
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+    }
+    [[nodiscard]] std::uint64_t sent() const noexcept { return sent_; }
+    [[nodiscard]] std::uint64_t refused() const noexcept { return refused_; }
+
+private:
+    static net::LocalLink connect(const std::string& path) {
+        auto link = net::LocalLink::connect(path);
+        if (!link) throw Failure(link.error().detail);
+        return std::move(*link);
+    }
+    bool send(const engine::InstrumentView& v, const engine::ObserverFeed& feed, bool ended) {
+        const auto side = [](const LevelView& l, std::array<char, 64>& out) {
+            if (l.orders == 0) std::snprintf(out.data(), out.size(), "null");
+            else std::snprintf(out.data(), out.size(), "[%lld,%llu]", static_cast<long long>(l.price.v), static_cast<unsigned long long>(l.quantity.v));
+        };
+        std::array<char, 64> bid{}, ask{};
+        side(v.bid, bid);
+        side(v.ask, ask);
+        const std::uint64_t sequence = sent_ + refused_ + 1;
+        const double wall_ms = std::chrono::duration<double, std::milli>(std::chrono::system_clock::now().time_since_epoch()).count();
+        std::array<char, 640> text{};
+        const int size = std::snprintf(text.data(), text.size(),
+                                       "{\"schema\":\"bf.live.v1\",\"engine\":%llu,\"sequence\":%llu,\"sent_ms\":%.3f,\"next\":%llu,\"generation\":%llu,\"state\":\"%s\",\"bid\":%s,\"ask\":%s,"
+                                       "\"offered\":%llu,\"dropped\":%llu,\"refused\":%llu,\"ended\":%s}",
+                                       static_cast<unsigned long long>(engine_), static_cast<unsigned long long>(sequence), wall_ms, static_cast<unsigned long long>(v.next),
+                                       static_cast<unsigned long long>(v.generation), recovery::to_string(v.state), bid.data(), ask.data(), static_cast<unsigned long long>(feed.offered.load()),
+                                       static_cast<unsigned long long>(feed.dropped.load()), static_cast<unsigned long long>(refused_), ended ? "true" : "false");
+        if (size <= 0 || static_cast<std::size_t>(size) >= text.size()) throw Failure("a view does not fit its message");
+        if (!link_.send({text.data(), static_cast<std::size_t>(size)})) return false;
+        ++sent_;
+        return true;
+    }
+    net::LocalLink link_;
+    std::uint64_t engine_, sent_ = 0, refused_ = 0;
+    std::chrono::steady_clock::time_point last_;
+};
+
 // Drains samples the way a viewer does: wake, take what is there, sleep. Without a feed it only
 // wakes, which shows what a second active core costs by itself.
 class Observer {
 public:
-    Observer(engine::ObserverFeed* feed, bool stalled, int cpu)
-        : thread_([feed, stalled, cpu, this](const std::stop_token& stop) {
+    Observer(engine::ObserverFeed* feed, bool stalled, int cpu, LiveLink* live)
+        : live_(live), thread_([feed, stalled, cpu, this](const std::stop_token& stop) {
               pin(cpu);
               while (!stop.stop_requested()) {
                   if (feed != nullptr && !stalled) drain(*feed);
@@ -189,10 +251,14 @@ public:
 private:
     void drain(engine::ObserverFeed& feed) {
         while (feed.ring.front() != nullptr) {
+            newest_ = *feed.ring.front();
             ++received_;
             feed.ring.pop();
         }
+        if (live_ != nullptr && received_ != 0) live_->show(newest_, feed);
     }
+    LiveLink* live_;
+    engine::InstrumentView newest_{};
     std::uint64_t received_ = 0;
     std::jthread thread_;
 };
@@ -208,13 +274,13 @@ int cpu_at(const Options& o, std::size_t i) {
 }
 
 template <class Book>
-Rep load(const Input& in, const Options& o, double ticks_per_message, Histogram& latency, Histogram& wait) {
+Rep load(const Input& in, const Options& o, double ticks_per_message, Histogram& latency, Histogram& wait, LiveLink* live, bool last) {
     std::optional<engine::ObserverFeed> feed;
     // `counters` never reaches a sample: it pays for the bookkeeping only.
     if (o.observer != "off" && o.observer != "wake") feed.emplace(4096, o.observer == "counters" ? std::numeric_limits<std::uint32_t>::max() : 16);
     Engine<Book> engine(in, feed ? &*feed : nullptr);
     std::optional<Observer> observer;
-    if (o.observer != "off" && o.observer != "counters") observer.emplace(feed ? &*feed : nullptr, o.observer == "stalled", cpu_at(o, 2));
+    if (o.observer != "off" && o.observer != "counters") observer.emplace(feed ? &*feed : nullptr, o.observer == "stalled", cpu_at(o, 2), live);
     const std::size_t n = in.timed.count();
     const double interval = ticks_per_message * static_cast<double>(o.batch);
     const auto due_at = [&](std::uint64_t start, std::size_t i) { return start + static_cast<std::uint64_t>(interval * static_cast<double>(i)); };
@@ -270,6 +336,7 @@ Rep load(const Input& in, const Options& o, double ticks_per_message, Histogram&
         if (observer && r.received + r.dropped != r.offered) throw Failure("observer samples do not reconcile");
     }
     engine.check(in);
+    if (live != nullptr && feed && last) live->end(engine.view(), *feed);
     return r;
 }
 
@@ -291,14 +358,17 @@ void run_load(const Input& in, const Options& o, const TscCalibration& cal) {
     Histogram latency, wait;
     pin(cpu_at(o, 0));
     const double per_message = o.rate == 0 ? 0 : 1e9 / static_cast<double>(o.rate) / cal.ns_per_tick;
+    std::optional<LiveLink> live;
+    if (!o.live.empty()) live.emplace(o.live);
     std::printf("\"datagrams\":%zu,\"mean_datagram_bytes\":%.1f,\"reps\":[", in.timed.count(), static_cast<double>(in.timed.bytes()) / static_cast<double>(in.timed.count()));
     for (std::uint64_t i = 0; i < o.reps; ++i) {
-        const Rep r = load<Book>(in, o, per_message, latency, wait);
+        const Rep r = load<Book>(in, o, per_message, latency, wait, live ? &*live : nullptr, i + 1 == o.reps);
         std::printf("%s{\"ns\":%.0f,\"allocations\":%llu,\"samples_offered\":%llu,\"samples_dropped\":%llu,\"samples_received\":%llu}", i == 0 ? "" : ",",
                     static_cast<double>(r.ticks) * cal.ns_per_tick, static_cast<unsigned long long>(r.allocations), static_cast<unsigned long long>(r.offered),
                     static_cast<unsigned long long>(r.dropped), static_cast<unsigned long long>(r.received));
     }
     std::printf("]");
+    if (live) std::printf(",\"live\":{\"sent\":%llu,\"refused\":%llu,\"next\":%llu}", static_cast<unsigned long long>(live->sent()), static_cast<unsigned long long>(live->refused()), static_cast<unsigned long long>(in.next));
     print_quantiles("latency", latency);
     if (wait.count() != 0) print_quantiles("queue_wait", wait);
     write_histogram(o, latency);
@@ -666,6 +736,7 @@ int main_checked(int argc, char** argv) {
         else if (name == "--book" && one_of(value, {"engine", "hand"})) o.book = value;
         else if (name == "--histogram") o.histogram = value;
         else if (name == "--dir") o.dir = value;
+        else if (name == "--live") o.live = value;
         else if (name == "--cpus") {
             std::stringstream list(value);
             for (std::string item; std::getline(list, item, ',');) {
@@ -675,6 +746,7 @@ int main_checked(int argc, char** argv) {
             }
         } else return usage(("invalid option " + name).c_str());
     }
+    if (!o.live.empty() && (o.mode != "load" || o.observer != "sampled")) return usage("--live needs load and --observer sampled");
     const auto cal = calibrate_tsc();
     if (!cal.usable) return usage("the time-stamp counter is not usable here");
     std::printf("{\"mode\":\"%s\",\"book\":\"%s\",\"batch\":%llu,\"rate\":%llu,\"path\":\"%s\",\"observer\":\"%s\",\"ns_per_tick\":%.9f,", o.mode.c_str(), o.book.c_str(),

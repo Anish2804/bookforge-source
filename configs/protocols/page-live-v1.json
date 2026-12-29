@@ -1,0 +1,31 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "page-live-v1",
+  "frozen": "2026-12-29",
+  "question": "What does it cost the engine to be watched live by a page on the same machine?",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "repetitions_per_run": 8,
+  "blocks": 20,
+  "order_seed": 20270101,
+  "order": "independent random permutation of subjects within each block; both conditions run back to back within one visit, in random order",
+  "rate_per_s": 3750000,
+  "conditions": {"half load": "open loop at rate_per_s, half of the engine's capacity", "closed loop": "back to back, so that queueing cannot amplify a stall"},
+  "subjects": {
+    "off": "no observer, no page; the services are stopped by signal",
+    "sampled": "the engine's observer thread takes samples and sends nothing; the services are stopped by signal",
+    "service": "the observer sends its newest view 20 times a second to the running service; no page",
+    "page": "the same, and a signed-in page draws every view it gets",
+    "page apart": "the same, with service and browser kept off the engine's physical core"
+  },
+  "attribution": {"sampled": ["service", "page"], "service": ["page"], "page": ["page apart"]},
+  "settle_ms": 1500,
+  "limits_percent": {"p99": 2, "p99.9": 5},
+  "rule": "the target compares every subject with off. MET when the upper end of the paired 95% interval is within the limit, MISSED when the lower end is beyond it, otherwise INCONCLUSIVE. Attribution decides nothing about the target",
+  "proof_of_life": "after each watched run the page must show the final message number that the engine reports; otherwise the campaign fails",
+  "browser": "headless Chromium with software rendering, which costs more processor time than a graphics card would leave",
+  "not_covered": "other browsers, a visible window, a phone, a page on another machine",
+  "exclusions": "none; a run whose final book is wrong, or a page that missed the end of a run, fails the campaign",
+  "power": "mains only, checked before and after"
+}

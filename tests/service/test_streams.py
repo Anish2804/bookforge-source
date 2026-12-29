@@ -1,5 +1,8 @@
 import hashlib
 import json
+import signal
+import socket
+import subprocess
 import time
 
 import pytest
@@ -8,6 +11,8 @@ from websockets.sync.client import connect
 
 from service import store as st
 
+from bflib.common import BUILD
+from bflib.data import generate
 from bflib.service import children, wait_for
 
 
@@ -178,3 +183,82 @@ def test_a_client_that_stops_reading_costs_frames_not_memory(recorded):
                 assert recorded.http.get("/api/v1/runs").elapsed.total_seconds() < 1
         wait_for(lambda: "dropped\"} 0\n" not in recorded.http.get("/metrics").text, 20)
         assert rss() - before < 32 << 10
+
+
+# ---- A running engine ----
+
+VIEW = {"schema": "bf.live.v1", "engine": 7, "sequence": 1, "sent_ms": 1.5, "next": 42, "generation": 1, "state": "READY", "bid": [100, 5], "ask": None, "offered": 9, "dropped": 1, "refused": 0, "ended": False}
+
+
+def watch(server, **more):
+    more.setdefault("additional_headers", server.auth)
+    return connect(server.url.replace("http", "ws") + "/api/v1/live", compression=None, **more)
+
+
+@pytest.fixture
+def engine(server):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+    s.connect(str(server.session_file.with_suffix(".live")))
+    yield lambda **change: s.send(json.dumps(VIEW | change).encode())
+    s.close()
+
+
+def test_a_running_engine_reaches_every_page_and_late_ones_see_the_newest_view(server, engine):
+    with watch(server) as a, watch(server) as b:
+        engine()
+        assert json.loads(a.recv(timeout=5)) == json.loads(b.recv(timeout=5)) == VIEW
+        engine(sequence=2, next=50, ended=True)
+        assert json.loads(a.recv(timeout=5))["next"] == 50
+    with watch(server) as late:
+        assert json.loads(late.recv(timeout=5))["ended"] is True
+
+
+def test_malformed_engine_messages_never_reach_a_page(server, engine):
+    with watch(server) as a:
+        for bad in ({"schema": "other"}, {"next": -1}, {"next": "5"}, {"state": "<script>"}, {"extra": 1}, {"bid": [1]}, {"sent_ms": float("nan")}, {"state": "A" * 2000}):
+            engine(**bad)
+        engine(sequence=99)
+        assert json.loads(a.recv(timeout=5))["sequence"] == 99
+    assert 'bookforge_view_frames_total{outcome="refused"} 8' in server.http.get("/metrics").text
+
+
+def test_the_live_view_needs_the_session_and_takes_no_commands(server):
+    for headers in ({}, {"Authorization": "Bearer wrong"}, server.auth | {"Origin": "http://evil.example"}):
+        with pytest.raises(InvalidStatus):
+            watch(server, additional_headers=headers)
+    with watch(server) as a, pytest.raises(ConnectionClosed) as e:
+        a.send("anything")
+        a.recv(timeout=5)
+    assert e.value.rcvd.code == 1008
+
+
+def test_the_engine_socket_is_private_and_disappears_with_the_service(server):
+    path = server.session_file.with_suffix(".live")
+    assert path.is_socket() and path.stat().st_mode & 0o077 == 0
+    server.stop()
+    assert not path.exists()
+    server.start()
+    server.process.kill()  # leaves its socket behind
+    server.process.wait()
+    assert path.is_socket()
+    server.start()
+    with watch(server), socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+        s.connect(str(path))
+
+
+def test_the_engine_does_not_wait_for_a_stopped_service(server):
+    """The service is frozen for the whole run. The engine still finishes; only its last view waits, for a bounded time."""
+    trace, _ = generate("balanced", 73, 10_000)
+    command = [str(BUILD / "release/bf_enginebench"), str(trace), "load", "--rate", "100000", "--reps", "10", "--observer", "sampled", "--live", str(server.session_file.with_suffix(".live")), "--cpus", "0,0,1"]
+    server.process.send_signal(signal.SIGSTOP)
+    try:
+        done = subprocess.run(command, capture_output=True, text=True, timeout=30)
+    finally:
+        server.process.send_signal(signal.SIGCONT)
+    assert done.returncode == 0, done.stderr
+    r = json.loads(done.stdout)
+    assert all(x["allocations"] == 0 for x in r["reps"]) and r["live"]["sent"] > 5
+    with watch(server) as a:
+        while not (v := json.loads(a.recv(timeout=5)))["ended"]:
+            pass
+    assert v["next"] == r["live"]["next"]

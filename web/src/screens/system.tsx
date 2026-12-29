@@ -7,7 +7,7 @@ import { settings } from '../lib/settings';
 import { useStore } from '../lib/store';
 import { drawDelays } from '../ui/canvas';
 import { Facts, Figures, Inspector, Notice, Provenance, Ready, Scroll } from '../ui/kit';
-import { Connection } from '../ui/live';
+import { Connection, Watch } from '../ui/live';
 import { Chart, Plot } from '../ui/plot';
 import { PARTITIONS, causeText } from '../ui/stage';
 
@@ -120,7 +120,7 @@ export default function System() {
           return (
             <>
               {mode === 'live' ? [page, engine] : mode === 'native' ? [engine, page] : [page, engine]}
-              <section aria-labelledby="live"><h2 id="live">Live local engine</h2><Connection /></section>
+              <section aria-labelledby="live"><h2 id="live">Live local engine</h2><Connection /><Watch /></section>
               <Incidents />
               <section aria-labelledby="release">
                 <h2 id="release">What is proven, and what is open</h2>

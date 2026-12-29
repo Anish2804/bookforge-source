@@ -157,7 +157,7 @@ class Campaign:
         write_json(d / "environment.redacted.json", {"before": self.before, "after": environment()})
         write_json(d / "inputs.json", inputs)
         write_json(d / "correctness.json", correctness)
-        write_json(d / "counters.json", {"hardware": None, "reason": self.before["hardware_counters"],
+        write_json(d / "counters.json", self.counters or {"hardware": None, "reason": self.before["hardware_counters"],
                                          "software": "allocations, page faults and context switches per trial are in outcomes.csv"})
         (d / "commands.txt").write_text("\n".join(self.commands) + "\n")
         with (d / "outcomes.csv").open("w", newline="") as f:
@@ -182,6 +182,7 @@ class Campaign:
         return public
 
     cli: tuple[str, ...] = ()
+    counters: dict | None = None
 
 
 def outcome_row(block: int, position: int, r: dict) -> dict:

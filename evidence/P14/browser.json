@@ -3,31 +3,31 @@
   "check": "browser",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "test",
+    "browser"
   ],
-  "recorded_utc": "2026-12-29T11:53:46Z",
-  "elapsed_s": 131.35,
+  "recorded_utc": "2026-12-29T15:25:27Z",
+  "elapsed_s": 154.26,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "d5d2bba8b232908d26d3b46a5138c0e083986026",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "b515f5ab58fe5fc9748d9d873d952ff05abbf5ab3e74dbb110df3a7fc1850841"
+    "diff_sha256": "63037909c943fb0d1bc210977b819dfac3c91cf022b7198408b83a06d1b3f800"
   },
   "browsers": {
     "chromium": {
       "version": "161.0.8219.4",
-      "passed": 590,
+      "passed": 591,
       "failed": 0
     },
     "firefox": {
       "version": "162.0.1",
-      "passed": 500,
+      "passed": 501,
       "failed": 0
     },
     "webkit": {
       "version": "27.2",
-      "passed": 498,
+      "passed": 499,
       "failed": 0
     }
   },
@@ -62,6 +62,7 @@
     "a native recovery runs to its end",
     "a reload keeps the session",
     "a reserved workload cannot be explored",
+    "a running engine can be watched to its end",
     "a superseded session never replaces the newer one",
     "a wrong address falls back to something useful",
     "a wrong seed is refused, and the last one stays",

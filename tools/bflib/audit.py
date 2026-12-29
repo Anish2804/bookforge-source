@@ -169,6 +169,28 @@ def selection(root: Path) -> Findings:
         yield "the registry does not account for 864 different combinations"
 
 
+def counters(root: Path) -> Findings:
+    """Counted events belong to the programs that exist now, and the verdict follows from the raw trials."""
+    file = root / "evidence/P11/counters.json"
+    if not file.is_file():
+        return  # optional: it needs the owner's password, and its absence is a stated limit
+    record, protocol = _json(file), _json(root / "evidence/P11/book-counters/protocol.json")
+    for name, path in (("program_sha256", "bf_bookcounters"), ("B2_sha256", "b2_hand_ladder")):
+        if not (ROOT / "build/forge" / path).is_file() or _sha(ROOT / "build/forge" / path) != record[name]:
+            yield f"the counters were taken with another {path}"
+    regime = record["declared_regime"]
+    rows = [r for r in csv.DictReader((root / "evidence/P11/book-counters/outcomes.csv").open()) if r["regime"] == regime and r["pass"] == "work"]
+    cycles = {(r["block"], r["book"] == "B2"): json.loads(r["per_event"])["cycles"] for r in rows}
+    blocks = {b for b, _ in cycles}
+    again = math.exp(statistics.fmean(math.log(cycles[b, False] / cycles[b, True]) for b in blocks))
+    published = record["regimes"][regime]["cycles_vs_B2"]
+    if len(blocks) != protocol["blocks"] or abs(again - published["ratio"]) > 0.001:
+        yield f"cycle ratio {published['ratio']} published, {again:.4f} from {len(blocks)} blocks of trials"
+    low, high = published["ci95"]
+    if record["verdict"] != ("MET" if high <= protocol["target_ratio"] else "MISSED" if low > protocol["target_ratio"] else "INCONCLUSIVE"):
+        yield "the verdict on cycles does not follow from its interval"
+
+
 def fixtures(root: Path) -> Findings:
     """Hand-made and pinned inputs are the ones that were committed."""
     if changed := git("diff", "--name-only", "HEAD", "--", "tests/golden", "tests/wasm", "configs"):
@@ -263,7 +285,7 @@ def online(root: Path) -> Findings:
                 yield f"{u} is gone"
 
 
-CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, fixtures, statements, privacy, release, online)}
+CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, counters, fixtures, statements, privacy, release, online)}
 
 
 def audit() -> dict:
