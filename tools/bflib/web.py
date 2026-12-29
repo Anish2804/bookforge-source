@@ -17,7 +17,7 @@ from pathlib import Path
 
 from forge import registry
 
-from .common import ARTIFACTS, ROOT, BfError, evidence, guard, run
+from .common import ARTIFACTS, CONTAINER, ROOT, BfError, evidence, guard, run
 from .data import workload_args
 from .portable import DIST, MODULES
 from .recovery import SCENARIOS, arguments
@@ -186,7 +186,7 @@ class Site(ThreadingHTTPServer):
         self.files = {path: (gzip.compress(content, 9, mtime=0), kind) for path, (content, kind) in files().items()}
         if not self.files:
             raise BfError("the page is not built; run tools/bf web build")
-        super().__init__(("127.0.0.1", port), _Handler)
+        super().__init__(("0.0.0.0" if CONTAINER else "127.0.0.1", port), _Handler)
         self.url = f"http://127.0.0.1:{self.server_port}/"
 
 

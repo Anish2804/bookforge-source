@@ -4,10 +4,10 @@ import argparse
 import sys
 from pathlib import Path
 
-from .common import EXIT_NOT_IMPLEMENTED, BfError
+from .common import EXIT_NOT_IMPLEMENTED, VERSION, BfError
 
 # Planned commands without an implementation. They fail loudly instead of pretending.
-PENDING = {"package", "docs", "publish", "evidence"}
+PENDING = {"docs", "publish", "evidence"}
 
 
 def main(argv: list[str]) -> int:
@@ -18,7 +18,7 @@ def main(argv: list[str]) -> int:
         from service.__main__ import main as service  # it owns its arguments
         return service(argv[1:])
     p = argparse.ArgumentParser(prog="tools/bf", description="BookForge repository CLI")
-    p.add_argument("--version", action="version", version="bookforge 0.1.0")
+    p.add_argument("--version", action="version", version=f"bookforge {VERSION}")
     sub = p.add_subparsers(dest="command", required=True)
     d = sub.add_parser("doctor", help="read-only environment and lab inventory")
     d.add_argument("--read-only", action="store_true", help="accepted for clarity; doctor never writes")
@@ -26,7 +26,7 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants", "deploy-local", "rollback"))
     t.add_argument("--seeds", type=int, default=100)
     t.add_argument("--profile", choices=("smoke", "release"), default="smoke", help="fuzz: 60 s or 30 min per target")
     t.add_argument("--resume", action="store_true", help="fuzz: count shards already run on the same source")
@@ -53,7 +53,7 @@ def main(argv: list[str]) -> int:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "page", "service", "overload", "stream"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "page", "service", "overload", "stream", "builds"))
     n.add_argument("--workload", default="W2")
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
@@ -64,6 +64,14 @@ def main(argv: list[str]) -> int:
     f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
     f.add_argument("--set", dest="which", choices=("initial-eight", "all"), default="initial-eight")
     sub.add_parser("trace", help="validate requirements.json and render docs/TRACEABILITY.md")
+    k = sub.add_parser("package", help="build the release twice from clean clones, compare, and make the container image")
+    k.add_argument("--offline", action="store_true", required=True, help="the only mode: the build may not download anything")
+    y = sub.add_parser("release", help="install a package beside earlier ones, or return to the one before")
+    y.add_argument("action", choices=("install", "rollback", "status"))
+    y.add_argument("archive", type=Path, nargs="?")
+    y.add_argument("--root", type=Path, required=True, help="directory that holds releases, state and backups")
+    y.add_argument("--sha256", help="refuse any other archive")
+    sub.add_parser("ci", help="the checks of a pull request, the same here and on a hosted runner")
     v = sub.add_parser("verify", help="run the exact gate of a phase")
     v.add_argument("phase")
     v.add_argument("--profile", choices=("local", "ci", "release"), default="local")
@@ -97,6 +105,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.action in ("overload", "stream"):
             from . import overload
             overload.bench_overload() if args.action == "overload" else overload.bench_stream()
+        elif args.action == "builds":
+            from .variants import bench_builds
+            bench_builds()
         elif args.action == "service":
             from .service import bench_service
             bench_service()
@@ -171,11 +182,30 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "mutants":
             from . import mutants
             mutants.mutants()
+        elif args.suite in ("deploy-local", "rollback"):
+            from . import delivery
+            delivery.deploy_local() if args.suite == "deploy-local" else delivery.rollback()
         else:
             getattr(testing, args.suite)()
     elif args.command == "data":
         from . import data
         data.audit() if args.action == "audit" else data.verify(args.seed)
+    elif args.command == "package":
+        from . import package
+        package.package()
+    elif args.command == "release":
+        from . import release
+        if args.action == "install" and args.archive:
+            print(f"release: {release.install(args.archive.resolve(), args.root.resolve(), args.sha256).name} is current")
+        elif args.action == "install":
+            raise BfError("name the archive to install", 2)
+        elif args.action == "rollback":
+            print(f"release: back to {release.rollback(args.root.resolve()).name}")
+        else:
+            now = release.current(args.root.resolve())
+            print(f"release: {now.name if now else 'none installed'}")
+    elif args.command == "ci":
+        testing.ci()
     elif args.command == "verify":
         from .phases import verify
         verify(args.phase, args.profile)

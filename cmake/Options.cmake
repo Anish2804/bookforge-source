@@ -8,6 +8,17 @@ target_compile_options(bf_options INTERFACE
 if(BF_WERROR)
     target_compile_options(bf_options INTERFACE -Werror)
 endif()
+# No path of the build machine ends up in a binary, so two checkouts give the same bytes.
+target_compile_options(bf_options INTERFACE -ffile-prefix-map=${PROJECT_SOURCE_DIR}=.)
+if(BF_LTO)
+    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
+endif()
+if(BF_PGO)
+    # The same objects are compiled in two build directories, so the profile is keyed by path below the root.
+    target_compile_options(bf_options INTERFACE -fprofile-${BF_PGO}=${BF_PROFILE_DIR} -fprofile-prefix-path=${CMAKE_BINARY_DIR}
+        -fprofile-update=atomic $<$<STREQUAL:${BF_PGO},use>:-fprofile-partial-training> $<$<STREQUAL:${BF_PGO},use>:-Wno-missing-profile>)
+    target_link_options(bf_options INTERFACE -fprofile-${BF_PGO}=${BF_PROFILE_DIR})
+endif()
 if(BF_SANITIZE)
     target_compile_options(bf_options INTERFACE -fsanitize=${BF_SANITIZE} -fno-omit-frame-pointer -fno-sanitize-recover=all)
     target_link_options(bf_options INTERFACE -fsanitize=${BF_SANITIZE})

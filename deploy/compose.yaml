@@ -1,0 +1,76 @@
+# Profiles: service, viewer, lab, monitoring. Every published port is on loopback.
+name: bookforge
+
+x-restricted: &restricted
+  image: bookforge:${BF_VERSION:?set BF_VERSION to the version of the image}
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  init: true
+  pids_limit: 200
+  mem_limit: 1g
+  cpus: 2
+  restart: "no"
+  environment:
+    BF_SYSTEM_RESERVE_GIB: ${BF_SYSTEM_RESERVE_GIB:-15}
+    BF_DATA_RESERVE_GIB: ${BF_DATA_RESERVE_GIB:-5}
+  logging: {driver: local, options: {max-size: 10m, max-file: "3"}}
+
+services:
+  service:
+    <<: *restricted
+    profiles: [service, monitoring]
+    command: [service, run, --port, "8733", --session-file, artifacts/run/session.json, --scrape-token-file, artifacts/run/scrape-token, --also-host, service]
+    ports: ["127.0.0.1:8733:8733"]
+    volumes: ["state:/opt/bookforge/artifacts"]
+    tmpfs: ["/tmp:size=64m,mode=1777", "/opt/bookforge/data:size=256m,uid=10001,gid=10001"]
+    stop_grace_period: 20s
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8733/health/ready', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 15s
+
+  viewer:
+    <<: *restricted
+    profiles: [viewer]
+    command: [web, serve, --port, "8734"]
+    ports: ["127.0.0.1:8734:8734"]
+    mem_limit: 256m
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8734/', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 6
+      start_period: 10s
+
+  lab:
+    <<: *restricted
+    profiles: [lab]
+    command: [lab, network, --scenario, dual-line]
+    network_mode: none
+    tmpfs: ["/tmp:size=64m,mode=1777", "/opt/bookforge/data:size=256m,uid=10001,gid=10001", "/opt/bookforge/artifacts:size=256m,uid=10001,gid=10001"]
+
+  monitor:
+    image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+    profiles: [monitoring]
+    user: "10001:10001"  # may read the scrape token, which only its owner can
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
+    command: [--config.file=/etc/prometheus/prometheus.yml, --storage.tsdb.path=/data, --storage.tsdb.retention.size=256MB]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alerts.yml:/etc/prometheus/alerts.yml:ro
+      - state:/state:ro
+    tmpfs: ["/data:size=300m,uid=10001,gid=10001"]
+    depends_on: {service: {condition: service_healthy}}
+
+volumes:
+  state:

@@ -29,16 +29,16 @@ JOB = {"mode": "recovery", "dataset_id": "ds-recovery-s1", "scenario": "both-lin
 class Server:
     """The real service in its own process, as a user would start it."""
 
-    def __init__(self, data: Path):
-        self.data = data
+    def __init__(self, data: Path, program: tuple[str, ...] = (sys.executable, "-m", "service"), cwd: Path = ROOT):
+        self.data, self.program, self.cwd = data, program, cwd
         self.session_file = data.parent / f"{data.name}-session.json"
         self.process: subprocess.Popen | None = None
         self.start()
 
     def start(self) -> None:
         self.log = open(self.data.parent / f"{self.data.name}.log", "ab")
-        self.process = subprocess.Popen([sys.executable, "-m", "service", "--data", str(self.data), "run", "--port", "0", "--session-file", str(self.session_file)],
-                                        cwd=ROOT, stdout=subprocess.PIPE, stderr=self.log)
+        self.process = subprocess.Popen([*self.program, "--data", str(self.data), "run", "--port", "0", "--session-file", str(self.session_file)],
+                                        cwd=self.cwd, stdout=subprocess.PIPE, stderr=self.log)
         line = self.process.stdout.readline()
         assert line, Path(self.log.name).read_text()[-2000:]
         self.url = json.loads(line)["url"]
@@ -139,13 +139,15 @@ def api() -> dict:
 ACCEPTED = ("MIT", "BSD", "Apache", "PSF", "Python Software Foundation", "Zlib", "Unlicense", "ISC", "MPL")
 
 
+def licence(m: importlib.metadata.PackageMetadata) -> str:
+    return (m.get("License-Expression") or "; ".join(c.rsplit(" :: ", 1)[1] for c in m.get_all("Classifier", []) if c.startswith("License :: OSI")) or (m.get("License") or "").split("\n")[0])[:100]
+
+
 def inventory() -> list[dict]:
     """Installed Python packages with their licences. A licence outside the accepted list fails the gate."""
     rows = []
     for d in sorted(importlib.metadata.distributions(), key=lambda d: d.metadata["Name"].lower()):
-        m = d.metadata
-        text = m.get("License-Expression") or "; ".join(c.rsplit(" :: ", 1)[1] for c in m.get_all("Classifier", []) if c.startswith("License :: OSI")) or (m.get("License") or "").split("\n")[0]
-        rows.append({"name": m["Name"], "version": d.version, "licence": text[:100]})
+        rows.append({"name": d.metadata["Name"], "version": d.version, "licence": licence(d.metadata)})
     if bad := [r["name"] for r in rows if not any(p.lower() in r["licence"].lower() for p in ACCEPTED)]:
         raise BfError(f"packages without an accepted licence: {', '.join(bad)}")
     return rows

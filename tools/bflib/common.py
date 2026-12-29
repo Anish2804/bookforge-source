@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import tomllib
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -19,7 +20,11 @@ BUILD = ROOT / "build"
 ARTIFACTS = ROOT / "artifacts"
 LAB = Path(os.environ.get("BF_LAB", Path.home() / "benchmark-lab"))
 GIB = 1 << 30
-ROOT_RESERVE, HOME_RESERVE = 15 * GIB, 5 * GIB
+ROOT_RESERVE, HOME_RESERVE = (int(os.environ.get(name, usual)) * GIB for name, usual in (("BF_SYSTEM_RESERVE_GIB", 15), ("BF_DATA_RESERVE_GIB", 5)))
+VERSION: str = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+# Written by `tools/bf package`. An installed release has no repository and no compiler; this file says what it was built from.
+RELEASE: dict[str, Any] | None = json.loads((ROOT / "release.json").read_text()) if (ROOT / "release.json").is_file() else None
+CONTAINER = os.environ.get("BF_CONTAINER") == "1"
 
 EXIT_FAILED, EXIT_USAGE, EXIT_NOT_IMPLEMENTED, EXIT_RESOURCES = 1, 2, 3, 4
 
@@ -89,6 +94,8 @@ def git(*args: str) -> str:
 
 
 def source_identity() -> dict[str, Any]:
+    if RELEASE:
+        return RELEASE["source"]
     dirty = run(["git", "status", "--porcelain"], capture=True).stdout
     diff = run(["git", "diff", "HEAD"], capture=True).stdout
     return {"commit": git("rev-parse", "HEAD"), "branch": git("branch", "--show-current"), "dirty": bool(dirty),
@@ -114,7 +121,7 @@ def write_json(path: Path, value: Any) -> None:
 
 
 def evidence(phase: str, name: str, payload: dict[str, Any], started: float) -> Path:
-    path = ROOT / "evidence" / phase / f"{name}.json"
+    path = (ARTIFACTS if RELEASE else ROOT) / "evidence" / phase / f"{name}.json"
     write_json(path, {"phase": phase, "check": name, "command": ["tools/bf", *sys.argv[1:]],
                       "recorded_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                       "elapsed_s": round(time.time() - started, 2), "source": source_identity(), **payload})

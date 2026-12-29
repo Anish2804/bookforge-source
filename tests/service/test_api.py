@@ -266,3 +266,29 @@ def test_the_log_carries_ids_but_no_secrets(api, caplog):
     records = [x for x in caplog.records if x.getMessage() == "job admitted"]
     assert records[0].trace_id == r.json()["trace_id"] and records[0].request_id == r.headers["x-request-id"]
     assert api.token not in str([x.__dict__ for x in caplog.records])
+
+
+def test_a_monitor_reads_metrics_and_nothing_else(tmp_path):
+    session = Session()
+    session.publish(tmp_path / "session", tmp_path / "scrape")
+    scrape = (tmp_path / "scrape").read_text()
+    assert (tmp_path / "scrape").stat().st_mode & 0o777 == 0o600
+    app = application.create_app(tmp_path / "d", session, 80, ("service",))
+    with TestClient(app, base_url="http://service:80", headers={"Host": "service:80", "Authorization": f"Bearer {scrape}"}) as monitor:
+        assert monitor.get("/metrics").status_code == 200
+        assert monitor.get("/api/v1/runs").status_code == 401
+        assert monitor.post("/api/v1/session").status_code == 401
+        assert monitor.post("/api/v1/session", headers={"Origin": "http://service:80"}).status_code == 403  # no page lives under this name
+        assert monitor.get("/metrics", headers={"Host": "other:80"}).status_code == 400
+    assert not (tmp_path / "scrape").exists()
+
+
+def test_a_container_refuses_to_time_native_code(api, monkeypatch):
+    monkeypatch.setattr("service.app.CONTAINER", True)
+    assert "layout_binaries" not in api.get("/health/ready").json()["checks"]
+    assert api.get("/api/v1/capabilities").json()["job_modes"] == {"screen": False, "recovery": True}
+    screen = SCREEN
+    r = api.post("/api/v1/campaigns", json=screen)
+    assert r.status_code == 201, r.text
+    body = {"mode": "screen", "dataset_id": "ds-balanced-s101", "candidate_ids": ["B2"], "seed": 1}
+    error(api.post(f"/api/v1/campaigns/{r.json()['id']}/jobs", json=body, headers={"Idempotency-Key": "key-container"}), 422, "native_only")

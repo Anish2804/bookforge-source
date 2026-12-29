@@ -99,6 +99,35 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
+    },
+    {
+      "name": "lto",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/lto",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BF_LTO": "ON"
+      }
+    },
+    {
+      "name": "pgo-train",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/pgo-train",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BF_PGO": "generate",
+        "BF_PROFILE_DIR": "${sourceDir}/build/pgo-profile"
+      }
+    },
+    {
+      "name": "pgo",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/pgo",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "BF_PGO": "use",
+        "BF_PROFILE_DIR": "${sourceDir}/build/pgo-profile"
+      }
     }
   ],
   "buildPresets": [
@@ -145,6 +174,18 @@
     {
       "name": "wasm",
       "configurePreset": "wasm"
+    },
+    {
+      "name": "lto",
+      "configurePreset": "lto"
+    },
+    {
+      "name": "pgo-train",
+      "configurePreset": "pgo-train"
+    },
+    {
+      "name": "pgo",
+      "configurePreset": "pgo"
     }
   ]
 }

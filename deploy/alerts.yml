@@ -1,0 +1,18 @@
+# The runbook of each alert is the row with the same name in docs/operations.md.
+groups:
+  - name: bookforge
+    rules:
+      - alert: ServiceDown
+        expr: up{job="bookforge"} == 0
+        for: 30s
+      - alert: JobStuck
+        expr: bookforge_job_heartbeat_age_seconds > 10
+        for: 15s
+      - alert: QueueFull
+        expr: bookforge_jobs{state="queued"} >= bookforge_job_queue_capacity
+        for: 5m
+      - alert: DiskLow
+        expr: bookforge_disk_headroom_bytes < 1073741824
+        for: 1m
+      - alert: ServerErrors
+        expr: increase(bookforge_http_requests_total{class="5xx"}[5m]) > 0

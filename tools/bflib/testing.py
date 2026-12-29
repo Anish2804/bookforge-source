@@ -12,10 +12,14 @@ from pathlib import Path
 
 from reference import oracle, random_trace
 
-from .common import ARTIFACTS, BUILD, EXIT_USAGE, ROOT, BfError, build_tree, evidence, guard, jobs, run, venv_python
+from .common import ARTIFACTS, BUILD, EXIT_USAGE, RELEASE, ROOT, BfError, build_tree, evidence, guard, jobs, run, venv_python
 
 
 def build(preset: str) -> None:
+    if RELEASE:
+        if not (BUILD / preset).is_dir():
+            raise BfError(f"this release holds no {preset} build; use a repository checkout", EXIT_USAGE)
+        return
     guard(need_disk=1 << 30, need_mem=1 << 30)
     if preset == "wasm" and not (ROOT / ".tools/emsdk/upstream/emscripten").is_dir():
         raise BfError("Emscripten is not installed in .tools/emsdk; docs/portable.md has the commands", EXIT_USAGE)
@@ -51,6 +55,17 @@ def pytest() -> dict:
         raise BfError("pytest failed:\n" + done.stdout[-4000:])
     print(f"pytest: {match[1]} passed")
     return {"tests": int(match[1])}
+
+
+def ci() -> None:
+    """What a pull request has to pass. No timing, browser, network lab or lab fixtures: a shared runner has none of them to rely on."""
+    from . import feed, replay, service, trace
+
+    for check in (unit, golden, lambda: differential(25), feed.wire, replay.journal_faults, service.api, trace.render):
+        check()
+    if run(["git", "status", "--porcelain", "docs/TRACEABILITY.md"], capture=True).stdout:
+        raise BfError("docs/TRACEABILITY.md is out of date; run tools/bf trace")
+    print("ci: passed")
 
 
 def unit() -> dict:

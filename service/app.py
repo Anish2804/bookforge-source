@@ -29,14 +29,13 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from bflib.bench import on_mains, paired_ratio
 from bflib import site
-from bflib.common import BUILD, HOME_RESERVE, ROOT, ROOT_RESERVE, git
+from bflib.common import BUILD, CONTAINER, HOME_RESERVE, ROOT, ROOT_RESERVE, VERSION, source_identity
 
 from . import catalog, schemas as s, views
 from .runner import QUEUE_LIMIT, STORAGE_LIMIT, TERMINAL, Runner, add_event
 from .security import COOKIE, Bucket, Session
 from .store import BadCursor, Store, canonical, digest, new_id, now
 
-VERSION = "0.1.0"
 BODY_LIMIT = 64 << 10
 MAX_REQUESTS, MAX_STREAMS, MAX_VIEWS = 64, 32, 8
 STREAM_SECONDS, STREAM_HEARTBEAT = 600, 10
@@ -68,7 +67,7 @@ def envelope(status: int, code: str, message: str, request_id: str, *, retryable
 class Service:
     """Everything one running instance owns."""
 
-    def __init__(self, directory: Path, session: Session, port: int):
+    def __init__(self, directory: Path, session: Session, port: int, names: tuple[str, ...]):
         self.store = Store(directory)
         with self.store.write() as db:
             self.hardware = catalog.sync(db)
@@ -79,6 +78,7 @@ class Service:
             self.site["/service.json"] = b'{"service": true}', "application/json"
         self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
         self.origins = {f"http://{h}" for h in self.hosts}
+        self.hosts |= {f"{n}:{port}" for n in names}  # other containers may ask, but no page may be served under these names
         self.mutations = Bucket(MUTATIONS_PER_SECOND, MUTATION_BURST)
         self.counters: Counter[tuple[str, str]] = Counter()
         self._lock = threading.Lock()
@@ -152,9 +152,9 @@ def _token(request: Request | WebSocket) -> tuple[str | None, bool]:
     return request.cookies.get(COOKIE), True
 
 
-def create_app(directory: Path, session: Session, port: int) -> FastAPI:
-    svc = Service(directory, session, port)
-    revision = git("rev-parse", "HEAD")
+def create_app(directory: Path, session: Session, port: int, names: tuple[str, ...] = ()) -> FastAPI:
+    svc = Service(directory, session, port, names)
+    revision = source_identity()["commit"]
 
     @contextlib.asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -223,6 +223,11 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
         if not svc.mutations.take():
             raise ApiError(429, "rate_limited", "too many changes in a short time", retryable=True)
 
+    def scraper(request: Request) -> None:
+        token = _token(request)[0]
+        if not svc.session.valid(token) and not svc.session.valid_scrape(token):
+            raise ApiError(401, "unauthenticated", "a session is required")
+
     read, write = [Depends(reader)], [Depends(writer)]
 
     def need(row: Any, what: str) -> Any:
@@ -241,7 +246,7 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
 
         return {"database": works(lambda: svc.store.one("SELECT 1 FROM hardware LIMIT 1")), "runner": svc.runner.alive(),
                 "native_tools": all(os.access(BUILD / "release" / x, os.X_OK) for x in ("bf_recoverylab", "bf_timetravel")),
-                "layout_binaries": (BUILD / "forge/manifests.json").is_file(), "disk": works(_disk_ok)}
+                **({} if CONTAINER else {"layout_binaries": (BUILD / "forge/manifests.json").is_file()}), "disk": works(_disk_ok)}
 
     def _disk_ok() -> bool:
         return shutil.disk_usage("/").free > ROOT_RESERVE and shutil.disk_usage(ROOT).free > HOME_RESERVE
@@ -260,7 +265,7 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
     def capabilities(request: Request) -> s.Capabilities:
         checks = readiness()
         return s.Capabilities(api="v1", mode="local", version=VERSION, authenticated=svc.session.valid(_token(request)[0]), objectives=["throughput", "p99", "recovery"],
-                              job_modes={"screen": checks["layout_binaries"] and on_mains(), "recovery": checks["native_tools"]}, scenarios=list(s.SCENARIOS),
+                              job_modes={"screen": checks.get("layout_binaries", False) and on_mains(), "recovery": checks["native_tools"]}, scenarios=list(s.SCENARIOS),
                               limits={"page_default": 25, "page_max": 100, "events_max": MAX_EVENTS, "body_bytes": BODY_LIMIT, "queued_jobs": QUEUE_LIMIT, "views": MAX_VIEWS, "streams": MAX_STREAMS},
                               measurement={"mains_power": on_mains(), "hardware_counters": False, "datasets": "synthetic", "holdout": "browsable, never runnable"})
 
@@ -280,7 +285,7 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
             response.set_cookie(COOKIE, token, httponly=True, samesite="strict", path="/", max_age=int(svc.session.expires - time.time()))
         return s.SessionInfo(csrf_token=svc.session.csrf, expires_unix=int(svc.session.expires))
 
-    @app.get("/metrics", tags=["service"], dependencies=read, response_class=Response)
+    @app.get("/metrics", tags=["service"], dependencies=[Depends(scraper)], response_class=Response)
     def metrics() -> Response:
         out = []
 
@@ -409,6 +414,8 @@ def create_app(directory: Path, session: Session, port: int) -> FastAPI:
             raise ApiError(409, "campaign_frozen", "a frozen campaign accepts no more work")
         if (body.mode == "recovery") != (c["objective"] == "recovery"):
             raise ApiError(422, "wrong_mode", f"a {c['objective']} campaign does not run {body.mode} jobs")
+        if body.mode == "screen" and CONTAINER:
+            raise ApiError(422, "native_only", "a container is not a place to time native code; run the service outside one")
         assigned = {(a["dataset_id"], a["candidate_id"]) for a in svc.store.all("SELECT dataset_id, candidate_id FROM assignment WHERE campaign_id = ?", campaign_id)}
         names = body.candidate_ids if body.mode == "screen" else [catalog.ENGINE_LAYOUT]
         if missing := [n for n in names if (body.dataset_id, n) not in assigned]:

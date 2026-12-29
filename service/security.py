@@ -29,16 +29,22 @@ class Session:
     def __init__(self, lifetime_s: float = LIFETIME_S):
         self._token = secrets.token_urlsafe(32)
         self.expires = time.time() + lifetime_s
-        self._path: Path | None = None
+        self._scrape = secrets.token_urlsafe(32)  # reads /metrics and nothing else
+        self._paths: list[Path] = []
 
-    def publish(self, path: Path) -> None:
+    def publish(self, path: Path, scrape_path: Path | None = None) -> None:
         """Called once the port and the data directory are ours, so a second instance cannot replace this file."""
+        self._write(path, json.dumps({"token": self._token, "expires_unix": int(self.expires)}))
+        if scrape_path:
+            self._write(scrape_path, self._scrape)
+
+    def _write(self, path: Path, text: str) -> None:
         path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         path.unlink(missing_ok=True)
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
         with os.fdopen(fd, "w") as f:
-            json.dump({"token": self._token, "expires_unix": int(self.expires)}, f)
-        self._path = path
+            f.write(text)
+        self._paths.append(path)
 
     def valid(self, token: str | None) -> bool:
         return token is not None and time.time() < self.expires and hmac.compare_digest(token.encode(), self._token.encode())
@@ -51,10 +57,13 @@ class Session:
     def valid_csrf(self, value: str | None) -> bool:
         return value is not None and hmac.compare_digest(value.encode(), self.csrf.encode())
 
+    def valid_scrape(self, token: str | None) -> bool:
+        return token is not None and time.time() < self.expires and hmac.compare_digest(token.encode(), self._scrape.encode())
+
     def end(self) -> None:
         self.expires = 0
-        if self._path is not None:
-            self._path.unlink(missing_ok=True)
+        for path in self._paths:
+            path.unlink(missing_ok=True)
 
 
 class Bucket:
