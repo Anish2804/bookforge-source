@@ -8,6 +8,7 @@ import math
 import random
 import statistics
 import time
+from pathlib import Path
 
 from bflib.bench import environment, machine, paired_ratio
 from bflib.common import ROOT, BfError, evidence, git, run, source_identity, write_json
@@ -76,11 +77,18 @@ def freeze() -> dict:
     return record
 
 
-def _choose(rule: dict, regime: str, sessions: list[dict]) -> str | None:
+def _choose(rule: dict, sessions: list[dict], limit: int, regime: str | None = None) -> str | None:
     if regime in rule["by_regime"]:
         return rule["by_regime"][regime]
-    fits = lambda i: all(LAYOUTS[i].eligibility(s, budget(regime)) is None for s in sessions)
+    fits = lambda i: all(LAYOUTS[i].eligibility(s, limit) is None for s in sessions)
     return next((i for i in rule["fallback"] if fits(i)), None)
+
+
+def baselines_within(trace: Path, limit: int) -> list[str]:
+    """Baselines of which two fit the memory budget."""
+    need = {b: json.loads(run([binary(b), "describe", trace], capture=True).stdout)["required_bytes"] for b in BASELINES}
+    page = lambda b: 2 << 20 if BASELINE_RUNS[b][1].startswith("huge") else 4096
+    return [b for b in BASELINE_RUNS if 2 * (-(-need[BASELINE_RUNS[b][0]] // page(b)) * page(b)) <= limit]
 
 
 def evaluate(split: str) -> dict:
@@ -105,10 +113,9 @@ def evaluate(split: str) -> dict:
     for regime in spec["regimes"]:
         data = [(regime, seed, rules["events"]) for seed in spec["seeds"]]
         sessions, limit = [session(profile(*d)) for d in data], budget(regime)
-        picks = {o: _choose(selection["objectives"][o], regime, sessions) for o in METRICS}
-        fallback = {o: _choose({"by_regime": {}, "fallback": selection["objectives"][o]["fallback"]}, regime, sessions) for o in METRICS}
-        trace, _ = generate(*data[0])
-        footprint = {b: json.loads(run([binary(b), "describe", trace], capture=True).stdout)["required_bytes"] for b in BASELINES}
+        picks = {o: _choose(selection["objectives"][o], sessions, limit, regime) for o in METRICS}
+        fallback = {o: _choose({"by_regime": {}, "fallback": selection["objectives"][o]["fallback"]}, sessions, limit) for o in METRICS}
+        eligible = baselines_within(generate(*data[0])[0], limit)
         chosen = sorted({i for i in [*picks.values(), *fallback.values()] if i})
         rng, trials = random.Random(f"{rules['order_seed']}/{regime}"), {s: [] for s in [*BASELINE_RUNS, *chosen]}
         with machine(exclusive=True):
@@ -125,8 +132,6 @@ def evaluate(split: str) -> dict:
                 for d in data:
                     for i, v in racer.round(subset, d, 1, block, "subset", rng).items():
                         exhaustive[i].append(v)
-        page = lambda b: 2 << 20 if BASELINE_RUNS[b][1].startswith("huge") else 4096
-        eligible = [b for b in BASELINE_RUNS if 2 * (-(-footprint[BASELINE_RUNS[b][0]] // page(b)) * page(b)) <= limit]
         entry = {"seen_in_validation": regime in selection["objectives"]["throughput"]["by_regime"], "trials": len(trials["B0"]),
                  "baseline_eligible": {b: b in eligible for b in BASELINE_RUNS}, "median": {}, "objectives": {}}
         for s, vs in trials.items():
@@ -139,7 +144,7 @@ def evaluate(split: str) -> dict:
                 continue
             strongest = min(eligible, key=lambda b: geomean(series[b]))
             ratio = paired_ratio(series[pick], series[strongest])
-            wanted = _choose(selection["subset"][objective], regime, sessions)
+            wanted = _choose(selection["subset"][objective], sessions, limit, regime)
             measured = {i: geomean([metric(v) for v in vs]) for i, vs in exhaustive.items()}
             entry["objectives"][objective] = {
                 "selected": pick, "policy": LAYOUTS[pick].policy, "strongest_eligible_baseline": strongest, "ratio": ratio,

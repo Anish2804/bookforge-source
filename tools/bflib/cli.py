@@ -49,8 +49,8 @@ def parser() -> argparse.ArgumentParser:
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
     f = sub.add_parser("forge", help="layout registry, builds and search")
-    f.add_argument("action", choices=("enumerate", "verify", "draw", "train", "race", "freeze", "evaluate"))
-    f.add_argument("--split", choices=("train", "validation", "holdout"))
+    f.add_argument("action", choices=("enumerate", "verify", "draw", "develop", "train", "race", "freeze", "evaluate"))
+    f.add_argument("--split", choices=("train", "validation", "holdout", "development", "generalization"))
     f.add_argument("--resume", action="store_true", help="reuse completed work from an interrupted race")
     f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
     f.add_argument("--set", dest="which", choices=("initial-eight", "all"), default="initial-eight")
@@ -136,6 +136,13 @@ def dispatch(args: argparse.Namespace) -> int:
         if args.action == "draw":
             from forge import draw
             draw.write()
+            return 0
+        if args.action == "develop" or args.split in ("development", "generalization"):
+            from forge import generalize
+            steps = {("develop", None): generalize.develop, ("freeze", "development"): generalize.freeze, ("evaluate", "generalization"): generalize.evaluate}
+            if (args.action, args.split) not in steps:
+                raise BfError("use forge develop, freeze --split development, then evaluate --split generalization", 2)
+            steps[args.action, args.split]()
             return 0
         if args.action in ("freeze", "evaluate"):
             from forge import select

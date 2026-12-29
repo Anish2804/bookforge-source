@@ -104,8 +104,8 @@ Layout registry, builds and search.
 
 | Argument | |
 |---|---|
-| `action` | `enumerate` or `verify` or `draw` or `train` or `race` or `freeze` or `evaluate` |
-| `--split` | `train` or `validation` or `holdout` |
+| `action` | `enumerate` or `verify` or `draw` or `develop` or `train` or `race` or `freeze` or `evaluate` |
+| `--split` | `train` or `validation` or `holdout` or `development` or `generalization` |
 | `--resume` | reuse completed work from an interrupted race |
 | `--all` | enumerate always covers all 864 entries |
 | `--set` | `initial-eight` or `all`; default `initial-eight` |

@@ -45,6 +45,6 @@ def test_reserved_regime_uses_first_eligible_fallback():
     rule = {"by_regime": {"balanced": "L111"}, "fallback": ["L001", "L217"]}
     wide = [{"max_orders": 1 << 16, "price_span": 1 << 16, "id_span": 1 << 50}]
     small = [{"max_orders": 256, "price_span": 4096, "id_span": 4096}]
-    assert select._choose(rule, "balanced", wide) == "L111"
-    assert select._choose(rule, "replace_heavy", small) == "L001"
-    assert select._choose(rule, "replace_heavy", wide) != "L001"
+    assert select._choose(rule, wide, 64 << 20, "balanced") == "L111"
+    assert select._choose(rule, small, 64 << 20) == "L001"
+    assert select._choose(rule, wide, 64 << 20) != "L001"

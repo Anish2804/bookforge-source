@@ -16,7 +16,7 @@ PHASES: dict[str, dict] = {
     "P04": {"needs": ["P03"], "commands": [["bench", "calibrate"], ["bench", "baseline", "--workload", "W2"]]},
     "P05": {"needs": ["P03", "P04"], "commands": [["forge", "enumerate", "--all"], ["forge", "verify", "--set", "initial-eight"]]},
     "P06": {"needs": ["P05"], "commands": [["forge", "train", "--split", "train"], ["forge", "race", "--split", "validation", "--resume"]]},
-    "P07": {"needs": ["P06"], "commands": [["forge", "freeze"], ["forge", "evaluate", "--split", "holdout"]]},
+    "P07": {"needs": ["P06"], "commands": [["forge", "freeze"], ["forge", "evaluate", "--split", "holdout"], ["forge", "freeze", "--split", "development"], ["forge", "evaluate", "--split", "generalization"]]},
     "P08": {"needs": ["P03"], "commands": [["test", "wire"], ["lab", "network", "--scenario", "dual-line"]]},
     "P09": {"needs": ["P08"], "commands": [["test", "recovery"], ["lab", "compare-pause"]]},
     "P10": {"needs": ["P09"], "commands": [["test", "journal-faults"], ["replay", "verify-seeks", "--count", "1000"]]},

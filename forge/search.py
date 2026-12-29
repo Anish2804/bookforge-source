@@ -44,12 +44,12 @@ def datasets(split: str, events: int, seed_index: int | None = None) -> list[tup
     return [(regime, seed, events) for regime in s["regimes"] for seed in seeds]
 
 
-def budget(regime: str) -> int:
-    return json.loads((ROOT / f"configs/workloads/{regime}.json").read_text())["memory_budget_mib"] << 20
+def budget(regime: str, directory: str = "workloads") -> int:
+    return json.loads((ROOT / "configs" / directory / f"{regime}.json").read_text())["memory_budget_mib"] << 20
 
 
-def profile(regime: str, seed: int, events: int) -> dict:
-    trace, meta = generate(regime, seed, events)
+def profile(regime: str, seed: int, events: int, directory: str = "workloads") -> dict:
+    trace, meta = generate(regime, seed, events, directory)
     path = WORK / "profiles" / f"{meta['sha256'][:24]}.json"
     if not path.exists():
         write_json(path, json.loads(run([BUILD / "forge/bf_profile", trace], capture=True).stdout))
@@ -111,7 +111,7 @@ class Racer:
         self.drift: dict[str, list[float]] = {}
         self.unsettled: list[dict] = []
 
-    def screen(self, code: str, variants: list[str], data: tuple[str, int, int], reps: int, trial: int, stage: str) -> dict[str, dict]:
+    def screen(self, code: str, variants: list[str], data: tuple, reps: int, trial: int, stage: str) -> dict[str, dict]:
         trace, meta = generate(*data)
         key = Journal.key(stage=stage, trial=trial, binary=self.manifests[code]["binary_sha256"], variants=variants, dataset=meta["sha256"], reps=reps, env=self.env)
 
@@ -123,7 +123,7 @@ class Racer:
         result = self.journal.get(key, execute)
         return {v["config"]: v for v in result["variants"]}
 
-    def round(self, layouts: Iterable[Layout], data: tuple[str, int, int], reps: int, trial: int, stage: str, rng: random.Random, drift_every: int = 12) -> dict[str, dict]:
+    def round(self, layouts: Iterable[Layout], data: tuple, reps: int, trial: int, stage: str, rng: random.Random, drift_every: int = 12) -> dict[str, dict]:
         """One randomized pass over the layouts, grouped by binary, with B2 interleaved as a drift check."""
         groups: dict[str, list[Layout]] = {}
         for x in layouts:
@@ -179,7 +179,7 @@ time_of = lambda v: min(v["ns_per_event"])  # interference only ever adds time t
 p99_of = lambda v: v["p99"]
 
 
-def _prepare(items: list[tuple[str, int, int]]) -> None:
+def _prepare(items: list[tuple]) -> None:
     with ThreadPoolExecutor(jobs()) as pool:
         list(pool.map(lambda d: profile(*d), items))
 
