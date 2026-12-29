@@ -19,6 +19,10 @@
 - Step buttons were announced differently from their visible text. The visible text now starts the name.
 - After a restart of a crashed engine, the recording stayed unusable. It is now made again.
 
+## After the redesign, 30 December 2026
+
+The colours changed, so the contrast was computed again from the colour tokens, on every surface and over the depth bars of the order book. The lowest text pair is 5.5:1 in light and 6.2:1 in dark. Borders of controls reach 4.4:1 and the focus ring 5.8:1, where 3:1 is required. The automated rules, keyboard and layout checks were repeated in three browsers. The rest of the table above was not repeated by hand.
+
 ## Open
 
 - A test with a screen reader, at least Orca with Firefox and VoiceOver with Safari.

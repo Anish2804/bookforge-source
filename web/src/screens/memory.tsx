@@ -7,6 +7,7 @@ import { choose, settings } from '../lib/settings';
 import { useStore } from '../lib/store';
 import { type Draw, Drawing } from '../ui/canvas';
 import { Choice, Facts, Figures, Inspector, Notice, Ready, Scroll, Whole } from '../ui/kit';
+import { Chart } from '../ui/plot';
 import { SessionFilter } from '../ui/session';
 
 interface Touch {
@@ -43,20 +44,20 @@ function Map({ update, line, onLine }: { update: Update; line: number | null; on
     const left = w < 520 ? 0 : 168;
     return { left, x: (region: number, offset: number): number => { const r = regions[region]!; return left + ((offset - r.offset) / (r.element * r.count)) * (w - left - 10); } };
   }, [regions]);
-  const narrowRow = 44;
+  const narrowRow = 36;
   const draw = useCallback<Draw>((g, w, _h, ink) => {
     const { left, x } = place(w);
     regions.forEach((r, i) => {
-      const y = 4 + i * narrowRow;
+      const y = i * narrowRow - 4;
       g.fillStyle = ink('text');
       g.textAlign = 'left';
-      g.fillText(r.name, 0, left ? y + 19 : y + 6);
+      g.fillText(r.name, 0, left ? y + 23 : y + 9);
       g.fillStyle = ink('raised');
       g.fillRect(left, y + 14, w - left - 4, 18);
     });
     for (const [n, { changed, region }] of lines) {
       const px = x(region, Math.max(n * LINE, regions[region]!.offset));
-      const y = 4 + region * narrowRow;
+      const y = region * narrowRow - 4;
       g.fillStyle = ink(changed ? 's2' : 's3');
       g.strokeStyle = ink(changed ? 's2' : 's3');
       g.lineWidth = 2;
@@ -72,7 +73,7 @@ function Map({ update, line, onLine }: { update: Update; line: number | null; on
     <>
       <Drawing draw={draw} height={regions.length * narrowRow + 8} label={`${regions.length} arrays of the book. The update changed ${update.changed_lines} cache lines. The buttons below select one.`}
         onPick={(px, py, w) => {
-          const region = Math.floor((py - 4) / narrowRow);
+          const region = Math.floor(py / narrowRow);
           const near = lines.filter(([, l]) => l.region === region).sort((a, b) => Math.abs(place(w).x(region, a[0] * LINE) - px) - Math.abs(place(w).x(region, b[0] * LINE) - px))[0];
           if (near) onLine(near[0]);
         }} />
@@ -104,14 +105,28 @@ function CacheLine({ update, line }: { update: Update; line: number }) {
       }
     }
   }
+  const said = (c: (typeof cells)[number]): string => (c.change ? `${value(c.change, c.change.before)} → ${value(c.change, c.change.after)}` : 'unchanged');
+  // A field that crosses a row of the drawing is drawn in two pieces.
+  const pieces = cells.flatMap((c) => {
+    const [a, b] = [Math.max(c.at - from, 0), Math.min(c.at + c.bytes - from, LINE)];
+    const out: { c: (typeof cells)[number]; start: number; end: number }[] = [];
+    for (let x = a; x < b; x = (Math.floor(x / 16) + 1) * 16) out.push({ c, start: x, end: Math.min(b, (Math.floor(x / 16) + 1) * 16) });
+    return out;
+  });
   return (
-    <Scroll label={`Fields of cache line ${line}`}>
-      <table>
-        <caption>Line {whole(line)}: bytes {whole(from)} to {whole(from + LINE - 1)} of the book's storage</caption>
-        <thead><tr><th scope="col">Offset in line</th><th scope="col">Element</th><th scope="col">Field</th><th scope="col" className="num">Before</th><th scope="col" className="num">After</th></tr></thead>
-        <tbody>{cells.map((c) => <tr key={c.at} className={c.change ? 'selected' : ''}><th scope="row">{c.at - from}, {c.bytes} bytes</th><td>{whole(c.index)}</td><td>{c.name}</td>{c.change ? <><td className="num">{value(c.change, c.change.before)}</td><td className="num"><strong>{value(c.change, c.change.after)}</strong></td></> : <td colSpan={2} className="muted num">unchanged</td>}</tr>)}</tbody>
-      </table>
-    </Scroll>
+    <Chart title={`Line ${whole(line)}: bytes ${whole(from)} to ${whole(from + LINE - 1)} of the book's storage`} summary="The 64 bytes that the processor moves together, sixteen to a row. A box is one field, as wide as its bytes. A framed box was changed by this event."
+      table={{ head: ['Offset in line', 'Bytes', 'Element', 'Field', 'Change'], rows: cells.map((c) => [c.at - from, c.bytes, c.index, c.name, said(c)]) }}>
+      <Scroll label={`Fields of cache line ${line}`}>
+        <div className="bytes">
+          {[0, 16, 32, 48].map((r) => <span key={r} className="row" style={{ gridRow: r / 16 + 1 }} aria-hidden="true">+{r}</span>)}
+          {pieces.map(({ c, start, end }) => (
+            <div key={start} className={`cell ${c.change ? 'changed' : ''}`} style={{ gridRow: Math.floor(start / 16) + 1, gridColumn: `${(start % 16) + 2} / span ${end - start}` }}>
+              {end - start > 1 && <span className="muted">{c.name} {whole(c.index)}</span>}{c.change && <b>{said(c)}</b>}
+            </div>
+          ))}
+        </div>
+      </Scroll>
+    </Chart>
   );
 }
 
@@ -177,7 +192,7 @@ function Inspect({ session, layouts }: { session: Session; layouts: Layouts }) {
                 <h3>How to read this</h3>
                 <p className="small"><strong>Changes are observed.</strong> The page compares the storage before and after the update, byte by byte.</p>
                 <p className="small"><strong>Lookups are inferred</strong> from the algorithm. Searches for a free place or the next best price are not listed.</p>
-                <p className="small"><strong>Cache hits and misses are unknown.</strong> Neither the browser nor the test machine gives access to those counters.</p>
+                <p className="small"><strong>Cache hits and misses are unknown.</strong> No machine reports them for a single event. Totals over whole native runs are in the evidence lab.</p>
                 <Facts rows={[['Event', `${whole(at + 1)} of ${whole(session.events)}`], ['Sequence', whole(event.seq)], ['Not stored here', 'the two best prices and the free-list heads; they live in the book object']]} />
                 <div className="actions"><button onClick={() => choose({ screen: 'book', at: at + 1 })}>See the book after this event</button></div>
               </Inspector>
@@ -206,7 +221,7 @@ export default function MemoryInspector() {
   return (
     <>
       <header><h1>Memory inspector</h1><p>Apply one event and see which bytes of the book it changes.</p></header>
-      {mode === 'native' && <Notice title="No native cache measurements per event" actions={<button onClick={() => choose({ mode: 'explore' })}>Explore in the browser</button>}>Hardware counters were read for whole runs of six workloads, not for single events, so they cannot be drawn here. The totals are in the published evidence.</Notice>}
+      {mode === 'native' && <Notice title="No native cache measurements per event" actions={<button onClick={() => choose({ mode: 'explore' })}>Explore in the browser</button>}>Hardware counters were read for whole runs of six workloads, not for single events, so they cannot be drawn here. The totals are in the evidence lab.</Notice>}
       <Ready from={summary} what="The session settings" height={800}>{(data) => <Loaded data={data} />}</Ready>
     </>
   );

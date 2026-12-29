@@ -2,9 +2,13 @@
 import { Store } from './store';
 
 export const SCREENS = {
-  overview: 'Overview', workloads: 'Workloads', layouts: 'Layout studio', memory: 'Memory inspector', race: 'Search race', evidence: 'Evidence lab', book: 'Order book', recovery: 'Recovery', system: 'System and methods',
+  overview: 'Overview', book: 'Order book', recovery: 'Recovery', memory: 'Memory inspector', workloads: 'Workloads', layouts: 'Layout studio', race: 'Search race', evidence: 'Evidence lab', system: 'System and methods',
 } as const;
 export type Screen = keyof typeof SCREENS;
+/** The navigation: the engine at work, then the search for its layout. */
+export const GROUPS: readonly { name: string; screens: readonly Screen[] }[] = [
+  { name: 'Start', screens: ['overview'] }, { name: 'The engine at work', screens: ['book', 'recovery', 'memory'] }, { name: 'The search for a layout', screens: ['workloads', 'layouts', 'race', 'evidence'] }, { name: 'Reference', screens: ['system'] },
+];
 export type Mode = 'explore' | 'native' | 'live';
 export const DEMONSTRATION = 'demonstration'; // the small simulated instrument; every other session is a named workload
 

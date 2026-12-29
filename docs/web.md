@@ -33,6 +33,14 @@ Workloads reserved for the final test are listed but cannot be generated here, s
 
 Runtime dependencies are React and React DOM. The page refuses data files of another schema and an engine of another version.
 
+## Design
+
+- Colour belongs to the data. Blue is the bid and line A, amber the ask and a repair. Controls and selections are drawn in ink.
+- The navigation has two main groups: the engine at work, and the search for its layout.
+- A missed target stands in the same table as a met one, with its file.
+- Changes of a price level come from comparing the book before and after the event. A level that only moved into the ten shown is not reported as a change.
+- The page column, sections and the replay are flex columns. As nested grids they were measured again at every level, and playback in WebKit fell from 25 to 2 frames per second. It now draws 60. A browser test requires at least 8, which leaves room for a loaded machine.
+
 ## Failures
 
 Each of these has a browser test, and each message states the reason and a next step: engine files missing, files of two builds, crashed worker, no connection, unknown schema, missing and damaged results, damaged recording, impossible fault, invalid seed, no drawing surface, blocked storage, wrong address, wrong token, lost service. A damaged recording leaves the open one in place.

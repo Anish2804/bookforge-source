@@ -6,28 +6,28 @@
     "test",
     "browser"
   ],
-  "recorded_utc": "2026-12-29T15:25:27Z",
-  "elapsed_s": 154.26,
+  "recorded_utc": "2026-12-29T19:11:45Z",
+  "elapsed_s": 135.29,
   "source": {
-    "commit": "d5d2bba8b232908d26d3b46a5138c0e083986026",
+    "commit": "4600020053fb746a4be98f1cb5c86a0629e9578f",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "63037909c943fb0d1bc210977b819dfac3c91cf022b7198408b83a06d1b3f800"
+    "diff_sha256": "6ae9fec2aacc10dda8356e4035b2835f83a6d89bcbae2f19032694ebf2354a36"
   },
   "browsers": {
     "chromium": {
       "version": "161.0.8219.4",
-      "passed": 591,
+      "passed": 592,
       "failed": 0
     },
     "firefox": {
       "version": "162.0.1",
-      "passed": 501,
+      "passed": 502,
       "failed": 0
     },
     "webkit": {
       "version": "27.2",
-      "passed": 499,
+      "passed": 500,
       "failed": 0
     }
   },
@@ -94,6 +94,7 @@
     "playing moves on, pausing stops",
     "results of an unknown schema are not shown",
     "stepping back restores the same state",
+    "the best price is said to change exactly when it does",
     "the browser history works",
     "the chart reads out by keyboard, and Enter chooses",
     "the check runs the layout against the reference",

@@ -2,7 +2,7 @@ import { type ComponentType, Component, type ReactNode, Suspense, lazy, useEffec
 import { type Failure, engineState, failureOf, restartEngine } from './lib/engine';
 import { detect, live } from './lib/live';
 import { pause } from './lib/recording';
-import { type Mode, SCREENS, type Screen, address, choose, settings } from './lib/settings';
+import { GROUPS, type Mode, SCREENS, type Screen, address, choose, settings } from './lib/settings';
 import { useStore } from './lib/store';
 import Overview from './screens/overview';
 import { AsideContext, Choice, Failed, Segments } from './ui/kit';
@@ -40,7 +40,7 @@ function useTheme(): [Theme, (t: Theme) => void] {
   }];
 }
 
-const Mark = () => <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15M3 16h10M3 23h18" stroke="var(--good)" strokeWidth="3" /><path d="M22 9h7M25 23h4" stroke="var(--warn)" strokeWidth="3" /><path d="M17 16h12" stroke="var(--bad)" strokeWidth="3" strokeDasharray="2 2" /></svg>;
+const Mark = () => <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 9h15M3 16h10M3 23h18" stroke="var(--s3)" strokeWidth="4" /><path d="M22 9h7M25 23h4" stroke="var(--s2)" strokeWidth="4" /><path d="M17 16h12" stroke="currentColor" strokeWidth="4" strokeDasharray="2 2" /></svg>;
 
 export function App() {
   const s = useStore(settings, (x) => x);
@@ -76,7 +76,14 @@ export function App() {
             <a className="brand" href={address({ ...s, screen: 'overview' })}><Mark />BookForge</a>
             <button className="menu" aria-expanded={open} aria-controls="screens" onClick={() => setOpen(!open)}>{open ? 'Close menu' : 'Menu'}</button>
           </div>
-          <nav id="screens" aria-label="Screens"><ul>{(Object.keys(SCREENS) as Screen[]).map((k) => <li key={k}><a href={address({ ...s, screen: k })} aria-current={k === s.screen ? 'page' : undefined}>{SCREENS[k]}</a></li>)}</ul></nav>
+          <nav id="screens" aria-label="Screens">
+            {GROUPS.map((g, i) => (
+              <div key={g.name}>
+                <span id={`group-${i}`}>{g.name}</span>
+                <ul aria-labelledby={`group-${i}`}>{g.screens.map((k) => <li key={k}><a href={address({ ...s, screen: k })} aria-current={k === s.screen ? 'page' : undefined}>{SCREENS[k]}</a></li>)}</ul>
+              </div>
+            ))}
+          </nav>
           <p className="foot fine muted">Synthetic data. Research software, not a trading system. MIT licence.</p>
         </header>
         <div>

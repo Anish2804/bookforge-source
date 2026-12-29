@@ -6,12 +6,11 @@ import { recording, viewAges } from '../lib/recording';
 import { settings } from '../lib/settings';
 import { useStore } from '../lib/store';
 import { drawDelays } from '../ui/canvas';
-import { Facts, Figures, Inspector, Notice, Provenance, Ready, Scroll } from '../ui/kit';
+import { Contents, Facts, Figures, Inspector, Notice, Provenance, Ready, Scroll, Segments, Verdict, verdict } from '../ui/kit';
+import { Pipeline } from '../ui/pipeline';
 import { Connection, Watch } from '../ui/live';
 import { Chart, Plot } from '../ui/plot';
 import { PARTITIONS, causeText } from '../ui/stage';
-
-const mark = (status: string): string => ({ VERIFIED: '● verified', PARTIAL: '◐ partial', NOT_STARTED: '○ not started', BLOCKED: '✕ blocked', MET: '● met', MISSED: '✕ missed', INCONCLUSIVE: '◐ inconclusive', PASS: '● passed' })[status] ?? words(status);
 
 const longTasks: number[] = [];
 if (typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes.includes('longtask')) {
@@ -53,9 +52,9 @@ function Engine({ data }: { data: Summary }) {
         { label: 'Capacity, one core', value: `${fixed(e.capacity.messages_per_s / 1e6, 1)} million/s`, note: 'decoded, applied and published' },
         { label: 'Against the hand-written book', value: ratio(e.capacity.engine_vs_hand_time['1']!), note: 'time, same surroundings' },
         { label: 'UDP on one machine', value: `${whole(e.udp.sustainable_per_s)}/s`, note: `sustained without loss; at ${whole(e.udp.rate)}/s, p99 ${nanoseconds(e.udp.ns.p99)}` },
-        { label: 'Memory per live order', value: `${fixed(e.memory.engine!.bytes_per_live_order, 0)} B`, note: mark(e.memory.engine!.verdict) },
-        { label: 'Idle processor use', value: `${fixed(Math.max(...e.idle.cpu_percent), 2)}%`, note: mark(e.idle.verdict) },
-        { label: 'Longest journal commit', value: `${fixed(e.journal.commit_max_ms, 1)} ms`, note: `up to ${whole(e.journal.messages_at_risk)} messages wait for it` },
+        { label: 'Memory per live order', value: `${fixed(e.memory.engine!.bytes_per_live_order, 0)} B`, note: verdict(e.memory.engine!.verdict) },
+        { label: 'Idle processor use', value: `${fixed(Math.max(...e.idle.cpu_percent), 2)}%`, note: verdict(e.idle.verdict) },
+        { label: 'Longest wait for the journal', value: nanoseconds(data.io.journal.append_max_ns.ring), note: `${nanoseconds(data.io.journal.append_max_ns.direct)} without a thread for the disk` },
       ]} />
       <Chart title="Latency rises long before capacity is reached" summary={`From a message's planned arrival to its published view. The tail grows from ${nanoseconds(curve[0]!.ns['p99.9'])} at ${curve[0]!.load_percent}% load to ${nanoseconds(curve.at(-1)!.ns['p99.9'])} at ${curve.at(-1)!.load_percent}%, mostly from moments when the system takes the core away.`}
         keys={(['p50', 'p99', 'p99.9'] as const).map((q) => ({ name: q, mark: <><path d="M0 6h20" stroke={`var(--${colour[q]})`} strokeWidth="2" strokeDasharray={q === 'p50' ? undefined : q === 'p99' ? '8 4' : '2 3'} /><circle cx="10" cy="6" r="4" fill={`var(--${colour[q]})`} /></> }))}
@@ -107,6 +106,27 @@ const GLOSSARY = [
   ['Gap', 'a message number that is known to exist and has not arrived'], ['Snapshot', 'the complete book at one message number'], ['p99', 'the time that 99 of 100 updates stay below'], ['95% interval', 'if the whole experiment were repeated, 95 of 100 such intervals would hold the true ratio'], ['Held-out', 'kept away from every choice until the final test'], ['Tick', 'the smallest price step'],
 ] as const;
 
+function Requirements({ all }: { all: Summary['requirements'] }) {
+  const open = all.filter((r) => r.status !== 'VERIFIED');
+  const [which, setWhich] = useState<'open' | 'all'>(open.length ? 'open' : 'all');
+  return (
+    <>
+      <p>{all.length - open.length} of {all.length} requirements have evidence for everything they ask. The others say what is missing.</p>
+      <Segments label="Requirements shown" value={which} options={[{ value: 'open', label: `Open ${open.length}`, disabled: open.length === 0 }, { value: 'all', label: `All ${all.length}` }]} onChange={setWhich} />
+      <Scroll label="Requirements">
+        <table>
+          <thead><tr><th scope="col">Requirement</th><th scope="col">Status</th><th scope="col">Limit</th></tr></thead>
+          <tbody>{(which === 'open' ? open : all).map((r) => <tr key={r.id}><th scope="row">{r.requirement}<br /><span className="fine muted">{r.id}{r.evidence && <>, <code>{r.evidence}</code></>}</span></th><td><Verdict of={r.status} /></td><td>{r.limitation || 'none recorded'}</td></tr>)}</tbody>
+        </table>
+      </Scroll>
+    </>
+  );
+}
+
+const REPEAT = [
+  ['tools/bf verify P11', 'every engine measurement on this page'], ['tools/bf bench tail', 'the slowest messages, over long runs'], ['tools/bf bench io', 'journal and receiving'], ['tools/bf forge evaluate --split holdout --confirm', 'repeats the final test and compares it with the record'], ['tools/bf test differential --seeds 1000', 'layouts against both references'],
+] as const;
+
 export default function System() {
   const summary = useData('summary');
   const mode = useStore(settings, (s) => s.mode);
@@ -119,24 +139,22 @@ export default function System() {
           const engine = <Engine key="engine" data={data} />;
           return (
             <>
+              <Contents items={[['architecture', 'Architecture'], ['engine', 'Measurements'], ['release', 'What is open'], ['methods', 'Methods'], ['repeat', 'Repeat it'], ['limits', 'Limits'], ['glossary', 'Glossary'], ['live', 'Live engine'], ['page-health', 'This page']]} />
+              <section aria-labelledby="architecture"><h2 id="architecture">Architecture</h2><Pipeline data={data} /></section>
               {mode === 'live' ? [page, engine] : mode === 'native' ? [engine, page] : [page, engine]}
               <section aria-labelledby="live"><h2 id="live">Live local engine</h2><Connection /><Watch /></section>
               <Incidents />
               <section aria-labelledby="release">
                 <h2 id="release">What is proven, and what is open</h2>
-                <Scroll label="Requirements">
-                  <table>
-                    <thead><tr><th scope="col">Requirement</th><th scope="col">Status</th><th scope="col">Limit</th></tr></thead>
-                    <tbody>{data.requirements.map((r) => <tr key={r.id}><th scope="row">{r.requirement}<br /><span className="fine muted">{r.id}{r.evidence && <>, <code>{r.evidence}</code></>}</span></th><td style={{ whiteSpace: 'nowrap' }}>{mark(r.status)}</td><td>{r.limitation || 'none recorded'}</td></tr>)}</tbody>
-                  </table>
-                </Scroll>
+                <Requirements all={data.requirements} />
               </section>
               <section aria-labelledby="methods"><h2 id="methods">Methods</h2><ul className="rows">{METHODS.map(([k, v]) => <li key={k}><strong>{k}.</strong> {v}</li>)}</ul></section>
+              <section aria-labelledby="repeat"><h2 id="repeat">Repeat it</h2><p>From the source, on a machine with nothing else running and on mains power.</p><Facts rows={REPEAT.map(([c, what]) => [what, <code key={c}>{c}</code>])} /></section>
               <section aria-labelledby="limits"><h2 id="limits">Limits</h2><ul className="rows">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul></section>
               <section aria-labelledby="glossary"><h2 id="glossary">Glossary</h2><Facts rows={GLOSSARY} /></section>
               <Inspector>
                 <h3>Test machine</h3>
-                <Facts rows={[['Processor', data.machine.cpu_model], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Mains power', data.machine.on_ac_power === '1' ? 'yes' : 'no'], ['Counters', data.machine.hardware_counters], ['Timer cost', nanoseconds(data.calibration.empty_bracket_ns)]]} />
+                <Facts rows={[['Processor', data.machine.cpu_model], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Mains power', data.machine.on_ac_power === '1' ? 'yes' : 'no'], ['Counters', 'closed to ordinary programs; read once for the books, by the owner'], ['Timer cost', nanoseconds(data.calibration.empty_bracket_ns)]]} />
                 {data.requirements.some((r) => r.status === 'BLOCKED') && <Notice title="One requirement is blocked">Counter evidence needs a system setting that this project leaves alone.</Notice>}
               </Inspector>
             </>

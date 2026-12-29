@@ -1207,7 +1207,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS",
+   "shown": "LCP 2.17 s at most (simulated mobile), CLS 0.000, 60 FPS",
    "holds": {
     "a": [
      0,

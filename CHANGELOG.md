@@ -5,6 +5,8 @@
 - Layouts for unfamiliar workloads follow from a session's declared limits. Evaluated once on 24 new regimes, with three p99 targets missed.
 - A journal whose disk work runs on a thread of its own, used by the soak. The files are unchanged.
 - `bf_reflect`, to time a network between two machines on one clock.
+- The page is redesigned: a two-sided order book, a byte map of a cache line, a diagram of the engine, and the missed targets beside the met ones.
+- Fixed: the order book page said that the best price changed whenever an order left the book. It tested the wrong change flag. Version 0.1.0 has this fault.
 - A half-load tail protocol with runs of 10 M messages that names what late messages waited for.
 
 ## 0.1.0, 29 December 2026

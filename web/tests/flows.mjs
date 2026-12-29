@@ -73,6 +73,13 @@ async function recovery(suite, page, url) {
     await button(page, 'Rewind').click();
     await button(page, 'Play').click();
     await page.waitForFunction(() => Number(document.querySelector('#scrub').value) > 300);
+    // Far below what any engine draws, so load does not fail it. Nested grids once took WebKit to two frames per second.
+    const frames = await page.evaluate(() => new Promise((done) => {
+      const [start, count] = [performance.now(), { n: 0 }];
+      const next = () => (++count.n, performance.now() - start < 1000 ? requestAnimationFrame(next) : done(count.n));
+      requestAnimationFrame(next);
+    }));
+    if (frames < 8) throw new Error(`${frames} frames in a second of playback`);
     await button(page, 'Pause').click();
     await page.waitForTimeout(150);
     const at = await position(page);
@@ -210,6 +217,20 @@ async function sessions(suite, page, url) {
     await page.locator('.queue button').first().click();
     await page.getByRole('button', { name: /^Go to event/ }).waitFor();
   });
+  await suite.check('the best price is said to change exactly when it does', async () => {
+    const best = () => page.locator('.spread').innerText();
+    let changed = 0;
+    for (let i = 0, before = await best(); i < 24; ++i) {
+      const event = await text(page, 'main p strong');
+      await button(page, 'Next event').click();
+      await page.waitForFunction((x) => document.querySelector('main p strong')?.textContent !== x, event);
+      const [said, now] = [(await text(page, 'main p:has(> strong)')).includes('the best price changed'), await best()];
+      if (said !== (now !== before)) throw new Error(`${await text(page, 'main p strong')}: said ${said}, best went from ${before} to ${now}`);
+      changed += said;
+      before = now;
+    }
+    if (changed === 0 || changed === 24) throw new Error(`${changed} of 24 events changed the best price, so nothing was told apart`);
+  });
   await suite.check('the event list seeks', async () => {
     const row = page.locator('.list button').nth(5);
     const what = (await row.innerText()).replace(/^[\d,]+\s*/, '');
@@ -297,7 +318,7 @@ async function shell(suite, page, url) {
   });
   await suite.check('the browser history works', async () => {
     await page.goBack();
-    await page.waitForFunction(() => location.hash.startsWith('#/recovery') && document.querySelector('h1')?.textContent.startsWith('Recovery'));
+    await page.waitForFunction(() => location.hash.startsWith('#/evidence') && document.querySelector('h1')?.textContent.startsWith('Evidence'));
   });
   await suite.check('the theme is remembered', async () => {
     const paper = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);

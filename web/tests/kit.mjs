@@ -1,7 +1,7 @@
 // What every suite shares: named checks, a page that records its own errors, and the geometry rules.
 import * as playwright from 'playwright';
 
-export const SCREENS = ['overview', 'workloads', 'layouts', 'memory', 'race', 'evidence', 'book', 'recovery', 'system'];
+export const SCREENS = ['overview', 'book', 'recovery', 'memory', 'workloads', 'layouts', 'race', 'evidence', 'system'];
 
 export class Suite {
   checks = [];

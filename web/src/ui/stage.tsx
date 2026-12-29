@@ -237,6 +237,15 @@ const NEXT_ACTION: Partial<Record<FeedState, string>> = {
   FAILED: 'Next: an operator has to act.',
 };
 
+const REPAIR: readonly { state: FeedState; name: string; what: string }[] = [
+  { state: 'SUSPECT', name: 'Wait', what: 'for the copy on the other line' }, { state: 'REPAIRING', name: 'Ask', what: 'for a retransmission, three times at most' },
+  { state: 'REBUILDING', name: 'Rebuild', what: 'from a snapshot and the messages held since' }, { state: 'READY', name: 'Trust', what: 'the book again' },
+];
+/** The way back from a loss. A partition may leave it at any step for the last one. */
+function RepairSteps({ state, partition }: { state: FeedState; partition: number }) {
+  return <ol className="ladderlike" aria-label={`Repair of partition ${PARTITIONS[partition]}`}>{REPAIR.map((r) => <li key={r.state} data-now={r.state === state} aria-current={r.state === state ? 'step' : undefined}><strong>{r.name}</strong><span>{r.what}</span></li>)}</ol>;
+}
+
 function Feed({ view, partition, end }: { view: View; partition: number; end: number }) {
   const p = view.partitions[partition]!;
   const g = view.gate[partition]!;
@@ -341,8 +350,11 @@ export function Stage({ preset, args, partition = 0, compact, children }: { pres
         <button onClick={() => { pause(); void go(0); }} disabled={view.position === 0}>Rewind</button>
         <Choice label="Speed" value={String(speed) as (typeof SPEEDS)[number][0]} options={SPEEDS} onChange={(v) => recording.set({ speed: Number(v) })} />
       </div>
-      <div className="feeds">{view.partitions.map((_, i) => <Feed key={i} view={view} partition={i} end={total} />)}</div>
-      {children?.(view)}
+      <RepairSteps state={view.partitions[partition]!.state} partition={partition} />
+      <div className="workings">
+        <div className="feeds">{view.partitions.map((_, i) => <Feed key={i} view={view} partition={i} end={total} />)}</div>
+        <div className="consumers">{children?.(view)}</div>
+      </div>
       <Announce>{announced}</Announce>
     </div>
   );

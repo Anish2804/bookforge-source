@@ -2,7 +2,7 @@ import { type ReactNode, createContext, useCallback, useContext, useEffect, useI
 import { createPortal } from 'react-dom';
 import type { Loaded, Source } from '../lib/data';
 import type { Failure } from '../lib/engine';
-import { date } from '../lib/format';
+import { date, words } from '../lib/format';
 
 /** Width of an element, for drawings that lay themselves out in pixels. */
 export function useWidth(): [(e: Element | null) => void, number] {
@@ -133,8 +133,27 @@ export function Facts({ rows }: { rows: readonly (readonly [string, ReactNode])[
 }
 const Pair = ({ k, v }: { k: string; v: ReactNode }) => (<><dt>{k}</dt><dd>{v}</dd></>);
 
+const VERDICTS: Record<string, string> = { VERIFIED: '● verified', PARTIAL: '◐ partial', NOT_STARTED: '○ not started', BLOCKED: '✕ blocked', MET: '● met', MISSED: '✕ missed', INCONCLUSIVE: '◐ inconclusive', PASS: '● passed' };
+export const verdict = (status: string): string => VERDICTS[status] ?? words(status);
+export const Verdict = ({ of }: { of: string }) => <span className={of === 'MISSED' || of === 'BLOCKED' ? 'bad' : of === 'MET' || of === 'VERIFIED' || of === 'PASS' ? 'good' : 'warn'} style={{ whiteSpace: 'nowrap' }}>{verdict(of)}</span>;
+
 export function Figures({ items }: { items: readonly { label: string; value: ReactNode; note?: ReactNode }[] }) {
   return <dl className="figures">{items.map((x) => <div key={x.label}><dt>{x.label}</dt><dd>{x.value}{x.note && <small>{x.note}</small>}</dd></div>)}</dl>;
+}
+
+/** Leads to the sections of a long screen. Buttons, because the address already names the screen. */
+export function Contents({ items }: { items: readonly (readonly [string, string])[] }) {
+  return (
+    <nav className="contents" aria-label="On this screen">
+      {items.map(([id, name]) => <button key={id} className="plain" onClick={() => {
+        const heading = document.getElementById(id);
+        if (!heading) return;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView({ block: 'start' });
+      }}>{name}</button>)}
+    </nav>
+  );
 }
 
 export const AsideContext = createContext<HTMLElement | null>(null);

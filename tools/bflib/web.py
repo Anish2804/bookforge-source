@@ -47,6 +47,7 @@ def _source(path: str, record: dict) -> dict:
 
 def _summary() -> dict:
     baseline, calibration, holdout = _load("P04/baseline.json"), _load("P04/calibration.json"), _load("P07/holdout.json")
+    tail, io, second, counters = _load("P11/tail.json"), _load("P11/io.json"), _load("P07/generalization.json"), _load("P11/counters.json")
     recovery, pause, seeks, matrix = _load("P09/recovery.json"), _load("P09/compare-pause.json"), _load("P10/verify-seeks.json"), _load("P11/matrix.json")
     faults, load, parity, differential = _load("P10/journal-faults.json"), _load("P12/load.json"), _load("P13/wasm-parity.json"), _load("P03/differential.json")
     generator, audit = _load("P02/generator.json"), _load("P02/lab-audit.json")
@@ -71,6 +72,15 @@ def _summary() -> dict:
         "seeks": {"source": _source("P10/verify-seeks.json", seeks), "intervals": seeks["intervals"]},
         "journal": {"source": _source("P10/journal-faults.json", faults), "kills": faults["kills"], "full_disk": faults["full_disk"]},
         "engine": {"source": _source("P11/matrix.json", matrix), **{k: matrix[k] for k in ("capacity", "view", "load_curve", "observer", "scaling", "udp", "journal", "memory", "idle")}},
+        "tail": {"source": _source("P11/tail.json", tail), "rate": tail["rate"], "verdict": tail["target"], "limit_ns": json.loads((ROOT / "configs/protocols/tail-v1.json").read_text())["view_target_ns"],
+                 "subjects": {k: v["ns"] for k, v in tail["subjects"].items()}, "causes": tail["subjects"]["engine"]["causes"]["percent"]},
+        "io": {"source": _source("P11/io.json", io), "journal": {"verdict": io["journal"]["verdict"], "append_max_ns": {k: io["journal"][k]["append"]["max"] for k in ("direct", "ring")},
+                                                                  "durable_p50_ns": {"direct": io["journal"]["direct"]["commit"]["p50"], "ring": io["journal"]["ring"]["until_durable"]["p50"]}},
+               "receive": io["receive"]},
+        "generalization": {"source": _source("P07/generalization.json", second), "targets": {o: {k: v["verdict"] for k, v in t.items()} for o, t in second["targets"].items()},
+                           "regimes": {k: {"group": r["group"], "objectives": {o: {"layout": x["answer"], "opponent": x["strongest_baseline"], "ratio": x["vs_strongest"]} for o, x in r["objectives"].items()}} for k, r in second["regimes"].items()}},
+        "counters": {"source": _source("P11/counters.json", counters), "regimes": {k: {"layout": r["layout"], "cycles": r["cycles_vs_B2"], "events": {s: {e: r["per_mutation"][s][e] for e in ("cycles", "instructions", "branch-misses", "L1-dcache-load-misses", "LLC-load-misses")}
+                                                                                                                                                for s in ("B2", r["layout"])}} for k, r in counters["regimes"].items()}},
         "service": {"source": _source("P12/load.json", load), "target": load["target"], "cells": load["cells"]},
         "browser": {"source": _source("P13/wasm-parity.json", parity), "parity": parity["parity"], "browsers": [{k: b.get(k) for k in ("browser", "status", "latency_ms", "timer_resolution_ms")} for b in parity["browsers"]]},
         "differential": {"source": _source("P03/differential.json", differential)} | {k: differential[k] for k in ("seeds", "transitions", "mismatches")},

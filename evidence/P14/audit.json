@@ -3,16 +3,16 @@
   "check": "audit",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "web",
+    "audit"
   ],
-  "recorded_utc": "2026-12-29T11:55:55Z",
-  "elapsed_s": 129.04,
+  "recorded_utc": "2026-12-29T19:09:17Z",
+  "elapsed_s": 132.07,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "4600020053fb746a4be98f1cb5c86a0629e9578f",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "e9e2dbfd81d486233a8df054335761fd7a4c861fb787aca22f01710e418d551d"
+    "diff_sha256": "84abec390807c74986d92ae0a1e28ec4703d77bfcf68be7af99bd93601f18164"
   },
   "targets": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "target": "performance score, mobile median",
-      "measured": 99,
+      "measured": 98,
       "bound": ">= 90",
       "met": true
     },
@@ -35,13 +35,13 @@
     },
     {
       "target": "largest contentful paint, ms",
-      "measured": 2018.1,
+      "measured": 2169.9,
       "bound": "<= 2500",
       "met": true
     },
     {
       "target": "cumulative layout shift",
-      "measured": 0.0104,
+      "measured": 0,
       "bound": "<= 0.1",
       "met": true
     },
@@ -65,7 +65,7 @@
     },
     {
       "target": "view age p95, ms",
-      "measured": 17.4,
+      "measured": 17.8,
       "bound": "<= 250",
       "met": true
     }
@@ -82,10 +82,10 @@
         "accessibility": 100,
         "best_practices": 100,
         "lcp_ms": 241.2,
-        "cls": 0.0104,
+        "cls": 0,
         "tbt_ms": 0,
         "fcp_ms": 241.2,
-        "bytes": 559614
+        "bytes": 564758
       },
       "performance_each": [
         100,
@@ -108,11 +108,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 1692.7,
+        "lcp_ms": 901.4,
         "cls": 0,
-        "tbt_ms": 26,
-        "fcp_ms": 901.3,
-        "bytes": 559614
+        "tbt_ms": 37,
+        "fcp_ms": 901.4,
+        "bytes": 564758
       },
       "performance_each": [
         100,
@@ -135,11 +135,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 497.9,
+        "lcp_ms": 497.8,
         "cls": 0,
         "tbt_ms": 0,
-        "fcp_ms": 241,
-        "bytes": 148271
+        "fcp_ms": 240.8,
+        "bytes": 151863
       },
       "performance_each": [
         100,
@@ -159,21 +159,21 @@
       "form": "mobile",
       "runs": 5,
       "median": {
-        "performance": 99,
+        "performance": 98,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 2018.1,
+        "lcp_ms": 2169.9,
         "cls": 0,
-        "tbt_ms": 17,
-        "fcp_ms": 901.3,
-        "bytes": 148271
+        "tbt_ms": 70,
+        "fcp_ms": 901.4,
+        "bytes": 151863
       },
       "performance_each": [
         99,
+        98,
         99,
-        99,
-        99,
-        100
+        98,
+        98
       ],
       "below_90_percent": [
         "unused-javascript",
@@ -191,7 +191,7 @@
       },
       "cpu_slowdown": 1,
       "seconds": 10.1,
-      "inputs_played": 10171,
+      "inputs_played": 10158,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
@@ -205,11 +205,11 @@
       "interaction_ms": {
         "p98": 16
       },
-      "view_age_p95_ms": 17.4,
+      "view_age_p95_ms": 17.7,
       "position_to_view_p95_ms": 3.6,
-      "view_to_screen_p95_ms": 13.8,
+      "view_to_screen_p95_ms": 14.1,
       "most_requests_waiting": 3,
-      "script_heap_bytes": 10600000
+      "script_heap_bytes": 11900000
     },
     {
       "name": "phone-sized, processor slowed four times",
@@ -218,12 +218,12 @@
         "height": 844
       },
       "cpu_slowdown": 4,
-      "seconds": 10.3,
-      "inputs_played": 10323,
+      "seconds": 10.5,
+      "inputs_played": 10489,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
-        "p95": 16.7,
+        "p95": 16.8,
         "max": 16.8
       },
       "frames_missed": 0,
@@ -233,11 +233,11 @@
       "interaction_ms": {
         "p98": 32
       },
-      "view_age_p95_ms": 17.3,
-      "position_to_view_p95_ms": 6.9,
-      "view_to_screen_p95_ms": 10.4,
-      "most_requests_waiting": 4,
-      "script_heap_bytes": 10000000
+      "view_age_p95_ms": 17.8,
+      "position_to_view_p95_ms": 7.5,
+      "view_to_screen_p95_ms": 10.3,
+      "most_requests_waiting": 3,
+      "script_heap_bytes": 10600000
     }
   ],
   "limits": "headless Chromium with software rendering on the development laptop; mobile is simulated by throttling; no field data; the interaction value is the 98th percentile of one scripted run",

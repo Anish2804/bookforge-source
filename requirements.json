@@ -592,7 +592,7 @@
    "scope": "Browser",
    "target": "LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop",
    "result": "MET",
-   "measured": "LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS, no missed frame",
+   "measured": "LCP 2.17 s at most (simulated mobile), CLS 0.000, 60 FPS, no missed frame",
    "evidence": "evidence/P14/audit.json"
   },
   {

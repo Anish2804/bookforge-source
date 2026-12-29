@@ -51,5 +51,5 @@ Aspirations are tracked separately from requirements. A miss is a finding, not a
 | Seek | p95 <100 ms on the 100k trace | MET | p99 6.1 ms over 1,000 seeks on the 100,008-message trace, checkpoint every 2,000 inputs, files in the page cache | evidence/P10/verify-seeks.json |
 | Journal drain | ≥1.25x input rate | MET | worst run 2.02x a configured 1 M messages/s (51.8 MB/s) | evidence/P11/matrix.json |
 | API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 29.2 ms, p99 35.3 ms; 20 readers at 10 requests/s each: p95 14.0 ms, p99 21.8 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
-| Browser | LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop | MET | LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS, no missed frame | evidence/P14/audit.json |
+| Browser | LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop | MET | LCP 2.17 s at most (simulated mobile), CLS 0.000, 60 FPS, no missed frame | evidence/P14/audit.json |
 | Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 737M messages, memory +0.90%, every checked state equal to the reference | evidence/P15/soak-2h.json |

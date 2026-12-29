@@ -148,7 +148,8 @@ export function Intervals({ rows, axis, label }: { rows: Interval[]; axis: strin
   const [attach, width] = useWidth();
   const names = width < 520 ? 116 : 168;
   const lo = Math.min(0.9, ...rows.map((r) => r.ci95[0])) * 0.94;
-  const hi = Math.max(1.1, ...rows.map((r) => r.ci95[1])) * 1.06;
+  const word = Math.min(0.5, 48 / Math.max(60, width - 12 - names)); // the share of the plot that "slower" needs to the right of 1
+  const hi = Math.max(1.1, lo ** (-word / (1 - word)), ...rows.map((r) => r.ci95[1])) * 1.06;
   const marks = [0.25, 0.35, 0.5, 0.7, 1, 1.4, 2, 2.8, 4].filter((t) => t > lo && t < hi);
   const x: Axis = { label: axis, domain: [lo, hi], log: true, format: (n) => String(+n.toFixed(2)), ...(marks.length > 2 && { ticks: marks }) };
   const s = scale(x, names, Math.max(names + 60, width - 12));

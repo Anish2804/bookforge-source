@@ -3,7 +3,7 @@ import { type Objective, type Runs, type SubjectStats, type Summary, useData } f
 import { bytes, date, fixed, nanoseconds, ratio, share, whole, words } from '../lib/format';
 import { choose, settings } from '../lib/settings';
 import { useStore } from '../lib/store';
-import { Choice, Facts, Inspector, Notice, Provenance, Ready, Scroll, Segments } from '../ui/kit';
+import { Choice, Contents, Facts, Inspector, Notice, Provenance, Ready, Scroll, Segments, Verdict } from '../ui/kit';
 import { Chart, INTERVAL_KEYS, Intervals, Plot, memoryAxis } from '../ui/plot';
 
 const SUBJECTS: Record<string, { name: string; colour: string; dash?: string }> = {
@@ -97,6 +97,118 @@ function Latency({ data, runs }: { data: Summary; runs: Runs }) {
   );
 }
 
+const TAIL = ['p50', 'p75', 'p90', 'p95', 'p99', 'p99.9', 'p99.99', 'max'] as const;
+/** The ones drawn; the table has all. */
+const DRAWN = ['p50', 'p95', 'p99', 'p99.9', 'p99.99', 'max'] as const;
+const SERVED = { engine: { name: 'engine', colour: 's1' }, hand: { name: 'engine with the hand-written book', colour: 's3', dash: '8 4' }, control: { name: 'the same schedule without an engine', colour: 's2', dash: '2 3' } } as const;
+function Tail({ data }: { data: Summary }) {
+  const t = data.tail;
+  const names = Object.keys(SERVED) as (keyof typeof SERVED)[];
+  const limits = DRAWN.flatMap((q, i) => (q in t.limit_ns ? [{ i, ns: t.limit_ns[q as keyof typeof t.limit_ns] }] : []));
+  const points = names.flatMap((n) => DRAWN.map((q, i) => ({ x: i, y: t.subjects[n][q], readout: `${SERVED[n].name}, ${q}: ${nanoseconds(t.subjects[n][q])}` })));
+  const ys = [...points.map((p) => p.y), ...limits.map((l) => l.ns)];
+  return (
+    <section aria-labelledby="tail">
+      <h2 id="tail">The slowest messages at half load</h2>
+      <Chart title={`p99.9 is ${nanoseconds(t.subjects.engine['p99.9'])} against a limit of ${nanoseconds(t.limit_ns['p99.9'])}: ${t.verdict.toLowerCase()}`} summary={`From planned arrival to published view, waiting included. ${fixed(t.causes.inside + t.causes.outside, 0)}% of the messages later than 10 µs waited for a moment of at least 5 µs without progress. The same schedule without an engine has such moments and misses the limit too, with ${nanoseconds(t.subjects.control['p99.9'])}.`}
+        keys={[...names.map((n) => ({ name: SERVED[n].name, mark: <path d="M0 6h20" stroke={`var(--${SERVED[n].colour})`} strokeWidth="2.5" strokeDasharray={'dash' in SERVED[n] ? (SERVED[n] as { dash: string }).dash : undefined} /> })), { name: 'limit', mark: <path d="M2 6h16" stroke="var(--text)" strokeWidth="3" /> }]}
+        table={{ head: ['Quantile', ...names.map((n) => SERVED[n].name), 'limit'], rows: TAIL.map((q) => [q, ...names.map((n) => nanoseconds(t.subjects[n][q])), q in t.limit_ns ? nanoseconds(t.limit_ns[q as keyof typeof t.limit_ns]) : 'none']) }}>
+        <Plot label="Latency by quantile" points={points} height={320} x={{ label: 'percentile of the messages', domain: [-0.4, DRAWN.length - 0.6], ticks: DRAWN.map((_, i) => i), format: (i) => DRAWN[i]!.replace('p', '') }} y={{ label: 'latency, log scale', domain: [Math.min(...ys) * 0.7, Math.max(...ys) * 1.5], log: true, format: (n) => nanoseconds(n).replace('.0', '') }}>
+          {(sx, sy) => (
+            <>
+              {names.map((n) => <path key={n} d={DRAWN.map((q, i) => `${i ? 'L' : 'M'}${sx(i)} ${sy(t.subjects[n][q])}`).join('')} fill="none" stroke={`var(--${SERVED[n].colour})`} strokeWidth={2} strokeDasharray={'dash' in SERVED[n] ? (SERVED[n] as { dash: string }).dash : undefined} />)}
+              {limits.map((l) => <line key={l.i} x1={sx(l.i - 0.32)} x2={sx(l.i + 0.32)} y1={sy(l.ns)} y2={sy(l.ns)} stroke="var(--text)" strokeWidth={3} />)}
+            </>
+          )}
+        </Plot>
+      </Chart>
+      <Provenance source={t.source}>Twelve blocks of ten million messages per subject, {fixed(t.rate / 1e6, 2)} million messages per second, medians over blocks.</Provenance>
+    </section>
+  );
+}
+
+const TARGETS = { safe: 'Never reliably slower than the stock ladder by more than 5%', useful: 'Faster than the strongest baseline on familiar kinds', better_than_before: 'Better than the first rule on unfamiliar kinds', regret: 'Median loss against the best layout at most 5%' } as const;
+const GROUP = { within: 'familiar kind', beyond: 'unfamiliar kind', known: 'failed the first rule' } as const;
+function SecondRule({ data }: { data: Summary }) {
+  const [objective, setObjective] = useState<Objective>('throughput');
+  const g = data.generalization;
+  const rows = Object.entries(g.regimes).map(([k, x]) => { const o = x.objectives[objective]; return { name: words(k), note: `${GROUP[x.group]}, ${o.layout}`, ...o.ratio, o, group: x.group, readout: `${words(k)}: ${ratio(o.ratio)} of the time of ${o.opponent}, layout ${o.layout}` }; });
+  const faster = rows.filter((r) => r.ci95[1] < 1).length;
+  const slower = rows.filter((r) => r.ci95[0] > 1).length;
+  return (
+    <section aria-labelledby="second-rule">
+      <h2 id="second-rule">The second rule, on 24 new kinds of session</h2>
+      <p>The first rule failed on unfamiliar workloads, so a second one was frozen and tested once on sessions drawn after it.</p>
+      <Scroll label="Targets of the second rule">
+        <table>
+          <thead><tr><th scope="col">Target</th><th scope="col">Time per update</th><th scope="col">p99</th></tr></thead>
+          <tbody>{(Object.keys(TARGETS) as (keyof typeof TARGETS)[]).map((k) => <tr key={k}><th scope="row">{TARGETS[k]}</th><td><Verdict of={g.targets.throughput[k]} /></td><td><Verdict of={g.targets.p99[k]} /></td></tr>)}</tbody>
+        </table>
+      </Scroll>
+      <Segments label="Goal of the second rule" value={objective} options={[{ value: 'throughput', label: 'Time per update' }, { value: 'p99', label: 'p99' }]} onChange={setObjective} />
+      <Chart title={`Faster in ${faster}, slower in ${slower}, open in ${rows.length - faster - slower} of ${rows.length} sessions`} summary="Against the strongest baseline that fits the same memory, chosen with hindsight." keys={INTERVAL_KEYS}
+        table={{ head: ['Session', 'Kind', 'Layout', 'Opponent', 'Ratio (95% interval)'], rows: rows.map((r) => [r.name, GROUP[r.group], r.o.layout, r.o.opponent, ratio(r)]) }}>
+        <Intervals label="Second rule against the strongest baseline" axis="time relative to the baseline, log scale" rows={rows} />
+      </Chart>
+      <Provenance source={g.source}>Ten paired trials per session, 500,000 updates each.</Provenance>
+    </section>
+  );
+}
+
+const COUNTED = [['cycles', 'Cycles'], ['instructions', 'Instructions'], ['branch-misses', 'Branch misses'], ['L1-dcache-load-misses', 'L1 misses'], ['LLC-load-misses', 'Last-level misses']] as const;
+function Counters({ data }: { data: Summary }) {
+  const count = (n: number): string => (n >= 100 ? fixed(n, 0) : n >= 0.1 ? fixed(n, 2) : fixed(n, 4));
+  return (
+    <section aria-labelledby="counters">
+      <h2 id="counters">What the processor counted</h2>
+      <p>Events per update, the hand-written ladder first and the searched layout after it. Counted by the hardware over whole native runs, unlike the memory inspector, which infers.</p>
+      <Scroll label="Hardware counters per update">
+        <table>
+          <thead><tr><th scope="col">Workload</th><th scope="col">Layout</th>{COUNTED.map(([k, name]) => <th key={k} scope="col" className="num">{name}</th>)}<th scope="col" className="num">Cycle ratio</th></tr></thead>
+          <tbody>{Object.entries(data.counters.regimes).map(([k, r]) => <tr key={k}><th scope="row">{words(k)}</th><td>{r.layout}</td>{COUNTED.map(([e]) => <td key={e} className="num">{count(r.events.B2![e]!)} → {count(r.events[r.layout]![e]!)}</td>)}<td className="num">{ratio(r.cycles)}</td></tr>)}</tbody>
+        </table>
+      </Scroll>
+      <Provenance source={data.counters.source}>Medians over ten blocks. The searched layouts use huge pages and prefetching, the ladder neither.</Provenance>
+    </section>
+  );
+}
+
+function Engine({ data }: { data: Summary }) {
+  const s = Object.entries(data.engine.scaling).map(([n, v]) => ({ n: Number(n), ...v }));
+  const most = Math.max(...s.map((x) => x.n));
+  const io = data.io;
+  return (
+    <section aria-labelledby="engine-costs">
+      <h2 id="engine-costs">More cores, the disk and the socket</h2>
+      <div className="split">
+        <Chart title={`${most} partitions do ${fixed(s.at(-1)!.speedup.ratio, 2)} times the work of one`} summary="Each partition has a core and shares nothing. The dashed line is perfect scaling."
+          keys={[{ name: 'measured', mark: <circle cx="10" cy="6" r="5" fill="var(--s1)" /> }, { name: 'target', mark: <path d="M2 6h16" stroke="var(--text)" strokeWidth="3" /> }]}
+          table={{ head: ['Partitions', 'Messages per second', 'Speedup (95% interval)', 'Target'], rows: s.map((x) => [x.n, whole(x.messages_per_s), ratio(x.speedup), x.target ?? 'reference']) }}>
+          <Plot label="Speedup by partitions" height={260} points={s.map((x) => ({ x: x.n, y: x.speedup.ratio, readout: `${x.n} ${x.n === 1 ? 'partition' : 'partitions'}: ${ratio(x.speedup)} times one, ${fixed(x.messages_per_s / 1e6, 1)} million messages per second` }))} x={{ label: 'partitions', domain: [0.7, most + 0.3], ticks: s.map((x) => x.n), format: String }} y={{ label: 'times one partition', domain: [0, most], format: String }}>
+            {(sx, sy) => <><line className="reference" x1={sx(1)} y1={sy(1)} x2={sx(most)} y2={sy(most)} /><path d={s.map((x, i) => `${i ? 'L' : 'M'}${sx(x.n)} ${sy(x.speedup.ratio)}`).join('')} stroke="var(--s1)" strokeWidth={2} fill="none" />{s.map((x) => <g key={x.n}><circle cx={sx(x.n)} cy={sy(x.speedup.ratio)} r={5} fill="var(--s1)" />{x.target && <line x1={sx(x.n) - 12} x2={sx(x.n) + 12} y1={sy(x.target)} y2={sy(x.target)} stroke="var(--text)" strokeWidth={3} />}</g>)}</>}
+          </Plot>
+        </Chart>
+        <div>
+          <Scroll label="Journal and receiving">
+            <table>
+              <caption>Two ways of doing the same thing</caption>
+              <thead><tr><th scope="col">Cost</th><th scope="col" className="num">Simple way</th><th scope="col" className="num">Other way</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Longest wait to record an input, disk on a second thread</th><td className="num">{nanoseconds(io.journal.append_max_ns.direct)}</td><td className="num">{nanoseconds(io.journal.append_max_ns.ring)}</td></tr>
+                <tr><th scope="row">Median until a commit is safe, disk on a second thread</th><td className="num">{nanoseconds(io.journal.durable_p50_ns.direct)}</td><td className="num">{nanoseconds(io.journal.durable_p50_ns.ring)}</td></tr>
+                {Object.entries(io.receive.ns_per_datagram).map(([n, x]) => <tr key={n}><th scope="row">Packet with {n} waiting, many per system call</th><td className="num">{nanoseconds(x.single)}</td><td className="num">{nanoseconds(x.batch)}</td></tr>)}
+              </tbody>
+            </table>
+          </Scroll>
+          <p className="small">The second thread for the disk was adopted. Receiving many packets per call was not, because it costs more when one packet waits, which is the usual case.</p>
+          <Provenance source={io.source} />
+        </div>
+      </div>
+      <Provenance source={data.engine.source}>Scaling: ten paired blocks. </Provenance>
+    </section>
+  );
+}
+
 function Spread({ runs, data }: { runs: Runs; data: Summary }) {
   const trials = runs.trials.filter((t) => t.mode === 'throughput');
   const names = Object.keys(data.baseline.stats);
@@ -158,8 +270,11 @@ export default function EvidenceLab() {
       <Ready from={summary} what="The results" height={1400}>
         {(data) => (
           <>
+            <Contents items={[['holdout', 'Final test'], ['second-rule', 'Second rule'], ['tail', 'Slowest messages'], ['latency', 'One update'], ['counters', 'Processor counters'], ['engine-costs', 'Cores, disk, socket'], ['spread', 'Every run'], ['frontier', 'Speed and memory'], ['files', 'Files']]} />
             <Holdout data={data} />
-            <Ready from={runs} what="The single runs" height={900}>{(r) => <><Latency data={data} runs={r} /><Spread runs={r} data={data} /><Frontier runs={r} /></>}</Ready>
+            <SecondRule data={data} />
+            <Tail data={data} />
+            <Ready from={runs} what="The single runs" height={900}>{(r) => <><Latency data={data} runs={r} /><Counters data={data} /><Engine data={data} /><Spread runs={r} data={data} /><Frontier runs={r} /></>}</Ready>
             <section aria-labelledby="files">
               <h2 id="files">Take the data with you</h2>
               <p>Campaign <code>{data.baseline.campaign}</code>. Repeat it on another machine; the ratios should be close, the nanoseconds will not be.</p>
@@ -167,7 +282,7 @@ export default function EvidenceLab() {
             </section>
             <Inspector>
               <h3>Test machine</h3>
-              <Facts rows={[['Processor', data.machine.cpu_model], ['Caches', Object.entries(data.machine.caches).map(([k, v]) => `${k} ${v}`).join(', ')], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Counters', 'blocked, so no cache-miss numbers exist'], ['Data', 'synthetic']]} />
+              <Facts rows={[['Processor', data.machine.cpu_model], ['Caches', Object.entries(data.machine.caches).map(([k, v]) => `${k} ${v}`).join(', ')], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Counters', 'read for whole runs of the books'], ['Data', 'synthetic']]} />
               <p className="small muted">Results of other processors are not estimated from this one.</p>
             </Inspector>
           </>

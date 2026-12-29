@@ -73,6 +73,13 @@ function Replay({ race, layouts }: { race: Race; layouts: Layouts }) {
         </Chart>
         <p className="small">Against the hand-written ladder: {ratio(selected.vs_B2)} of its time as written, {ratio(selected.vs_tuned_B2)} with its best page and prefetch settings.</p>
       </section>
+      <section aria-labelledby="winners">
+        <h2 id="winners">Another workload, another winner</h2>
+        <Chart title={`${new Set(Object.values(race.regimes).map((x) => x.selected[objective].winner)).size} different winners in ${Object.keys(race.regimes).length} workloads`} summary="The winner of each race against the hand-written ladder at its best page and prefetch settings. These are the sessions the choice was made on; the evidence lab has the final test." keys={INTERVAL_KEYS}
+          table={{ head: ['Workload', 'Winner', 'Choices', 'Ratio (95% interval)'], rows: Object.entries(race.regimes).map(([k, x]) => [words(k), x.selected[objective].winner, policyText(layouts, x.selected[objective].winner), ratio(x.selected[objective].vs_tuned_B2)]) }}>
+          <Intervals label="Winners by workload against the hand-written ladder" axis="time relative to the ladder, log scale" rows={Object.entries(race.regimes).map(([k, x]) => ({ name: words(k), note: x.selected[objective].winner, ...x.selected[objective].vs_tuned_B2, readout: `${words(k)}: ${x.selected[objective].winner}, ${ratio(x.selected[objective].vs_tuned_B2)}` }))} />
+        </Chart>
+      </section>
       <section aria-labelledby="model">
         <h2 id="model">Did the cost model help?</h2>
         <Figures items={[{ label: 'Order agreement', value: fixed(r.model.spearman, 2), note: 'Spearman, 1 is perfect' }, { label: 'Mean error', value: `${fixed(r.model.mape_percent, 1)}%` }, { label: 'Loss if its first choice had been taken', value: `${fixed(r.model.regret_percent_model_top1, 1)}%`, note: 'against the best measured layout' }]} />
