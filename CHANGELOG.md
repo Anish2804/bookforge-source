@@ -1,6 +1,8 @@
 # Changes
 
-## Unreleased
+## 0.2.0, 30 December 2026
+
+See [the release notes](docs/releases/0.2.0.md).
 
 - Layouts for unfamiliar workloads follow from a session's declared limits. Evaluated once on 24 new regimes, with three p99 targets missed.
 - A journal whose disk work runs on a thread of its own, used by the soak. The files are unchanged.
