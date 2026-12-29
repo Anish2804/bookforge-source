@@ -85,7 +85,7 @@ tools/bf web build && tools/bf web serve
 ## Next
 
 1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
-2. The source of the pauses behind the slowest 0.1% of updates.
+2. A protocol that separates the cold start and [pauses from other work](docs/results/half-load-pauses.md) from the slowest 0.1% of updates.
 3. Hardware counters for the complete engine. So far they cover the book alone.
 
 ## License
