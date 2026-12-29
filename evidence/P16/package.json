@@ -3,40 +3,40 @@
   "check": "package",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "package",
+    "--offline"
   ],
-  "recorded_utc": "2026-12-29T14:19:14Z",
-  "elapsed_s": 596.6,
+  "recorded_utc": "2026-12-29T14:35:37Z",
+  "elapsed_s": 581.69,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
     "branch": "feature/bookforge-core",
-    "dirty": true,
-    "diff_sha256": "ac08a3730c37644c520c5cbca8d883f2f22566d0848fa13ea550f02ba38a97df"
+    "dirty": false,
+    "diff_sha256": null
   },
   "version": "0.1.0",
-  "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+  "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
   "clean_builds_s": [
-    278,
+    275,
     279
   ],
   "files_identical": 314,
   "outputs": {
     "package": {
       "file": "bookforge-0.1.0-linux-x86_64.tar.gz",
-      "sha256": "ae3708fa6409b2fbf0d785818efbde558f077fe01113a5edc2f384a00645b618",
-      "bytes": 11529671
+      "sha256": "7260f1afbb06f5a593b57bce793de652357843e1927b88c76aac10c1544914b4",
+      "bytes": 11534565
     },
     "site": {
       "file": "bookforge-0.1.0-site.tar.gz",
-      "sha256": "14068fc0f99000dab6c7d724b17d1ed03640e46bc371e505cf3826d4f40ba9e4",
-      "bytes": 733865
+      "sha256": "8f2eca5111f5aa8730bfe872d88d059af7f8d14e815146acf9a553091eb8f411",
+      "bytes": 738740
     }
   },
   "image": {
     "tag": "bookforge:0.1.0",
-    "id": "sha256:0e5ecdf2abe2ad4eb9d032e5f02009696e093b6098d6f17d1c0028156f8ea61f",
-    "bytes": 129531016,
+    "id": "sha256:e199e492a31aa19b69ba7d04b3b577457f85b8991d703c8b4bae7b345135ab06",
+    "bytes": 129535463,
     "user": "10001:10001"
   },
   "sbom_components": 21,

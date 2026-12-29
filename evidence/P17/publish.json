@@ -1,0 +1,29 @@
+{
+  "phase": "P17",
+  "check": "publish",
+  "command": [
+    "tools/bf",
+    "publish",
+    "--authorize",
+    "Anish2804/bookforge-demo"
+  ],
+  "recorded_utc": "2026-12-29T14:37:04Z",
+  "elapsed_s": 54.63,
+  "source": {
+    "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "1bedb962a2b02cef830a9c5680fdb207c32b543233ee93f63fa09e374b3fdf0a"
+  },
+  "target": {
+    "repository": "Anish2804/bookforge-demo",
+    "url": "https://anish2804.github.io/bookforge-demo/",
+    "description": "BookForge demo: order-book layouts and feed recovery, running in the browser. Synthetic data."
+  },
+  "version": "0.1.0",
+  "source_commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+  "site_sha256": "8f2eca5111f5aa8730bfe872d88d059af7f8d14e815146acf9a553091eb8f411",
+  "public_commit": "9b127c04401daa620c25413e010792bbd8e1c9c1",
+  "live_after_s": 55,
+  "cost": "none: static pages of a public repository"
+}

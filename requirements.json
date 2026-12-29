@@ -438,11 +438,11 @@
     "test public"
    ],
    "command": "tools/bf verify P17",
-   "evidence": "",
+   "evidence": "evidence/P17/public.json",
    "measured": null,
-   "status": "NOT_STARTED",
+   "status": "VERIFIED",
    "limitation": "Authorized by the owner on 2026-12-29 for the static page only. The host sends no custom headers",
-   "next": "Publish after the gates of P00 to P16"
+   "next": ""
   },
   {
    "id": "DOC-01",

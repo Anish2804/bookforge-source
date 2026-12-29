@@ -1,0 +1,39 @@
+{
+  "phase": "P17",
+  "check": "public",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P17"
+  ],
+  "recorded_utc": "2026-12-29T14:38:49Z",
+  "elapsed_s": 36.28,
+  "source": {
+    "commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "2a6a518579c4e09b6f7fc5cc356c19cc505472da51e8a03ad74d98e2176f23c3"
+  },
+  "url": "https://anish2804.github.io/bookforge-demo/",
+  "version": "0.1.0",
+  "source_commit": "494ce3f90749bd8ccbfe03105ad64854767b74d5",
+  "site_sha256": "8f2eca5111f5aa8730bfe872d88d059af7f8d14e815146acf9a553091eb8f411",
+  "files_equal": 38,
+  "browsers": {
+    "chromium": {
+      "version": "161.0.8219.4",
+      "passed": 51
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "passed": 51
+    },
+    "webkit": {
+      "version": "27.2",
+      "passed": 51
+    }
+  },
+  "other_origins_contacted": 0,
+  "limits": "desktop engines on the development machine, new profiles, over the internet; no phone. Availability is the host's",
+  "verdict": "PASS"
+}
