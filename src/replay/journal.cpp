@@ -305,7 +305,9 @@ Result<bool> JournalWriter::drain() {
     if (!write_all(file_.get(), buffer_)) return broken("cannot append to");
     // Starts write-back now, so commit() has less left to wait for. It promises nothing: only the
     // syncs in commit() and seal() do, and they also report any error of this write-back.
+#ifndef __EMSCRIPTEN__  // its headers declare the call, but nothing implements it
     (void)::sync_file_range(file_.get(), 0, 0, SYNC_FILE_RANGE_WRITE);
+#endif
     written_ += buffer_.size();
     buffer_.clear();
     return true;
