@@ -24,6 +24,7 @@ from .service import ACCEPTED, licence
 NAME = f"bookforge-{VERSION}-linux-x86_64"
 OUT = ARTIFACTS / "release"
 IMAGE = f"bookforge:{VERSION}"
+EMSCRIPTEN = "7.0.5"
 PROGRAMS = ("bf_replay", "bf_gen", "bf_profile", "bf_portable", "bf_primitives", "bf_corescan", "bf_wire", "bf_feedlab", "bf_recoverylab", "bf_recoverybench", "bf_timetravel", "bf_enginebench", "bf_soak")
 # Sources a running release reads. Tests, C++ and page sources stay in the repository.
 TREES = ("configs", "deploy", "docs", "forge", "reference", "schemas", "service", "tools", "evidence/P04/calibration.json", "evidence/P07/frozen.json", "tests/golden/traces/fifo_demo.jsonl",
@@ -72,8 +73,7 @@ def bill_of_materials(commit: str) -> dict:
             name = path.rpartition("node_modules/")[2]
             components.append({"type": "library", "name": name, "version": p["version"], "purl": f"pkg:npm/{name.replace('@', '%40')}@{p['version']}", "licenses": [{"license": {"id": p["license"]}}],
                                "properties": [{"name": "locked:integrity", "value": p["integrity"]}]})
-    emcc = (ROOT / ".tools/emsdk/upstream/emscripten/emscripten-version.txt").read_text().strip().strip('"')
-    components += [{"type": "library", "name": "emscripten-runtime", "version": emcc, "description": "musl, libc++ and support code linked into bookforge.wasm", "licenses": [{"license": {"name": "MIT; NCSA; Apache-2.0 with LLVM exception"}}]}]
+    components += [{"type": "library", "name": "emscripten-runtime", "version": EMSCRIPTEN, "description": "musl, libc++ and support code linked into bookforge.wasm", "licenses": [{"license": {"name": "MIT; NCSA; Apache-2.0 with LLVM exception"}}]}]
     tools = [{"type": "application", "name": n, "version": run([n, "--version"], capture=True).stdout.splitlines()[0]} for n in ("c++", "cmake", "ninja", "node", "uv")]
     return {"bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
             "metadata": {"component": {"type": "application", "name": "bookforge", "version": VERSION, "licenses": [{"license": {"id": "MIT"}}], "properties": [{"name": "commit", "value": commit}]}, "tools": {"components": tools}},
@@ -145,6 +145,8 @@ def package() -> dict:
     started = time.time()
     if run(["git", "status", "--porcelain", "--untracked-files=no", "--", ".", ":!evidence", ":!docs", ":!requirements.json"], capture=True).stdout:
         raise BfError("commit the sources first: a release is built from a commit, not from a working tree")
+    if (found := (ROOT / ".tools/emsdk/upstream/emscripten/emscripten-version.txt").read_text().strip().strip('"')) != EMSCRIPTEN:
+        raise BfError(f"the browser toolchain is {found}, not {EMSCRIPTEN}")
     commit, stamp = git("rev-parse", "HEAD"), int(git("show", "-s", "--format=%ct", "HEAD"))
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
