@@ -65,7 +65,7 @@ def screen(job: dict, directory: Path) -> list[dict]:
                 v, events = out["variants"][0], out["events"]
                 metrics = [metric("mutation", "time_per_event", "ns", v["ns_per_event"][0], "measured", sample_count=events, uncertainty="one pass; compare repetitions"),
                            metric("memory", "book_bytes", "bytes", v["book_bytes"], "counted"), metric("mutation", "allocations", "count", v["allocations"], "counted"),
-                           metric("mutation", "cycles_per_event", "cycles", None, "measured", missing_reason="hardware counters are blocked on this machine")]
+                           metric("mutation", "cycles_per_event", "cycles", None, "measured", missing_reason="a job has no access to hardware counters")]
                 if q["trace"] == "sampled":
                     metrics += [metric("mutation", p, "ns", v[p], "measured", sample_count=events, quantile_method="nearest rank", uncertainty="includes the timer bracket")
                                 for p in ("p50", "p95", "p99", "p99.9")]

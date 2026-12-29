@@ -386,7 +386,7 @@ UDP sends separate datagrams and promises nothing. Sequence numbers make loss vi
 
 ### Processor
 
-A core reads memory in lines of 64 bytes. A line from the first cache costs about a nanosecond, one from main memory about a hundred. That is why the hot part of an order, 16 bytes, is stored apart from the cold part. Four orders then share a line. This explains the *direction* of the results. Its size on this machine is inferred, because hardware counters are blocked.
+A core reads memory in lines of 64 bytes. A line from the first cache costs about a nanosecond, one from main memory about a hundred. That is why the hot part of an order, 16 bytes, is stored apart from the cold part. Four orders then share a line. This explains the *direction* of the results. [Hardware counters](evidence/P11/book-counters/summary.md) agree with the direction, but they do not separate this choice from the others.
 
 ### Market structure
 
@@ -467,7 +467,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 ### Targets
 
-[Traceability](docs/TRACEABILITY.md#performance-targets) lists all sixteen with their evidence. These were missed or not measured:
+[Traceability](docs/TRACEABILITY.md#performance-targets) lists all sixteen with their evidence. These were missed:
 
 | Target | Result |
 |---|---|
@@ -475,7 +475,6 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 | Observers cost at most 2% at p99 | Missed. Any second active core costs several times that. [Case study](docs/case-studies/observer.md) |
 | 128 bytes per live order | Missed with 146.8. The direct ID table pays for its speed in memory |
 | Selection within 5% of the best baseline at p99 | Missed in 4 of 10 regimes. [Case study](docs/case-studies/layout-search.md) |
-| 10% fewer cycles than B2 | Not measured. Counters are blocked |
 
 ### Negative findings
 
@@ -611,7 +610,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 5. *Why split hot and cold fields?* A reduction needs 16 bytes of an order. Stored together, four orders fit in one line. An add writes both parts, so the gain depends on the message mix.
 6. *What do huge pages change?* One address-translation entry covers 2 MiB instead of 4 KiB, so random access misses the table less often. The code records whether it really got them. A request is not a guarantee.
-7. *Follow-up: did you prove the cache effect?* No. Counters are blocked on this machine. I can show structure sizes and controlled comparisons, and I call the explanation inferred.
+7. *Follow-up: did you prove the cache effect?* Partly. On the balanced workload the chosen layout has 1.20 branch misses per change against 1.73, and asks the last cache level 0.61 times against 1.08. It also uses huge pages and prefetching, which the hand-written book does not, so the counters do not say how much each choice contributes. [Counts](evidence/P11/book-counters/summary.md)
 
 **Allocators**
 
@@ -664,7 +663,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 31. *Why not average p99 over runs?* The average of quantiles is not the quantile of all samples. I pool the histograms or compare runs in pairs.
 32. *What is coordinated omission?* Sending the next message only after the last one is done hides waiting. Here arrivals follow a fixed schedule and latency starts at the scheduled time.
-33. *How was a counter collected?* The counters here are software ones: allocations, samples, drops. Hardware counters were not collected, and I say so.
+33. *How was a counter collected?* Allocations, samples and drops are counted by the program. Cycles, branches and cache misses come from `perf`, switched on for the mutation loop only. Only `perf` had root, and an event that had to share its counter would have failed the run.
 34. *What would invalidate the result?* A timer that costs different amounts for different layouts, a candidate that skips work, test data seen during selection, or another processor.
 
 **Correctness**

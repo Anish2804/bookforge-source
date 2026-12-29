@@ -1794,6 +1794,70 @@
      50
     ]
    }
+  },
+  {
+   "id": "cycles-target",
+   "text": "{x}% fewer in the declared balanced regime, {l}% to {h}% in all six",
+   "values": {
+    "x": [
+     "P11/counters",
+     "regimes/balanced/cycles_vs_B2/ratio",
+     "less",
+     ".0f"
+    ],
+    "l": [
+     "P11/counters",
+     "regimes/sparse_ids/cycles_vs_B2/ratio",
+     "less",
+     ".0f"
+    ],
+    "h": [
+     "P11/counters",
+     "regimes/high_occupancy/cycles_vs_B2/ratio",
+     "less",
+     ".0f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "35% fewer in the declared balanced regime, 15% to 42% in all six",
+   "holds": {
+    "x": [
+     10,
+     100
+    ],
+    "l": [
+     0,
+     100
+    ],
+    "h": [
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "id": "cycles-readme",
+   "text": "needs {x}% fewer cycles per change than the hand-written book",
+   "values": {
+    "x": [
+     "P11/counters",
+     "regimes/balanced/cycles_vs_B2/ratio",
+     "less",
+     ".0f"
+    ]
+   },
+   "files": [
+    "README.md"
+   ],
+   "shown": "needs 35% fewer cycles per change than the hand-written book",
+   "holds": {
+    "x": [
+     10,
+     100
+    ]
+   }
   }
  ]
 }

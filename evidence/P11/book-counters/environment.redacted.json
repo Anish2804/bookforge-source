@@ -1,0 +1,130 @@
+{
+  "before": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "microcode": "0xbe",
+    "pinned_cpu": 0,
+    "core_selection": {
+      "cpu": 0,
+      "rule": "least stolen time in an idle spin scan",
+      "scan": [
+        {
+          "cpu": 0,
+          "stalls": 8,
+          "stolen_us": 56.2,
+          "longest_us": 9.3
+        },
+        {
+          "cpu": 1,
+          "stalls": 12,
+          "stolen_us": 229.4,
+          "longest_us": 117.8
+        },
+        {
+          "cpu": 2,
+          "stalls": 135,
+          "stolen_us": 3155.8,
+          "longest_us": 114.6
+        },
+        {
+          "cpu": 3,
+          "stalls": 8,
+          "stolen_us": 204.4,
+          "longest_us": 149.6
+        }
+      ]
+    },
+    "smt_siblings": "0,4",
+    "caches": {
+      "L1D": "48K",
+      "L1I": "32K",
+      "L2U": "1280K",
+      "L3U": "8192K"
+    },
+    "governor": "powersave",
+    "energy_preference": "balance_performance",
+    "turbo_disabled": "0",
+    "kernel": "7.0.0-56-generic",
+    "on_ac_power": "1",
+    "transparent_hugepage": "always [madvise] never",
+    "temperatures_c": {
+      "SEN2": 0.05,
+      "INT3400 Thermal": 20.0,
+      "x86_pkg_temp": 55.0,
+      "SEN5": 42.05,
+      "SEN3": 63.05,
+      "SEN1": 43.05,
+      "TCPU": 55.05,
+      "SEN4": 0.05
+    },
+    "loadavg": [
+      0.4169921875,
+      2.0654296875,
+      3.5927734375
+    ],
+    "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
+  },
+  "after": {
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
+    "microcode": "0xbe",
+    "pinned_cpu": 0,
+    "core_selection": {
+      "cpu": 0,
+      "rule": "least stolen time in an idle spin scan",
+      "scan": [
+        {
+          "cpu": 0,
+          "stalls": 8,
+          "stolen_us": 56.2,
+          "longest_us": 9.3
+        },
+        {
+          "cpu": 1,
+          "stalls": 12,
+          "stolen_us": 229.4,
+          "longest_us": 117.8
+        },
+        {
+          "cpu": 2,
+          "stalls": 135,
+          "stolen_us": 3155.8,
+          "longest_us": 114.6
+        },
+        {
+          "cpu": 3,
+          "stalls": 8,
+          "stolen_us": 204.4,
+          "longest_us": 149.6
+        }
+      ]
+    },
+    "smt_siblings": "0,4",
+    "caches": {
+      "L1D": "48K",
+      "L1I": "32K",
+      "L2U": "1280K",
+      "L3U": "8192K"
+    },
+    "governor": "powersave",
+    "energy_preference": "balance_performance",
+    "turbo_disabled": "0",
+    "kernel": "7.0.0-56-generic",
+    "on_ac_power": "1",
+    "transparent_hugepage": "always [madvise] never",
+    "temperatures_c": {
+      "SEN2": 0.05,
+      "INT3400 Thermal": 20.0,
+      "x86_pkg_temp": 68.0,
+      "SEN5": 41.05,
+      "SEN3": 75.05,
+      "SEN1": 49.05,
+      "TCPU": 70.05,
+      "SEN4": 0.05
+    },
+    "loadavg": [
+      1.01171875,
+      1.59033203125,
+      3.13330078125
+    ],
+    "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
+  }
+}

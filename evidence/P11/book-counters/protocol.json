@@ -1,0 +1,54 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "counters-v1",
+  "frozen": "2026-12-29",
+  "question": "Does the layout frozen for a workload need at least 10% fewer cycles per mutation than the hand-written book B2?",
+  "declared_regime": "balanced",
+  "regimes": [
+    "balanced",
+    "sparse_ids",
+    "narrow",
+    "distant",
+    "high_occupancy",
+    "cancel_storm"
+  ],
+  "seed": 73,
+  "events": 1000000,
+  "blocks": 10,
+  "order_seed": 20261231,
+  "order": "independent random permutation of the two books within each block, regime and pass; one process each",
+  "subjects": "B2 and the frozen throughput choice of evidence/P07/frozen.json for the regime",
+  "passes": {
+    "work": [
+      "cycles",
+      "instructions",
+      "branches",
+      "branch-misses",
+      "task-clock",
+      "context-switches",
+      "cpu-migrations",
+      "page-faults"
+    ],
+    "first level": [
+      "cycles",
+      "L1-dcache-loads",
+      "L1-dcache-load-misses"
+    ],
+    "last level": [
+      "cycles",
+      "LLC-loads",
+      "LLC-load-misses"
+    ],
+    "translation": [
+      "cycles",
+      "dTLB-loads",
+      "dTLB-load-misses"
+    ]
+  },
+  "scope": "user and kernel cycles of the mutation loop only, switched on after the opening state is built and off before the final state is checked",
+  "target_ratio": 0.9,
+  "rule": "decided on the declared regime by the `work` pass. MET when the upper end of the paired 95% interval of the cycle ratio is at most target_ratio, MISSED when the lower end is above it, otherwise INCONCLUSIVE. Other regimes are reported and decide nothing",
+  "exclusions": "none; an event that had to share its counter fails the campaign, an event the processor lacks is reported as unavailable",
+  "privilege": "only perf runs as root. It starts the measured program as the user, with no way to gain privileges. No system setting changes",
+  "power": "mains only, checked before and after"
+}

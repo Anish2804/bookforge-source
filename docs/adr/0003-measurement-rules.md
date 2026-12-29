@@ -6,4 +6,4 @@
 
 **Mistake 2: an unfair comparison.** The first race reported a layout at 0.63x the time of the hand-tuned baseline (B2). Prefetch hints were issued outside the per-event timer, and B2 had no prefetch support. The race was stopped, hints moved inside the interval, and B2 now competes in all six page and prefetch variants. Holdout comparisons choose the strongest baseline with hindsight, which favours the baseline.
 
-**Known limits.** The timer bracket costs about 12 ns and serializes execution, so per-event latency is not additive to throughput. Hardware counters are blocked on this host (`perf_event_paranoid=4`), so cache explanations are inferred from structure sizes and controlled comparisons, not observed.
+**Known limits.** The timer bracket costs about 12 ns and serializes execution, so per-event latency is not additive to throughput. Hardware counters are closed to ordinary users on this host (`perf_event_paranoid=4`). Only the comparison of [ADR 15](0015-counters-and-live-view.md) has them; other cache explanations are inferred from structure sizes and controlled comparisons.

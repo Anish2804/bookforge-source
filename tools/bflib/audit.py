@@ -223,7 +223,7 @@ def statements(root: Path) -> Findings:
         if r["status"] not in ("VERIFIED",) and not r["limitation"]:
             yield f"{r['id']} is {r['status']} without a stated reason"
     readme = texts["README.md"] + texts["PROJECT_DEEP_DIVE.md"]
-    if "Hardware counters are blocked" not in readme or "synthetic" not in readme:
+    if "one laptop" not in readme or "synthetic" not in readme:
         yield "the README or handbook hides a central limit"
     missed = sum(t["result"] == "MISSED" for t in requirements["targets"])
     words = ["No", "One", "Two", "Three", "Four", "Five", "Six"]

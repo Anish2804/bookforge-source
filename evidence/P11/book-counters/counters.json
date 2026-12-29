@@ -1,0 +1,275 @@
+{
+  "hardware": {
+    "balanced": {
+      "layout": "L167",
+      "per_mutation": {
+        "B2": {
+          "cycles": 138.6748,
+          "instructions": 174.1784,
+          "branches": 25.1462,
+          "branch-misses": 1.7317,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 50.0488,
+          "L1-dcache-load-misses": 6.4318,
+          "LLC-loads": 1.0775,
+          "LLC-load-misses": 0.0073,
+          "dTLB-loads": 50.053,
+          "dTLB-load-misses": 0.0024
+        },
+        "L167": {
+          "cycles": 89.7436,
+          "instructions": 157.5527,
+          "branches": 19.9366,
+          "branch-misses": 1.2002,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 49.3221,
+          "L1-dcache-load-misses": 5.6191,
+          "LLC-loads": 0.6079,
+          "LLC-load-misses": 0.0056,
+          "dTLB-loads": 49.3245,
+          "dTLB-load-misses": 0.0015
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.6476,
+        "ci95": [
+          0.6435,
+          0.6519
+        ],
+        "n": 10
+      }
+    },
+    "sparse_ids": {
+      "layout": "L455",
+      "per_mutation": {
+        "B2": {
+          "cycles": 171.7056,
+          "instructions": 184.8834,
+          "branches": 27.0643,
+          "branch-misses": 2.5713,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 52.6424,
+          "L1-dcache-load-misses": 6.963,
+          "LLC-loads": 0.9394,
+          "LLC-load-misses": 0.0071,
+          "dTLB-loads": 52.6353,
+          "dTLB-load-misses": 0.0027
+        },
+        "L455": {
+          "cycles": 145.6475,
+          "instructions": 203.1312,
+          "branches": 25.0807,
+          "branch-misses": 2.5337,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 54.9948,
+          "L1-dcache-load-misses": 7.6662,
+          "LLC-loads": 0.8366,
+          "LLC-load-misses": 0.0109,
+          "dTLB-loads": 54.9945,
+          "dTLB-load-misses": 0.0029
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.8487,
+        "ci95": [
+          0.8465,
+          0.8509
+        ],
+        "n": 10
+      }
+    },
+    "narrow": {
+      "layout": "L167",
+      "per_mutation": {
+        "B2": {
+          "cycles": 128.6266,
+          "instructions": 170.2631,
+          "branches": 24.6671,
+          "branch-misses": 1.5442,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 49.1349,
+          "L1-dcache-load-misses": 5.0096,
+          "LLC-loads": 1.0655,
+          "LLC-load-misses": 0.0063,
+          "dTLB-loads": 49.1356,
+          "dTLB-load-misses": 0.0023
+        },
+        "L167": {
+          "cycles": 81.6509,
+          "instructions": 154.7541,
+          "branches": 19.2548,
+          "branch-misses": 1.022,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 48.7957,
+          "L1-dcache-load-misses": 4.1334,
+          "LLC-loads": 0.6171,
+          "LLC-load-misses": 0.0049,
+          "dTLB-loads": 48.7953,
+          "dTLB-load-misses": 0.0013
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.64,
+        "ci95": [
+          0.6305,
+          0.6496
+        ],
+        "n": 10
+      }
+    },
+    "distant": {
+      "layout": "L239",
+      "per_mutation": {
+        "B2": {
+          "cycles": 149.8254,
+          "instructions": 172.9008,
+          "branches": 25.0074,
+          "branch-misses": 1.7058,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 49.7414,
+          "L1-dcache-load-misses": 5.4016,
+          "LLC-loads": 1.2139,
+          "LLC-load-misses": 0.0494,
+          "dTLB-loads": 49.7404,
+          "dTLB-load-misses": 0.0262
+        },
+        "L239": {
+          "cycles": 126.2011,
+          "instructions": 224.5111,
+          "branches": 30.7353,
+          "branch-misses": 1.9589,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 67.6232,
+          "L1-dcache-load-misses": 5.9401,
+          "LLC-loads": 0.6655,
+          "LLC-load-misses": 0.0055,
+          "dTLB-loads": 67.6223,
+          "dTLB-load-misses": 0.0017
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.8413,
+        "ci95": [
+          0.8359,
+          0.8467
+        ],
+        "n": 10
+      }
+    },
+    "high_occupancy": {
+      "layout": "L167",
+      "per_mutation": {
+        "B2": {
+          "cycles": 157.9595,
+          "instructions": 179.9862,
+          "branches": 26.1062,
+          "branch-misses": 2.1238,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 51.2207,
+          "L1-dcache-load-misses": 6.8425,
+          "LLC-loads": 1.0822,
+          "LLC-load-misses": 0.0102,
+          "dTLB-loads": 51.2208,
+          "dTLB-load-misses": 0.0028
+        },
+        "L167": {
+          "cycles": 91.9533,
+          "instructions": 157.3896,
+          "branches": 19.8957,
+          "branch-misses": 1.1862,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 49.2938,
+          "L1-dcache-load-misses": 5.6559,
+          "LLC-loads": 0.6863,
+          "LLC-load-misses": 0.0067,
+          "dTLB-loads": 49.2921,
+          "dTLB-load-misses": 0.0014
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.5837,
+        "ci95": [
+          0.578,
+          0.5894
+        ],
+        "n": 10
+      }
+    },
+    "cancel_storm": {
+      "layout": "L023",
+      "per_mutation": {
+        "B2": {
+          "cycles": 120.2875,
+          "instructions": 165.2366,
+          "branches": 23.7806,
+          "branch-misses": 1.2699,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 47.7948,
+          "L1-dcache-load-misses": 6.768,
+          "LLC-loads": 1.1056,
+          "LLC-load-misses": 0.0068,
+          "dTLB-loads": 47.7944,
+          "dTLB-load-misses": 0.002
+        },
+        "L023": {
+          "cycles": 76.7887,
+          "instructions": 149.0283,
+          "branches": 18.7182,
+          "branch-misses": 0.8023,
+          "task-clock": 0.0,
+          "context-switches": 0.0,
+          "cpu-migrations": 0.0,
+          "page-faults": 0.0,
+          "L1-dcache-loads": 48.5333,
+          "L1-dcache-load-misses": 5.8887,
+          "LLC-loads": 0.622,
+          "LLC-load-misses": 0.0054,
+          "dTLB-loads": 48.5332,
+          "dTLB-load-misses": 0.0012
+        }
+      },
+      "cycles_vs_B2": {
+        "ratio": 0.6364,
+        "ci95": [
+          0.6274,
+          0.6455
+        ],
+        "n": 10
+      }
+    }
+  },
+  "how": "only perf runs as root. It starts the measured program as the user, with no way to gain privileges. No system setting changes"
+}

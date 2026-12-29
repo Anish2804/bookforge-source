@@ -17,7 +17,7 @@ Measured on one laptop, an i5-1135G7. Ratios compare time per update with the fa
 - **A repaired book is not a repaired history.** After one lost message, a rule that forgets this let a trade counter act 452 times on incomplete counts. [The run, message by message](docs/case-studies/lost-message.md)
 - **The engine** handles 7.4 million messages per second on one core. At half that load, half of the updates are visible within 137 ns and 99% within 0.4 µs. The target for the slowest 0.1% is missed.
 
-Four of sixteen performance targets are missed and one could not be measured. [All of them](docs/TRACEABILITY.md#performance-targets)
+Four of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets)
 
 ## How it works
 
@@ -68,7 +68,7 @@ tools/bf web build && tools/bf web serve
 ## Limits
 
 - Synthetic data and one laptop. The numbers describe that machine, the method carries over.
-- Hardware counters are blocked there, so explanations about the cache are inferred.
+- Hardware counters were read for six known workloads only. They show what happened, not why.
 - Not a certified feed handler and not a trading system.
 - The checks for pull requests have not run on a hosted machine. The same steps pass locally in a fresh clone.
 
@@ -86,7 +86,7 @@ tools/bf web build && tools/bf web serve
 
 1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
 2. The full measurement protocol for the current build. It uses link-time optimization, which takes about 13% less time per message in the engine, and a smaller order id table.
-3. A run with hardware counters, if the owner of a machine allows them.
+3. Hardware counters for the complete engine. So far they cover the book alone.
 
 ## License
 

@@ -153,7 +153,7 @@
    "evidence": "evidence/P04/verify.json",
    "measured": null,
    "status": "PARTIAL",
-   "limitation": "Hardware counters are blocked. W4 is a segmented stream of 100M messages because one such trace does not fit in memory",
+   "limitation": "W4 is a segmented stream of 100M messages because one such trace does not fit in memory",
    "next": null
   },
   {
@@ -295,7 +295,7 @@
    "evidence": "evidence/P11/verify.json",
    "measured": null,
    "status": "PARTIAL",
-   "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load, and a playing page raises it about 20 times. No counter profile. A page streaming a native run was not measured",
+   "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load, and a playing page raises it about 20 times. No counter profile of the engine. A page streaming a native run was not measured",
    "next": "Record the live page campaign with the gate"
   },
   {
@@ -311,11 +311,11 @@
     "tests/python/test_counters.py"
    ],
    "command": "tools/bf bench counters",
-   "evidence": "",
+   "evidence": "evidence/P11/counters.json",
    "measured": null,
-   "status": "BLOCKED",
-   "limitation": "The kernel refuses counters to ordinary users (perf_event_paranoid=4) and that setting stays. The command is ready and tested with a stand-in for perf; no real count exists yet",
-   "next": "The owner runs the command in a terminal and gives sudo their password"
+   "status": "VERIFIED",
+   "limitation": "Books only, six known workloads. The searched layouts use huge pages and prefetching, B2 neither. perf needs the password of the owner, so the gate cannot repeat the run",
+   "next": null
   },
   {
    "id": "API-01",
@@ -539,9 +539,9 @@
   {
    "scope": "Cycles per mutation vs B2",
    "target": "≥10% fewer in a declared regime",
-   "result": "UNMEASURED",
-   "measured": null,
-   "evidence": null
+   "result": "MET",
+   "measured": "35% fewer in the declared balanced regime, 15% to 42% in all six",
+   "evidence": "evidence/P11/counters.json"
   },
   {
    "scope": "Parallel scaling",

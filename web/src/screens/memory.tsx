@@ -206,7 +206,7 @@ export default function MemoryInspector() {
   return (
     <>
       <header><h1>Memory inspector</h1><p>Apply one event and see which bytes of the book it changes.</p></header>
-      {mode === 'native' && <Notice title="No native cache measurements" actions={<button onClick={() => choose({ mode: 'explore' })}>Explore in the browser</button>}>Reason: the test machine blocks hardware counters for ordinary users, and this project does not change that setting. Layout effects are therefore measured as time only.</Notice>}
+      {mode === 'native' && <Notice title="No native cache measurements per event" actions={<button onClick={() => choose({ mode: 'explore' })}>Explore in the browser</button>}>Hardware counters were read for whole runs of six workloads, not for single events, so they cannot be drawn here. The totals are in the published evidence.</Notice>}
       <Ready from={summary} what="The session settings" height={800}>{(data) => <Loaded data={data} />}</Ready>
     </>
   );

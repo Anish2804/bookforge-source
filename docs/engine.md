@@ -56,7 +56,7 @@ The latest gate run on an i5-1135G7. The full tables are in the evidence.
 ## Limits
 
 - Desktop activity shows in the tail. With a terminal redrawing during the measurement, p99 at half load was 25 to 60 µs; with the same machine left alone, 1.3 µs. Timing campaigns need an untouched machine.
-- Hardware counters are blocked on this machine, so there are no cycle or cache-miss results.
+- Hardware counters were read for the books alone ([counts](../evidence/P11/book-counters/summary.md)), not for the whole engine.
 - The time-stamp counter is compared across cores. The processor declares it invariant, and the calibration checks its rate, not the offset between cores.
 - Loopback UDP is not a network. It has no wire, card or driver.
 - The UDP receiver polls and keeps one core busy. The idle figure belongs to the event-driven wait.

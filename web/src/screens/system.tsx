@@ -99,7 +99,7 @@ const METHODS = [
   ['Independent judge', 'A separate program reads only packets and published messages, and decides whether each allowed decision was safe.'],
 ] as const;
 const LIMITS = [
-  'All data is synthetic. Real sessions may favour other layouts.', 'One laptop processor was tested. Its clock speed changes, and other programs share its cores.', 'Hardware counters are blocked, so statements about caches are explanations, not measurements.',
+  'All data is synthetic. Real sessions may favour other layouts.', 'One laptop processor was tested. Its clock speed changes, and other programs share its cores.', 'Hardware counters were read for the books on six workloads, not for the whole engine. They show what happened, not why.',
   'No real network was involved. Packets crossed the loopback interface or were simulated.', 'A snapshot format was invented for this project; exchanges use their own.', 'A strategy that may act is not advised to act. This is not a trading system.',
 ] as const;
 const GLOSSARY = [

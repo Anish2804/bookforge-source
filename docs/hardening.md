@@ -84,6 +84,6 @@ The two hours are uninterrupted. An earlier soak, on the source of the hardening
 ## Limits
 
 - One x86-64 laptop with Linux. No ARM, macOS or Windows run.
-- Hardware counters are blocked, so nothing here explains a time by cache misses.
+- No hardware counters were read for these runs, so nothing here explains a time by cache misses.
 - Bursts are offered to the engine, not through the network path. There the socket buffer bounds the backlog and the rest is lost, which the soak covers as loss.
 - Power loss is not tested by cutting power.
