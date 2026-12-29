@@ -53,7 +53,7 @@ Checkpoints and their index are caches, published by write, sync and rename. A d
 
 - **Seeks:** the complete state after a seek equals full replay byte for byte, for 1,000 positions in the demonstration. At least a quarter must lie inside a gap.
 - **Against the live run:** six fault scenarios are recorded, and replayed books and cursors are compared with what the running engine logged.
-- **Crashes:** a writer is killed 96 times with SIGKILL and resumed. Every input it had acknowledged must be there and unchanged.
+- **Crashes:** both writers are killed 96 times each with SIGKILL and resumed. Every input they had acknowledged must be there and unchanged.
 - **Faults:** every truncation length and every single-bit flip of a small segment, a file size limit in place of a full disk, damaged and foreign checkpoints, damaged index.
 
 Checkpoint interval against seek time, for the demonstration (9.7 MB journal):
