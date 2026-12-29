@@ -49,6 +49,7 @@ def ctest(preset: str, pattern: str) -> dict:
 
 
 def pytest() -> dict:
+    build("release")  # some tests generate traces
     done = run([venv_python(), "-m", "pytest"], capture=True, check=False, timeout=600)
     match = re.search(r"(\d+) passed", done.stdout)
     if done.returncode != 0 or not match:
