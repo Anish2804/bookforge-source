@@ -1,0 +1,23 @@
+{
+  "live": 2588,
+  "max_orders": 16384,
+  "half_width": 154,
+  "price_model": "near",
+  "far_permille": 0,
+  "far_ticks": 0,
+  "id_stride": 1,
+  "price_lo": 1,
+  "price_hi": 131072,
+  "mix": {
+    "add": 447,
+    "delete": 66,
+    "execute_full": 318,
+    "cancel_full": 63,
+    "reduce": 51,
+    "replace": 55
+  },
+  "mean_gap_ns": 1000,
+  "burst_every": 0,
+  "burst_length": 0,
+  "memory_budget_mib": 16
+}

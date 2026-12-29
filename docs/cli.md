@@ -104,7 +104,7 @@ Layout registry, builds and search.
 
 | Argument | |
 |---|---|
-| `action` | `enumerate` or `verify` or `train` or `race` or `freeze` or `evaluate` |
+| `action` | `enumerate` or `verify` or `draw` or `train` or `race` or `freeze` or `evaluate` |
 | `--split` | `train` or `validation` or `holdout` |
 | `--resume` | reuse completed work from an interrupted race |
 | `--all` | enumerate always covers all 864 entries |

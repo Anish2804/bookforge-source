@@ -49,7 +49,7 @@ def parser() -> argparse.ArgumentParser:
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
     f = sub.add_parser("forge", help="layout registry, builds and search")
-    f.add_argument("action", choices=("enumerate", "verify", "train", "race", "freeze", "evaluate"))
+    f.add_argument("action", choices=("enumerate", "verify", "draw", "train", "race", "freeze", "evaluate"))
     f.add_argument("--split", choices=("train", "validation", "holdout"))
     f.add_argument("--resume", action="store_true", help="reuse completed work from an interrupted race")
     f.add_argument("--all", action="store_true", help="enumerate always covers all 864 entries")
@@ -132,6 +132,10 @@ def dispatch(args: argparse.Namespace) -> int:
         if args.action in ("enumerate", "verify"):
             from forge import verify as gates
             gates.enumerate_registry() if args.action == "enumerate" else gates.verify(args.which)
+            return 0
+        if args.action == "draw":
+            from forge import draw
+            draw.write()
             return 0
         if args.action in ("freeze", "evaluate"):
             from forge import select

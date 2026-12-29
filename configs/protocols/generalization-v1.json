@@ -1,0 +1,77 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "generalization-v1",
+  "frozen": "2026-12-29",
+  "question": "Does a selector that sees only a session's declared limits and one earlier session of its kind choose well for workloads nobody picked by hand, and does it stay safe where it has no experience?",
+  "why_new": "the holdout of holdout-v1 is spent: its result suggested the change tested here. Its seeds are not used again",
+  "draw": {
+    "seed": 20261229,
+    "rule": "every parameter is a hash of seed, regime and parameter name, so nobody chose a regime. The first draw stands. No regime is redrawn or left out",
+    "development": 24,
+    "within": 12,
+    "beyond": 2,
+    "ranges": {
+      "live": [64, 60000],
+      "spare_capacity": [1, 2, 4],
+      "price_bits": [12, 20],
+      "half_width": [16, 16384],
+      "far_share": 0.3,
+      "far_permille": [10, 100],
+      "sparse_share": 0.5,
+      "stride_bits": [1, 20],
+      "execute_full": [20, 200],
+      "replace": [0, 300],
+      "reduce": [0, 150],
+      "delete_share": [0.2, 0.8],
+      "budget_factor": [1, 2, 4, 8]
+    },
+    "beyond_ranges": {
+      "tiny": {"live": [1, 16]},
+      "large": {"live": [100000, 400000]},
+      "quotes": {"replace": [500, 800], "reduce": [0, 100], "execute_full": [20, 40]},
+      "takers": {"execute_full": [250, 400], "replace": [0, 60], "reduce": [0, 60]}
+    },
+    "budget": "two of the smallest level-3 books for the declared limits, rounded up to a power of two of at least 16 MiB, times the drawn factor, at most 512 MiB"
+  },
+  "development": {
+    "may_use": "the drawn development regimes, and the train and validation regimes of configs/splits.json with their own seeds",
+    "seeds": [501, 502],
+    "observation_seed": 503
+  },
+  "holdout": {
+    "groups": {
+      "within": "drawn from the same ranges as development, but other draws",
+      "beyond": "drawn with one property outside the development ranges, two regimes of each kind",
+      "known": "the four reserved regimes of holdout-v1 with new seeds. Their earlier result shaped this work, so they show whether the known failure is repaired and prove nothing about new workloads"
+    },
+    "known": ["replace_heavy", "execution_heavy", "empty_transitions", "large_working_set"],
+    "seeds": [401, 402],
+    "observation_seed": 403,
+    "untouched": "no holdout session is generated, profiled or timed before the selector is frozen and committed. Afterwards it is evaluated once"
+  },
+  "selector_input": {
+    "declared": ["max_orders", "price_span", "id_span", "memory budget"],
+    "observed": "the profile of the first 100,000 updates of another session of the same regime, with the observation seed",
+    "observation_events": 100000,
+    "never": "the name or the group of the regime, or any timing on the regime"
+  },
+  "answers": "a level-3 layout, or the hand-written book B2 as the conservative answer. An answer that does not fit the budget counts as a failure",
+  "measurement": {
+    "events": 500000,
+    "blocks_per_seed": 5,
+    "order_seed": 9101,
+    "subjects": "the answer for each objective, the answer of selection 0ecc986acb4e by its fallback rule, B0, B1, B2 in six page and prefetch variants, and the hindsight best",
+    "hindsight_best": "all eligible level-3 layouts are screened once on 100,000 updates of the first holdout seed. The fastest of each objective joins the trials as a subject, so regret comes from the trials and not from a lucky screening"
+  },
+  "objectives": {"throughput": "mean ns per update", "p99": "p99 ns per update"},
+  "strongest_baseline": "chosen with hindsight in the trials among B0, B1 and the B2 variants that fit the budget. This favours the baseline",
+  "targets": {
+    "safe": "in no regime is the 95% interval of the answer's time against the stock B2, or against the strongest baseline where B2 does not fit, entirely above 1.05",
+    "useful": "over the within regimes, the geometric mean of the ratio against the strongest baseline has a 95% interval below 1",
+    "better_than_before": "over beyond and known regimes together, the geometric mean of the ratio against the answer of 0ecc986acb4e has a 95% interval below 1",
+    "regret": "the median regret against the hindsight best is at most 5%"
+  },
+  "verdicts": "each target is judged for throughput and for p99, MET or MISSED. All eight are published",
+  "statistics": "paired log-ratio 95% t interval over the trials of a regime; for a group, a t interval over the regimes' mean log ratios",
+  "exclusions": "none. A stage in which the interleaved B2 drifts more than 15% is measured again, up to three times, and every discarded attempt is reported"
+}
