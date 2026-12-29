@@ -1,0 +1,5 @@
+{
+  "journals_identical_in_every_block": true,
+  "final_state_checked_in_every_receive_run": true,
+  "runs": 96
+}

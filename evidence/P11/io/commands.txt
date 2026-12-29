@@ -1,0 +1,96 @@
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpo9n1x573/journal --path direct --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp3cjqvpyz/journal --path ring --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpkqpeiawm/journal --path ring --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpng0aqx9g/journal --path direct --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpeei2d8lt/journal --path ring --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp7jyjobkk/journal --path direct --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp89a_tzng/journal --path ring --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpt9iahdrw/journal --path direct --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpca1hrfwv/journal --path direct --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp0iyf_2fw/journal --path ring --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp6fhs3a93/journal --path direct --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpi8fw9xh2/journal --path ring --rate 1000000 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 1,2
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmphj8nou30/journal --path ring --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpypcsf7el/journal --path direct --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpb4ik0py9/journal --path ring --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp8o2t9y7i/journal --path direct --rate 1000000 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 0,1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp99aduh43/journal --path direct --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpdb4cmu_i/journal --path ring --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpo9ppm8zz/journal --path ring --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp0e7emr_9/journal --path direct --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmp56rtj2in/journal --path direct --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpobofbdqf/journal --path ring --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpqp9ifnmv/journal --path direct --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev journal --dir $REPO/artifacts/tmpnnf3fnpp/journal --path ring --rate 1000000 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 256 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 32 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 32 --receive 1 --cpus 3,0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n2000000-6e52791145163d8e.bfev drain --backlog 1 --receive 1 --cpus 3,0

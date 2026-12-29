@@ -1959,6 +1959,104 @@
      30
     ]
    }
+  },
+  {
+   "id": "io-append",
+   "text": "the longest of 24 million background appends took {x} ms, the longest direct one {y} ms",
+   "values": {
+    "x": [
+     "P11/io",
+     "journal/ring/append/max",
+     "/1000000",
+     ".2f"
+    ],
+    "y": [
+     "P11/io",
+     "journal/direct/append/max",
+     "/1000000",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md",
+    "docs/adr/0017-the-disk-gets-its-own-thread.md"
+   ],
+   "shown": "the longest of 24 million background appends took 0.14 ms, the longest direct one 20.8 ms",
+   "holds": {
+    "x": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "io-batch",
+   "text": "{a} times as much with one datagram waiting, {b} times with 32 and {c} times with 256",
+   "values": {
+    "a": [
+     "P11/io",
+     "receive/batch_over_single/1/ratio",
+     ".2f"
+    ],
+    "b": [
+     "P11/io",
+     "receive/batch_over_single/32/ratio",
+     ".2f"
+    ],
+    "c": [
+     "P11/io",
+     "receive/batch_over_single/256/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md",
+    "docs/adr/0017-the-disk-gets-its-own-thread.md"
+   ],
+   "shown": "1.52 times as much with one datagram waiting, 0.90 times with 32 and 0.91 times with 256",
+   "holds": {
+    "a": [
+     1.05,
+     9
+    ],
+    "b": [
+     0,
+     1
+    ],
+    "c": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "io-durable",
+   "text": "from {a} to {b} ms in the median, {c} ms at worst",
+   "values": {
+    "a": [
+     "P11/io",
+     "journal/direct/commit/p50",
+     "/1000000",
+     ".1f"
+    ],
+    "b": [
+     "P11/io",
+     "journal/ring/until_durable/p50",
+     "/1000000",
+     ".1f"
+    ],
+    "c": [
+     "P11/io",
+     "journal/ring/until_durable/max",
+     "/1000000",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/engine.md",
+    "docs/adr/0017-the-disk-gets-its-own-thread.md"
+   ],
+   "shown": "from 3.9 to 5.4 ms in the median, 58 ms at worst"
   }
  ]
 }

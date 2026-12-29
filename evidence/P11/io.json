@@ -1,0 +1,118 @@
+{
+  "phase": "P11",
+  "check": "io",
+  "command": [
+    "tools/bf",
+    "bench",
+    "io"
+  ],
+  "recorded_utc": "2026-12-29T18:39:40Z",
+  "elapsed_s": 437.05,
+  "source": {
+    "commit": "b43298ffeccc8caf6702846b60872b213d93e0e5",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "d726065eef663c54436609bc1bf198168254bb3f09b47b071211d711c2ec26e5"
+  },
+  "campaign": "io-20261229T183223Z",
+  "report": "evidence/P11/io/summary.md",
+  "journal": {
+    "verdict": "MET",
+    "direct": {
+      "append": {
+        "p50": 129,
+        "p95": 146,
+        "p99": 188,
+        "p99.9": 25631,
+        "p99.99": 43227,
+        "max_median": 8886204,
+        "max": 20788069
+      },
+      "commit": {
+        "p50": 3860317,
+        "p95": 4645925,
+        "p99": 5126772,
+        "p99.9": 12477111,
+        "p99.99": 12477111,
+        "max_median": 12477111,
+        "max": 36794175
+      }
+    },
+    "ring": {
+      "append": {
+        "p50": 38,
+        "p95": 68,
+        "p99": 72,
+        "p99.9": 1661,
+        "p99.99": 4362,
+        "max_median": 17169,
+        "max": 142109
+      },
+      "commit": {
+        "p50": 1368,
+        "p95": 2529,
+        "p99": 4955,
+        "p99.9": 6870,
+        "p99.99": 6870,
+        "max_median": 6870,
+        "max": 11906
+      },
+      "until_durable": {
+        "p50": 5404444,
+        "p95": 12786454,
+        "p99": 17147060,
+        "p99.9": 17147060,
+        "p99.99": 17147060,
+        "max_median": 17147060,
+        "max": 58354078
+      }
+    },
+    "waits_for_the_disk": {
+      "direct": 33348,
+      "ring": 0
+    }
+  },
+  "receive": {
+    "verdict": "MISSED",
+    "batch_over_single": {
+      "1": {
+        "ratio": 1.5249,
+        "ci95": [
+          1.5077,
+          1.5424
+        ],
+        "n": 12
+      },
+      "32": {
+        "ratio": 0.895,
+        "ci95": [
+          0.8792,
+          0.9112
+        ],
+        "n": 12
+      },
+      "256": {
+        "ratio": 0.914,
+        "ci95": [
+          0.9091,
+          0.9189
+        ],
+        "n": 12
+      }
+    },
+    "ns_per_datagram": {
+      "1": {
+        "single": 383.5,
+        "batch": 588.5
+      },
+      "32": {
+        "single": 338.6,
+        "batch": 304.1
+      },
+      "256": {
+        "single": 338.7,
+        "batch": 309.5
+      }
+    }
+  }
+}

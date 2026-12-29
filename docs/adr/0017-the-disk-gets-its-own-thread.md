@@ -1,6 +1,6 @@
 # 17. The disk gets its own thread, receiving does not get batches
 
-Status: accepted. Both decisions rest on trials on a busy desktop. The judged run under `configs/protocols/io-v1.json` is still to come
+Status: accepted. Judged once under `configs/protocols/io-v1.json` ([result](../../evidence/P11/io/summary.md))
 
 ## Decision
 
@@ -10,9 +10,9 @@ Status: accepted. Both decisions rest on trials on a busy desktop. The judged ru
 
 ## Why
 
-- A full segment costs four syncs inside `append`. An append took up to 41 ms because of them, and a feed at 1 M messages/s delivers 41,000 messages in that time.
+- A full segment costs four syncs inside `append`. In the judged run the longest of 24 million background appends took 0.14 ms, the longest direct one 20.8 ms. A feed at 1 M messages/s delivers 20,000 messages in 20 ms.
 - The worker uses the same writer, so the format, the crash guarantees and their tests carry over. The SIGKILL test runs against both.
-- In the trials a batch call cost about half as much again when a single datagram was waiting, which is the normal case, and saved 6 to 10% on a backlog. On loopback up to 800,000 datagrams/s the engine never had two waiting.
+- Per datagram, batches cost 1.52 times as much with one datagram waiting, 0.90 times with 32 and 0.91 times with 256. One waiting is the normal case: on loopback up to 800,000 datagrams/s the engine never had two waiting.
 
 ## Rejected
 
@@ -22,7 +22,7 @@ Status: accepted. Both decisions rest on trials on a busy desktop. The judged ru
 
 ## Limits
 
-The worker needs a processor of its own to keep up, and a second active core raises the engine's own tail ([observers](../engine.md#results)). An input waits longer to be durable than with a direct commit. What a real network card gains from batches was not measured.
+The worker needs a processor of its own to keep up, and a second active core raises the engine's own tail ([observers](../engine.md#results)). The time until a commit is durable rises from 3.9 to 5.4 ms in the median, 58 ms at worst. What a real network card gains from batches was not measured.
 
 ## What would change this
 
