@@ -27,6 +27,8 @@ A package is unpacked next to the running release, checked against its digests a
 
 A rollback checks the earlier release again and lets it open the catalog. If the catalog has a newer schema, the backup of the switch returns, and results finished since then are added from their manifests. Drafts and failed jobs created since the switch are lost; the replaced catalog stays in `state/replaced-*`.
 
+`tools/bf test rollback` repeats this with a made-up next version. The step between two real packages was tried by hand on 30 December 2026: 0.1.0, rebuilt from its commit with the digest of its release (`7260f1afbb06`), then the package of commit `1da3c07`, then back. One job ran at each stop and all three results were there at the end. Both versions read a journal of 0.1.0 and gave the same 201 states over its 11,521 inputs.
+
 ## Containers
 
 ```bash
