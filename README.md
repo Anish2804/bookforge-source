@@ -80,7 +80,7 @@ tools/bf web build && tools/bf web serve
 - Subsystems: [engine](docs/engine.md), [recovery](docs/recovery.md), [replay](docs/replay.md), [service](docs/service.md), [page](docs/web.md), [browser build](docs/portable.md)
 - Reference: [commands](docs/cli.md), [HTTP API](docs/api.md), [wire profile](docs/wire-profile.md), [decisions](docs/adr/)
 - Assurance: [requirements and targets](docs/TRACEABILITY.md), [hardening](docs/hardening.md), [layout results](docs/results/selection-holdout-v1.md)
-- Running it: [operations](docs/operations.md), [changes](CHANGELOG.md), [release 0.2.0](docs/releases/0.2.0.md)
+- Running it: [operations](docs/operations.md), [changes](CHANGELOG.md), [release 0.2.1](docs/releases/0.2.1.md)
 - [Contributing](CONTRIBUTING.md)
 
 ## Next

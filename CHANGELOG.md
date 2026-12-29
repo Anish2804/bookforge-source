@@ -1,6 +1,8 @@
 # Changes
 
-## Unreleased
+## 0.2.1, 30 December 2026
+
+See [the release notes](docs/releases/0.2.1.md).
 
 - Fixed: `service restore` could report success and leave an empty catalog, when the backup was an empty file or its name held a `#`. It now refuses a file without a catalog, before it makes anything.
 - Fixed: a backup on a read-only medium could not be restored. Backups are now single plain files.
