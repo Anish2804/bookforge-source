@@ -37,21 +37,21 @@ The latest gate run on an i5-1135G7. The full tables are in the evidence.
 
 | Target | Measured | |
 |---|---|---|
-| Datagram to view at half load: p50 0.5, p95 1.5, p99 3, p99.9 10 µs | 0.14, 0.18, 0.4, 13 µs | Missed at p99.9 |
-| Loopback UDP p99 100 µs | 4.9 µs at 250,000 datagrams/s, none lost | Met |
-| Two and four partitions: 1.6 and 2.5 times one | 1.83 and 2.87 | Met |
-| Observer: at most +2% p99, +5% p99.9 | Sampling observer: p99 9.6 times higher at half load, interval 6.5 to 13.9. Playing page: 21.6 times, 13.4 to 34.9 | Missed |
-| 128 bytes per live order | 147; the hand-written book needs 84 | Missed |
-| Journal drain 1.25 times 1 M messages/s | 1.76 in the worst run | Met |
+| Datagram to view at half load: p50 0.5, p95 1.5, p99 3, p99.9 10 µs | 0.12, 0.15, 0.9, 102 µs | Missed at p99.9 |
+| Loopback UDP p99 100 µs | 4.1 µs at 250,000 datagrams/s, none lost | Met |
+| Two and four partitions: 1.6 and 2.5 times one | 1.84 and 2.79 | Met |
+| Observer: at most +2% p99, +5% p99.9 | Sampling observer: p99 6.8 times higher at half load, interval 4.5 to 10.3. Playing page: 46.9 times, 37.2 to 59.1 | Missed |
+| 128 bytes per live order | 126; the hand-written book needs 84 | Met |
+| Journal drain 1.25 times 1 M messages/s | 2.02 in the worst run | Met |
 | Idle below 2% of a core | 0.05%, without traffic | Met |
 
-- The engine handles 7.4 M messages/s, one per datagram. It takes 18% less time per message than with the hand-written book.
-- **Tail at half load.** It varies between runs on this laptop, so one figure says little. Five gate runs on 28 and 29 December 2026 gave 1.1, 7.3, 1.9, 2.0 and 0.4 µs at p99 and 19, 135, 17, 15 and 13 µs at p99.9. The p99 limit was met in four of them, the p99.9 limit in none. The long stream of the hardening gate, at a higher rate, had 12, 4.7 and 11 µs at p99 in three runs.
-- **Long streams.** 10 M messages run at 9.8 M messages/s in the median repetition and 100 M at 9.4 M, with no slowdown between the first and the last tenth. This is one message per datagram without a timer around each, so it is faster than the capacity above. See [hardening](hardening.md#beyond-capacity).
-- **Observers.** Most of the effect comes from a second active core, not from the observer's work: a control thread that only wakes up raises p99 at half load 9.9 times (6.4 to 15.2). Against that control the sampling observer shows no effect of its own at p99: the ratio is 0.97 at p99 (0.84 to 1.12) and 0.77 at p99.9 (0.52 to 1.13). Running back to back, the ratio is 1.01 at p99 (1.00 to 1.02). See [the investigation](results/observer-investigation.md).
-- **An open page.** Playing a recording in a browser beside the engine raises p99 from 1.5 to 24 µs at half load, and 1.63 times (1.59 to 1.67) back to back. Keeping the browser off the engine's physical core leaves most of it: 18 µs and 1.52 times. A still recovery screen costs nothing measurable back to back, 1.01 times (0.99 to 1.02), but 1.8 times (1.1 to 2.8) at half load, so close the page for timing. See [the page beside the engine](results/page-observer.md).
-- **Queue.** Handing datagrams over from another thread raises p99 from 0.4 to 21 µs at this load, so the engine receives and applies on one thread.
-- **AVX2.** The vector scan is 2.9% slower on the balanced workload and 3.7% slower on the distant one. It stays out of the engine.
+- The engine handles 8.9 M messages/s, one per datagram. It takes 8% less time per message than with the hand-written book. Sixteen messages per datagram raise the gain, because publishing then weighs less.
+- **Tail at half load.** It varies between runs on this laptop, so one figure says little. Six gate runs on 28 and 29 December 2026 gave 1.1, 7.3, 1.9, 2.0, 0.4 and 0.9 µs at p99 and 19, 135, 17, 15, 13 and 102 µs at p99.9. The p99 limit was met in five of them, the p99.9 limit in none. In the sixth run single repetitions fell into two groups, near 15 and above 95 µs, with either book. The load table of the same run has 17 µs. So pauses from outside the book are likely, but their source was not found. The sixth run is the first of the current build. The long stream of the hardening gate, at a higher rate, had 12, 4.7 and 11 µs at p99 in three runs.
+- **Long streams.** 10 M messages run at 9.8 M messages/s in the median repetition and 100 M at 9.4 M, with no slowdown between the first and the last tenth. This is one message per datagram without a timer around each, so it is faster than the capacity above. It was measured before link-time optimization and the smaller id table. See [hardening](hardening.md#beyond-capacity).
+- **Observers.** Most of the effect comes from a second active core, not from the observer's work: a control thread that only wakes up raises p99 at half load 6.0 times (3.9 to 9.1). Against that control the sampling observer adds little of its own at p99: the ratio is 1.14 at p99 (1.01 to 1.28) and 1.23 at p99.9 (0.75 to 2.01). Running back to back, the ratio is 1.01 at p99 (1.01 to 1.02). See [the investigation](results/observer-investigation.md).
+- **An open page.** Playing a recording in a browser beside the engine raises p99 from 0.3 to 16 µs at half load, and 1.60 times (1.56 to 1.63) back to back. Keeping the browser off the engine's physical core leaves most of it: 13 µs and 1.51 times. A still recovery screen costs at most a few percent back to back, 1.01 times (1.00 to 1.02). At half load the interval is too wide to tell, 1.2 times (0.9 to 1.6). An earlier run showed an effect there, so close the page for timing. The page raises p99 from 0.4 to 12 µs at half load, and 1.30 times (1.26 to 1.33) back to back, while it shows a running engine. See [the page beside the engine](results/page-observer.md).
+- **Queue.** Handing datagrams over from another thread raises p99 from 0.9 to 26 µs at this load, so the engine receives and applies on one thread.
+- **AVX2.** The vector scan is 2.6% slower on the balanced workload and 4.7% slower on the distant one. It stays out of the engine.
 
 ## Limits
 

@@ -15,9 +15,9 @@ Measured on one laptop, an i5-1135G7. Ratios compare time per update with the fa
 - **The choice worked for known workloads.** On unseen sessions of six known kinds, the selected layout took 0.33 to 0.94 times as long.
 - **It failed for new ones.** On four kinds never seen before, the fallback never beat the hand-written book and took up to 1.96 times as long. [Why](docs/case-studies/layout-search.md)
 - **A repaired book is not a repaired history.** After one lost message, a rule that forgets this let a trade counter act 452 times on incomplete counts. [The run, message by message](docs/case-studies/lost-message.md)
-- **The engine** handles 7.4 million messages per second on one core. At half that load, half of the updates are visible within 137 ns and 99% within 0.4 µs. The target for the slowest 0.1% is missed.
+- **The engine** handles 8.9 million messages per second on one core. At half that load, half of the updates are visible within 115 ns and 99% within 0.9 µs. The target for the slowest 0.1% is missed.
 
-Four of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets)
+Three of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets)
 
 ## How it works
 
@@ -85,7 +85,7 @@ tools/bf web build && tools/bf web serve
 ## Next
 
 1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
-2. The full measurement protocol for the current build. It uses link-time optimization, which takes about 13% less time per message in the engine, and a smaller order id table.
+2. The source of the pauses behind the slowest 0.1% of updates.
 3. Hardware counters for the complete engine. So far they cover the book alone.
 
 ## License

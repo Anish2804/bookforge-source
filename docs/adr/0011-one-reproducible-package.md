@@ -14,7 +14,7 @@ Status: accepted
 ## Consequences
 
 - A package build takes about ten minutes, because everything is compiled twice.
-- The release preset uses link-time optimization, which is faster in the engine on both judged workloads ([measured](../../evidence/P16/builds/summary.md)). The P11 matrix describes the build it names. It has to be measured again before its numbers are quoted for this one.
+- The release preset uses link-time optimization, which is faster in the engine on both judged workloads ([measured](../../evidence/P16/builds/summary.md)). The complete P11 protocol was repeated with it. In a paired comparison at half load its tail was no worse than that of the build before.
 - A profile would save more time. It is not shipped, because every package build would have to reproduce the same profile.
 - A rollback across a schema change loses drafts and failed jobs created since the switch. It keeps finished results.
 

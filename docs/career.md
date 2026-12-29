@@ -42,7 +42,7 @@ Each names its run. Repeat the command before relying on a number, because it be
 |---|---|---|
 | Built and verified 756 order-book layouts in C++23 against two independent references, with no mismatch | `evidence/P05/verify-all.json` | `tools/bf forge verify --set all` |
 | Reduced time per update by 6% to 67% against the best baseline of equal memory on six known synthetic workloads, and documented the loss on four unseen ones | `evidence/P07/holdout.json` | `tools/bf forge evaluate --split holdout` |
-| Processed 7.4 million messages per second per core, decoding and publishing included, without allocation | `evidence/P11/matrix.json` | `tools/bf bench matrix --profile native` |
+| Processed 8.9 million messages per second per core, decoding and publishing included, without allocation | `evidence/P11/matrix.json` | `tools/bf bench matrix --profile native` |
 | Rebuilt books after injected loss, conflicts and restarts, with no unsafe decision in 11.8 million checks | `evidence/P09/recovery.json` | `tools/bf test recovery` |
 | Ran the same C++ core in three browser engines with byte-identical answers | `evidence/P13/wasm-parity.json` | `tools/bf test wasm-parity` |
 

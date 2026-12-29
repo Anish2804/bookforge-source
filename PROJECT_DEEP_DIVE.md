@@ -363,7 +363,7 @@ N orders, L price levels, S span of prices.
 
 One bit per tick says whether the level holds orders. Prices 64 to 127 share word 1. To find the next ask after the best one empties, mask the bits below it and count trailing zeros. One instruction looks at 64 prices.
 
-A vector version that looks at 256 prices at once was built and measured. It is slower, 2.9% on the balanced workload, because the next level is usually near. It stays out of the engine.
+A vector version that looks at 256 prices at once was built and measured. It is slower, 2.6% on the balanced workload, because the next level is usually near. It stays out of the engine.
 
 ### Slots and generations
 
@@ -451,18 +451,18 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 | Book | Time per update | p50 | p99 | p99.9 |
 |---|---:|---:|---:|---:|
-| B0, sorted maps and lists | 153 ns | 153 ns | 426 ns | 686 ns |
-| B1, sorted arrays | 90.6 ns | 102 ns | 246 ns | 478 ns |
-| B2, hand-written bitmap ladder | 31.2 ns | 50 ns | 118 ns | 289 ns |
+| B0, sorted maps and lists | 152 ns | 152 ns | 400 ns | 655 ns |
+| B1, sorted arrays | 90.5 ns | 102 ns | 243 ns | 470 ns |
+| B2, hand-written bitmap ladder | 31.3 ns | 50 ns | 112 ns | 286 ns |
 
 10 million timed updates each, one book, already decoded events. Single times include about 12 ns for the timer.
 
 ### The engine
 
-- 7.4 million messages per second with one message per datagram, decoding and publishing included.
-- From scheduled arrival to visible view at half load: p50 137 ns, p99 0.4 µs, p99.9 13.3 µs.
-- 18% less time per message than the same engine with the hand-written book.
-- Two partitions reach 1.83 times one, four reach 2.87 times.
+- 8.9 million messages per second with one message per datagram, decoding and publishing included.
+- From scheduled arrival to visible view at half load: p50 115 ns, p99 0.9 µs, p99.9 102.0 µs.
+- 8% less time per message than the same engine with the hand-written book.
+- Two partitions reach 1.84 times one, four reach 2.79 times.
 - 100 million messages in one engine without slowing down.
 
 ### Targets
@@ -473,7 +473,6 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 |---|---|
 | View tail, p99.9 at most 10 µs | Missed in every gate run |
 | Observers cost at most 2% at p99 | Missed. Any second active core costs several times that. [Case study](docs/case-studies/observer.md) |
-| 128 bytes per live order | Missed with 146.8. The direct ID table pays for its speed in memory |
 | Selection within 5% of the best baseline at p99 | Missed in 4 of 10 regimes. [Case study](docs/case-studies/layout-search.md) |
 
 ### Negative findings
@@ -481,7 +480,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 - The fallback for unknown workloads lost to the hand-written book.
 - The vector bitmap scan is slower than the plain one.
 - A page that plays a recording on the same laptop raises p99 at half load several times.
-- Link-time optimization saves the engine 13% of its time per message. The release preset uses it now, but the published engine numbers still describe the build without it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
+- Link-time optimization saves the engine 13% of its time per message. The release preset uses it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
 
 ### Reproduce a number
 
@@ -569,7 +568,7 @@ Real cases from this repository, with the commit that fixed them.
 
 ### Larger scale
 
-More partitions on more cores works today, to 2.87 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
+More partitions on more cores works today, to 2.79 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
 
 ## L. Interview preparation
 
@@ -579,7 +578,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 **30 seconds.** An exchange feed has to be turned into an order book, fast and correctly. BookForge generates 756 memory layouts for that book, checks all of them against a reference and picks one for a workload and memory budget. It also rebuilds the book after lost messages and tells each strategy whether it may act. The most useful result is a failure: the choice did not carry over to new kinds of workload, and I can show why.
 
-**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. The engine handles about 7.4 million messages per second on one laptop core.
+**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. The engine handles about 8.9 million messages per second on one laptop core.
 
 **2 minutes.** Add recovery: Two lines carry the same messages. If one is lost on both, the partition stops, asks for it again, and after three tries loads a snapshot. The interesting part is that a snapshot repairs the book but not the history. A strategy that counts trades must wait longer. In one recorded run, ignoring this allowed 452 decisions on wrong counts.
 

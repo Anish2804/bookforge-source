@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P16"
+    "P11"
   ],
-  "recorded_utc": "2026-12-29T11:31:03Z",
-  "elapsed_s": 10.74,
+  "recorded_utc": "2026-12-29T16:18:37Z",
+  "elapsed_s": 10.46,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "d27ed2207e08864c348ffbb2cfced49061000c8f",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "1b18ad635a2197f04a68510bdf51ad1baa1edaecda9a3e4717bc27434907348f"
+    "diff_sha256": "4accba18706583e0465a013a74f42088c10cf089033b19fa99ade8faea3a0faa"
   },
   "burst": {
     "events": 100008,
@@ -41,9 +41,9 @@
       "checkpoints": 8,
       "checkpoint_bytes": 5805270,
       "seek_ns": {
-        "p50": 1922120,
-        "p99": 7547737,
-        "max": 7776578
+        "p50": 1761433,
+        "p99": 7150474,
+        "max": 7285388
       }
     },
     {
@@ -60,9 +60,9 @@
       "checkpoints": 29,
       "checkpoint_bytes": 20244487,
       "seek_ns": {
-        "p50": 1019421,
-        "p99": 6358200,
-        "max": 9113040
+        "p50": 962623,
+        "p99": 6099528,
+        "max": 8476972
       }
     },
     {
@@ -79,9 +79,9 @@
       "checkpoints": 114,
       "checkpoint_bytes": 78300779,
       "seek_ns": {
-        "p50": 788851,
-        "p99": 5984362,
-        "max": 8069661
+        "p50": 755682,
+        "p99": 5823307,
+        "max": 7942650
       }
     }
   ],
@@ -101,9 +101,9 @@
         "checkpoints": 8,
         "checkpoint_bytes": 3147971,
         "seek_ns": {
-          "p50": 489592,
-          "p99": 1336809,
-          "max": 1341221
+          "p50": 513884,
+          "p99": 2361113,
+          "max": 2537448
         }
       }
     },
@@ -122,9 +122,9 @@
         "checkpoints": 8,
         "checkpoint_bytes": 3057637,
         "seek_ns": {
-          "p50": 607393,
-          "p99": 2337790,
-          "max": 2353484
+          "p50": 586468,
+          "p99": 2480949,
+          "max": 2980147
         }
       }
     },
@@ -143,9 +143,9 @@
         "checkpoints": 8,
         "checkpoint_bytes": 3089940,
         "seek_ns": {
-          "p50": 592057,
-          "p99": 2370592,
-          "max": 2411261
+          "p50": 504773,
+          "p99": 1537042,
+          "max": 1546928
         }
       }
     },
@@ -164,9 +164,9 @@
         "checkpoints": 6,
         "checkpoint_bytes": 2166563,
         "seek_ns": {
-          "p50": 622893,
-          "p99": 2090004,
-          "max": 2191839
+          "p50": 556516,
+          "p99": 3091188,
+          "max": 3473084
         }
       }
     },
@@ -185,9 +185,9 @@
         "checkpoints": 10,
         "checkpoint_bytes": 3821231,
         "seek_ns": {
-          "p50": 580649,
-          "p99": 911248,
-          "max": 1370550
+          "p50": 527343,
+          "p99": 885124,
+          "max": 1734321
         }
       }
     },
@@ -206,16 +206,16 @@
         "checkpoints": 8,
         "checkpoint_bytes": 3057552,
         "seek_ns": {
-          "p50": 526162,
-          "p99": 1344968,
-          "max": 1365226
+          "p50": 478148,
+          "p99": 1507230,
+          "max": 1585730
         }
       }
     }
   ],
   "controls": {
     "played_ms_of_recording_in_half_a_second_at_1_percent": 5.0,
-    "paused_at": 8047,
+    "paused_at": 8048,
     "resumed_to": 56657
   },
   "compare": {

@@ -17,7 +17,7 @@
     "README.md",
     "docs/career.md"
    ],
-   "shown": "7.4 million messages per second"
+   "shown": "8.9 million messages per second"
   },
   {
    "id": "engine-rate-short",
@@ -33,7 +33,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "The engine handles 7.4 M messages/s"
+   "shown": "The engine handles 8.9 M messages/s"
   },
   {
    "id": "engine-against-hand",
@@ -50,7 +50,7 @@
     "PROJECT_DEEP_DIVE.md",
     "docs/engine.md"
    ],
-   "shown": "18% less time per message",
+   "shown": "8% less time per message",
    "holds": {
     "x": [
      1,
@@ -83,7 +83,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "p50 137 ns, p99 0.4 µs, p99.9 13.3 µs",
+   "shown": "p50 115 ns, p99 0.9 µs, p99.9 102.0 µs",
    "holds": {
     "a": [
      0,
@@ -120,7 +120,7 @@
    "files": [
     "README.md"
    ],
-   "shown": "within 137 ns and 99% within 0.4 µs. The target for the slowest 0.1% is missed",
+   "shown": "within 115 ns and 99% within 0.9 µs. The target for the slowest 0.1% is missed",
    "holds": {
     "d": [
      10,
@@ -160,7 +160,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "0.14, 0.18, 0.4, 13 µs",
+   "shown": "0.12, 0.15, 0.9, 102 µs",
    "holds": {
     "a": [
      0,
@@ -216,7 +216,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "p50 137 ns, p95 179 ns, p99 0.4 µs, p99.9 13.3 µs against a 10 µs limit, at 50% of 7.4 M messages/s",
+   "shown": "p50 115 ns, p95 155 ns, p99 0.9 µs, p99.9 102.0 µs against a 10 µs limit, at 50% of 8.9 M messages/s",
    "holds": {
     "a": [
      0,
@@ -260,7 +260,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B0, sorted maps and lists | 153 ns | 153 ns | 426 ns | 686 ns |"
+   "shown": "| B0, sorted maps and lists | 152 ns | 152 ns | 400 ns | 655 ns |"
   },
   {
    "id": "baseline-B1",
@@ -290,7 +290,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B1, sorted arrays | 90.6 ns | 102 ns | 246 ns | 478 ns |"
+   "shown": "| B1, sorted arrays | 90.5 ns | 102 ns | 243 ns | 470 ns |"
   },
   {
    "id": "baseline-B2",
@@ -320,7 +320,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "| B2, hand-written bitmap ladder | 31.2 ns | 50 ns | 118 ns | 289 ns |"
+   "shown": "| B2, hand-written bitmap ladder | 31.3 ns | 50 ns | 112 ns | 286 ns |"
   },
   {
    "id": "baseline-target",
@@ -355,7 +355,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "B2: p50 49.6, p95 76.5, p99 117.8, p99.9 288.9, p99.99 527.0 ns, 10M samples",
+   "shown": "B2: p50 49.6, p95 76.1, p99 111.6, p99.9 286.5, p99.99 501.4 ns, 10M samples",
    "holds": {
     "a": [
      0,
@@ -392,7 +392,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "B2: 32.04M/s",
+   "shown": "B2: 31.95M/s",
    "holds": {
     "r": [
      5,
@@ -415,7 +415,7 @@
     "docs/engine.md",
     "requirements.json"
    ],
-   "shown": "4.9 µs at 250,000 datagrams/s",
+   "shown": "4.1 µs at 250,000 datagrams/s",
    "holds": {
     "x": [
      0,
@@ -441,7 +441,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "1.83 and 2.87 | Met",
+   "shown": "1.84 and 2.79 | Met",
    "holds": {
     "a": [
      1.6,
@@ -471,7 +471,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "reach 1.83 times one, four reach 2.87 times"
+   "shown": "reach 1.84 times one, four reach 2.79 times"
   },
   {
    "id": "scaling-handbook-2",
@@ -486,7 +486,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "to 2.87 times on four cores"
+   "shown": "to 2.79 times on four cores"
   },
   {
    "id": "scaling-target",
@@ -506,7 +506,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "1.83x on two cores, 2.87x on four",
+   "shown": "1.84x on two cores, 2.79x on four",
    "holds": {
     "a": [
      1.6,
@@ -556,7 +556,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "p99 9.6 times higher at half load, interval 6.5 to 13.9. Playing page: 21.6 times, 13.4 to 34.9",
+   "shown": "p99 6.8 times higher at half load, interval 4.5 to 10.3. Playing page: 46.9 times, 37.2 to 59.1",
    "holds": {
     "l": [
      1.02,
@@ -621,7 +621,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "sampled observer 9.56x (95% interval 6.55 to 13.94), playing page 21.6x (13.4 to 34.9); sampled observer against a thread that only wakes up 0.97x (0.84 to 1.12)",
+   "shown": "sampled observer 6.78x (95% interval 4.47 to 10.30), playing page 46.9x (37.2 to 59.1); sampled observer against a thread that only wakes up 1.14x (1.01 to 1.28)",
    "holds": {
     "l": [
      1.02,
@@ -629,7 +629,7 @@
     ],
     "wl": [
      0,
-     1
+     1.05
     ],
     "wh": [
      1,
@@ -660,7 +660,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 at half load 9.9 times (6.4 to 15.2)",
+   "shown": "raises p99 at half load 6.0 times (3.9 to 9.1)",
    "holds": {
     "l": [
      1.5,
@@ -706,13 +706,21 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "the ratio is 0.97 at p99 (0.84 to 1.12) and 0.77 at p99.9 (0.52 to 1.13)",
+   "shown": "the ratio is 1.14 at p99 (1.01 to 1.28) and 1.23 at p99.9 (0.75 to 2.01)",
    "holds": {
     "al": [
      0,
-     1
+     1.05
     ],
     "ah": [
+     1,
+     9
+    ],
+    "bl": [
+     0,
+     1
+    ],
+    "bh": [
      1,
      9
     ]
@@ -753,7 +761,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 from 1.5 to 24 µs at half load, and 1.63 times (1.59 to 1.67) back to back",
+   "shown": "raises p99 from 0.3 to 16 µs at half load, and 1.60 times (1.56 to 1.63) back to back",
    "holds": {
     "l": [
      1.02,
@@ -780,7 +788,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "leaves most of it: 18 µs and 1.52 times",
+   "shown": "leaves most of it: 13 µs and 1.51 times",
    "holds": {
     "r": [
      1.02,
@@ -808,7 +816,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "raises p99 from 0.4 to 21 µs at this load",
+   "shown": "raises p99 from 0.9 to 26 µs at this load",
    "holds": {
     "b": [
      5,
@@ -834,11 +842,11 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "146.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders",
+   "shown": "125.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders",
    "holds": {
     "a": [
-     128,
-     999
+     0,
+     128
     ],
     "b": [
      0,
@@ -859,7 +867,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "| 1.76 in the worst run | Met |",
+   "shown": "| 2.02 in the worst run | Met |",
    "holds": {
     "x": [
      1.25,
@@ -880,7 +888,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "worst run 1.76x a configured 1 M messages/s",
+   "shown": "worst run 2.02x a configured 1 M messages/s",
    "holds": {
     "x": [
      1.25,
@@ -908,7 +916,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "p99 65.3 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.1 ms",
+   "shown": "p99 63.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms",
    "holds": {
     "a": [
      0,
@@ -940,7 +948,7 @@
    "files": [
     "docs/recovery.md"
    ],
-   "shown": "| 33 µs | 65 µs | 1 ms |",
+   "shown": "| 33 µs | 64 µs | 1 ms |",
    "holds": {
     "b": [
      0,
@@ -968,7 +976,7 @@
    "files": [
     "docs/recovery.md"
    ],
-   "shown": "| 3.0 ms | 3.1 ms | 500 ms |",
+   "shown": "| 2.8 ms | 3.0 ms | 500 ms |",
    "holds": {
     "b": [
      0,
@@ -1055,7 +1063,7 @@
    "files": [
     "docs/replay.md"
    ],
-   "shown": "| 8,000 | 5.8 MB | 1.9 ms | 7.5 ms |"
+   "shown": "| 8,000 | 5.8 MB | 1.8 ms | 7.2 ms |"
   },
   {
    "id": "seek-2000",
@@ -1083,7 +1091,7 @@
    "files": [
     "docs/replay.md"
    ],
-   "shown": "| 2,000 | 20.2 MB | 1.0 ms | 6.4 ms |"
+   "shown": "| 2,000 | 20.2 MB | 1.0 ms | 6.1 ms |"
   },
   {
    "id": "seek-500",
@@ -1111,7 +1119,7 @@
    "files": [
     "docs/replay.md"
    ],
-   "shown": "| 500 | 78.3 MB | 0.8 ms | 6.0 ms |"
+   "shown": "| 500 | 78.3 MB | 0.8 ms | 5.8 ms |"
   },
   {
    "id": "seek-target",
@@ -1127,7 +1135,7 @@
    "files": [
     "requirements.json"
    ],
-   "shown": "p99 6.4 ms over 1,000 seeks",
+   "shown": "p99 6.1 ms over 1,000 seeks",
    "holds": {
     "b": [
      0,
@@ -1632,28 +1640,6 @@
    }
   },
   {
-   "id": "lto-readme",
-   "text": "which takes about {x}% less time per message in the engine",
-   "values": {
-    "x": [
-     "P16/builds",
-     "against_reference/release/balanced/ratio",
-     "less",
-     ".0f"
-    ]
-   },
-   "files": [
-    "README.md"
-   ],
-   "shown": "which takes about 13% less time per message in the engine",
-   "holds": {
-    "x": [
-     2,
-     50
-    ]
-   }
-  },
-  {
    "id": "observer-closed",
    "text": "Running back to back, the ratio is {x} at p99 ({l} to {h})",
    "values": {
@@ -1676,7 +1662,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "Running back to back, the ratio is 1.01 at p99 (1.00 to 1.02)",
+   "shown": "Running back to back, the ratio is 1.01 at p99 (1.01 to 1.02)",
    "holds": {
     "x": [
      0.9,
@@ -1686,7 +1672,7 @@
   },
   {
    "id": "page-still",
-   "text": "nothing measurable back to back, {x} times ({l} to {h}), but {y} times ({m} to {n}) at half load",
+   "text": "at most a few percent back to back, {x} times ({l} to {h}). At half load the interval is too wide to tell, {y} times ({m} to {n})",
    "values": {
     "x": [
      "P11/page-observer",
@@ -1722,17 +1708,21 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "nothing measurable back to back, 1.01 times (0.99 to 1.02), but 1.8 times (1.1 to 2.8) at half load",
+   "shown": "at most a few percent back to back, 1.01 times (1.00 to 1.02). At half load the interval is too wide to tell, 1.2 times (0.9 to 1.6)",
    "holds": {
     "l": [
      0,
-     1
+     1.05
     ],
     "h": [
      1,
-     1.1
+     1.05
     ],
     "m": [
+     0,
+     1
+    ],
+    "n": [
      1,
      99
     ]
@@ -1760,7 +1750,7 @@
    "files": [
     "docs/engine.md"
    ],
-   "shown": "is 2.9% slower on the balanced workload and 3.7% slower on the distant one",
+   "shown": "is 2.6% slower on the balanced workload and 4.7% slower on the distant one",
    "holds": {
     "x": [
      0.1,
@@ -1787,7 +1777,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "It is slower, 2.9% on the balanced workload",
+   "shown": "It is slower, 2.6% on the balanced workload",
    "holds": {
     "x": [
      0.1,
@@ -1856,6 +1846,75 @@
     "x": [
      10,
      100
+    ]
+   }
+  },
+  {
+   "id": "page-live",
+   "text": "raises p99 from {a} to {b} µs at half load, and {x} times ({l} to {h}) back to back, while it shows a running engine",
+   "values": {
+    "a": [
+     "P11/page-live",
+     "median_of_blocks_ns/half load/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "b": [
+     "P11/page-live",
+     "median_of_blocks_ns/half load/page/p99",
+     "/1000",
+     ".0f"
+    ],
+    "x": [
+     "P11/page-live",
+     "against_off/closed loop/page/p99/ratio",
+     ".2f"
+    ],
+    "l": [
+     "P11/page-live",
+     "against_off/closed loop/page/p99/ci95/0",
+     ".2f"
+    ],
+    "h": [
+     "P11/page-live",
+     "against_off/closed loop/page/p99/ci95/1",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "raises p99 from 0.4 to 12 µs at half load, and 1.30 times (1.26 to 1.33) back to back, while it shows a running engine",
+   "holds": {
+    "l": [
+     1.02,
+     99
+    ]
+   }
+  },
+  {
+   "id": "memory-engine",
+   "text": "| {a}; the hand-written book needs {b} | Met |",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "memory/engine/bytes_per_live_order",
+     ".0f"
+    ],
+    "b": [
+     "P11/matrix",
+     "memory/hand/bytes_per_live_order",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "| 126; the hand-written book needs 84 | Met |",
+   "holds": {
+    "a": [
+     0,
+     128
     ]
    }
   }

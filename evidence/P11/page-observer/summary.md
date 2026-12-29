@@ -1,33 +1,33 @@
-# page-observer-20261229T113642Z
+# page-observer-20261229T162521Z
 
-Engine on CPU 1 of a 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, governor powersave, mains power, 30 paired blocks. Browser: headless Chromium with software rendering, which costs more processor time than a graphics card would leave. Kept apart means CPUs 0,2,3,4,6,7.
+Engine on CPU 3 of a 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, governor powersave, mains power, 30 paired blocks. Browser: headless Chromium with software rendering, which costs more processor time than a graphics card would leave. Kept apart means CPUs 0,1,2,4,5,6.
 
 ## Half load
 
 | Beside the engine | p50 | p95 | p99 | p99.9 | p99.99 | max | p99 against off | | p99.9 against off | |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| off | 137 | 187 | 1,455 | 17,419 | 28,518 | 37,239 | | | | |
-| blank | 137 | 191 | 1,823 | 18,064 | 29,206 | 35,298 | 1.07 (0.74–1.54) | INCONCLUSIVE | 1.03 (0.82–1.31) | INCONCLUSIVE |
-| paused | 137 | 199 | 2,019 | 17,329 | 29,195 | 35,819 | 1.77 (1.11–2.83) | MISSED | 1.29 (0.91–1.83) | INCONCLUSIVE |
-| playing | 149 | 9,238 | 23,899 | 46,243 | 64,656 | 67,317 | 21.64 (13.40–34.95) | MISSED | 3.06 (2.02–4.64) | MISSED |
-| playing apart | 149 | 5,281 | 17,763 | 26,013 | 39,682 | 45,234 | 13.52 (8.83–20.68) | MISSED | 1.91 (1.29–2.83) | MISSED |
+| off | 118 | 155 | 300 | 11,070 | 26,394 | 36,424 | | | | |
+| blank | 118 | 156 | 325 | 13,377 | 25,745 | 37,222 | 1.33 (0.81–2.19) | INCONCLUSIVE | 1.22 (0.72–2.07) | INCONCLUSIVE |
+| paused | 118 | 157 | 370 | 11,305 | 20,840 | 25,653 | 1.20 (0.89–1.64) | INCONCLUSIVE | 0.98 (0.57–1.69) | INCONCLUSIVE |
+| playing | 127 | 3,588 | 15,624 | 34,338 | 46,349 | 54,897 | 46.90 (37.19–59.14) | MISSED | 3.25 (2.09–5.05) | MISSED |
+| playing apart | 126 | 1,103 | 13,200 | 26,391 | 113,650 | 126,415 | 34.71 (27.71–43.48) | MISSED | 3.53 (2.15–5.78) | MISSED |
 
-- paused vs blank: p99 1.66 (1.03–2.66), p99.9 1.25 (0.85–1.82)
-- playing vs blank: p99 20.25 (12.31–33.30), p99.9 2.96 (1.89–4.64)
-- playing apart vs playing: p99 0.62 (0.40–0.98), p99.9 0.62 (0.39–1.01)
+- paused vs blank: p99 0.91 (0.49–1.66), p99.9 0.80 (0.44–1.46)
+- playing vs blank: p99 35.23 (19.85–62.53), p99.9 2.66 (1.72–4.11)
+- playing apart vs playing: p99 0.74 (0.66–0.83), p99.9 1.09 (0.72–1.62)
 
 ## Closed loop
 
 | Beside the engine | p50 | p95 | p99 | p99.9 | p99.99 | max | p99 against off | | p99.9 against off | |
 |---|---:|---:|---:|---:|---:|---:|---|---|---|---|
-| off | 113 | 141 | 213 | 440 | 1,826 | 21,014 | | | | |
-| blank | 113 | 142 | 212 | 441 | 1,917 | 19,893 | 1.00 (0.99–1.00) | MET | 1.00 (0.99–1.01) | MET |
-| paused | 113 | 142 | 213 | 445 | 1,937 | 15,875 | 1.01 (0.99–1.02) | INCONCLUSIVE | 1.01 (0.99–1.02) | MET |
-| playing | 116 | 231 | 337 | 606 | 8,738 | 21,121 | 1.63 (1.59–1.67) | MISSED | 1.39 (1.37–1.42) | MISSED |
-| playing apart | 116 | 219 | 324 | 591 | 8,468 | 23,070 | 1.52 (1.51–1.52) | MISSED | 1.34 (1.33–1.35) | MISSED |
+| off | 92 | 117 | 183 | 414 | 1,732 | 14,934 | | | | |
+| blank | 92 | 117 | 183 | 416 | 1,830 | 23,757 | 1.01 (1.00–1.01) | MET | 1.01 (1.00–1.01) | MET |
+| paused | 92 | 117 | 184 | 416 | 1,826 | 16,987 | 1.01 (1.00–1.02) | MET | 1.01 (1.00–1.01) | MET |
+| playing | 94 | 184 | 287 | 553 | 5,827 | 21,293 | 1.60 (1.56–1.63) | MISSED | 1.34 (1.33–1.36) | MISSED |
+| playing apart | 93 | 181 | 277 | 544 | 4,308 | 18,558 | 1.51 (1.50–1.52) | MISSED | 1.31 (1.31–1.32) | MISSED |
 
-- paused vs blank: p99 1.01 (1.00–1.02), p99.9 1.01 (1.00–1.02)
-- playing vs blank: p99 1.63 (1.59–1.67), p99.9 1.40 (1.37–1.42)
-- playing apart vs playing: p99 0.93 (0.91–0.95), p99.9 0.96 (0.95–0.97)
+- paused vs blank: p99 1.00 (1.00–1.01), p99.9 1.00 (0.99–1.01)
+- playing vs blank: p99 1.59 (1.55–1.62), p99.9 1.34 (1.32–1.35)
+- playing apart vs playing: p99 0.95 (0.93–0.97), p99.9 0.98 (0.97–0.99)
 
 Latencies in ns, medians over blocks. Ratios carry paired 95% intervals. Not covered: a page streaming a native run through the local service, other browsers, a visible window.
