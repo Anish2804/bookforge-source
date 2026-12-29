@@ -296,7 +296,7 @@
    "measured": null,
    "status": "PARTIAL",
    "limitation": "Observer isolation and the view tail miss their targets: an active second core raises p99 at half load about 6 times, a page showing the running engine about 31 times. No counter profile of the engine",
-   "next": "Run the tail protocol, which reports the start and the holes left by other work beside the tail, on a still machine"
+   "next": "Find what makes the holes of 5 µs and more inside messages, starting with the timer interrupt"
   },
   {
    "id": "PRF-02",
@@ -505,7 +505,7 @@
    "scope": "Decode to published view",
    "target": "p50 ≤0.5 µs, p99 ≤3 µs at 50% load",
    "result": "MISSED",
-   "measured": "p50 115 ns, p95 155 ns, p99 0.9 µs, p99.9 102.0 µs against a 10 µs limit, at 50% of 8.9 M messages/s; in six gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs",
+   "measured": "p50 115 ns, p95 155 ns, p99 0.9 µs, p99.9 102.0 µs against a 10 µs limit, at 50% of 8.9 M messages/s; in six gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 113 ns, p99 1.2 µs, p99.9 22.9 µs over runs of 10 M messages",
    "evidence": "evidence/P11/matrix.json"
   },
   {

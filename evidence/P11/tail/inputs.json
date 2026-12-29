@@ -1,0 +1,21 @@
+{
+  "dataset": {
+    "events": 10050000,
+    "prefill": 50000,
+    "live_orders": 50857,
+    "id_hi": "8388608",
+    "final_state_crc32": 211160269,
+    "mix": {
+      "add": 4051069,
+      "cancel_full": 1001523,
+      "delete": 1998822,
+      "execute_full": 999867,
+      "reduce": 997459,
+      "replace": 1001260
+    },
+    "sha256": "f9a7da70a1b9a36febdcd81611d1b606df3cd7af4816a99224b32e2a536b7430",
+    "workload": "balanced",
+    "seed": 73
+  },
+  "class": "synthetic"
+}

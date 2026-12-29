@@ -1917,6 +1917,48 @@
      128
     ]
    }
+  },
+  {
+   "id": "view-long-runs",
+   "text": "p50 {a} ns, p99 {b} µs, p99.9 {d} µs over runs of 10 M messages",
+   "values": {
+    "a": [
+     "P11/tail",
+     "subjects/engine/ns/p50",
+     ".0f"
+    ],
+    "b": [
+     "P11/tail",
+     "subjects/engine/ns/p99",
+     "/1000",
+     ".1f"
+    ],
+    "d": [
+     "P11/tail",
+     "subjects/engine/ns/p99.9",
+     "/1000",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md",
+    "requirements.json"
+   ],
+   "shown": "p50 113 ns, p99 1.2 µs, p99.9 22.9 µs over runs of 10 M messages",
+   "holds": {
+    "a": [
+     0,
+     500
+    ],
+    "b": [
+     0,
+     3.0
+    ],
+    "d": [
+     15,
+     30
+    ]
+   }
   }
  ]
 }

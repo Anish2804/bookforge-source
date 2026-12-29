@@ -6,17 +6,17 @@
     "docs",
     "verify"
   ],
-  "recorded_utc": "2026-12-29T16:54:22Z",
-  "elapsed_s": 0.95,
+  "recorded_utc": "2026-12-29T17:18:07Z",
+  "elapsed_s": 0.96,
   "source": {
-    "commit": "4d005bdf0adcf8f1e93a0c4bdd37eb4fc7e66106",
+    "commit": "0df9bbcf4fc461ba5d48ba592bc4b897e8dc63ed",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "22afce7a8344eb98b98f1d5885c05c69b021dbd48b1e9707414695a0233ce7cc"
+    "diff_sha256": "480a0fcfe0122f45b05dfdfa1b269b660793215e993e7dca6b900c633490a76c"
   },
   "documents": 43,
-  "words": 28425,
-  "claims": 61,
+  "words": 28853,
+  "claims": 62,
   "problems": [],
   "verdict": "PASS"
 }

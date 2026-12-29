@@ -85,7 +85,7 @@ tools/bf web build && tools/bf web serve
 ## Next
 
 1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
-2. A run of the [new tail protocol](docs/engine.md#measuring), which separates the cold start and [pauses from other work](docs/results/half-load-pauses.md) from the slowest 0.1% of updates.
+2. The slowest 0.1% of updates at half load. They wait mostly for [pauses](docs/results/half-load-pauses.md), and [long runs](docs/engine.md#results) miss the 10 µs limit by a factor of about two.
 3. Hardware counters for the complete engine. So far they cover the book alone.
 
 ## License
