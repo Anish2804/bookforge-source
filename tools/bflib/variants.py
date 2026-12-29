@@ -1,4 +1,4 @@
-"""P16: what link-time and profile-guided optimization change, each judged alone against the release build."""
+"""P16: what link-time and profile-guided optimization change, judged against a plain build."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def _clean_build(preset: str) -> float:
 def bench_builds() -> dict:
     from .data import generate
 
-    p = json.loads((ROOT / "configs/protocols/build-variants-v1.json").read_text())
+    p = json.loads((ROOT / "configs/protocols/build-variants-v2.json").read_text())
     traces = {w: generate(w, p["judged_on"]["seed"], p["judged_on"]["events"]) for w in p["judged_on"]["workloads"]}
     _train(p["training"])
     seconds = {v: _clean_build(v) for v in p["variants"]}
@@ -56,13 +56,13 @@ def bench_builds() -> dict:
                 rows.append({"subject": f"{v}, {w}", "block": block, "result": json.dumps(r["reps"][0])})
         if not on_mains():
             raise BfError("mains power was lost during the campaign, so it is discarded")
-    judged = {v: {w: paired_ratio(times[w][v], times[w]["release"]) for w in traces} for v in p["variants"] if v != "release"}
-    summary = {"ns_per_message": {w: {v: round(statistics.median(x), 2) for v, x in t.items()} for w, t in times.items()}, "against_release": judged,
+    judged = {v: {w: paired_ratio(times[w][v], times[w][p["reference"]]) for w in traces} for v in p["variants"] if v != p["reference"]}
+    summary = {"ns_per_message": {w: {v: round(statistics.median(x), 2) for v, x in t.items()} for w, t in times.items()}, "reference": p["reference"], "against_reference": judged,
                "faster": {v: all(r["ci95"][1] < 1 for r in by.values()) for v, by in judged.items()},
                "engine_text_bytes": {v: int(run(["size", BUILD / v / ENGINE], capture=True).stdout.splitlines()[1].split()[0]) for v in p["variants"]}, "clean_build_s": seconds, "unit_tests": tests}
-    table = [f"| {v} | " + " | ".join(f"{summary['ns_per_message'][w][v]}" + ("" if v == "release" else f", {judged[v][w]['ratio']} ({judged[v][w]['ci95'][0]}–{judged[v][w]['ci95'][1]})") for w in traces)
+    table = [f"| {v} | " + " | ".join(f"{summary['ns_per_message'][w][v]}" + ("" if v == p["reference"] else f", {judged[v][w]['ratio']} ({judged[v][w]['ci95'][0]}–{judged[v][w]['ci95'][1]})") for w in traces)
              + f" | {summary['engine_text_bytes'][v]:,} | {seconds[v]} |" for v in p["variants"]]
-    report = "\n".join([f"# {c.id}", "", f"Engine on CPU {c.before['pinned_cpu']} of a {c.before['cpu_model']}, governor {c.before['governor']}, mains power. Time per message in ns, and its paired ratio to the release build with a 95% interval over {p['blocks']} blocks.", "",
+    report = "\n".join([f"# {c.id}", "", f"Engine on CPU {c.before['pinned_cpu']} of a {c.before['cpu_model']}, governor {c.before['governor']}, mains power. Time per message in ns, and its paired ratio to the {p['reference']} build with a 95% interval over {p['blocks']} blocks.", "",
                         "| Build | " + " | ".join(traces) + " | Code bytes | Clean build s |", "|---|" + "---:|" * (len(traces) + 2), *table, "", "Trained on the train split, judged on the validation split. Every variant passes the unit tests. Instruction cache pressure is not measured: hardware counters are blocked.", ""])
     public = c.finish({"datasets": {w: m for w, (_, m) in traces.items()}, "class": "synthetic"}, rows, {}, {"final_state_checked_in_every_run": True, "runs": len(rows)}, summary, report)
     evidence("P16", "builds", {"campaign": c.id, "report": f"{public.relative_to(ROOT)}/summary.md", **summary}, c.started)

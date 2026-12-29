@@ -7,7 +7,7 @@ PARTIAL 2 · VERIFIED 21 · BLOCKED 1
 | ID | Section | Requirement | Status | Evidence or command | Limitation | Next action |
 |---|---|---|---|---|---|---|
 | ENV-01 | 03, P00 | Read-only preflight, sanitized inventory and resource guard | VERIFIED | `evidence/P00/verify.json` |  |  |
-| BLD-01 | 04, P01 | Presets for debug, release, sanitizers, coverage, native; warnings as errors on GCC and Clang | VERIFIED | `evidence/P16/builds.json` | The packaged release build does not use LTO or PGO |  |
+| BLD-01 | 04, P01 | Presets for debug, release, sanitizers, coverage, native; warnings as errors on GCC and Clang | VERIFIED | `evidence/P16/builds.json` | The packaged release build uses LTO but no PGO |  |
 | DOM-01 | 04 | Typed domain quantities, exact tick conversion, overflow reported before mutation | VERIFIED | `evidence/P01/verify.json` |  |  |
 | DOM-02 | 04 | Strict bf.event.v1 reader; kind-specific fields only; 64-bit values as strings | VERIFIED | `evidence/P01/verify.json` |  |  |
 | DAT-01 | 03, P02 | Audit all seven lab scenarios with exact expected faults, without modifying them | VERIFIED | `evidence/P02/lab-audit.json` | Scenarios are trade prints without order identity, so they cannot drive L3 benchmarks |  |

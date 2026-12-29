@@ -482,7 +482,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 - The fallback for unknown workloads lost to the hand-written book.
 - The vector bitmap scan is slower than the plain one.
 - A page that plays a recording on the same laptop raises p99 at half load several times.
-- Link-time optimization saves the engine 16% of its time per message. The release does not use it yet, because all published numbers describe the standard build. [ADR 11](docs/adr/0011-one-reproducible-package.md)
+- Link-time optimization saves the engine 13% of its time per message. The release preset uses it now, but the published engine numbers still describe the build without it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
 
 ### Reproduce a number
 

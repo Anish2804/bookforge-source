@@ -3,16 +3,18 @@
   "check": "differential",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "test",
+    "differential",
+    "--seeds",
+    "100"
   ],
-  "recorded_utc": "2026-12-29T11:28:15Z",
-  "elapsed_s": 0.97,
+  "recorded_utc": "2026-12-29T15:54:43Z",
+  "elapsed_s": 43.03,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "4d3f52303eeb075451044e75156e955d2c592b0c",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "916294593d1beb2a17ab83ea70a2fb66254ee03dc1c42756fe01895552b75b41"
+    "diff_sha256": "2b8b1c53a93e795e798621076cd3313fd1d525b6c1abfb9ed97b20a27ef37b29"
   },
   "seeds": 100,
   "transitions": 40000,

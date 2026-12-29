@@ -115,6 +115,7 @@
       "binaryDir": "${sourceDir}/build/pgo-train",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
+        "BF_LTO": "ON",
         "BF_PGO": "generate",
         "BF_PROFILE_DIR": "${sourceDir}/build/pgo-profile"
       }
@@ -125,6 +126,7 @@
       "binaryDir": "${sourceDir}/build/pgo",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
+        "BF_LTO": "ON",
         "BF_PGO": "use",
         "BF_PROFILE_DIR": "${sourceDir}/build/pgo-profile"
       }

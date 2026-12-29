@@ -1,10 +1,10 @@
 {
   "schema": "bf.protocol.v1",
-  "name": "build-variants-v1",
+  "name": "build-variants-v2",
   "frozen": "2026-12-29",
   "variants": [
+    "plain",
     "release",
-    "lto",
     "pgo"
   ],
   "training": {
@@ -31,9 +31,10 @@
     "source": "the validation split"
   },
   "blocks": 10,
-  "order_seed": 20261232,
+  "order_seed": 20261233,
   "metric": "closed loop, one message per datagram, time per message through the engine to the published view",
-  "rule": "a variant is faster when the whole 95 percent interval of its paired ratio to release is below 1 on every judged workload. The unit tests must pass in every variant",
-  "consequence": "none on published numbers: the engine evidence of P11 and P15 describes the release build",
-  "power": "mains only, checked before and after"
+  "rule": "a variant is faster when the whole 95 percent interval of its paired ratio to the reference is below 1 on every judged workload. The unit tests must pass in every variant",
+  "consequence": "release has link-time optimization and is what the package ships. pgo adds a profile to it and is not shipped: the profile would have to be reproduced for every package",
+  "power": "mains only, checked before and after",
+  "reference": "plain"
 }

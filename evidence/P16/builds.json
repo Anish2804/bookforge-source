@@ -3,101 +3,102 @@
   "check": "builds",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "bench",
+    "builds"
   ],
-  "recorded_utc": "2026-12-29T14:09:17Z",
-  "elapsed_s": 31.88,
+  "recorded_utc": "2026-12-29T15:51:36Z",
+  "elapsed_s": 30.91,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "4d3f52303eeb075451044e75156e955d2c592b0c",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "af3f33eb6522643d232ab811e9aa731224b02d5e894e102cfa907863c12d23d8"
+    "diff_sha256": "9277f7a791c7576fe52cb9f462cbd720dff34f884a41466bcc969372504d143c"
   },
-  "campaign": "builds-20261229T140845Z",
+  "campaign": "builds-20261229T155105Z",
   "report": "evidence/P16/builds/summary.md",
   "ns_per_message": {
     "balanced": {
-      "release": 134.0,
-      "lto": 112.39,
-      "pgo": 118.51
+      "plain": 128.2,
+      "release": 111.44,
+      "pgo": 101.85
     },
     "distant": {
-      "release": 138.02,
-      "lto": 115.95,
-      "pgo": 121.9
+      "plain": 131.33,
+      "release": 115.74,
+      "pgo": 104.43
     }
   },
-  "against_release": {
-    "lto": {
+  "reference": "plain",
+  "against_reference": {
+    "release": {
       "balanced": {
-        "ratio": 0.8369,
+        "ratio": 0.8712,
         "ci95": [
-          0.8314,
-          0.8425
+          0.8654,
+          0.8771
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.845,
+        "ratio": 0.8809,
         "ci95": [
-          0.8398,
-          0.8503
+          0.872,
+          0.89
         ],
         "n": 10
       }
     },
     "pgo": {
       "balanced": {
-        "ratio": 0.882,
+        "ratio": 0.7958,
         "ci95": [
-          0.8786,
-          0.8855
+          0.7898,
+          0.8018
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.8862,
+        "ratio": 0.7996,
         "ci95": [
-          0.8831,
-          0.8893
+          0.7893,
+          0.8099
         ],
         "n": 10
       }
     }
   },
   "faster": {
-    "lto": true,
+    "release": true,
     "pgo": true
   },
   "engine_text_bytes": {
-    "release": 316417,
-    "lto": 214773,
-    "pgo": 327260
+    "plain": 331149,
+    "release": 219608,
+    "pgo": 224936
   },
   "clean_build_s": {
-    "release": 50.6,
-    "lto": 60.7,
-    "pgo": 58.4
+    "plain": 62.1,
+    "release": 67.8,
+    "pgo": 70.2
   },
   "unit_tests": {
-    "release": {
-      "binaries": 20,
-      "tests": 171,
+    "plain": {
+      "binaries": 23,
+      "tests": 187,
       "failed": 0,
-      "checks": 1939104
+      "checks": 2563409
     },
-    "lto": {
-      "binaries": 20,
-      "tests": 171,
+    "release": {
+      "binaries": 23,
+      "tests": 187,
       "failed": 0,
-      "checks": 1939104
+      "checks": 2563409
     },
     "pgo": {
-      "binaries": 20,
-      "tests": 171,
+      "binaries": 23,
+      "tests": 187,
       "failed": 0,
-      "checks": 1939104
+      "checks": 2563409
     }
   }
 }

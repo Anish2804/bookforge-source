@@ -1,5 +1,5 @@
 #!/bin/sh
 # Repeats this campaign as a new run; timings vary with hardware and conditions.
 set -eu
-git checkout 59fe0af40b748786a9670c31b0e8d9037bc612ab
+git checkout 4d3f52303eeb075451044e75156e955d2c592b0c
 exec tools/bf bench builds

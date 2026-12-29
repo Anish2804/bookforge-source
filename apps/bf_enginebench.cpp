@@ -637,10 +637,12 @@ void run_journal(const Input& in, const Options& o, const TscCalibration& cal) {
     };
     auto writer = replay::JournalWriter::create(o.dir, config);
     must(writer);
-    Histogram commits;
+    Histogram commits, appends;
     const std::uint64_t start = tsc_begin();
     for (std::size_t i = 0; i < in.timed.count(); ++i) {
+        const std::uint64_t before = tsc_begin();
         must(writer->append({.kind = replay::InputKind::Datagram, .at_ns = i, .bytes = in.timed[i]}));
+        appends.record(tsc_end() - before);
         if ((i + 1) % kCommitEvery == 0) {
             const std::uint64_t t = tsc_begin();
             must(writer->commit());
@@ -653,6 +655,7 @@ void run_journal(const Input& in, const Options& o, const TscCalibration& cal) {
     for (const auto& f : std::filesystem::directory_iterator(o.dir)) bytes += f.file_size();
     std::printf("\"datagrams\":%zu,\"input_bytes\":%zu,\"journal_bytes\":%ju,\"commit_every\":%zu,\"ns\":%.0f", in.timed.count(), in.timed.bytes(), bytes, kCommitEvery, ns);
     if (commits.count() != 0) print_quantiles("commit", commits);
+    print_quantiles("append", appends);
 }
 
 template <class Book>

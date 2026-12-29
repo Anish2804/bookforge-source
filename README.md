@@ -85,7 +85,7 @@ tools/bf web build && tools/bf web serve
 ## Next
 
 1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
-2. The full measurement protocol for a build with link-time optimization, which takes about 16% less time per message in the engine.
+2. The full measurement protocol for the current build. It uses link-time optimization, which takes about 13% less time per message in the engine, and a smaller order id table.
 3. A run with hardware counters, if the owner of a machine allows them.
 
 ## License

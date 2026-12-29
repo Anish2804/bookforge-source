@@ -14,7 +14,8 @@ Status: accepted
 ## Consequences
 
 - A package build takes about ten minutes, because everything is compiled twice.
-- The standard release build is shipped, although link-time optimization is faster in the engine ([measured](../../evidence/P16/builds/summary.md)). All published engine numbers describe the standard build, and changing it would separate them from what users run.
+- The release preset uses link-time optimization, which is faster in the engine on both judged workloads ([measured](../../evidence/P16/builds/summary.md)). The P11 matrix describes the build it names. It has to be measured again before its numbers are quoted for this one.
+- A profile would save more time. It is not shipped, because every package build would have to reproduce the same profile.
 - A rollback across a schema change loses drafts and failed jobs created since the switch. It keeps finished results.
 
 ## Rejected
@@ -25,4 +26,4 @@ Status: accepted
 
 ## What would change this
 
-A measured LTO campaign over the complete P11 protocol, including the tail, would justify shipping that build.
+A worse tail with link-time optimization in the complete P11 protocol would bring the plain build back. A checked-in profile that gives identical packages would justify profile-guided optimization.

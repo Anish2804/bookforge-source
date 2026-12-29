@@ -35,7 +35,7 @@
    "evidence": "evidence/P16/builds.json",
    "measured": null,
    "status": "VERIFIED",
-   "limitation": "The packaged release build does not use LTO or PGO",
+   "limitation": "The packaged release build uses LTO but no PGO",
    "next": null
   },
   {

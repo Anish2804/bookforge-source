@@ -303,6 +303,9 @@ void JournalWriter::encode(std::uint8_t kind, const Input& input, std::uint64_t 
 Result<bool> JournalWriter::drain() {
     if (failed_) return fail(ErrorCode::IoError, "the journal writer stopped after an earlier error");
     if (!write_all(file_.get(), buffer_)) return broken("cannot append to");
+    // Starts write-back now, so commit() has less left to wait for. It promises nothing: only the
+    // syncs in commit() and seal() do, and they also report any error of this write-back.
+    (void)::sync_file_range(file_.get(), 0, 0, SYNC_FILE_RANGE_WRITE);
     written_ += buffer_.size();
     buffer_.clear();
     return true;

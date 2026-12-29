@@ -1615,7 +1615,7 @@
    "values": {
     "x": [
      "P16/builds",
-     "against_release/lto/balanced/ratio",
+     "against_reference/release/balanced/ratio",
      "less",
      ".0f"
     ]
@@ -1623,7 +1623,7 @@
    "files": [
     "PROJECT_DEEP_DIVE.md"
    ],
-   "shown": "saves the engine 16% of its time per message",
+   "shown": "saves the engine 13% of its time per message",
    "holds": {
     "x": [
      2,
@@ -1637,7 +1637,7 @@
    "values": {
     "x": [
      "P16/builds",
-     "against_release/lto/balanced/ratio",
+     "against_reference/release/balanced/ratio",
      "less",
      ".0f"
     ]
@@ -1645,7 +1645,7 @@
    "files": [
     "README.md"
    ],
-   "shown": "which takes about 16% less time per message in the engine",
+   "shown": "which takes about 13% less time per message in the engine",
    "holds": {
     "x": [
      2,
