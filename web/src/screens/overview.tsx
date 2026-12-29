@@ -123,7 +123,7 @@ export default function Overview() {
               </section>
               <section aria-labelledby="status">
                 <h2 id="status">Status and access</h2>
-                <Notice title="The source repository is private">There is no public download yet. Every number here names the command and the evidence file that produced it.</Notice>
+                <Notice title="The source repository is private">There is no public download yet. Every number here names the command and the evidence file that produced it. This page itself is free software: <a href="licenses.txt">licences</a>.</Notice>
                 <Facts rows={[
                   ['Requirements', `${data.requirements.filter((r) => r.status === 'VERIFIED').length} of ${data.requirements.length} verified`],
                   ['Data', 'synthetic; no market data is included'],

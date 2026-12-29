@@ -1,3 +1,4 @@
 # Written by `tools/bf web build` from evidence/ and build/wasm.
 public/engine/
 public/evidence/
+public/licenses.txt

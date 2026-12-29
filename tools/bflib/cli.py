@@ -4,19 +4,9 @@ import argparse
 import sys
 from pathlib import Path
 
-from .common import EXIT_NOT_IMPLEMENTED, VERSION, BfError
+from .common import VERSION, BfError
 
-# Planned commands without an implementation. They fail loudly instead of pretending.
-PENDING = {"docs", "publish", "evidence"}
-
-
-def main(argv: list[str]) -> int:
-    if argv and argv[0] in PENDING:
-        print(f"bf {argv[0]}: NOT_IMPLEMENTED (see docs/TRACEABILITY.md)", file=sys.stderr)
-        return EXIT_NOT_IMPLEMENTED
-    if argv and argv[0] == "service":
-        from service.__main__ import main as service  # it owns its arguments
-        return service(argv[1:])
+def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tools/bf", description="BookForge repository CLI")
     p.add_argument("--version", action="version", version=f"bookforge {VERSION}")
     sub = p.add_subparsers(dest="command", required=True)
@@ -26,12 +16,13 @@ def main(argv: list[str]) -> int:
     b = sub.add_parser("build", help="configure and build a CMake preset")
     b.add_argument("--preset", default="debug")
     t = sub.add_parser("test", help="run one correctness gate")
-    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants", "deploy-local", "rollback", "clean-ci"))
+    t.add_argument("suite", choices=("unit", "golden", "differential", "wire", "recovery", "journal-faults", "concurrency", "api", "storage-restore", "wasm-parity", "browser", "sanitizers", "coverage", "fuzz", "soak", "security", "mutants", "deploy-local", "rollback", "clean-ci", "public"))
     t.add_argument("--seeds", type=int, default=100)
     t.add_argument("--profile", choices=("smoke", "release"), default="smoke", help="fuzz: 60 s or 30 min per target")
     t.add_argument("--resume", action="store_true", help="fuzz: count shards already run on the same source")
     t.add_argument("--target", help="fuzz: one target, without evidence")
     t.add_argument("--duration", default="30m", help="soak: for example 90s, 30m or 2h")
+    t.add_argument("--url", help="public: the address to check, by default the one in configs/public.json")
     sub.add_parser("service", help="run, back up, restore or rebuild the local service", add_help=False)
     sub.add_parser("lint", help="run clang-tidy over the C++ sources")
     a = sub.add_parser("data", help="audit lab scenarios or verify the seeded generator")
@@ -73,9 +64,23 @@ def main(argv: list[str]) -> int:
     y.add_argument("--sha256", help="refuse any other archive")
     sub.add_parser("ci", help="the checks of a pull request, the same here and on a hosted runner")
     v = sub.add_parser("verify", help="run the exact gate of a phase")
-    v.add_argument("phase")
+    v.add_argument("phase", help="P00 to P18, or all for every phase before the final audit")
     v.add_argument("--profile", choices=("local", "ci", "release"), default="local")
-    args = p.parse_args(argv)
+    q = sub.add_parser("evidence", help="recompute and cross-check all recorded results")
+    q.add_argument("action", choices=("audit",))
+    o = sub.add_parser("docs", help="write figures from evidence and generated references into the documentation, or check all of it")
+    o.add_argument("action", choices=("render", "verify"))
+    z = sub.add_parser("publish", help="rehearse or publish the static page")
+    z.add_argument("--dry-run", action="store_true", help="contents, privacy, staged release and rollback; changes nothing remotely")
+    z.add_argument("--authorize", metavar="REPOSITORY", help="publish for real; repeat the name of the target repository")
+    return p
+
+
+def main(argv: list[str]) -> int:
+    if argv and argv[0] == "service":
+        from service.__main__ import main as service  # it owns its arguments
+        return service(argv[1:])
+    args = parser().parse_args(argv)
     try:
         return dispatch(args)
     except BfError as e:
@@ -182,6 +187,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.suite == "mutants":
             from . import mutants
             mutants.mutants()
+        elif args.suite == "public":
+            from . import public
+            public.check(args.url or public.TARGET["url"])
         elif args.suite in ("deploy-local", "rollback", "clean-ci"):
             from . import delivery
             {"deploy-local": delivery.deploy_local, "rollback": delivery.rollback, "clean-ci": delivery.clean_ci}[args.suite]()
@@ -204,6 +212,22 @@ def dispatch(args: argparse.Namespace) -> int:
         else:
             now = release.current(args.root.resolve())
             print(f"release: {now.name if now else 'none installed'}")
+    elif args.command == "evidence":
+        from .audit import audit
+        audit()
+    elif args.command == "docs":
+        from . import docs
+        docs.render() if args.action == "render" else docs.verify()
+    elif args.command == "publish":
+        from . import public
+        if args.dry_run == bool(args.authorize):
+            raise BfError("choose --dry-run or --authorize REPOSITORY", 2)
+        if args.dry_run:
+            public.rehearse()
+        elif args.authorize != public.TARGET["repository"]:
+            raise BfError(f"the target is {public.TARGET['repository']}, not {args.authorize}; nothing was published", 2)
+        else:
+            public.release_site()
     elif args.command == "ci":
         testing.ci()
     elif args.command == "verify":

@@ -1,0 +1,1657 @@
+{
+ "schema": "bf.claims.v1",
+ "claims": [
+  {
+   "id": "engine-rate",
+   "text": "{r} million messages per second",
+   "values": {
+    "r": [
+     "P11/matrix",
+     "capacity/messages_per_s",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md",
+    "README.md",
+    "docs/career.md"
+   ],
+   "shown": "7.4 million messages per second"
+  },
+  {
+   "id": "engine-rate-short",
+   "text": "The engine handles {r} M messages/s",
+   "values": {
+    "r": [
+     "P11/matrix",
+     "capacity/messages_per_s",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "The engine handles 7.4 M messages/s"
+  },
+  {
+   "id": "engine-against-hand",
+   "text": "{x}% less time per message",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "capacity/engine_vs_hand_time/1/ratio",
+     "less",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md",
+    "docs/engine.md"
+   ],
+   "shown": "18% less time per message",
+   "holds": {
+    "x": [
+     1,
+     60
+    ]
+   }
+  },
+  {
+   "id": "view-handbook",
+   "text": "p50 {a} ns, p99 {b} µs, p99.9 {d} µs",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p50",
+     ".0f"
+    ],
+    "b": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "d": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99.9",
+     "/1000",
+     ".1f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "p50 138 ns, p99 2.0 µs, p99.9 15.0 µs",
+   "holds": {
+    "a": [
+     0,
+     500
+    ],
+    "d": [
+     10.0,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "view-readme",
+   "text": "within {a} ns and 99% within {b} µs. The target for the slowest 0.1% is missed",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p50",
+     ".0f"
+    ],
+    "b": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "d": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99.9",
+     "/1000",
+     ".1f"
+    ]
+   },
+   "files": [
+    "README.md"
+   ],
+   "shown": "within 138 ns and 99% within 2.0 µs. The target for the slowest 0.1% is missed",
+   "holds": {
+    "d": [
+     10,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "view-engine",
+   "text": "{a}, {z}, {b}, {d} µs",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p50",
+     "/1000",
+     ".2f"
+    ],
+    "z": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p95",
+     "/1000",
+     ".2f"
+    ],
+    "b": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "d": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99.9",
+     "/1000",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "0.14, 0.19, 2.0, 15 µs",
+   "holds": {
+    "a": [
+     0,
+     0.5
+    ],
+    "z": [
+     0,
+     1.5
+    ],
+    "b": [
+     0,
+     3
+    ],
+    "d": [
+     10,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "view-target",
+   "text": "p50 {a} ns, p95 {z} ns, p99 {b} µs, p99.9 {d} µs against a 10 µs limit, at 50% of {r} M messages/s",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p50",
+     ".0f"
+    ],
+    "z": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p95",
+     ".0f"
+    ],
+    "b": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "d": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99.9",
+     "/1000",
+     ".1f"
+    ],
+    "r": [
+     "P11/matrix",
+     "capacity/messages_per_s",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "p50 138 ns, p95 194 ns, p99 2.0 µs, p99.9 15.0 µs against a 10 µs limit, at 50% of 7.4 M messages/s",
+   "holds": {
+    "a": [
+     0,
+     500
+    ],
+    "b": [
+     0,
+     1000000000.0
+    ],
+    "d": [
+     10,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "baseline-B0",
+   "text": "| B0, sorted maps and lists | {t} ns | {a} ns | {b} ns | {d} ns |",
+   "values": {
+    "t": [
+     "P04/baseline",
+     "stats/B0/throughput_ns_per_event/median",
+     ".0f"
+    ],
+    "a": [
+     "P04/baseline",
+     "stats/B0/latency_ns/p50",
+     ".0f"
+    ],
+    "b": [
+     "P04/baseline",
+     "stats/B0/latency_ns/p99",
+     ".0f"
+    ],
+    "d": [
+     "P04/baseline",
+     "stats/B0/latency_ns/p99.9",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "| B0, sorted maps and lists | 152 ns | 152 ns | 404 ns | 662 ns |"
+  },
+  {
+   "id": "baseline-B1",
+   "text": "| B1, sorted arrays | {t} ns | {a} ns | {b} ns | {d} ns |",
+   "values": {
+    "t": [
+     "P04/baseline",
+     "stats/B1/throughput_ns_per_event/median",
+     ".1f"
+    ],
+    "a": [
+     "P04/baseline",
+     "stats/B1/latency_ns/p50",
+     ".0f"
+    ],
+    "b": [
+     "P04/baseline",
+     "stats/B1/latency_ns/p99",
+     ".0f"
+    ],
+    "d": [
+     "P04/baseline",
+     "stats/B1/latency_ns/p99.9",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "| B1, sorted arrays | 90.8 ns | 102 ns | 242 ns | 471 ns |"
+  },
+  {
+   "id": "baseline-B2",
+   "text": "| B2, hand-written bitmap ladder | {t} ns | {a} ns | {b} ns | {d} ns |",
+   "values": {
+    "t": [
+     "P04/baseline",
+     "stats/B2/throughput_ns_per_event/median",
+     ".1f"
+    ],
+    "a": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p50",
+     ".0f"
+    ],
+    "b": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p99",
+     ".0f"
+    ],
+    "d": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p99.9",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "| B2, hand-written bitmap ladder | 31.2 ns | 50 ns | 113 ns | 286 ns |"
+  },
+  {
+   "id": "baseline-target",
+   "text": "B2: p50 {a}, p95 {z}, p99 {b}, p99.9 {d}, p99.99 {e} ns, 10M samples",
+   "values": {
+    "a": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p50",
+     ".1f"
+    ],
+    "z": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p95",
+     ".1f"
+    ],
+    "b": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p99",
+     ".1f"
+    ],
+    "d": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p99.9",
+     ".1f"
+    ],
+    "e": [
+     "P04/baseline",
+     "stats/B2/latency_ns/p99.99",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "B2: p50 49.6, p95 76.5, p99 113.3, p99.9 286.5, p99.99 503.9 ns, 10M samples",
+   "holds": {
+    "a": [
+     0,
+     100
+    ],
+    "z": [
+     0,
+     250
+    ],
+    "b": [
+     0,
+     500
+    ],
+    "d": [
+     0,
+     2000
+    ],
+    "e": [
+     0,
+     10000
+    ]
+   }
+  },
+  {
+   "id": "baseline-rate",
+   "text": "B2: {r}M/s",
+   "values": {
+    "r": [
+     "P04/baseline",
+     "stats/B2/throughput_m_per_s",
+     ".2f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "B2: 32.03M/s",
+   "holds": {
+    "r": [
+     5,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "udp",
+   "text": "{x} µs at 250,000 datagrams/s",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "udp/ns/p99",
+     "/1000",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md",
+    "requirements.json"
+   ],
+   "shown": "4.8 µs at 250,000 datagrams/s",
+   "holds": {
+    "x": [
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "id": "scaling-engine",
+   "text": "{a} and {b} | Met",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "scaling/2/speedup/ratio",
+     ".2f"
+    ],
+    "b": [
+     "P11/matrix",
+     "scaling/4/speedup/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "1.81 and 2.85 | Met",
+   "holds": {
+    "a": [
+     1.6,
+     2
+    ],
+    "b": [
+     2.5,
+     4
+    ]
+   }
+  },
+  {
+   "id": "scaling-handbook",
+   "text": "reach {a} times one, four reach {b} times",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "scaling/2/speedup/ratio",
+     ".2f"
+    ],
+    "b": [
+     "P11/matrix",
+     "scaling/4/speedup/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "reach 1.81 times one, four reach 2.85 times"
+  },
+  {
+   "id": "scaling-handbook-2",
+   "text": "to {b} times on four cores",
+   "values": {
+    "b": [
+     "P11/matrix",
+     "scaling/4/speedup/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "to 2.85 times on four cores"
+  },
+  {
+   "id": "scaling-target",
+   "text": "{a}x on two cores, {b}x on four",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "scaling/2/speedup/ratio",
+     ".2f"
+    ],
+    "b": [
+     "P11/matrix",
+     "scaling/4/speedup/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "1.81x on two cores, 2.85x on four",
+   "holds": {
+    "a": [
+     1.6,
+     2
+    ],
+    "b": [
+     2.5,
+     4
+    ]
+   }
+  },
+  {
+   "id": "observer-engine",
+   "text": "p99 {x} times higher at half load, interval {l} to {h}. Playing page: {p} times, {pl} to {ph}",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ratio",
+     ".1f"
+    ],
+    "l": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ci95/0",
+     ".1f"
+    ],
+    "h": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ci95/1",
+     ".1f"
+    ],
+    "p": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ratio",
+     ".1f"
+    ],
+    "pl": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ci95/0",
+     ".1f"
+    ],
+    "ph": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ci95/1",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "p99 7.6 times higher at half load, interval 5.9 to 9.8. Playing page: 7.4 times, 4.6 to 12.0",
+   "holds": {
+    "l": [
+     1.02,
+     1000000000.0
+    ],
+    "pl": [
+     1.02,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "observer-target",
+   "text": "sampled observer {x}x (95% interval {l} to {h}), playing page {p}x ({pl} to {ph}); sampled observer against a thread that only wakes up {w}x ({wl} to {wh})",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ratio",
+     ".2f"
+    ],
+    "l": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ci95/0",
+     ".2f"
+    ],
+    "h": [
+     "P11/matrix",
+     "observer/half load/sampled/p99/ci95/1",
+     ".2f"
+    ],
+    "p": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ratio",
+     ".1f"
+    ],
+    "pl": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ci95/0",
+     ".1f"
+    ],
+    "ph": [
+     "P11/page-observer",
+     "against_off/half load/playing/p99/ci95/1",
+     ".1f"
+    ],
+    "w": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ratio",
+     ".2f"
+    ],
+    "wl": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ci95/0",
+     ".2f"
+    ],
+    "wh": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ci95/1",
+     ".2f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "sampled observer 7.57x (95% interval 5.87 to 9.76), playing page 7.4x (4.6 to 12.0); sampled observer against a thread that only wakes up 1.06x (0.93 to 1.20)",
+   "holds": {
+    "l": [
+     1.02,
+     1000000000.0
+    ],
+    "wl": [
+     0,
+     1
+    ],
+    "wh": [
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "observer-control",
+   "text": "raises p99 at half load {x} times ({l} to {h})",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "observer/half load/wake/p99/ratio",
+     ".1f"
+    ],
+    "l": [
+     "P11/matrix",
+     "observer/half load/wake/p99/ci95/0",
+     ".1f"
+    ],
+    "h": [
+     "P11/matrix",
+     "observer/half load/wake/p99/ci95/1",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "raises p99 at half load 7.2 times (5.6 to 9.1)",
+   "holds": {
+    "l": [
+     1.5,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "observer-attribution",
+   "text": "the ratio is {a} at p99 ({al} to {ah}) and {b} at p99.9 ({bl} to {bh})",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ratio",
+     ".2f"
+    ],
+    "al": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ci95/0",
+     ".2f"
+    ],
+    "ah": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99/ci95/1",
+     ".2f"
+    ],
+    "b": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99.9/ratio",
+     ".2f"
+    ],
+    "bl": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99.9/ci95/0",
+     ".2f"
+    ],
+    "bh": [
+     "P11/matrix",
+     "observer_attribution/half load/sampled vs wake/p99.9/ci95/1",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "the ratio is 1.06 at p99 (0.93 to 1.20) and 1.13 at p99.9 (0.74 to 1.72)",
+   "holds": {
+    "al": [
+     0,
+     1
+    ],
+    "ah": [
+     1,
+     9
+    ]
+   }
+  },
+  {
+   "id": "page",
+   "text": "raises p99 from {a} to {b} µs at half load, and {r} times ({l} to {h}) back to back",
+   "values": {
+    "a": [
+     "P11/page-observer",
+     "median_of_blocks_ns/half load/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "b": [
+     "P11/page-observer",
+     "median_of_blocks_ns/half load/playing/p99",
+     "/1000",
+     ".0f"
+    ],
+    "r": [
+     "P11/page-observer",
+     "against_off/closed loop/playing/p99/ratio",
+     ".2f"
+    ],
+    "l": [
+     "P11/page-observer",
+     "against_off/closed loop/playing/p99/ci95/0",
+     ".2f"
+    ],
+    "h": [
+     "P11/page-observer",
+     "against_off/closed loop/playing/p99/ci95/1",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "raises p99 from 7.0 to 25 µs at half load, and 1.61 times (1.51 to 1.72) back to back",
+   "holds": {
+    "l": [
+     1.02,
+     99
+    ]
+   }
+  },
+  {
+   "id": "page-apart",
+   "text": "leaves most of it: {a} µs and {r} times",
+   "values": {
+    "a": [
+     "P11/page-observer",
+     "median_of_blocks_ns/half load/playing apart/p99",
+     "/1000",
+     ".0f"
+    ],
+    "r": [
+     "P11/page-observer",
+     "against_off/closed loop/playing apart/p99/ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "leaves most of it: 18 µs and 1.50 times",
+   "holds": {
+    "r": [
+     1.02,
+     99
+    ]
+   }
+  },
+  {
+   "id": "ring",
+   "text": "raises p99 from {a} to {b} µs at this load",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/off/p99",
+     "/1000",
+     ".1f"
+    ],
+    "b": [
+     "P11/matrix",
+     "view/median_of_blocks_ns/ring/p99",
+     "/1000",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "raises p99 from 2.0 to 18 µs at this load",
+   "holds": {
+    "b": [
+     5,
+     1000000000.0
+    ]
+   }
+  },
+  {
+   "id": "memory",
+   "text": "{a} for the engine book, {b} for the hand-written book, at 50,000 of 65,536 orders",
+   "values": {
+    "a": [
+     "P11/matrix",
+     "memory/engine/bytes_per_live_order",
+     ".1f"
+    ],
+    "b": [
+     "P11/matrix",
+     "memory/hand/bytes_per_live_order",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "146.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders",
+   "holds": {
+    "a": [
+     128,
+     999
+    ],
+    "b": [
+     0,
+     128
+    ]
+   }
+  },
+  {
+   "id": "journal-engine",
+   "text": "| {x} in the worst run | Met |",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "journal/worst_ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "| 1.78 in the worst run | Met |",
+   "holds": {
+    "x": [
+     1.25,
+     99
+    ]
+   }
+  },
+  {
+   "id": "journal-target",
+   "text": "worst run {x}x a configured 1 M messages/s",
+   "values": {
+    "x": [
+     "P11/matrix",
+     "journal/worst_ratio",
+     ".2f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "worst run 1.78x a configured 1 M messages/s",
+   "holds": {
+    "x": [
+     1.25,
+     99
+    ]
+   }
+  },
+  {
+   "id": "recovery-target",
+   "text": "p99 {a} µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 {b} ms",
+   "values": {
+    "a": [
+     "P09/recovery",
+     "native/gap/ns/p99",
+     "/1000",
+     ".1f"
+    ],
+    "b": [
+     "P09/recovery",
+     "native/snapshot/ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "p99 70.1 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms",
+   "holds": {
+    "a": [
+     0,
+     1000
+    ],
+    "b": [
+     0,
+     500
+    ]
+   }
+  },
+  {
+   "id": "recovery-gap",
+   "text": "| {a} µs | {b} µs | 1 ms |",
+   "values": {
+    "a": [
+     "P09/recovery",
+     "native/gap/ns/p50",
+     "/1000",
+     ".0f"
+    ],
+    "b": [
+     "P09/recovery",
+     "native/gap/ns/p99",
+     "/1000",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/recovery.md"
+   ],
+   "shown": "| 36 µs | 70 µs | 1 ms |",
+   "holds": {
+    "b": [
+     0,
+     1000
+    ]
+   }
+  },
+  {
+   "id": "recovery-snapshot",
+   "text": "| {a} ms | {b} ms | 500 ms |",
+   "values": {
+    "a": [
+     "P09/recovery",
+     "native/snapshot/ns/p50",
+     "/1e6",
+     ".1f"
+    ],
+    "b": [
+     "P09/recovery",
+     "native/snapshot/ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/recovery.md"
+   ],
+   "shown": "| 3.0 ms | 3.2 ms | 500 ms |",
+   "holds": {
+    "b": [
+     0,
+     500
+    ]
+   }
+  },
+  {
+   "id": "recovery-checks",
+   "text": "no unsafe permission in {n} evaluations",
+   "values": {
+    "n": [
+     "P09/recovery",
+     "evaluations",
+     ","
+    ],
+    "u": [
+     "P09/recovery",
+     "unsafe_allows",
+     "d"
+    ]
+   },
+   "files": [
+    "docs/case-studies/lost-message.md"
+   ],
+   "shown": "no unsafe permission in 11,760,640 evaluations",
+   "holds": {
+    "u": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "recovery-career",
+   "text": "no unsafe decision in {n} million checks",
+   "values": {
+    "n": [
+     "P09/recovery",
+     "evaluations",
+     "/1e6",
+     ".1f"
+    ],
+    "u": [
+     "P09/recovery",
+     "unsafe_allows",
+     "d"
+    ]
+   },
+   "files": [
+    "docs/career.md"
+   ],
+   "shown": "no unsafe decision in 11.8 million checks",
+   "holds": {
+    "u": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "seek-8000",
+   "text": "| 8,000 | {s} MB | {a} ms | {b} ms |",
+   "values": {
+    "s": [
+     "P10/verify-seeks",
+     "intervals/0/checkpoint_bytes",
+     "/1e6",
+     ".1f"
+    ],
+    "a": [
+     "P10/verify-seeks",
+     "intervals/0/seek_ns/p50",
+     "/1e6",
+     ".1f"
+    ],
+    "b": [
+     "P10/verify-seeks",
+     "intervals/0/seek_ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/replay.md"
+   ],
+   "shown": "| 8,000 | 5.8 MB | 1.9 ms | 7.6 ms |"
+  },
+  {
+   "id": "seek-2000",
+   "text": "| 2,000 | {s} MB | {a} ms | {b} ms |",
+   "values": {
+    "s": [
+     "P10/verify-seeks",
+     "intervals/1/checkpoint_bytes",
+     "/1e6",
+     ".1f"
+    ],
+    "a": [
+     "P10/verify-seeks",
+     "intervals/1/seek_ns/p50",
+     "/1e6",
+     ".1f"
+    ],
+    "b": [
+     "P10/verify-seeks",
+     "intervals/1/seek_ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/replay.md"
+   ],
+   "shown": "| 2,000 | 20.2 MB | 1.0 ms | 6.4 ms |"
+  },
+  {
+   "id": "seek-500",
+   "text": "| 500 | {s} MB | {a} ms | {b} ms |",
+   "values": {
+    "s": [
+     "P10/verify-seeks",
+     "intervals/2/checkpoint_bytes",
+     "/1e6",
+     ".1f"
+    ],
+    "a": [
+     "P10/verify-seeks",
+     "intervals/2/seek_ns/p50",
+     "/1e6",
+     ".1f"
+    ],
+    "b": [
+     "P10/verify-seeks",
+     "intervals/2/seek_ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/replay.md"
+   ],
+   "shown": "| 500 | 78.3 MB | 0.8 ms | 6.1 ms |"
+  },
+  {
+   "id": "seek-target",
+   "text": "p99 {b} ms over 1,000 seeks",
+   "values": {
+    "b": [
+     "P10/verify-seeks",
+     "intervals/1/seek_ns/p99",
+     "/1e6",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "p99 6.4 ms over 1,000 seeks",
+   "holds": {
+    "b": [
+     0,
+     100
+    ]
+   }
+  },
+  {
+   "id": "api-target",
+   "text": "20 saturated readers: p95 {a} ms, p99 {b} ms; 20 readers at 10 requests/s each: p95 {x} ms, p99 {y} ms",
+   "values": {
+    "a": [
+     "P12/load",
+     "cells/6/p95_ms",
+     ".1f"
+    ],
+    "b": [
+     "P12/load",
+     "cells/6/p99_ms",
+     ".1f"
+    ],
+    "x": [
+     "P12/load",
+     "cells/2/p95_ms",
+     ".1f"
+    ],
+    "y": [
+     "P12/load",
+     "cells/2/p99_ms",
+     ".1f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "20 saturated readers: p95 29.3 ms, p99 35.7 ms; 20 readers at 10 requests/s each: p95 13.2 ms, p99 20.9 ms",
+   "holds": {
+    "a": [
+     0,
+     100
+    ],
+    "b": [
+     0,
+     250
+    ]
+   }
+  },
+  {
+   "id": "web-target",
+   "text": "LCP {a} s at most (simulated mobile), CLS {b}, {f} FPS",
+   "values": {
+    "a": [
+     "P14/audit",
+     "lighthouse/3/median/lcp_ms",
+     "/1000",
+     ".2f"
+    ],
+    "b": [
+     "P14/audit",
+     "lighthouse/0/median/cls",
+     ".3f"
+    ],
+    "f": [
+     "P14/audit",
+     "playback/0/frames_per_s",
+     ".0f"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "LCP 2.02 s at most (simulated mobile), CLS 0.010, 60 FPS",
+   "holds": {
+    "a": [
+     0,
+     2.5
+    ],
+    "b": [
+     0,
+     0.1
+    ],
+    "f": [
+     60,
+     240
+    ]
+   }
+  },
+  {
+   "id": "soak-target",
+   "text": "7,201 s without interruption: {m}M messages, memory +{g}%",
+   "values": {
+    "m": [
+     "P15/soak-2h",
+     "engine/applied",
+     "/1e6",
+     ".0f"
+    ],
+    "g": [
+     "P15/soak-2h",
+     "rss_growth_percent",
+     ".2f"
+    ],
+    "z": [
+     "P15/soak-2h",
+     "slept_s",
+     ".0f"
+    ],
+    "u": [
+     "P15/soak-2h",
+     "engine/unchecked",
+     "d"
+    ]
+   },
+   "files": [
+    "requirements.json"
+   ],
+   "shown": "7,201 s without interruption: 737M messages, memory +0.22%",
+   "holds": {
+    "z": [
+     0,
+     0
+    ],
+    "g": [
+     -99,
+     5
+    ],
+    "u": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "soak-hardening",
+   "text": "{m} million messages, {r} recoveries, {k} million positions and {f} whole books equal to the reference, {j} journals replayed. Memory +{g}%. Uncertain for {l} ms at most, READY {p}% of the time",
+   "values": {
+    "m": [
+     "P15/soak-2h",
+     "engine/applied",
+     "/1e6",
+     ".0f"
+    ],
+    "r": [
+     "P15/soak-2h",
+     "engine/invalidations",
+     ","
+    ],
+    "k": [
+     "P15/soak-2h",
+     "engine/checked",
+     "/1e6",
+     ".0f"
+    ],
+    "f": [
+     "P15/soak-2h",
+     "engine/full_checks",
+     ","
+    ],
+    "j": [
+     "P15/soak-2h",
+     "engine/replays",
+     "d"
+    ],
+    "g": [
+     "P15/soak-2h",
+     "rss_growth_percent",
+     ".2f"
+    ],
+    "l": [
+     "P15/soak-2h",
+     "longest_uncertain_ms",
+     ".0f"
+    ],
+    "p": [
+     "P15/soak-2h",
+     "ready_percent",
+     ".1f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "737 million messages, 16,333 recoveries, 339 million positions and 754 whole books equal to the reference, 43 journals replayed. Memory +0.22%. Uncertain for 161 ms at most, READY 98.1% of the time",
+   "holds": {
+    "g": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "soak-hours",
+   "text": "The two hours are uninterrupted.",
+   "values": {
+    "z": [
+     "P15/soak-2h",
+     "slept_s",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "The two hours are uninterrupted.",
+   "holds": {
+    "z": [
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "soak-handbook",
+   "text": "Two hours with faults and restarts, {m} million messages",
+   "values": {
+    "m": [
+     "P15/soak-2h",
+     "engine/applied",
+     "/1e6",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "Two hours with faults and restarts, 737 million messages"
+  },
+  {
+   "id": "fuzz-hardening",
+   "text": "{n} million executions over eight targets",
+   "values": {
+    "n": [
+     "P15/fuzz-release",
+     "targets/*/executions",
+     "/1e6",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "861 million executions over eight targets"
+  },
+  {
+   "id": "fuzz-handbook",
+   "text": "{n} million inputs to eight parsers",
+   "values": {
+    "n": [
+     "P15/fuzz-release",
+     "targets/*/executions",
+     "/1e6",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "861 million inputs to eight parsers"
+  },
+  {
+   "id": "coverage-handbook",
+   "text": "{l}% of core lines, {b}% of branches",
+   "values": {
+    "l": [
+     "P15/coverage",
+     "parts/core/line_percent",
+     ".2f"
+    ],
+    "b": [
+     "P15/coverage",
+     "parts/core/branch_percent",
+     ".2f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "99.74% of core lines, 89.63% of branches",
+   "holds": {
+    "l": [
+     90,
+     100
+    ],
+    "b": [
+     85,
+     100
+    ]
+   }
+  },
+  {
+   "id": "coverage-hardening",
+   "text": "Core {l}% of {n} lines and {b}% of {m} branches",
+   "values": {
+    "l": [
+     "P15/coverage",
+     "parts/core/line_percent",
+     ".1f"
+    ],
+    "b": [
+     "P15/coverage",
+     "parts/core/branch_percent",
+     ".1f"
+    ],
+    "n": [
+     "P15/coverage",
+     "parts/core/lines/1",
+     ","
+    ],
+    "m": [
+     "P15/coverage",
+     "parts/core/branches/1",
+     ","
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "Core 99.7% of 3,116 lines and 89.6% of 3,364 branches",
+   "holds": {
+    "l": [
+     90,
+     100
+    ],
+    "b": [
+     85,
+     100
+    ]
+   }
+  },
+  {
+   "id": "secrets",
+   "text": "No secret in {n} commits",
+   "values": {
+    "n": [
+     "P15/security",
+     "checks/secrets in history/commits",
+     "d"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "No secret in 56 commits"
+  },
+  {
+   "id": "bursts",
+   "text": "Drained in {a}, {b} and {d} ms (median), {w} ms at worst",
+   "values": {
+    "a": [
+     "P15/overload",
+     "offered/2x/drain_ms/0",
+     ".0f"
+    ],
+    "b": [
+     "P15/overload",
+     "offered/5x/drain_ms/0",
+     ".0f"
+    ],
+    "d": [
+     "P15/overload",
+     "offered/10x/drain_ms/0",
+     ".0f"
+    ],
+    "w": [
+     "P15/overload",
+     "offered/10x/drain_ms/1",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "Drained in 3, 13 and 30 ms (median), 31 ms at worst"
+  },
+  {
+   "id": "projection-hardening",
+   "text": "{n},000 messages waiting, {d} ms to drain. Draining within 10 ms would need {x} M messages/s",
+   "values": {
+    "x": [
+     "P15/overload",
+     "projection/required_capacity_per_s/drain in 10 ms",
+     "/1e6",
+     ".0f"
+    ],
+    "n": [
+     "P15/overload",
+     "projection/peak_backlog/0",
+     "/1000",
+     ".0f"
+    ],
+    "d": [
+     "P15/overload",
+     "projection/drain_ms/0",
+     ".0f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "369,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s"
+  },
+  {
+   "id": "projection-handbook",
+   "text": "leaves {n},000 messages waiting and needs {d} ms to clear",
+   "values": {
+    "n": [
+     "P15/overload",
+     "projection/peak_backlog/0",
+     "/1000",
+     ".0f"
+    ],
+    "d": [
+     "P15/overload",
+     "projection/drain_ms/0",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "leaves 369,000 messages waiting and needs 78 ms to clear"
+  },
+  {
+   "id": "stream",
+   "text": "{r} M messages/s over 100 million. A change of session costs {x} ms with 50,000 open orders",
+   "values": {
+    "r": [
+     "P15/stream",
+     "W4/messages_per_s",
+     "/1e6",
+     ".1f"
+    ],
+    "x": [
+     "P15/stream",
+     "change_ms/median",
+     ".1f"
+    ],
+    "l": [
+     "P15/stream",
+     "W4/last_against_first_percent",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/hardening.md"
+   ],
+   "shown": "9.5 M messages/s over 100 million. A change of session costs 3.9 ms with 50,000 open orders",
+   "holds": {
+    "l": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "stream-engine",
+   "text": "and 100 M at {r} M, with no slowdown",
+   "values": {
+    "r": [
+     "P15/stream",
+     "W4/messages_per_s",
+     "/1e6",
+     ".1f"
+    ],
+    "l": [
+     "P15/stream",
+     "W4/last_against_first_percent",
+     ".2f"
+    ]
+   },
+   "files": [
+    "docs/engine.md"
+   ],
+   "shown": "and 100 M at 9.5 M, with no slowdown",
+   "holds": {
+    "l": [
+     -2,
+     2
+    ]
+   }
+  },
+  {
+   "id": "lto-handbook",
+   "text": "saves the engine {x}% of its time per message",
+   "values": {
+    "x": [
+     "P16/builds",
+     "against_release/lto/balanced/ratio",
+     "less",
+     ".0f"
+    ]
+   },
+   "files": [
+    "PROJECT_DEEP_DIVE.md"
+   ],
+   "shown": "saves the engine 15% of its time per message",
+   "holds": {
+    "x": [
+     2,
+     50
+    ]
+   }
+  },
+  {
+   "id": "lto-readme",
+   "text": "which takes about {x}% less time per message in the engine",
+   "values": {
+    "x": [
+     "P16/builds",
+     "against_release/lto/balanced/ratio",
+     "less",
+     ".0f"
+    ]
+   },
+   "files": [
+    "README.md"
+   ],
+   "shown": "which takes about 15% less time per message in the engine",
+   "holds": {
+    "x": [
+     2,
+     50
+    ]
+   }
+  }
+ ]
+}

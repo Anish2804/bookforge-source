@@ -1,49 +1,92 @@
 # BookForge
 
-BookForge answers one question with evidence: **which order-book memory layout should this workload use on this CPU, within this memory budget, and why?** It also aims to rebuild the same book correctly after lost, duplicated or reordered market data.
+BookForge answers one question with evidence: **which order-book memory layout should this workload use on this processor, within this memory budget, and why?** It also rebuilds the same book after lost, repeated or reordered market data, and says who may act on it.
 
-It is an offline research tool. It does not connect to a brokerage, send orders or claim trading profit.
+It is an offline research tool. It does not connect to an exchange or broker, send orders or claim trading profit. All market data in it is synthetic.
 
-## Status
+**[Open the demo](https://anish2804.github.io/bookforge-demo/)**. It runs the C++ core in your browser. To see it work: choose **Recovery**, press **Record this session**, then **Next change**.
 
-In development. The reference books, 756 valid layouts, measurement harness, layout search, dual-line feed transport, recovery, session replay, the local service, the browser build of the core and the page over all of it work. Releases are built reproducibly and run natively or in containers. There is no public release yet. [docs/TRACEABILITY.md](docs/TRACEABILITY.md) lists every requirement with its state and evidence.
+![Recovery screen: messages 101 and 102 are missing on both feed lines. Partition P is rebuilding from a snapshot, partition Q stays ready.](docs/images/recovery.png)
 
-**First held-out result:** on six workload types seen during selection, the chosen layout took 0.33 to 0.94 times as long per update as the best baseline within the same memory budget. On four unseen types the fallback choice never beat the hand-tuned baseline and took up to 1.96 times as long. [Full result and cause](docs/results/selection-holdout-v1.md). Data is synthetic, on one laptop CPU.
+## Findings
 
-## Quick start (Ubuntu 24.04, GCC 13, CMake 3.28, Ninja, uv)
+Measured on one laptop, an i5-1135G7. Ratios compare time per update with the fastest baseline that fits the same memory, picked with hindsight.
+
+- **The choice worked for known workloads.** On unseen sessions of six known kinds, the selected layout took 0.33 to 0.94 times as long.
+- **It failed for new ones.** On four kinds never seen before, the fallback never beat the hand-written book and took up to 1.96 times as long. [Why](docs/case-studies/layout-search.md)
+- **A repaired book is not a repaired history.** After one lost message, a rule that forgets this let a trade counter act 452 times on incomplete counts. [The run, message by message](docs/case-studies/lost-message.md)
+- **The engine** handles 7.4 million messages per second on one core. At half that load, half of the updates are visible within 138 ns and 99% within 2.0 µs. The target for the slowest 0.1% is missed.
+
+Four of sixteen performance targets are missed and one could not be measured. [All of them](docs/TRACEABILITY.md#performance-targets)
+
+## How it works
+
+```mermaid
+flowchart LR
+  W[Workload and memory budget] --> F[756 valid layouts, checked and raced]
+  F -->|frozen choice| P
+  A[Line A] --> M[Merge by sequence] --> P[Book and state]
+  B[Line B] --> M
+  P --> R[Who may act]
+  P --> J[Journal: go back to any moment]
+```
+
+| Part | What it does |
+|---|---|
+| Layout search | Generates layouts, checks each against a readable reference, races them, freezes a choice, tests it once |
+| Feed and recovery | MoldUDP64 framing, a documented subset of ITCH 5.0, two lines, retransmission, snapshots, readiness per consumer |
+| Time travel | Records every input. Any past state can be rebuilt byte for byte, also in the middle of a gap |
+| Service and page | Local job runner with an API; nine screens over recorded evidence and the browser build |
+
+## Quick start
+
+Ubuntu 24.04 with GCC 13, CMake 3.28, Ninja and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync --locked
-tools/bf verify P03     # build, unit, golden and differential gates
-```
-
-Replay a trace and watch the queue change event by event:
-
-```bash
+tools/bf verify P03     # builds, then runs the unit, golden and differential checks
 build/debug/bf_replay tests/golden/traces/fifo_demo.jsonl --states every
 ```
 
-Look at it in a browser. This also needs Node 22 and the [browser toolchain](docs/portable.md#build-and-check):
+The last line prints the queue after each event. For the page you also need Node 22 and the [browser toolchain](docs/portable.md#build-and-check):
 
 ```bash
 tools/bf web build && tools/bf web serve
 ```
 
-`data audit` also needs the private lab fixtures; set `BF_LAB` to their location.
+`tools/bf data audit` needs lab files that are not part of the repository; `BF_LAB` names their location.
+
+## Supported
+
+| | |
+|---|---|
+| Processor and system | x86-64 Linux. Tested on one laptop with Ubuntu 24.04 |
+| Compilers | GCC 13, Clang 18, Emscripten 7 for the browser |
+| Browsers | Chromium, Firefox and WebKit on a desktop. No phone was tested |
+| Feed | [The wire profile](docs/wire-profile.md) lists each message |
+
+## Limits
+
+- Synthetic data and one laptop. The numbers describe that machine, the method carries over.
+- Hardware counters are blocked there, so explanations about the cache are inferred.
+- Not a certified feed handler and not a trading system.
+- The checks for pull requests have not run on a hosted machine. The same steps pass locally in a fresh clone.
 
 ## Documentation
 
-- [Design decisions](docs/adr/)
-- [Recovery and readiness](docs/recovery.md)
-- [Journal and time travel](docs/replay.md)
-- [Engine, threads and measurement](docs/engine.md)
-- [Local service: API, storage, threat model, operation](docs/service.md)
-- [The page: modes, structure, tests](docs/web.md)
-- [Browser build: worker, archives, parity](docs/portable.md)
-- [Operations: release, containers, rollback, alerts](docs/operations.md)
-- [Hardening: faults, fuzzing, soak, overload](docs/hardening.md)
-- [Wire profile: supported messages and merge rules](docs/wire-profile.md)
-- [Contributing: gates and invariants](CONTRIBUTING.md)
+- [Handbook](PROJECT_DEEP_DIVE.md): the whole project, from the problem to interview questions
+- Case studies: [the search](docs/case-studies/layout-search.md), [a lost message](docs/case-studies/lost-message.md), [the observer](docs/case-studies/observer.md)
+- Subsystems: [engine](docs/engine.md), [recovery](docs/recovery.md), [replay](docs/replay.md), [service](docs/service.md), [page](docs/web.md), [browser build](docs/portable.md)
+- Reference: [commands](docs/cli.md), [HTTP API](docs/api.md), [wire profile](docs/wire-profile.md), [decisions](docs/adr/)
+- Assurance: [requirements and targets](docs/TRACEABILITY.md), [hardening](docs/hardening.md), [layout results](docs/results/selection-holdout-v1.md)
+- Running it: [operations](docs/operations.md), [changes](CHANGELOG.md), [release 0.1.0](docs/releases/0.1.0.md)
+- [Contributing](CONTRIBUTING.md)
+
+## Next
+
+1. A fallback that takes the memory limit of the new workload as an input, tested on new seeds.
+2. The full measurement protocol for a build with link-time optimization, which takes about 15% less time per message in the engine.
+3. A run with hardware counters, if the owner of a machine allows them.
 
 ## License
 

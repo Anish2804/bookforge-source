@@ -334,7 +334,7 @@ async function keyboard(suite, page, url, name) {
     const seen = [];
     for (let i = 0; i < 80; ++i) {
       await page.keyboard.press(tab);
-      const stop = await page.evaluate(() => {
+      const look = () => page.evaluate(() => {
         const e = document.activeElement;
         if (!e || e === document.body) return null;
         const box = (e.matches('.segments input') ? e.parentElement : e);
@@ -343,6 +343,9 @@ async function keyboard(suite, page, url, name) {
         const top = document.elementFromPoint(r.left + r.width / 2, r.top + Math.min(r.height / 2, 20));
         return { what: (e.getAttribute('aria-label') ?? e.innerText ?? e.id).slice(0, 30), id: [...document.querySelectorAll('*')].indexOf(e), marked: parseFloat(style.outlineWidth) >= 2 && style.outlineStyle !== 'none', visible: r.bottom > 0 && r.top < innerHeight && !!top && (box.contains(top) || top.contains(box)) };
       });
+      let stop = await look();
+      // Scrolling to the focused element may finish some frames after the key press.
+      for (let wait = 0; stop && !stop.visible && wait < 20; ++wait) { await page.waitForTimeout(50); stop = await look(); }
       if (!stop || seen.some((s) => s.id === stop.id)) break;
       seen.push(stop);
     }

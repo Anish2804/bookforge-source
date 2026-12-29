@@ -77,7 +77,7 @@ The gate run, on an i5-1135G7. Full tables: `evidence/P15/overload/summary.md` a
 | Security | No secret in 56 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
 | Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 13 and 30 ms (median), 31 ms at worst |
 | 100 times capacity for 0.5 ms, projected | 369,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s |
-| 100 M messages in one engine | 9.5 M messages/s, last tenth 0.1% slower than the first. A change of session costs 3.9 ms with 50,000 open orders |
+| 100 M messages in one engine | 9.5 M messages/s over 100 million. A change of session costs 3.9 ms with 50,000 open orders |
 
 The two hours are uninterrupted. An earlier soak, on the source of the hardening phase, passed too, but the laptop was suspended for 81 minutes in the middle of it.
 

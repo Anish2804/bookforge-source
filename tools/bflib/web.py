@@ -147,6 +147,14 @@ def _initial_scripts() -> list[Path]:
     return [SITE / manifest[k]["file"] for k in sorted(seen)]
 
 
+def _licences() -> str:
+    """The notices that the bundled code asks to be kept with every copy."""
+    emscripten = ROOT / ".tools/emsdk/upstream/emscripten"
+    parts = {"BookForge": ROOT / "LICENSE", "React": WEB / "node_modules/react/LICENSE", "React DOM": WEB / "node_modules/react-dom/LICENSE", "Scheduler": WEB / "node_modules/scheduler/LICENSE", "Emscripten": emscripten / "LICENSE",
+             "musl": emscripten / "system/lib/libc/musl/COPYRIGHT", "libc++": emscripten / "system/lib/libcxx/LICENSE.TXT", "libc++abi": emscripten / "system/lib/libcxxabi/LICENSE.TXT", "compiler-rt": emscripten / "system/lib/compiler-rt/LICENSE.TXT"}
+    return "\n\n".join(f"{'=' * 78}\n{name}\n{'=' * 78}\n\n{path.read_text().strip()}" for name, path in parts.items()) + "\n"
+
+
 def web_build() -> None:
     started = time.time()
     guard(need_disk=1 << 30)
@@ -158,6 +166,7 @@ def web_build() -> None:
     engine.mkdir()
     for name in MODULES:
         shutil.copy(DIST / name, engine)
+    (PUBLIC / "licenses.txt").write_text(_licences())
     run([WEB / "node_modules/.bin/tsc", "--noEmit"], cwd=WEB)
     run([WEB / "node_modules/.bin/vite", "build", "--manifest", "--logLevel", "warn"], cwd=WEB)
     scripts = {p.name: _packed(p) for p in _initial_scripts()}

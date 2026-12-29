@@ -27,6 +27,9 @@ PHASES: dict[str, dict] = {
     "P15": {"needs": ["P11", "P14"], "commands": [["test", "coverage"], ["test", "mutants"], ["bench", "overload"], ["bench", "stream"], ["test", "sanitizers"],
                                                   ["test", "fuzz", "--profile", "release", "--resume"], ["test", "soak", "--duration", "2h"], ["test", "security"]]},
     "P16": {"needs": ["P15"], "commands": [["bench", "builds"], ["package", "--offline"], ["test", "deploy-local"], ["test", "rollback"], ["test", "clean-ci"]]},
+    # The authorized publication happens between the rehearsal and the public check, by hand. Rendering first puts the figures of this run into the text.
+    "P17": {"needs": ["P16"], "commands": [["docs", "render"], ["docs", "verify"], ["publish", "--dry-run"], ["test", "public"]]},
+    "P18": {"needs": ["P17"], "commands": [["verify", "all", "--profile", "release"], ["evidence", "audit"]]},
 }
 
 
@@ -43,19 +46,30 @@ def source_digest() -> str:
     return h.hexdigest()
 
 
+def verify_if_stale(phase: str, profile: str) -> None:
+    """Evidence of the same sources counts. A finished campaign is not repeated silently, and this says which case it was."""
+    record = ROOT / "evidence" / phase / "verify.json"
+    fresh = record.is_file() and (r := json.loads(record.read_text()))["verdict"] == "PASS" and r["source_digest"] == source_digest()
+    print(f"{phase}: {'evidence is current' if fresh else 'stale, verifying again'}")
+    if not fresh:
+        verify(phase, profile)
+
+
 def verify(phase: str, profile: str) -> None:
     from .cli import main
 
+    if phase == "all":  # never the audit itself, which would start this again
+        for name in PHASES:
+            if name != "P18":
+                verify_if_stale(name, profile)
+        print("all: P00 to P17 hold for these sources")
+        return
     phase = phase.upper()
     if phase not in PHASES:
         raise BfError(f"{phase}: NOT_IMPLEMENTED, no gate exists", EXIT_NOT_IMPLEMENTED)
     digest = source_digest()
     for need in PHASES[phase]["needs"]:
-        record = ROOT / "evidence" / need / "verify.json"
-        fresh = record.is_file() and (r := json.loads(record.read_text()))["verdict"] == "PASS" and r["source_digest"] == digest
-        print(f"{phase}: dependency {need} {'evidence is current' if fresh else 'is stale, verifying again'}")
-        if not fresh:
-            verify(need, profile)
+        verify_if_stale(need, profile)
     started, steps = time.time(), []
     for command in PHASES[phase]["commands"]:
         t = time.time()

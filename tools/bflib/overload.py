@@ -122,6 +122,7 @@ def bench_stream() -> dict:
             r = once("W3 latency", i, traces, "stream", "--rate", rate, "--histogram", part, timeout=300)
             for tick, n in read_histogram(part).items():
                 pooled[tick] = pooled.get(tick, 0) + n
+        part.unlink()  # one repetition; the campaign keeps the pooled histogram
         w4 = once("W4", 0, traces, "stream", "--laps", p["W4"]["laps"], timeout=900)
         if not on_mains():
             raise BfError("mains power was lost during the campaign, so it is discarded")

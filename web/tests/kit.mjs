@@ -29,7 +29,11 @@ export async function open(browser, url, options = {}, expected = []) {
   const note = (text) => { if (!expected.some((e) => e.test(text))) page.errors.push(text); };
   page.on('pageerror', (e) => note(`exception: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') note(m.text()); });
-  if (url) await page.goto(url);
+  if (url) {
+    const home = new URL(url).origin;  // 'null' for about:blank
+    page.on('request', (r) => { if (/^https?:/.test(r.url()) && new URL(r.url()).origin !== home) page.errors.push(`request to another origin: ${r.url()}`); });
+    await page.goto(url);
+  }
   return page;
 }
 

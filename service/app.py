@@ -253,16 +253,19 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/health/live", tags=["service"])
     def live() -> s.Health:
+        """The process answers."""
         return s.Health(status="ok")
 
     @app.get("/health/ready", tags=["service"], responses={503: {"model": s.Health}})
     def ready(response: Response) -> s.Health:
+        """Whether a job would be accepted now, with the reason if not."""
         checks = readiness()
         response.status_code = 200 if all(checks.values()) else 503
         return s.Health(status="ok" if all(checks.values()) else "unavailable", checks=checks)
 
     @app.get("/api/v1/capabilities", tags=["service"])
     def capabilities(request: Request) -> s.Capabilities:
+        """What this installation can run and its limits."""
         checks = readiness()
         return s.Capabilities(api="v1", mode="local", version=VERSION, authenticated=svc.session.valid(_token(request)[0]), objectives=["throughput", "p99", "recovery"],
                               job_modes={"screen": checks.get("layout_binaries", False) and on_mains(), "recovery": checks["native_tools"]}, scenarios=list(s.SCENARIOS),
@@ -287,6 +290,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/metrics", tags=["service"], dependencies=[Depends(scraper)], response_class=Response)
     def metrics() -> Response:
+        """Counters and gauges in Prometheus text format."""
         out = []
 
         def emit(name: str, kind: str, text: str, values: list[tuple[str, float]]) -> None:
@@ -328,18 +332,22 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/api/v1/datasets", tags=["catalog"], dependencies=read)
     def datasets(split: s.Split | None = None, limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Dataset]:
+        """Registered datasets."""
         return page("dataset", {"split": split}, cursor, limit, dataset, newest_first=False)
 
     @app.get("/api/v1/candidates", tags=["catalog"], dependencies=read)
     def candidates(semantic_profile: s.Literal["level3", "aggregate"] | None = None, eligible: bool | None = None, limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Candidate]:
+        """Layouts and baselines, with the reason a layout is not eligible."""
         return page("candidate", {"semantic_profile": semantic_profile, "eligible": None if eligible is None else int(eligible)}, cursor, limit, candidate, newest_first=False)
 
     @app.get("/api/v1/campaigns", tags=["catalog"], dependencies=read)
     def campaigns(state: s.Literal["draft", "active", "frozen"] | None = None, limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Campaign]:
+        """Campaigns, newest first."""
         return page("campaign", {"state": state}, cursor, limit, lambda r: s.Campaign(**dict(r)))
 
     @app.get("/api/v1/campaigns/{campaign_id}", tags=["catalog"], dependencies=read)
     def campaign_detail(campaign_id: s.CampaignId) -> s.CampaignDetail:
+        """One campaign."""
         c = need(svc.store.one("SELECT * FROM campaign WHERE id = ?", campaign_id), "campaign")
         assigned = svc.store.all("SELECT dataset_id, candidate_id, split, stage FROM assignment WHERE campaign_id = ?", campaign_id)
         decided = [dict(r) for r in svc.store.all("SELECT * FROM decision WHERE campaign_id = ?", campaign_id)]
@@ -349,10 +357,12 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
     @app.get("/api/v1/runs", tags=["runs"], dependencies=read)
     def runs(campaign_id: s.CampaignId | None = None, job_id: s.JobId | None = None, candidate_id: s.CandidateId | None = None, mode: s.Literal["screen", "recovery"] | None = None,
              limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Run]:
+        """Finished runs, newest first."""
         return page("run", {"campaign_id": campaign_id, "job_id": job_id, "candidate_id": candidate_id, "mode": mode}, cursor, limit, lambda r: s.Run(**run_(r)))
 
     @app.get("/api/v1/jobs", tags=["jobs"], dependencies=read)
     def jobs(campaign_id: s.CampaignId | None = None, state: s.JobState | None = None, limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Job]:
+        """Jobs, newest first."""
         return page("job", {"campaign_id": campaign_id, "state": state}, cursor, limit, job_view)
 
     # ---- campaigns and jobs ----
@@ -365,6 +375,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.post("/api/v1/campaigns", tags=["catalog"], dependencies=write, status_code=201)
     def create_campaign(body: s.CampaignRequest, response: Response) -> s.CampaignDetail:
+        """Creates a campaign as a draft."""
         data = known("dataset", body.dataset_ids, "dataset_ids")
         layouts = known("candidate", body.candidate_ids, "candidate_ids")
         if held := [i for i, d in data.items() if d["split"] == "holdout"]:
@@ -396,6 +407,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
     @app.post("/api/v1/campaigns/{campaign_id}/jobs", tags=["jobs"], dependencies=write, status_code=202)
     def create_job(campaign_id: s.CampaignId, body: s.JobRequest, request: Request, response: Response,
                    idempotency_key: Annotated[str, Header(min_length=8, max_length=80, pattern=r"^[A-Za-z0-9._-]+$")]) -> s.Job:
+        """Queues one job. The same Idempotency-Key returns the same job."""
         q = body.model_dump(exclude={"campaign"})
         if body.campaign not in (None, campaign_id):
             raise ApiError(422, "campaign_mismatch", "the body names another campaign than the path")
@@ -453,6 +465,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/api/v1/jobs/{job_id}", tags=["jobs"], dependencies=read)
     def job_detail(job_id: s.JobId) -> s.Job:
+        """One job with its progress."""
         return job_view(need(svc.store.one("SELECT * FROM job WHERE id = ?", job_id), "job"))
 
     @app.post("/api/v1/jobs/{job_id}/cancel", tags=["jobs"], dependencies=write, status_code=202)
@@ -473,6 +486,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
     @app.get("/api/v1/jobs/{job_id}/stream", tags=["jobs"], dependencies=read, response_class=StreamingResponse,
              responses={200: {"content": {"text/event-stream": {}}, "description": "Events with resumable ids. `snapshot` replaces history the reader missed."}})
     async def job_stream(job_id: s.JobId, request: Request, last_event_id: Annotated[int | None, Header(ge=0)] = None) -> StreamingResponse:
+        """Progress as server-sent events; Last-Event-ID continues."""
         await asyncio.to_thread(job_detail, job_id)
         if svc.streams.locked():
             raise ApiError(503, "at_capacity", "too many open streams", retryable=True)
@@ -522,6 +536,7 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/api/v1/runs/{run_id}", tags=["runs"], dependencies=read)
     def run_detail(run_id: s.RunId) -> s.RunDetail:
+        """One run with its manifest digests."""
         r = run_row(run_id)
         h = dict(svc.store.one("SELECT * FROM hardware WHERE id = ?", r["hardware_id"]))
         found = [{k: v for k, v in dict(a).items() if k != "relative_key"} for a in svc.store.all("SELECT * FROM artifact WHERE run_id = ? ORDER BY id", run_id)]
@@ -529,12 +544,14 @@ def create_app(directory: Path, session: Session, port: int, names: tuple[str, .
 
     @app.get("/api/v1/runs/{run_id}/metrics", tags=["runs"], dependencies=read)
     def run_metrics(run_id: s.RunId) -> s.Metrics:
+        """Measured values of a run."""
         run_row(run_id)
         rows = svc.store.all("SELECT * FROM metric WHERE run_id = ? ORDER BY stage, name", run_id)
         return s.Metrics(run_id=run_id, items=[s.Metric(**{k: v for k, v in dict(r).items() if k != "run_id"}) for r in rows])
 
     @app.get("/api/v1/runs/{run_id}/incidents", tags=["runs"], dependencies=read)
     def run_incidents(run_id: s.RunId, limit: Limit = 25, cursor: Cursor = None) -> s.Page[s.Incident]:
+        """Faults found in a run and how each ended."""
         run_row(run_id)
         return page("incident", {"run_id": run_id}, cursor, limit, lambda r: s.Incident(**dict(r)), newest_first=False)
 

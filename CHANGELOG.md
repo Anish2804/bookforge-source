@@ -1,0 +1,21 @@
+# Changes
+
+## 0.1.0, 29 December 2026
+
+First release.
+
+### Added
+
+- One contract for order books, a readable C++ reference and an independent Python model.
+- 864 layout combinations: 108 rejected for a stated reason, 756 built, checked and raced. A frozen selection with one evaluation on unseen sessions.
+- MoldUDP64 framing, an ITCH 5.0 subset, two-line merging and a loopback laboratory.
+- Partition recovery with retransmission, snapshots and readiness per consumer.
+- Input journal, checkpoints and time travel.
+- An engine with one writer per partition, a latest-value view and a dropping observer.
+- A local service with a job runner, an HTTP API and live views.
+- The core as WebAssembly with byte-for-byte parity, and a page with nine screens.
+- Reproducible packages, a restricted container, alerts and rollback.
+
+### Known limits
+
+See [the release notes](docs/releases/0.1.0.md).

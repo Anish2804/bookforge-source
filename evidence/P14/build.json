@@ -3,27 +3,27 @@
   "check": "build",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "web",
+    "build"
   ],
-  "recorded_utc": "2026-12-29T07:09:18Z",
-  "elapsed_s": 1.0,
+  "recorded_utc": "2026-12-29T10:50:41Z",
+  "elapsed_s": 1.28,
   "source": {
-    "commit": "ad2b806f1f9849eed9e2d66ca265b89cbb2dd1cf",
+    "commit": "226dc089b6d6c26281fa6dda2938336c5008775e",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "1b683466c41a8a6b260cbca41998227f6e373c37d02184ea0ec9820465a3806d"
+    "diff_sha256": "21fe442f7ece791236a9c4751bbf0ba0cdbc0d9e8b590bb060fddaf185b36b73"
   },
-  "initial_javascript_gzip": 84193,
+  "initial_javascript_gzip": 84221,
   "javascript_budget": 256000,
   "initial_scripts": {
-    "index-Bf8SiLpv.js": 83989
+    "index-BydiWbL1.js": 84017
   },
   "styles_gzip": 3538,
   "module_gzip": 449506,
-  "first_scenario_gzip": 551123,
+  "first_scenario_gzip": 551194,
   "first_scenario_budget": 5242880,
-  "files": 36,
-  "site_bytes": 2923488,
+  "files": 37,
+  "site_bytes": 2990938,
   "verdict": "PASS"
 }

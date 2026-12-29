@@ -51,6 +51,21 @@ The monitor reads metrics with a token of its own that opens nothing else.
 tar xf bookforge-VERSION-site.tar.gz && python3 -m http.server 8080 --bind 127.0.0.1 --directory bookforge-VERSION-site
 ```
 
+## Public page
+
+The demo is served from a separate public repository that holds only built files. `configs/public.json` names it.
+
+```bash
+tools/bf package --offline
+tools/bf publish --dry-run                              # contents, privacy scan, staged release and rollback; changes nothing remotely
+tools/bf publish --authorize Anish2804/bookforge-demo   # publishes; only with the owner's agreement
+tools/bf test public                                    # compares every published file and uses the page in three browsers
+```
+
+To return to the release before, revert the last commit of the public repository and push. The host serves it within minutes, and visitors may see a cached copy for ten more. To take the page down, switch off Pages in that repository's settings.
+
+Free static hosting for public repositories has soft limits: 1 GB per site and 100 GB of traffic per month. The page is about 3 MB.
+
 ## Alerts
 
 | Alert | Meaning | Do |

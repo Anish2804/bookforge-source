@@ -71,7 +71,7 @@ def serve(directory: Path, port: int, session_file: Path | None, bind: str, name
     Server(config).run(sockets=[listener])
 
 
-def main(argv: list[str]) -> int:
+def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tools/bf service")
     p.add_argument("--data", type=Path, default=ARTIFACTS / "service", help="data directory")
     sub = p.add_subparsers(dest="action", required=True)
@@ -85,7 +85,11 @@ def main(argv: list[str]) -> int:
     x = sub.add_parser("restore", help="create a data directory's catalog from a backup")
     x.add_argument("backup", type=Path)
     sub.add_parser("rebuild", help="add results that manifests hold and the catalog lacks, for example after a restore")
-    args = p.parse_args(argv)
+    return p
+
+
+def main(argv: list[str]) -> int:
+    args = parser().parse_args(argv)
     try:
         if args.action == "run":
             serve(args.data, args.port, args.session_file, "0.0.0.0" if CONTAINER else "127.0.0.1", tuple(args.also_host), args.scrape_token_file)

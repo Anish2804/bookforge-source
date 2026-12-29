@@ -1,0 +1,22 @@
+{
+  "phase": "P17",
+  "check": "docs",
+  "command": [
+    "tools/bf",
+    "docs",
+    "verify"
+  ],
+  "recorded_utc": "2026-12-29T11:07:19Z",
+  "elapsed_s": 0.97,
+  "source": {
+    "commit": "226dc089b6d6c26281fa6dda2938336c5008775e",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "8482d19663dcbf092be26308737c48ffc8643e9563b6a66e27858bc51f3c8fa7"
+  },
+  "documents": 41,
+  "words": 27168,
+  "claims": 54,
+  "problems": [],
+  "verdict": "PASS"
+}
