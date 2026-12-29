@@ -6,17 +6,19 @@
     "docs",
     "verify"
   ],
-  "recorded_utc": "2026-12-29T19:28:30Z",
+  "recorded_utc": "2026-12-29T19:33:28Z",
   "elapsed_s": 0.96,
   "source": {
-    "commit": "95c35d9e53e97a04feb1585fb667601c2e876913",
+    "commit": "e5a7adfeff1de3a636c0cffd2e45e3e1c661e789",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "c7b18c3dd2bbc6a65555ea433b506b376c561c9cb04b5740f4f3fc5843cfc5d2"
+    "diff_sha256": "e8d428e421231a8f4d471bba14cf4267d2435d41c9a695011782ea46b0aaa20b"
   },
   "documents": 47,
-  "words": 32135,
+  "words": 32221,
   "claims": 65,
-  "problems": [],
-  "verdict": "PASS"
+  "problems": [
+    "docs/hardening.md: claim secrets shows 'No secret in 59 commits', evidence says 'No secret in 82 commits'"
+  ],
+  "verdict": "FAIL"
 }

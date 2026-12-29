@@ -3,26 +3,26 @@
   "check": "storage-restore",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "test",
+    "storage-restore"
   ],
-  "recorded_utc": "2026-12-29T11:45:39Z",
-  "elapsed_s": 12.49,
+  "recorded_utc": "2026-12-29T19:31:38Z",
+  "elapsed_s": 12.34,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "e5a7adfeff1de3a636c0cffd2e45e3e1c661e789",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "cea0338070e7e18ded6adefbc62a02559bc60aa947441dde6b3db75143bfe54d"
+    "diff_sha256": "75cc854aa2fb39c4ffbfd32784ebc7a9edffb5508a4ed3c06e0f7d44352e8e8d"
   },
   "simulated_failure": [
     "Simulated failure: the service is killed with SIGKILL and its database files are deleted.",
     "The job directories survive. Disk loss, file system damage and power failure are not simulated."
   ],
-  "rto_s": 1.9,
-  "rebuild_only_s": 0.46,
-  "backup_s": 0.48,
+  "rto_s": 1.88,
+  "rebuild_only_s": 0.47,
+  "backup_s": 0.47,
   "rpo": {
-    "backup_age_s": 3.18,
+    "backup_age_s": 3.13,
     "lost": [
       "one draft campaign created after the backup"
     ],
@@ -44,10 +44,10 @@
     "incident": 45
   },
   "digests": {
-    "run": "76317b0b1d78f18d171d063b6426f7de48404c76b185f2aa51bc4cae29e6cc0b",
-    "metric": "a59f9321a292f8e3af751201ee590effcb81b77042a16f0cc293502bbd0aaf65",
-    "artifact": "14300d9e953f437ae417ce7ca48d834699d9772835ccec651c5a6c57c794c080",
-    "incident": "992941ee23c98a6c21db7201947091de2d94de1b2502e9aae6a3d04d0eb06189",
+    "run": "c77136f2ca6490aefa303f18fc1635b2b6e4db4b7eb3872d63b7100fe29a664e",
+    "metric": "293720ab8a39a21877df80d82f9c18763a4da7c0c6104bc997088241552534bf",
+    "artifact": "387d84c5edbb4d1876cf175b1c7d5710eec7f3c6450a8f680a627bf5f5aa065b",
+    "incident": "4b2c3bd32f3e9cab9a5cedc884875d8c247ef3811fe98be6df68cf76ea744001",
     "decision": "09e90596ca4cf2c6be9f778d2f40bd4b74cab4784027b05bd1a1a0ddb7eed10a",
     "dataset": "63d002b6be808a72c6e9c8d6502576acc183ff819a5e38d371456d1cfa14db77",
     "candidate": "15458a5647ba94405b1a229159ffbf65439a433c49afd051a7ecc646da373fdc"

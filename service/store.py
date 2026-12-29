@@ -188,6 +188,7 @@ class Store:
         try:
             source.backup(copy)
             check(copy)
+            copy.execute("PRAGMA journal_mode = DELETE")  # one plain file, so that it also opens where nothing can be written
         finally:
             copy.close()
             source.close()
@@ -208,18 +209,23 @@ def restore(backup: Path, directory: Path) -> dict[str, dict]:
     target = directory / "catalog.db"
     if target.exists():
         raise StoreError("the target already holds a catalog")
-    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
-    partial = directory / "catalog.partial"
-    partial.unlink(missing_ok=True)
-    source, copy = sqlite3.connect(f"file:{backup}?mode=ro", uri=True), _connect(partial)
+    source = sqlite3.connect(f"{backup.absolute().as_uri()}?mode=ro", uri=True)
     try:
-        source.backup(copy)
-        migrate(copy)
-        check(copy)
-        result = fingerprint(copy)
-        copy.execute("PRAGMA journal_mode = DELETE")  # folds the log into the file before it is renamed
+        if source.execute("PRAGMA user_version").fetchone()[0] == 0:
+            raise StoreError(f"{backup} holds no catalog")
+        directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        partial = directory / "catalog.partial"
+        partial.unlink(missing_ok=True)
+        copy = _connect(partial)
+        try:
+            source.backup(copy)
+            migrate(copy)
+            check(copy)
+            result = fingerprint(copy)
+            copy.execute("PRAGMA journal_mode = DELETE")  # folds the log into the file before it is renamed
+        finally:
+            copy.close()
     finally:
-        copy.close()
         source.close()
     partial.replace(target)
     return result

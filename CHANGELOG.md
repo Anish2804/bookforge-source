@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+- Fixed: `service restore` could report success and leave an empty catalog, when the backup was an empty file or its name held a `#`. It now refuses a file without a catalog, before it makes anything.
+- Fixed: a backup on a read-only medium could not be restored. Backups are now single plain files.
+- An impossible port, a port in use, a damaged catalog and a useless backup are each named in one line.
+
 ## 0.2.0, 30 December 2026
 
 See [the release notes](docs/releases/0.2.0.md).

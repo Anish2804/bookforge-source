@@ -47,7 +47,7 @@ tools/bf service --data NEW_DIR restore /path/catalog.db   # refuses to overwrit
 tools/bf service --data NEW_DIR rebuild                    # adds results found in job directories
 ```
 
-`tools/bf test storage-restore` kills the service, deletes its database files and restores them. Job directories survive in that test. Loss of the disk, file system damage and power failure are not simulated. Finished work comes back from manifests even without a backup. Drafts, and failed or cancelled jobs, come back only as of the last backup. Backups are not scheduled and do not include job directories; copy `jobs/` as well to survive the loss of the disk.
+`tools/bf test storage-restore` kills the service, deletes its database files and restores them. Job directories survive in that test. Loss of the disk, file system damage and power failure are not simulated. Finished work comes back from manifests even without a backup. Drafts, and failed or cancelled jobs, come back only as of the last backup. A file that holds no catalog is refused. Backups are not scheduled and do not include job directories; copy `jobs/` as well to survive the loss of the disk.
 
 ## Streams
 

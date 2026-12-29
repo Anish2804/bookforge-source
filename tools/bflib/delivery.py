@@ -227,10 +227,14 @@ def _variant(source: Path, target: Path, change, *, honest: bool = True) -> Path
     return target
 
 
+_MAJOR_MINOR, _PATCH = VERSION.rsplit(".", 1)
+NEXT = f"{_MAJOR_MINOR}.{int(_PATCH) + 1}"
+
+
 def _next_version(tree: Path) -> None:
     for name in ("pyproject.toml", "uv.lock", "release.json"):
         text = (tree / name).read_text()
-        (tree / name).write_text(text.replace(f'"{VERSION}"', '"0.1.1"', 1) if name != "uv.lock" else text.replace(f'name = "bookforge-tools"\nversion = "{VERSION}"', 'name = "bookforge-tools"\nversion = "0.1.1"'))
+        (tree / name).write_text(text.replace(f'"{VERSION}"', f'"{NEXT}"', 1) if name != "uv.lock" else text.replace(f'name = "bookforge-tools"\nversion = "{VERSION}"', f'name = "bookforge-tools"\nversion = "{NEXT}"'))
     steps = sorted((tree / "service/migrations").glob("*.sql"))
     (tree / f"service/migrations/{len(steps) + 1:04}_next.sql").write_text("CREATE TABLE next_release (id INTEGER PRIMARY KEY) STRICT;\n")
 

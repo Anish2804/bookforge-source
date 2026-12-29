@@ -79,7 +79,10 @@ def serve(directory: Path, port: int, session_file: Path | None, bind: str, name
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM, socket.IPPROTO_TCP)
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     listener.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, SEND_BUFFER)
-    listener.bind((bind, port))
+    try:
+        listener.bind((bind, port))
+    except OSError as e:
+        raise BfError(f"cannot listen on {bind}:{port}: {e.strerror}; choose another with --port") from None
     port = listener.getsockname()[1]
     session = Session()
     path = session_file or session_path(port)
@@ -91,17 +94,23 @@ def serve(directory: Path, port: int, session_file: Path | None, bind: str, name
     Server(config).run(sockets=[listener])
 
 
+def _port(text: str) -> int:
+    if not (text.isascii() and text.isdigit() and int(text) < 1 << 16):
+        raise argparse.ArgumentTypeError(f"{text} is not a port; use 0 to 65535")
+    return int(text)
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tools/bf service")
     p.add_argument("--data", type=Path, default=ARTIFACTS / "service", help="data directory")
     sub = p.add_subparsers(dest="action", required=True)
     r = sub.add_parser("run", help="serve API v1 on 127.0.0.1 until interrupted")
-    r.add_argument("--port", type=int, default=DEFAULT_PORT, help="0 picks a free port")
+    r.add_argument("--port", type=_port, default=DEFAULT_PORT, help="0 picks a free port")
     r.add_argument("--session-file", type=Path, help="where to write the private session token")
     r.add_argument("--scrape-token-file", type=Path, help="where to write a token that can only read /metrics")
     r.add_argument("--also-host", action="append", default=[], metavar="NAME", help="accept this name in the Host header, for a monitor in another container")
     w = sub.add_parser("watch", help="run an engine on synthetic messages that a page of the running service can watch live")
-    w.add_argument("--port", type=int, default=DEFAULT_PORT, help="port of the running service")
+    w.add_argument("--port", type=_port, default=DEFAULT_PORT, help="port of the running service")
     w.add_argument("--session-file", type=Path, help="session file of the running service, if it was given one")
     w.add_argument("--rate", type=int, default=1_000_000, choices=(100_000, 1_000_000, 3_000_000), help="messages per second")
     w.add_argument("--seconds", type=int, default=60, choices=(10, 60, 300))
@@ -132,7 +141,10 @@ def main(argv: list[str]) -> int:
                     print(json.dumps(catalog.rebuild(args.data, db), indent=2))
             finally:
                 store.close()
-    except (StoreError, BfError, OSError, sqlite3.Error) as e:
+    except sqlite3.Error as e:
+        print(f"service: {args.backup if args.action == 'restore' else args.data / 'catalog.db'}: {e}", file=sys.stderr)
+        return 1
+    except (StoreError, BfError, OSError) as e:
         print(f"service: {e}", file=sys.stderr)
         return 1
     return 0
