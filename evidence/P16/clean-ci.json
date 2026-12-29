@@ -3,43 +3,43 @@
   "check": "clean-ci",
   "command": [
     "tools/bf",
-    "verify",
-    "P16"
+    "test",
+    "clean-ci"
   ],
-  "recorded_utc": "2026-12-29T14:24:52Z",
-  "elapsed_s": 160.42,
+  "recorded_utc": "2026-12-29T19:53:43Z",
+  "elapsed_s": 332.04,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "1da3c077d58e65dec1cb93d1e5f3da1291d5358d",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "a2940800b4577e2f8834bde410040c1d29cbada6743546537f5bccd38ac310ed"
+    "diff_sha256": "6953cbb8caf062055c2be12f0b89e3d4c23f1a0fc7863a77ffbde301bb74bfb9"
   },
   "steps": [
     "uv sync --locked",
     "tools/bf ci"
   ],
   "output": [
-    "build debug: ok",
     "build release: ok",
-    "pytest: 105 passed",
-    "ctest debug /^unit_/: {'binaries': 20, 'tests': 171, 'failed': 0, 'checks': 1939104}",
+    "build debug: ok",
+    "pytest: 140 passed",
+    "ctest debug /^unit_/: {'binaries': 24, 'tests': 197, 'failed': 0, 'checks': 2568705}",
     "build debug: ok",
     "golden: 3 traces, 23 transitions, both implementations match",
     "build debug: ok",
     "differential: {'seeds': 25, 'transitions': 10000, 'outcomes': {'applied': 8546, 'no_book_change': 219, 'zero_quantity': 206, 'capacity_exhausted': 676, 'unknown_order': 245, 'over_reduction': 63, 'duplicate_order_id': 45}, 'mismatches': 0}",
     "build debug: ok",
-    "ctest debug /^unit_(wire|merger|net)$/: {'binaries': 3, 'tests': 31, 'failed': 0, 'checks': 31395}",
+    "ctest debug /^unit_(wire|merger|net)$/: {'binaries': 3, 'tests': 34, 'failed': 0, 'checks': 31427}",
     "wire: 20000 random frames and 100000 lab messages, decoders agree; refusals {'bad_printable': 378, 'bad_side': 790, 'bad_status': 226, 'bad_system_code': 165, 'bad_timestamp': 917, 'empty': 469, 'price_out_of_range': 1335, 'sequence_overflow': 2429, 'short_header': 1266, 'trailing_bytes': 651, 'truncated_block': 4833, 'unsupported_type': 21, 'wrong_length': 18, 'zero_locate': 2131}",
     "build debug: ok",
     "ctest debug /^unit_replay$/: {'binaries': 1, 'tests': 21, 'failed': 0, 'checks': 14670}",
     "build release: ok",
-    "journal-faults: 96 kills, 21273 acknowledged inputs all intact, full disk: cannot append to segment-00000000.bfj: File too large",
+    "journal-faults: 192 kills, 34920 acknowledged inputs all intact, full disk: cannot append to segment-00000000.bfj: File too large",
     "build release: ok",
-    "api: store: 21 passed in 10.67s in 10.9 s",
-    "api: api: 41 passed, 1 warning in 10.43s in 10.8 s",
-    "api: jobs: 16 passed in 34.04s in 34.3 s",
-    "api: streams: 21 passed in 33.92s in 34.2 s",
-    "trace: 24 requirements {'NOT_STARTED': 2, 'IMPLEMENTED': 0, 'PARTIAL': 2, 'VERIFIED': 19, 'FAILED': 0, 'BLOCKED': 1}",
+    "api: store: 21 passed in 24.96s in 25.5 s",
+    "api: api: 41 passed, 1 warning in 24.19s in 24.9 s",
+    "api: jobs: 16 passed in 68.72s (0:01:08) in 69.3 s",
+    "api: streams: 26 passed in 66.35s (0:01:06) in 66.9 s",
+    "trace: 24 requirements {'NOT_STARTED': 0, 'IMPLEMENTED': 0, 'PARTIAL': 2, 'VERIFIED': 22, 'FAILED': 0, 'BLOCKED': 0}",
     "ci: passed"
   ],
   "hosted_run": "none: the free allowance could not be read"
