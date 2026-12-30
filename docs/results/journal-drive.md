@@ -15,7 +15,7 @@ The build from before the background journal (`0df9bbc`), the current one and pl
 
 - The median sync rises from about 3 to about 30 ms for all three. The second row repeats the time of the gate.
 - This fits a flash drive whose fast area is full. Its state cannot be read without root, so the size of that area is not known. About 2.5 GB in two minutes were enough here.
-- The drive recovers by itself. The benchmark of the background journal, within ten minutes of the missed one, ran at the usual speed.
+- The drive recovers by itself. The next gate, four hours later, gave 1.99 times. The benchmark of the background journal, within ten minutes of the missed one, ran at the usual speed.
 - On a rested drive the current build takes about 0.03 s longer. The benchmark now reads the clock once more per message.
 
 ## What an engine notices

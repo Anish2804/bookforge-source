@@ -6,16 +6,16 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T00:33:50Z",
-  "elapsed_s": 2159.13,
+  "recorded_utc": "2026-12-30T04:50:19Z",
+  "elapsed_s": 2054.82,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f6edd31039d64a9f3b9b5d4e9a62370cd0e2d8f796e1105abb9b32308cb0bdf3"
+    "diff_sha256": "ad6eeac5d753c851f9d8faf264760c97f5828f2c83a8b65de1bc1c969c8f000c"
   },
   "profile": "local",
-  "source_digest": "016c5e53ded5a19f288ac7a60f669aa6d5fc9b98edb82635d40bfa323960bc23",
+  "source_digest": "38c16f54687e909bf33b30d7bfcbbeffa4b3fd9b2b9e7a9ad78bf1f1af2875dd",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "concurrency"
       ],
       "exit_code": 0,
-      "elapsed_s": 95.2
+      "elapsed_s": 3.8
     },
     {
       "command": [
@@ -36,7 +36,7 @@
         "--resume"
       ],
       "exit_code": 0,
-      "elapsed_s": 324.35
+      "elapsed_s": 317.55
     },
     {
       "command": [
@@ -45,7 +45,7 @@
         "tail"
       ],
       "exit_code": 0,
-      "elapsed_s": 226.14
+      "elapsed_s": 225.03
     },
     {
       "command": [
@@ -54,7 +54,7 @@
         "io"
       ],
       "exit_code": 0,
-      "elapsed_s": 427.59
+      "elapsed_s": 423.75
     },
     {
       "command": [
@@ -63,7 +63,7 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_s": 1.67
+      "elapsed_s": 1.63
     },
     {
       "command": [
@@ -72,7 +72,7 @@
         "page"
       ],
       "exit_code": 0,
-      "elapsed_s": 490.7
+      "elapsed_s": 490.65
     },
     {
       "command": [
@@ -81,7 +81,7 @@
         "page-live"
       ],
       "exit_code": 0,
-      "elapsed_s": 593.47
+      "elapsed_s": 592.43
     }
   ],
   "verdict": "PASS"

@@ -16,7 +16,7 @@ Measured on one laptop, an i5-1135G7. Ratios compare time per update with the fa
 - **It failed for new ones.** On four kinds never seen before, the fallback never beat the hand-written book and took up to 1.96 times as long. [Why](docs/case-studies/layout-search.md)
 - **A second rule carries over for time, not for the slowest 1%.** On 24 further kinds it beat the fastest baseline in 21 on time per update. At p99 it won 13 and lost 10. [Result](docs/results/selection-generalization-v1.md)
 - **A repaired book is not a repaired history.** After one lost message, a rule that forgets this let a trade counter act 452 times on incomplete counts. [The run, message by message](docs/case-studies/lost-message.md)
-- **The engine** handles 9.0 million messages per second on one core. At half that load, half of the updates are visible within 115 ns and 99% within 1.0 µs. The target for the slowest 0.1% is missed. Over runs ten times as long the 99% point is 5.8 µs, also above its target.
+- **The engine** handles 9.0 million messages per second on one core. At half that load, half of the updates are visible within 115 ns and 99% within 0.6 µs. The target for the slowest 0.1% is missed. Over runs ten times as long the 99% point lay between 0.4 and 5.8 µs, against a target of 3 µs.
 
 Three of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets)
 

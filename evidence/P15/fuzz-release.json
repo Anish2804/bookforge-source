@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T01:57:34Z",
-  "elapsed_s": 3721.16,
+  "recorded_utc": "2026-12-30T05:09:32Z",
+  "elapsed_s": 8.73,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "c868dbca370d16bf1b328e59ca6a9bcf4cdb0759fd39a8f58ebdcc8cc8a8f437"
+    "diff_sha256": "a18b944b01431381ab7b4acb4961959150f3559747576b8af0ab74af1993335d"
   },
   "profile": "release",
   "sanitizers": [
@@ -35,7 +35,7 @@
       ],
       "features": 582,
       "corpus_inputs": 156,
-      "corpus_sha256": "80344208d77ff8b16e5d277a420dce372ab5f33cee7d292050316a68943225bd",
+      "corpus_sha256": "165bdf3335433e10a2dd5ce17bb32c513393f7d51b3b4b78545a1aa45a5efb1c",
       "regressions_replayed": 0
     },
     "event_json": {
@@ -67,7 +67,7 @@
       ],
       "features": 467,
       "corpus_inputs": 79,
-      "corpus_sha256": "258d585e8e526e49c47dd1a3f912141ef8f1537a79969203891289afd6ef3e70",
+      "corpus_sha256": "a4cd19e07b83a6be535bd6fd8d3942d5cd2135b8ed092e486e802144b6a09426",
       "regressions_replayed": 0
     },
     "book": {
@@ -82,8 +82,8 @@
         1194
       ],
       "features": 7352,
-      "corpus_inputs": 873,
-      "corpus_sha256": "f0f8e8d15ad64b5b2d141b0f62287b417e4092f25f211a605c5cd956740a3b03",
+      "corpus_inputs": 871,
+      "corpus_sha256": "57ff7b7ddddf7577a3eb8d400966e05592a925b15b363532ee56cb6a70d28e90",
       "regressions_replayed": 0
     },
     "snapshot": {
@@ -114,8 +114,8 @@
         1088
       ],
       "features": 6241,
-      "corpus_inputs": 417,
-      "corpus_sha256": "5a7471db66a0d517d2d1a71a4c98b00f362f726503501f243159951b5a1755ee",
+      "corpus_inputs": 416,
+      "corpus_sha256": "a8e9059122f5e89fecbeb75994e081e269d77a4915b2012c1c68208f8aaab737",
       "regressions_replayed": 0
     },
     "journal": {
@@ -130,8 +130,8 @@
         1875
       ],
       "features": 7321,
-      "corpus_inputs": 469,
-      "corpus_sha256": "6835ace1b900b86c320af22249a9e0927d71b8be856accb5673713b76e137437",
+      "corpus_inputs": 468,
+      "corpus_sha256": "4d4fbec9ce95baa7b125b6f79dce2a0b7f2b1cc794bedd1b7619cf22f5d22fdd",
       "regressions_replayed": 0
     },
     "command": {
@@ -146,8 +146,8 @@
         4641
       ],
       "features": 17979,
-      "corpus_inputs": 1165,
-      "corpus_sha256": "adcf34487bf7a099249361f416cef82e2b64537d3732eb3747afec9190ab7091",
+      "corpus_inputs": 1163,
+      "corpus_sha256": "a07e44dd6abf0ca1cdd402502dcba5b319c7e7a10b609ce668f37ddd5e586eac",
       "regressions_replayed": 0
     }
   }

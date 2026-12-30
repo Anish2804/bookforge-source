@@ -10,9 +10,9 @@ Status: accepted. Judged once under `configs/protocols/io-v1.json` ([result](../
 
 ## Why
 
-- A full segment costs four syncs inside `append`. In the judged run the longest of 24 million background appends took 0.14 ms, the longest direct one 9.7 ms. A feed at 1 M messages/s delivers 20,000 messages in 20 ms.
+- A full segment costs four syncs inside `append`. In the judged run the longest of 24 million background appends took 0.04 ms, the longest direct one 26.0 ms. A feed at 1 M messages/s delivers 20,000 messages in 20 ms.
 - The worker uses the same writer, so the format, the crash guarantees and their tests carry over. The SIGKILL test runs against both.
-- Per datagram, batches cost 1.53 times as much with one datagram waiting, 0.91 times with 32 and 0.92 times with 256. One waiting is the normal case: on loopback up to 800,000 datagrams/s the engine never had two waiting.
+- Per datagram, batches cost 1.54 times as much with one datagram waiting, 0.90 times with 32 and 0.91 times with 256. One waiting is the normal case: on loopback up to 800,000 datagrams/s the engine never had two waiting.
 
 ## Rejected
 
@@ -22,7 +22,7 @@ Status: accepted. Judged once under `configs/protocols/io-v1.json` ([result](../
 
 ## Limits
 
-The ring hides the pauses of a drive, not a drive that is slower than the feed: once it is full, `append` waits ([a tired drive](../results/journal-drive.md)). The worker needs a processor of its own to keep up, and a second active core raises the engine's own tail ([observers](../engine.md#results)). The time until a commit is durable rises from 3.9 to 5.5 ms in the median, 25 ms at worst. What a real network card gains from batches was not measured.
+The ring hides the pauses of a drive, not a drive that is slower than the feed: once it is full, `append` waits ([a tired drive](../results/journal-drive.md)). The worker needs a processor of its own to keep up, and a second active core raises the engine's own tail ([observers](../engine.md#results)). The time until a commit is durable rises from 3.7 to 5.5 ms in the median, 33 ms at worst. What a real network card gains from batches was not measured.
 
 ## What would change this
 

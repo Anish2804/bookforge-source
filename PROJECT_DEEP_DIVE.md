@@ -363,7 +363,7 @@ N orders, L price levels, S span of prices.
 
 One bit per tick says whether the level holds orders. Prices 64 to 127 share word 1. To find the next ask after the best one empties, mask the bits below it and count trailing zeros. One instruction looks at 64 prices.
 
-A vector version that looks at 256 prices at once was built and measured. It is slower, 3.0% on the balanced workload, because the next level is usually near. It stays out of the engine.
+A vector version that looks at 256 prices at once was built and measured. It is slower, 3.4% on the balanced workload, because the next level is usually near. It stays out of the engine.
 
 ### Slots and generations
 
@@ -451,18 +451,18 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 | Book | Time per update | p50 | p99 | p99.9 |
 |---|---:|---:|---:|---:|
-| B0, sorted maps and lists | 153 ns | 153 ns | 460 ns | 779 ns |
-| B1, sorted arrays | 90.8 ns | 103 ns | 284 ns | 551 ns |
-| B2, hand-written bitmap ladder | 31.4 ns | 50 ns | 130 ns | 314 ns |
+| B0, sorted maps and lists | 152 ns | 152 ns | 392 ns | 646 ns |
+| B1, sorted arrays | 90.2 ns | 102 ns | 242 ns | 470 ns |
+| B2, hand-written bitmap ladder | 31.2 ns | 49 ns | 114 ns | 287 ns |
 
 10 million timed updates each, one book, already decoded events. Single times include about 12 ns for the timer.
 
 ### The engine
 
 - 9.0 million messages per second with one message per datagram, decoding and publishing included.
-- From scheduled arrival to visible view at half load: p50 115 ns, p99 1.0 µs, p99.9 14.1 µs.
+- From scheduled arrival to visible view at half load: p50 115 ns, p99 0.6 µs, p99.9 12.7 µs.
 - 10% less time per message than the same engine with the hand-written book.
-- Two partitions reach 1.83 times one, four reach 2.78 times.
+- Two partitions reach 1.84 times one, four reach 2.80 times.
 - 100 million messages in one engine without slowing down.
 
 ### Targets
@@ -569,7 +569,7 @@ Real cases from this repository, with the commit that fixed them.
 
 ### Larger scale
 
-More partitions on more cores works today, to 2.78 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
+More partitions on more cores works today, to 2.80 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
 
 ## L. Interview preparation
 
@@ -656,7 +656,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 **Scaling**
 
-29. *A hundred times the load?* This engine would fall behind. In a projection, half a millisecond at that rate leaves 444,000 messages waiting and needs 75 ms to clear. First more partitions on more cores, then batches, then kernel bypass. If one partition alone exceeds one core, its instruments must be split at the source.
+29. *A hundred times the load?* This engine would fall behind. In a projection, half a millisecond at that rate leaves 447,000 messages waiting and needs 75 ms to clear. First more partitions on more cores, then batches, then kernel bypass. If one partition alone exceeds one core, its instruments must be split at the source.
 30. *What would unlimited hardware change?* An isolated core, a network card with hardware timestamps, a second host as sender, and counters. The method would stay. The numbers would not.
 
 **Performance method**

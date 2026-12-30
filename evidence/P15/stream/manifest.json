@@ -1,11 +1,11 @@
 {
   "schema": "bf.run.v1",
-  "campaign": "stream-20261230T005008Z",
+  "campaign": "stream-20261230T050553Z",
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f2a9718e176fd8a5e89c991097c79250f95729dc4152856b974a82a170af4930"
+    "diff_sha256": "f10bb045204f00b38e68038e000a894bbe0a11d7f587056150716093b0c365f7"
   },
   "builds": {
     "B0": {
@@ -1881,55 +1881,55 @@
       }
     }
   },
-  "started_unix": 1798591808,
-  "elapsed_s": 70.7,
+  "started_unix": 1798607153,
+  "elapsed_s": 69.0,
   "summary": {
     "W3": {
       "messages": 10000000,
       "repetitions": 5,
       "messages_per_s": [
-        12895736,
-        12836898,
-        12821100,
-        12296299,
-        10432962
+        12822884,
+        12925047,
+        12876973,
+        12942031,
+        12914871
       ]
     },
     "W4": {
       "messages": 100000000,
-      "messages_per_s": 12265906,
+      "messages_per_s": 12937299,
       "ns_per_message_by_lap": [
-        81.84,
-        81.41,
-        81.49,
-        81.36,
-        81.53,
-        81.43,
-        81.46,
-        81.59,
-        81.59,
-        81.57
+        77.39,
+        77.51,
+        77.2,
+        77.24,
+        77.31,
+        77.27,
+        77.27,
+        77.22,
+        77.24,
+        77.3
       ],
-      "last_against_first_percent": -0.33,
+      "last_against_first_percent": -0.12,
       "verdict": "MET"
     },
     "allocations": 0,
     "opening_orders": 50000,
     "change_ms": {
-      "median": 2.97,
-      "max": 4.43,
-      "share_of_time_percent": 3.55
+      "median": 2.75,
+      "max": 4.28,
+      "share_of_time_percent": 3.46
     },
     "latency": {
-      "rate": 6410550,
+      "rate": 6457435,
       "observations": 20000000,
       "ns": {
-        "p50": 111,
-        "p95": 184,
-        "p99": 16812,
-        "p99.9": 40740,
-        "p99.99": 206984,
-        "max": 293027
+        "p50": 113,
+        "p95": 181,
+        "p99": 34391,
+        "p99.9": 4673015,
+        "p99.99": 5187724,
+        "max": 5280307
       },
       "beyond_p99.99": 2000
     }

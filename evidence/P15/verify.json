@@ -6,16 +6,16 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T03:58:46Z",
-  "elapsed_s": 11615.73,
+  "recorded_utc": "2026-12-30T07:10:43Z",
+  "elapsed_s": 7746.96,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "aea9fa1eef5402f8112b94544adb746291b41ca5c87fe625e19791a39fcffb94"
+    "diff_sha256": "83c9cf6a751ccb34dc289463077e8aa47b89de503a6935d0b63038a5211960a2"
   },
   "profile": "local",
-  "source_digest": "016c5e53ded5a19f288ac7a60f669aa6d5fc9b98edb82635d40bfa323960bc23",
+  "source_digest": "38c16f54687e909bf33b30d7bfcbbeffa4b3fd9b2b9e7a9ad78bf1f1af2875dd",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "coverage"
       ],
       "exit_code": 0,
-      "elapsed_s": 108.97
+      "elapsed_s": 68.91
     },
     {
       "command": [
@@ -33,7 +33,7 @@
         "mutants"
       ],
       "exit_code": 0,
-      "elapsed_s": 157.46
+      "elapsed_s": 156.81
     },
     {
       "command": [
@@ -42,7 +42,7 @@
         "overload"
       ],
       "exit_code": 0,
-      "elapsed_s": 31.33
+      "elapsed_s": 31.09
     },
     {
       "command": [
@@ -51,7 +51,7 @@
         "stream"
       ],
       "exit_code": 0,
-      "elapsed_s": 71.31
+      "elapsed_s": 69.52
     },
     {
       "command": [
@@ -60,7 +60,7 @@
         "sanitizers"
       ],
       "exit_code": 0,
-      "elapsed_s": 253.47
+      "elapsed_s": 140.59
     },
     {
       "command": [
@@ -72,7 +72,7 @@
         "--resume"
       ],
       "exit_code": 0,
-      "elapsed_s": 3721.43
+      "elapsed_s": 8.99
     },
     {
       "command": [
@@ -83,7 +83,7 @@
         "2h"
       ],
       "exit_code": 0,
-      "elapsed_s": 7201.95
+      "elapsed_s": 7201.66
     },
     {
       "command": [
@@ -92,7 +92,7 @@
         "security"
       ],
       "exit_code": 0,
-      "elapsed_s": 69.8
+      "elapsed_s": 69.39
     }
   ],
   "verdict": "PASS"

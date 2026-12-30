@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T00:40:44Z",
-  "elapsed_s": 158.27,
+  "recorded_utc": "2026-12-30T04:57:12Z",
+  "elapsed_s": 157.11,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "ad6a30f6873b231a1077f2a088be370352f72210718d124335b663920d8bd2c0"
+    "diff_sha256": "d6707ee75f1c9a982e4dc758d91d1fb2c2922e74217931158f21ff4e95269cd0"
   },
   "unit_tests_as_wasm": {
     "binaries": 20,
@@ -69,59 +69,59 @@
       "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
       "checks": 12,
       "answers_equal_native": 80,
-      "timer_resolution_ms": 0.09999999962747097,
+      "timer_resolution_ms": 0.09999999776482582,
       "transferred_bytes": {
         "/": 112,
         "/absent.mjs": 20,
-        "/archive": 1157643,
+        "/archive": 1157646,
         "/archive.mjs": 1121,
         "/bookforge.mjs": 16859,
         "/bookforge.wasm": 429455,
         "/client.mjs": 957,
-        "/large": 8530096,
+        "/large": 8530077,
         "/page.mjs": 1784,
         "/plan": 3327,
         "/runtime.mjs": 1092,
         "/worker.mjs": 790
       },
       "latency_ms": {
-        "module_load": 11.299999999813735,
-        "start_to_archive_received": 31.699999999720603,
-        "archive_check_and_unpack": 8.800000000279397,
-        "journal_open": 11.399999999906868,
-        "start_to_first_state": 58.09999999962747,
+        "module_load": 12.099999997764826,
+        "start_to_archive_received": 33.30000000074506,
+        "archive_check_and_unpack": 13.899999998509884,
+        "journal_open": 10.800000000745058,
+        "start_to_first_state": 65.39999999850988,
         "round_trip": {
           "samples": 1000,
-          "p50": 0.2999999998137355,
+          "p50": 0.30000000074505806,
           "p99": 0.5,
-          "max": 3.2000000001862645
+          "max": 3.7999999970197678
         },
         "seek": {
           "samples": 500,
-          "p50": 0.8999999999068677,
-          "p99": 1.599999999627471,
-          "max": 1.6000000000931323
+          "p50": 1,
+          "p99": 1.6000000014901161,
+          "max": 1.9000000022351742
         },
         "step_one": {
           "samples": 500,
           "p50": 0,
-          "p99": 0.19999999972060323,
-          "max": 0.39999999990686774
+          "p99": 0.19999999925494194,
+          "max": 0.30000000074505806
         },
-        "large_archive_check_and_unpack": 36,
+        "large_archive_check_and_unpack": 35.400000002235174,
         "large_seek": {
           "samples": 500,
-          "p50": 1.400000000372529,
-          "p99": 8.399999999906868,
-          "max": 9.399999999906868
+          "p50": 1.5,
+          "p99": 8.5,
+          "max": 9.599999997764826
         },
-        "longest_page_pause_while_worker_busy": 4.300000000279397,
-        "worker_busy": 1010.8999999999069
+        "longest_page_pause_while_worker_busy": 4.300000000745058,
+        "worker_busy": 1015.1999999992549
       },
       "browser_kernel_median_of_5_passes": [
         {
           "kernel": "B0",
-          "ns_per_event": 180.0
+          "ns_per_event": 178.5
         },
         {
           "kernel": "B2",
@@ -133,10 +133,10 @@
         },
         {
           "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
-          "ns_per_event": 31.5
+          "ns_per_event": 31.0
         }
       ],
-      "first_view_bytes": 1608049,
+      "first_view_bytes": 1608052,
       "first_view_target_met": true
     },
     {
@@ -149,27 +149,27 @@
       "transferred_bytes": {
         "/": 112,
         "/absent.mjs": 20,
-        "/archive": 1157643,
+        "/archive": 1157646,
         "/archive.mjs": 1121,
         "/bookforge.mjs": 16859,
         "/bookforge.wasm": 429455,
         "/client.mjs": 957,
-        "/large": 8530096,
+        "/large": 8530077,
         "/page.mjs": 1784,
         "/plan": 3327,
         "/runtime.mjs": 1092,
         "/worker.mjs": 790
       },
       "latency_ms": {
-        "module_load": 72,
-        "start_to_archive_received": 141,
-        "archive_check_and_unpack": 12,
-        "journal_open": 15,
-        "start_to_first_state": 172,
+        "module_load": 51,
+        "start_to_archive_received": 149,
+        "archive_check_and_unpack": 8,
+        "journal_open": 11,
+        "start_to_first_state": 173,
         "round_trip": {
           "samples": 1000,
           "p50": 0,
-          "p99": 2,
+          "p99": 1,
           "max": 2
         },
         "seek": {
@@ -184,20 +184,20 @@
           "p99": 1,
           "max": 1
         },
-        "large_archive_check_and_unpack": 42,
+        "large_archive_check_and_unpack": 43,
         "large_seek": {
           "samples": 500,
           "p50": 2,
-          "p99": 10,
-          "max": 11
+          "p99": 9,
+          "max": 10
         },
-        "longest_page_pause_while_worker_busy": 6,
-        "worker_busy": 1055
+        "longest_page_pause_while_worker_busy": 5,
+        "worker_busy": 1053
       },
       "browser_kernel_median_of_5_passes": [
         {
           "kernel": "B0",
-          "ns_per_event": 185.0
+          "ns_per_event": 180.0
         },
         {
           "kernel": "B2",
@@ -205,14 +205,14 @@
         },
         {
           "kernel": "cand_OpenIds_SortedPrices_LinkedQueue_JoinedRecords",
-          "ns_per_event": 80.0
+          "ns_per_event": 85.0
         },
         {
           "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
-          "ns_per_event": 35.0
+          "ns_per_event": 30.0
         }
       ],
-      "first_view_bytes": 1608049,
+      "first_view_bytes": 1608052,
       "first_view_target_met": true
     },
     {
@@ -225,23 +225,23 @@
       "transferred_bytes": {
         "/": 112,
         "/absent.mjs": 20,
-        "/archive": 1157643,
+        "/archive": 1157646,
         "/archive.mjs": 1121,
         "/bookforge.mjs": 16859,
         "/bookforge.wasm": 429455,
         "/client.mjs": 957,
-        "/large": 8530096,
+        "/large": 8530077,
         "/page.mjs": 1784,
         "/plan": 3327,
         "/runtime.mjs": 1092,
         "/worker.mjs": 790
       },
       "latency_ms": {
-        "module_load": 25,
-        "start_to_archive_received": 73,
-        "archive_check_and_unpack": 13,
-        "journal_open": 13,
-        "start_to_first_state": 111,
+        "module_load": 18,
+        "start_to_archive_received": 58,
+        "archive_check_and_unpack": 11,
+        "journal_open": 12,
+        "start_to_first_state": 90,
         "round_trip": {
           "samples": 1000,
           "p50": 0,
@@ -252,7 +252,7 @@
           "samples": 500,
           "p50": 1,
           "p99": 2,
-          "max": 3
+          "max": 2
         },
         "step_one": {
           "samples": 500,
@@ -264,16 +264,16 @@
         "large_seek": {
           "samples": 500,
           "p50": 2,
-          "p99": 9,
-          "max": 10
+          "p99": 8,
+          "max": 9
         },
         "longest_page_pause_while_worker_busy": 8,
-        "worker_busy": 1005
+        "worker_busy": 979
       },
       "browser_kernel_median_of_5_passes": [
         {
           "kernel": "B0",
-          "ns_per_event": 170.0
+          "ns_per_event": 175.0
         },
         {
           "kernel": "B2",
@@ -285,10 +285,10 @@
         },
         {
           "kernel": "cand_PagedIds_BitmapScan_LinkedQueue_SplitRecords",
-          "ns_per_event": 25.0
+          "ns_per_event": 30.0
         }
       ],
-      "first_view_bytes": 1608049,
+      "first_view_bytes": 1608052,
       "first_view_target_met": true
     }
   ],

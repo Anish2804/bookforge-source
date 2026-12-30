@@ -6,62 +6,62 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T00:51:19Z",
-  "elapsed_s": 70.97,
+  "recorded_utc": "2026-12-30T05:07:02Z",
+  "elapsed_s": 69.21,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "3f9e292cbb8acc4218994b70f18f253dba77986b5ba2858109e9a46a87a1a258"
+    "diff_sha256": "4c307f40b6cf7c7d6f12558d624a52ac8c3788a40b1524d5b34c042d30e67dd1"
   },
-  "campaign": "stream-20261230T005008Z",
+  "campaign": "stream-20261230T050553Z",
   "report": "evidence/P15/stream/summary.md",
   "W3": {
     "messages": 10000000,
     "repetitions": 5,
     "messages_per_s": [
-      12895736,
-      12836898,
-      12821100,
-      12296299,
-      10432962
+      12822884,
+      12925047,
+      12876973,
+      12942031,
+      12914871
     ]
   },
   "W4": {
     "messages": 100000000,
-    "messages_per_s": 12265906,
+    "messages_per_s": 12937299,
     "ns_per_message_by_lap": [
-      81.84,
-      81.41,
-      81.49,
-      81.36,
-      81.53,
-      81.43,
-      81.46,
-      81.59,
-      81.59,
-      81.57
+      77.39,
+      77.51,
+      77.2,
+      77.24,
+      77.31,
+      77.27,
+      77.27,
+      77.22,
+      77.24,
+      77.3
     ],
-    "last_against_first_percent": -0.33,
+    "last_against_first_percent": -0.12,
     "verdict": "MET"
   },
   "allocations": 0,
   "opening_orders": 50000,
   "change_ms": {
-    "median": 2.97,
-    "max": 4.43,
-    "share_of_time_percent": 3.55
+    "median": 2.75,
+    "max": 4.28,
+    "share_of_time_percent": 3.46
   },
   "latency": {
-    "rate": 6410550,
+    "rate": 6457435,
     "observations": 20000000,
     "ns": {
-      "p50": 111,
-      "p95": 184,
-      "p99": 16812,
-      "p99.9": 40740,
-      "p99.99": 206984,
-      "max": 293027
+      "p50": 113,
+      "p95": 181,
+      "p99": 34391,
+      "p99.9": 4673015,
+      "p99.99": 5187724,
+      "max": 5280307
     },
     "beyond_p99.99": 2000
   }

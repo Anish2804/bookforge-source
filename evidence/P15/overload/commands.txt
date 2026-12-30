@@ -1,40 +1,40 @@
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 89629678 --burst-messages 179259 --burst-every 582593 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 44814839 --burst-messages 89630 --burst-every 268889 --virtual 1 --reps 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 17925936 --burst-messages 35852 --burst-every 80667 --virtual 0 --reps 5 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 896296778 --burst-messages 448148 --burst-every 1000000 --virtual 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 896296778 --burst-messages 448148 --burst-every 1000000 --virtual 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 896296778 --burst-messages 448148 --burst-every 1000000 --virtual 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 896296778 --burst-messages 448148 --burst-every 1000000 --virtual 1 --cpus 0
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4481484 --burst-rate 896296778 --burst-messages 448148 --burst-every 1000000 --virtual 1 --cpus 0
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 90140921 --burst-messages 180282 --burst-every 585916 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 45070460 --burst-messages 90141 --burst-every 270423 --virtual 1 --reps 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 18028184 --burst-messages 36056 --burst-every 81126 --virtual 0 --reps 5 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 901409206 --burst-messages 450705 --burst-every 1000000 --virtual 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 901409206 --burst-messages 450705 --burst-every 1000000 --virtual 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 901409206 --burst-messages 450705 --burst-every 1000000 --virtual 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 901409206 --burst-messages 450705 --burst-every 1000000 --virtual 1 --cpus 1
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev burst --rate 4507046 --burst-rate 901409206 --burst-messages 450705 --burst-every 1000000 --virtual 1 --cpus 1

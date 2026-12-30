@@ -6,62 +6,62 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T00:50:08Z",
-  "elapsed_s": 31.03,
+  "recorded_utc": "2026-12-30T05:05:52Z",
+  "elapsed_s": 30.82,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "bd537a732fbe636e49f444645b31f5b443616cdc81a66e6d26903ed99383fb54"
+    "diff_sha256": "86adcc3fff79999db969bd0aff165793636f3a6bbd54a6da0f340c23566655fb"
   },
-  "campaign": "overload-20261230T004937Z",
+  "campaign": "overload-20261230T050522Z",
   "report": "evidence/P15/overload/summary.md",
-  "capacity_per_s": 8962968,
-  "base_per_s": 4481484,
+  "capacity_per_s": 9014092,
+  "base_per_s": 4507046,
   "offered": {
     "2x": {
       "bursts": 300,
       "undrained": 0,
       "peak_backlog": [
-        15954,
-        20119
+        16046,
+        18876
       ],
       "drain_ms": [
-        2.79,
-        4.99
+        2.81,
+        3.75
       ],
-      "longest_wait_ms": 2.3,
-      "expected_backlog": 17926,
+      "longest_wait_ms": 2.01,
+      "expected_backlog": 18028,
       "expected_drain_ms": 4.0
     },
     "5x": {
       "bursts": 75,
       "undrained": 0,
       "peak_backlog": [
-        69883,
-        73070
+        70176,
+        72802
       ],
       "drain_ms": [
-        12.4,
-        14.92
+        12.26,
+        13.68
       ],
-      "longest_wait_ms": 8.19,
-      "expected_backlog": 71704,
+      "longest_wait_ms": 7.47,
+      "expected_backlog": 72113,
       "expected_drain_ms": 16.0
     },
     "10x": {
       "bursts": 25,
       "undrained": 0,
       "peak_backlog": [
-        161470,
-        163127
+        162379,
+        162917
       ],
       "drain_ms": [
-        28.77,
-        29.83
+        28.91,
+        30.2
       ],
-      "longest_wait_ms": 16.32,
-      "expected_backlog": 161333,
+      "longest_wait_ms": 16.69,
+      "expected_backlog": 162254,
       "expected_drain_ms": 36.0
     }
   },
@@ -70,75 +70,75 @@
       "bursts": 60,
       "undrained": 0,
       "peak_backlog": [
-        14946,
-        17911
+        15388,
+        18490
       ],
       "drain_ms": [
-        2.51,
-        3.27
+        2.64,
+        3.55
       ],
-      "longest_wait_ms": 1.82,
-      "expected_backlog": 17926,
+      "longest_wait_ms": 1.92,
+      "expected_backlog": 18028,
       "expected_drain_ms": 4.0
     },
     "5x": {
       "bursts": 15,
       "undrained": 0,
       "peak_backlog": [
-        69298,
-        71821
+        69159,
+        72334
       ],
       "drain_ms": [
-        11.77,
-        22.17
+        11.54,
+        12.75
       ],
-      "longest_wait_ms": 7.84,
-      "expected_backlog": 71704,
+      "longest_wait_ms": 7.17,
+      "expected_backlog": 72113,
       "expected_drain_ms": 16.0
     },
     "10x": {
       "bursts": 5,
       "undrained": 0,
       "peak_backlog": [
-        161050,
-        162069
+        162008,
+        162305
       ],
       "drain_ms": [
-        27.44,
-        28.23
+        27.51,
+        28.15
       ],
-      "longest_wait_ms": 16.18,
-      "expected_backlog": 161333,
+      "longest_wait_ms": 15.91,
+      "expected_backlog": 162254,
       "expected_drain_ms": 36.0
     }
   },
   "model_differs_percent": {
-    "2x": 10.0,
-    "5x": 5.1,
-    "10x": 4.6
+    "2x": 6.0,
+    "5x": 5.9,
+    "10x": 4.8
   },
   "projection": {
     "factor": 100,
-    "messages": 448148,
+    "messages": 450705,
     "trusted": true,
     "kind": "arithmetic over measured service times, not processed at this rate",
     "bursts": 5,
     "undrained": 0,
     "peak_backlog": [
-      444095,
-      444277
+      446660,
+      446750
     ],
     "drain_ms": [
-      75.11,
-      78.2
+      75.12,
+      76.54
     ],
-    "longest_wait_ms": 43.91,
-    "expected_backlog": 443667,
+    "longest_wait_ms": 43.43,
+    "expected_backlog": 446198,
     "expected_drain_ms": 99.0,
     "required_capacity_per_s": {
-      "drain in 1 ms": 301752989,
-      "drain in 10 ms": 46948842,
-      "drain in 100 ms": 8918372
+      "drain in 1 ms": 303474697,
+      "drain in 10 ms": 47216710,
+      "drain in 100 ms": 8969250
     }
   },
   "verdict": "MET"

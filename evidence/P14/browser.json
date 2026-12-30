@@ -3,16 +3,16 @@
   "check": "browser",
   "command": [
     "tools/bf",
-    "test",
-    "browser"
+    "verify",
+    "P15"
   ],
-  "recorded_utc": "2026-12-30T04:06:31Z",
-  "elapsed_s": 131.77,
+  "recorded_utc": "2026-12-30T04:59:24Z",
+  "elapsed_s": 130.83,
   "source": {
-    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
+    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "e70dc994cd2535c752c2cc1f1b8fd1c453e5fa8535bbf6ce436b9b274e4a680c"
+    "diff_sha256": "094a4892318518b15bbdc432d5c2074e4a0dfb2192b850012b35d582f5961191"
   },
   "browsers": {
     "chromium": {

@@ -73,11 +73,11 @@ The gate run, on an i5-1135G7. Full tables: `evidence/P15/overload/summary.md` a
 | Coverage | Core 99.6% of 3,279 lines and 89.6% of 3,508 branches |
 | Planted defects | 30 of 30 caught |
 | Fuzzing, 30 minutes per target | 895 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
-| Soak, 2 hours | 738 million messages, 15,718 recoveries, 340 million positions and 755 whole books equal to the reference, 44 journals replayed. Memory +1.25%. Uncertain for 161 ms at most, READY 98.1% of the time |
-| Security | No secret in 86 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
+| Soak, 2 hours | 738 million messages, 15,653 recoveries, 340 million positions and 745 whole books equal to the reference, 43 journals replayed. Memory +0.90%. Uncertain for 141 ms at most, READY 98.1% of the time |
+| Security | No secret in 88 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
 | Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 12 and 29 ms (median), 30 ms at worst |
-| 100 times capacity for 0.5 ms, projected | 444,000 messages waiting, 75 ms to drain. Draining within 10 ms would need 47 M messages/s |
-| 100 M messages in one engine | 12.3 M messages/s over 100 million. A change of session costs 3.0 ms with 50,000 open orders |
+| 100 times capacity for 0.5 ms, projected | 447,000 messages waiting, 75 ms to drain. Draining within 10 ms would need 47 M messages/s |
+| 100 M messages in one engine | 12.9 M messages/s over 100 million. A change of session costs 2.8 ms with 50,000 open orders |
 
 The two hours are uninterrupted. An earlier soak, on the source of the hardening phase, passed too, but the laptop was suspended for 81 minutes in the middle of it.
 
