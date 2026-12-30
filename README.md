@@ -18,7 +18,7 @@ Measured on one laptop, an i5-1135G7. Ratios compare time per update with the fa
 - **A repaired book is not a repaired history.** After one lost message, a rule that forgets this let a trade counter act 452 times on incomplete counts. [The run, message by message](docs/case-studies/lost-message.md)
 - **The engine** handles 9.0 million messages per second on one core. At half that load, half of the updates are visible within 115 ns and 99% within 0.6 µs. The target for the slowest 0.1% is missed. Over runs ten times as long the 99% point lay between 0.4 and 5.8 µs, against a target of 3 µs.
 
-Three of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets)
+Four of sixteen performance targets are missed. The chosen layout needs 35% fewer cycles per change than the hand-written book. [All of them](docs/TRACEABILITY.md#performance-targets). [Final audit](docs/reports/BOOKFORGE-FINAL-AUDIT.md), [before and after](docs/reports/BOOKFORGE-BEFORE-AFTER.md)
 
 ## How it works
 

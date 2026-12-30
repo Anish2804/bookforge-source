@@ -6,13 +6,13 @@
     "verify",
     "P18"
   ],
-  "recorded_utc": "2026-12-29T14:39:32Z",
-  "elapsed_s": 9.04,
+  "recorded_utc": "2026-12-30T07:41:02Z",
+  "elapsed_s": 11.49,
   "source": {
-    "commit": "d6199709ea7c0f4582518b7887a4947931e84ea4",
+    "commit": "88f6547512db287216f407f61246da8a886ec0d6",
     "branch": "feature/bookforge-core",
-    "dirty": true,
-    "diff_sha256": "88e48820d95839c2100307d58d8285118e1cb2d64a7c2e09985bbd84a9451907"
+    "dirty": false,
+    "diff_sha256": null
   },
   "checks": {
     "gates": {
@@ -35,13 +35,23 @@
       "question": "The frozen choice is unchanged, was committed before its evaluation, and used no reserved session early.",
       "problems": []
     },
+    "generalization": {
+      "question": "The second rule follows from its development timings and was fixed, after its protocol, before the one evaluation.",
+      "problems": []
+    },
+    "counters": {
+      "question": "Counted events belong to the programs that exist now, and the verdict follows from the raw trials.",
+      "problems": []
+    },
     "fixtures": {
       "question": "Hand-made and pinned inputs are the ones that were committed.",
       "problems": []
     },
     "statements": {
       "question": "",
-      "problems": []
+      "problems": [
+        "the README does not say that 4 of 16 targets are missed"
+      ]
     },
     "privacy": {
       "question": "No tracked file names this machine's directories or a private address, and none is a binary that does not belong here.",
@@ -71,6 +81,7 @@
       "NET-01",
       "REC-01",
       "RPL-01",
+      "PRF-02",
       "API-01",
       "WEB-01",
       "WEB-02",
@@ -83,16 +94,13 @@
     "PARTIAL": [
       "BEN-01",
       "PRF-01"
-    ],
-    "BLOCKED": [
-      "PRF-02"
     ]
   },
   "targets": {
-    "MET": 11,
+    "MET": 12,
     "MISSED": 4,
     "INCONCLUSIVE": 0,
-    "UNMEASURED": 1
+    "UNMEASURED": 0
   },
-  "verdict": "PASS"
+  "verdict": "FAIL"
 }
