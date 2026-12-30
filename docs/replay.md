@@ -29,7 +29,7 @@ A directory of numbered segments of up to 8 MiB. Each holds a header with the fu
 
 Existing bytes are never changed. A restarted writer syncs the old tail and opens a new segment.
 
-`JournalWriter` syncs inside `append` when a segment is full, four times in all, so its caller waits for the disk. `BackgroundJournal` gives this work to a thread of its own, for callers that must not wait. The files are the same byte for byte.
+`JournalWriter` syncs inside `append` when a segment is full, four times in all, so its caller waits for the disk. `BackgroundJournal` gives this work to a thread of its own, for callers that must not wait. The files are the same byte for byte. Its caller still waits when the disk falls behind by a full ring, 16 MiB by default.
 
 | | `JournalWriter` | `BackgroundJournal` |
 |---|---|---|
@@ -62,7 +62,7 @@ Checkpoint interval against seek time, for the demonstration (9.7 MB journal):
 |---:|---:|---:|---:|
 | 8,000 | 5.8 MB | 1.8 ms | 7.2 ms |
 | 2,000 | 20.2 MB | 1.0 ms | 6.1 ms |
-| 500 | 78.3 MB | 0.8 ms | 5.8 ms |
+| 500 | 78.3 MB | 0.8 ms | 5.7 ms |
 
 Below about 2,000 inputs, loading the state costs more than replaying, so more checkpoints mostly cost disk space. The files were in the page cache; a cold disk adds its own read time.
 

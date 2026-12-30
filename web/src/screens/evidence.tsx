@@ -200,7 +200,7 @@ function Engine({ data }: { data: Summary }) {
               </tbody>
             </table>
           </Scroll>
-          <p className="small">The second thread for the disk was adopted. Receiving many packets per call was not, because it costs more when one packet waits, which is the usual case.</p>
+          <p className="small">The second thread for the disk was adopted. It hides the drive&rsquo;s pauses, not a drive that is too slow for the feed. Receiving many packets per call was not, because it costs more when one packet waits, which is the usual case.</p>
           <Provenance source={io.source} />
         </div>
       </div>

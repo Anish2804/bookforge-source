@@ -205,6 +205,21 @@
    "old": "            if (at - seen_head_ == slots_.size()) return nullptr;\n",
    "new": "",
    "test": "concurrency"
+  },
+  {
+   "name": "packed-id-overwrites-its-neighbour",
+   "file": "include/bookforge/book/layout/packed_ids.hpp",
+   "old": "(load(i) & ~kEntry) | value",
+   "new": "value",
+   "test": "layouts",
+   "defines": ["BF_IDS=PackedIds", "BF_QUEUE=LinkedQueue"]
+  },
+  {
+   "name": "background-journal-reads-past-the-end-mark",
+   "file": "src/replay/background_journal.cpp",
+   "old": "if (skip >= sizeof(Entry)) {",
+   "new": "if (false) {",
+   "test": "background_journal"
   }
  ]
 }
