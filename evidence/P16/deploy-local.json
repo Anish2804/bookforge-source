@@ -3,21 +3,21 @@
   "check": "deploy-local",
   "command": [
     "tools/bf",
-    "test",
-    "deploy-local"
+    "verify",
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T19:46:37Z",
-  "elapsed_s": 142.86,
+  "recorded_utc": "2026-12-30T07:32:21Z",
+  "elapsed_s": 148.15,
   "source": {
-    "commit": "1da3c077d58e65dec1cb93d1e5f3da1291d5358d",
+    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "f04484acb7f14e7f4a1e033cc2d6ff6e00e118f9bdd0b08f5239338de0e09690"
+    "diff_sha256": "d02062af1866c53ac2edf1546c4b1a809e36c801d7310fcaaf6cceb093510673"
   },
-  "commit": "1da3c077d58e65dec1cb93d1e5f3da1291d5358d",
+  "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
   "native": {
-    "release": "0.2.0-08e63df9b6ff",
-    "stop_s": 0.22
+    "release": "0.2.1-9dc50c0ca31f",
+    "stop_s": 0.17
   },
   "offline_copy": {
     "offline copy, chromium": 18,
@@ -25,7 +25,7 @@
     "offline copy, webkit": 18
   },
   "containers": {
-    "healthy_after_s": 17.4,
+    "healthy_after_s": 18.4,
     "limits": {
       "service": {
         "user": "10001:10001",

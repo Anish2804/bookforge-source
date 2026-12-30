@@ -3,22 +3,22 @@
   "check": "rollback",
   "command": [
     "tools/bf",
-    "test",
-    "rollback"
+    "verify",
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T19:48:10Z",
-  "elapsed_s": 67.05,
+  "recorded_utc": "2026-12-30T07:32:53Z",
+  "elapsed_s": 32.04,
   "source": {
-    "commit": "1da3c077d58e65dec1cb93d1e5f3da1291d5358d",
+    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "2704b89d4f9e4f78ce699c8ae2d097259ba5ebabf03872a64795d48c3c94a01b"
+    "diff_sha256": "3c2457eb96f69157b7f51c1edb5f6afee4a293fcc250e0fa7c44e6f30e05850b"
   },
-  "from": "0.2.1-090cf9c6adee",
-  "to": "0.2.0-08e63df9b6ff",
-  "rollback_s": 9.5,
+  "from": "0.2.2-4dba29c32f9a",
+  "to": "0.2.1-9dc50c0ca31f",
+  "rollback_s": 5.2,
   "refused": {
-    "engine does not run": "not installed, the running release is unchanged: [Errno 8] Exec format error: '$REPO/artifacts/rollback-pbi96",
+    "engine does not run": "not installed, the running release is unchanged: [Errno 8] Exec format error: '$REPO/artifacts/rollback-d7tt8",
     "file changed after signing off": "files differ from their digest: ['build/release/bf_replay']",
     "half an archive": "truncated.tar.gz cannot be unpacked: Compressed file ended before the end-of-stream marker was reached"
   },
@@ -26,17 +26,17 @@
     {
       "action": "install",
       "from": null,
-      "to": "0.2.0-08e63df9b6ff"
+      "to": "0.2.1-9dc50c0ca31f"
     },
     {
       "action": "install",
-      "from": "0.2.0-08e63df9b6ff",
-      "to": "0.2.1-090cf9c6adee"
+      "from": "0.2.1-9dc50c0ca31f",
+      "to": "0.2.2-4dba29c32f9a"
     },
     {
       "action": "rollback",
-      "from": "0.2.1-090cf9c6adee",
-      "to": "0.2.0-08e63df9b6ff"
+      "from": "0.2.2-4dba29c32f9a",
+      "to": "0.2.1-9dc50c0ca31f"
     }
   ],
   "catalog": "the newer schema was refused by the earlier release; the backup of the switch returned and later results were added from manifests",

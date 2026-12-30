@@ -3,65 +3,65 @@
   "check": "builds",
   "command": [
     "tools/bf",
-    "bench",
-    "builds"
+    "verify",
+    "P16"
   ],
-  "recorded_utc": "2026-12-29T15:51:36Z",
-  "elapsed_s": 30.91,
+  "recorded_utc": "2026-12-30T07:19:24Z",
+  "elapsed_s": 30.55,
   "source": {
-    "commit": "4d3f52303eeb075451044e75156e955d2c592b0c",
+    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "9277f7a791c7576fe52cb9f462cbd720dff34f884a41466bcc969372504d143c"
+    "diff_sha256": "62ab28c22e1d4c29fcaf039c7ec1f66d26bf47aed42269888d2f1ff9581bc52c"
   },
-  "campaign": "builds-20261229T155105Z",
+  "campaign": "builds-20261230T071854Z",
   "report": "evidence/P16/builds/summary.md",
   "ns_per_message": {
     "balanced": {
-      "plain": 128.2,
-      "release": 111.44,
-      "pgo": 101.85
+      "plain": 127.97,
+      "release": 111.83,
+      "pgo": 101.16
     },
     "distant": {
-      "plain": 131.33,
-      "release": 115.74,
-      "pgo": 104.43
+      "plain": 130.76,
+      "release": 115.03,
+      "pgo": 104.25
     }
   },
   "reference": "plain",
   "against_reference": {
     "release": {
       "balanced": {
-        "ratio": 0.8712,
+        "ratio": 0.8731,
         "ci95": [
-          0.8654,
-          0.8771
+          0.8684,
+          0.8777
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.8809,
+        "ratio": 0.8771,
         "ci95": [
-          0.872,
-          0.89
+          0.8723,
+          0.882
         ],
         "n": 10
       }
     },
     "pgo": {
       "balanced": {
-        "ratio": 0.7958,
+        "ratio": 0.7891,
         "ci95": [
-          0.7898,
-          0.8018
+          0.7844,
+          0.7938
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.7996,
+        "ratio": 0.7955,
         "ci95": [
-          0.7893,
-          0.8099
+          0.7874,
+          0.8036
         ],
         "n": 10
       }
@@ -72,33 +72,33 @@
     "pgo": true
   },
   "engine_text_bytes": {
-    "plain": 331149,
-    "release": 219608,
-    "pgo": 224936
+    "plain": 394175,
+    "release": 270474,
+    "pgo": 273204
   },
   "clean_build_s": {
-    "plain": 62.1,
-    "release": 67.8,
-    "pgo": 70.2
+    "plain": 63.2,
+    "release": 68.9,
+    "pgo": 72.1
   },
   "unit_tests": {
     "plain": {
-      "binaries": 23,
-      "tests": 187,
+      "binaries": 24,
+      "tests": 197,
       "failed": 0,
-      "checks": 2563409
+      "checks": 2568705
     },
     "release": {
-      "binaries": 23,
-      "tests": 187,
+      "binaries": 24,
+      "tests": 197,
       "failed": 0,
-      "checks": 2563409
+      "checks": 2568705
     },
     "pgo": {
-      "binaries": 23,
-      "tests": 187,
+      "binaries": 24,
+      "tests": 197,
       "failed": 0,
-      "checks": 2563409
+      "checks": 2568705
     }
   }
 }
