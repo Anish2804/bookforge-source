@@ -1,0 +1,98 @@
+{
+  "phase": "P18",
+  "check": "audit",
+  "command": [
+    "tools/bf",
+    "verify",
+    "P18"
+  ],
+  "recorded_utc": "2026-12-29T14:39:32Z",
+  "elapsed_s": 9.04,
+  "source": {
+    "commit": "d6199709ea7c0f4582518b7887a4947931e84ea4",
+    "branch": "feature/bookforge-core",
+    "dirty": true,
+    "diff_sha256": "88e48820d95839c2100307d58d8285118e1cb2d64a7c2e09985bbd84a9451907"
+  },
+  "checks": {
+    "gates": {
+      "question": "Each gate ran the commands of the present roadmap on the present sources, after the gates it builds on.",
+      "problems": []
+    },
+    "verdicts": {
+      "question": "No record says FAIL, and none that counts tests counted none.",
+      "problems": []
+    },
+    "files_intact": {
+      "question": "Every campaign directory still has the bytes it was signed off with, and nothing beside them.",
+      "problems": []
+    },
+    "numbers": {
+      "question": "Percentiles from the raw histograms and ratios from the raw trials, against the published ones.",
+      "problems": []
+    },
+    "selection": {
+      "question": "The frozen choice is unchanged, was committed before its evaluation, and used no reserved session early.",
+      "problems": []
+    },
+    "fixtures": {
+      "question": "Hand-made and pinned inputs are the ones that were committed.",
+      "problems": []
+    },
+    "statements": {
+      "question": "",
+      "problems": []
+    },
+    "privacy": {
+      "question": "No tracked file names this machine's directories or a private address, and none is a binary that does not belong here.",
+      "problems": []
+    },
+    "release": {
+      "question": "The package on disk is the recorded one, and the public page is that package.",
+      "problems": []
+    },
+    "online": {
+      "question": "The page answers now with the published release, and cited sources still exist.",
+      "problems": []
+    }
+  },
+  "requirements": {
+    "VERIFIED": [
+      "ENV-01",
+      "BLD-01",
+      "DOM-01",
+      "DOM-02",
+      "DAT-01",
+      "DAT-02",
+      "REF-01",
+      "LAY-01",
+      "SEL-01",
+      "SEL-02",
+      "NET-01",
+      "REC-01",
+      "RPL-01",
+      "API-01",
+      "WEB-01",
+      "WEB-02",
+      "HRD-01",
+      "DEL-01",
+      "PUB-01",
+      "DOC-01",
+      "AUD-01"
+    ],
+    "PARTIAL": [
+      "BEN-01",
+      "PRF-01"
+    ],
+    "BLOCKED": [
+      "PRF-02"
+    ]
+  },
+  "targets": {
+    "MET": 11,
+    "MISSED": 4,
+    "INCONCLUSIVE": 0,
+    "UNMEASURED": 1
+  },
+  "verdict": "PASS"
+}

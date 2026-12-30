@@ -28,7 +28,7 @@ BEN-01 and PRF-01, explained in [requirements](BOOKFORGE-REQUIREMENTS-STATUS.md)
 
 ## Known fault
 
-`tools/bf evidence audit` counts its own failed record from the run before as a finding. Remove `evidence/P18/audit.json` and `evidence/P18/verify.json` after a failure. The remedy is to leave that directory out of the check, with a test, in the next version.
+`tools/bf evidence audit` counts its own failed record from the run before as a finding. After a failure, correct the cause, put the last passing `evidence/P18` back from git and run it again. It then writes its new result there. The remedy is to leave that directory out of the check, with a test, in the next version.
 
 ## By design
 
