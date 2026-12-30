@@ -6,13 +6,13 @@
     "verify",
     "P18"
   ],
-  "recorded_utc": "2026-12-29T14:39:32Z",
-  "elapsed_s": 9.04,
+  "recorded_utc": "2026-12-30T07:45:18Z",
+  "elapsed_s": 12.27,
   "source": {
-    "commit": "d6199709ea7c0f4582518b7887a4947931e84ea4",
+    "commit": "659621ef1dcde54c8e9048eb0548485e33fd151f",
     "branch": "feature/bookforge-core",
-    "dirty": true,
-    "diff_sha256": "88e48820d95839c2100307d58d8285118e1cb2d64a7c2e09985bbd84a9451907"
+    "dirty": false,
+    "diff_sha256": null
   },
   "checks": {
     "gates": {
@@ -33,6 +33,14 @@
     },
     "selection": {
       "question": "The frozen choice is unchanged, was committed before its evaluation, and used no reserved session early.",
+      "problems": []
+    },
+    "generalization": {
+      "question": "The second rule follows from its development timings and was fixed, after its protocol, before the one evaluation.",
+      "problems": []
+    },
+    "counters": {
+      "question": "Counted events belong to the programs that exist now, and the verdict follows from the raw trials.",
       "problems": []
     },
     "fixtures": {
@@ -71,6 +79,7 @@
       "NET-01",
       "REC-01",
       "RPL-01",
+      "PRF-02",
       "API-01",
       "WEB-01",
       "WEB-02",
@@ -83,16 +92,13 @@
     "PARTIAL": [
       "BEN-01",
       "PRF-01"
-    ],
-    "BLOCKED": [
-      "PRF-02"
     ]
   },
   "targets": {
-    "MET": 11,
+    "MET": 12,
     "MISSED": 4,
     "INCONCLUSIVE": 0,
-    "UNMEASURED": 1
+    "UNMEASURED": 0
   },
   "verdict": "PASS"
 }
