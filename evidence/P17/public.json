@@ -3,21 +3,21 @@
   "check": "public",
   "command": [
     "tools/bf",
-    "test",
-    "public"
+    "verify",
+    "P17"
   ],
-  "recorded_utc": "2026-12-29T19:28:24Z",
-  "elapsed_s": 46.52,
+  "recorded_utc": "2026-12-30T07:40:46Z",
+  "elapsed_s": 40.07,
   "source": {
-    "commit": "95c35d9e53e97a04feb1585fb667601c2e876913",
+    "commit": "151e20535a74c5e5b64d8a270e7ce5a55728d71e",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "94a3857e0907b1c9dbbc54b9636e38c2b6f8bd1a4b204585e5d06dc9d430c2b8"
+    "diff_sha256": "6d14801a8002a11204e8bea4a2c3d9adf44c45109d8cdfa84fce006b16b94b04"
   },
   "url": "https://anish2804.github.io/bookforge-demo/",
-  "version": "0.2.0",
-  "source_commit": "95c35d9e53e97a04feb1585fb667601c2e876913",
-  "site_sha256": "77f6d3c7e9cc1949d4ac9dbc570e2576ecca4983497f50d330b6280200e8a942",
+  "version": "0.2.1",
+  "source_commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
+  "site_sha256": "f1c4aad14e1137e6a6f636cd9e2cef94af2d95d303a1c49497144767408cc687",
   "files_equal": 38,
   "browsers": {
     "chromium": {
