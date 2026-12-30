@@ -16,5 +16,5 @@ Source commit of the package: `c3bc135`. Page digest: `f1c4aad14e1137e6`. Comman
 
 - The source repository is private. Only the page is public.
 - No image is in a registry.
-- The hosted workflow was not started, because the remaining free allowance could not be read.
+- The hosted workflow was not started, because the remaining free allowance could not be read. It starts by itself on a pull request, so the one for 0.2.1 was opened with that run skipped.
 - One architecture, x86-64 Linux.
