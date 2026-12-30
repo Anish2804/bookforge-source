@@ -23,6 +23,7 @@ All nineteen gates pass on the released source. 22 of 24 requirements are verifi
 |---|---|
 | The page said that recording holds the engine up for a fraction of a millisecond "at most". On a tired drive it was 61 ms | Page and documents state the condition, the drain target changed to missed ([a tired drive](../results/journal-drive.md)) |
 | The README still counted three missed targets | The audit gate refused it. Now four |
+| After a failure the audit reads its own failed record and can never pass again | Not corrected in 0.2.1, because a change to the tools makes every gate run again. The failed record (commit `3f3aa1e`) was removed and the audit started afresh. All twelve checks ran |
 | `service restore` could report success and leave an empty catalog | Refused before anything is made, with tests |
 | The page reported a changed best price for the wrong events | Corrected in 0.2.0, with a test that failed first |
 | No planted defect covered the packed id table or the journal's ring | Two added, 30 of 30 caught |

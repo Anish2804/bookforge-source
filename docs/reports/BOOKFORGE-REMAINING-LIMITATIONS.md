@@ -26,6 +26,10 @@ BEN-01 and PRF-01, explained in [requirements](BOOKFORGE-REQUIREMENTS-STATUS.md)
 | Hardware counters for the whole engine | Yes | One run of `perf` with the owner's password |
 | Review, attack or use by somebody else | Yes | Somebody else |
 
+## Known fault
+
+`tools/bf evidence audit` counts its own failed record from the run before as a finding. Remove `evidence/P18/audit.json` and `evidence/P18/verify.json` after a failure. The remedy is to leave that directory out of the check, with a test, in the next version.
+
 ## By design
 
 - Synthetic data. The project makes no statement about real markets or profit.
