@@ -6,24 +6,24 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:57:13Z",
-  "elapsed_s": 0.94,
+  "recorded_utc": "2026-12-30T13:26:20Z",
+  "elapsed_s": 0.95,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "8e1ecbadf7b4a4ef0c8bf26386bb57e88312095dd011acdc0dc5124e7e76b7f0"
+    "diff_sha256": "bf08fa493e6e3503475d8c6c303e61f99d2a78fee715b225e46f08b2b6333f7d"
   },
-  "initial_javascript_gzip": 85756,
+  "initial_javascript_gzip": 85798,
   "javascript_budget": 256000,
   "initial_scripts": {
-    "index-BiLBshrm.js": 85552
+    "index-D_KATrR3.js": 85594
   },
   "styles_gzip": 4457,
   "module_gzip": 450274,
-  "first_scenario_gzip": 556500,
+  "first_scenario_gzip": 556762,
   "first_scenario_budget": 5242880,
   "files": 37,
-  "site_bytes": 3033122,
+  "site_bytes": 3042033,
   "verdict": "PASS"
 }

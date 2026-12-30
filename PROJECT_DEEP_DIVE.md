@@ -1,6 +1,6 @@
 # BookForge handbook
 
-The whole project in one document, from the business problem to interview preparation. Sections A to L can be read alone. Reference details live in [docs](docs/) and are linked instead of repeated.
+The whole project in one document, from the business problem to operation. Sections A to L can be read alone. Reference details live in [docs](docs/) and are linked instead of repeated.
 
 All market data in this project is synthetic. All native timings come from one laptop. The figures are copied from `evidence/` by `tools/bf docs render` and checked by `tools/bf docs verify`.
 
@@ -72,10 +72,6 @@ Order-book benchmarks, ITCH parsers, dual-line merging and layout tuning all exi
 | Use real exchange data | Needs a licence. The seven lab scenarios have no order identity, so inventing it would fabricate evidence. [ADR 4](docs/adr/0004-data-and-splits.md) |
 | Pause everything on any gap | Safe, and stops consumers that are not affected |
 | Rewrite the core in TypeScript for the page | A second implementation to verify. [ADR 9](docs/adr/0009-browser-build.md) |
-
-### Role evidence
-
-Two public job descriptions shaped the scope: a [low-latency role](https://www.janestreet.com/join-jane-street/position/6254435002/) that asks for hardware profiling and an [execution role](https://www.imc.com/in/careers/jobs/4983375101) that joins market data with execution. They show what such teams value. They promise nothing. [The career map](docs/career.md) links each skill to code and evidence.
 
 ## C. The story without technology
 
@@ -363,7 +359,7 @@ N orders, L price levels, S span of prices.
 
 One bit per tick says whether the level holds orders. Prices 64 to 127 share word 1. To find the next ask after the best one empties, mask the bits below it and count trailing zeros. One instruction looks at 64 prices.
 
-A vector version that looks at 256 prices at once was built and measured. It is slower, 3.4% on the balanced workload, because the next level is usually near. It stays out of the engine.
+A vector version that looks at 256 prices at once was built and measured. It is slower, 2.1% on the balanced workload, because the next level is usually near. It stays out of the engine.
 
 ### Slots and generations
 
@@ -451,18 +447,18 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 | Book | Time per update | p50 | p99 | p99.9 |
 |---|---:|---:|---:|---:|
-| B0, sorted maps and lists | 152 ns | 152 ns | 392 ns | 646 ns |
-| B1, sorted arrays | 90.2 ns | 102 ns | 242 ns | 470 ns |
-| B2, hand-written bitmap ladder | 31.2 ns | 49 ns | 114 ns | 287 ns |
+| B0, sorted maps and lists | 153 ns | 153 ns | 397 ns | 658 ns |
+| B1, sorted arrays | 91.4 ns | 102 ns | 244 ns | 472 ns |
+| B2, hand-written bitmap ladder | 32.2 ns | 49 ns | 113 ns | 287 ns |
 
 10 million timed updates each, one book, already decoded events. Single times include about 12 ns for the timer.
 
 ### The engine
 
-- 9.0 million messages per second with one message per datagram, decoding and publishing included.
-- From scheduled arrival to visible view at half load: p50 115 ns, p99 0.6 µs, p99.9 12.7 µs.
+- 8.9 million messages per second with one message per datagram, decoding and publishing included.
+- From scheduled arrival to visible view at half load: p50 115 ns, p99 0.7 µs, p99.9 14.5 µs.
 - 10% less time per message than the same engine with the hand-written book.
-- Two partitions reach 1.84 times one, four reach 2.80 times.
+- Two partitions reach 1.84 times one, four reach 2.77 times.
 - 100 million messages in one engine without slowing down.
 
 ### Targets
@@ -481,7 +477,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 - The first fallback for unknown workloads lost to the hand-written book. The [second](docs/results/selection-generalization-v1.md) wins on time per update and missed three of four targets at p99.
 - The vector bitmap scan is slower than the plain one.
 - A page that plays a recording on the same laptop raises p99 at half load several times.
-- Link-time optimization saves the engine 13% of its time per message. The release preset uses it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
+- Link-time optimization saves the engine 12% of its time per message. The release preset uses it. [ADR 11](docs/adr/0011-one-reproducible-package.md)
 
 ### Reproduce a number
 
@@ -517,16 +513,16 @@ Real cases from this repository, with the commit that fixed them.
 
 ### Gates
 
-`tools/bf verify PNN` runs the gate of a phase and every earlier gate whose sources changed. A gate that skips a test fails.
+`tools/bf verify PNN` runs the gate of a phase and every earlier gate whose sources changed. A gate that finds no tests fails.
 
 | Kind of check | What it covers |
 |---|---|
 | Two references | A readable C++ book and an independent Python model, compared after every event on small traces |
-| Unit tests | 171 native tests, 153 of them also as WebAssembly |
+| Unit tests | 197 native tests, 168 of them also as WebAssembly |
 | Coverage | 99.57% of core lines, 89.62% of branches |
 | Planted defects | 30 of 30 found |
-| Fuzzing | 895 million inputs to eight parsers, no failure |
-| Soak | Two hours with faults and restarts, 738 million messages, every checked state correct |
+| Fuzzing | 921 million inputs to eight parsers, no failure |
+| Soak | Two hours with faults and restarts, 737 million messages, every checked state correct |
 | Sanitizers and Valgrind | Memory, undefined behaviour, races |
 | Browsers | Nine screens in Chromium, Firefox and WebKit, seven widths, keyboard, accessibility rules |
 | Security | Known vulnerabilities, secrets, workflow rules, access tests |
@@ -569,154 +565,11 @@ Real cases from this repository, with the commit that fixed them.
 
 ### Larger scale
 
-More partitions on more cores works today, to 2.80 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
+More partitions on more cores works today, to 2.77 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
 
-## L. Interview preparation
+## L. Where to go on
 
-Everything here can be checked in the repository. Say "in this project" and "on my laptop" where that is the truth.
-
-### Scripts
-
-**30 seconds.** An exchange feed has to be turned into an order book, fast and correctly. BookForge generates 756 memory layouts for that book, checks all of them against a reference and picks one for a workload and memory budget. It also rebuilds the book after lost messages and tells each strategy whether it may act. The most useful result is a failure: the choice did not carry over to new kinds of workload, and I can show why. A second rule repaired the average, but not the slowest 1%.
-
-**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. A second rule, tested on 24 newly drawn workloads, was faster than the best baseline in 21 on average time, and lost 10 of 24 at p99. The engine handles about 9.0 million messages per second on one laptop core.
-
-**2 minutes.** Add recovery: Two lines carry the same messages. If one is lost on both, the partition stops, asks for it again, and after three tries loads a snapshot. The interesting part is that a snapshot repairs the book but not the history. A strategy that counts trades must wait longer. In one recorded run, ignoring this allowed 452 decisions on wrong counts.
-
-**5 minutes.** Add evidence: how a paired block works, why open-loop latency, the prefetch mistake, the observer case with its control. Then open the page and lose message 101.
-
-**10 minutes.** Add design: templates instead of run-time switches, one writer per partition, journal of inputs, the same sources in the browser. Then the missed targets and what to do next.
-
-### Demonstration
-
-1. Open the page. Say that the data are synthetic.
-2. Go to **Recovery**, press **Record this session**, then **Next change** until P is SUSPECT.
-3. Show that GAMMA may still act and why the trade counter waits longer.
-4. Press **Compare book P with an undisturbed run**: it shows that the repaired book is identical.
-5. Go to **Evidence lab** and show the workloads where the choice lost.
-
-**If the network fails:** `tools/bf web build && tools/bf web serve` shows the same page from the laptop. **If the browser fails:** `build/debug/bf_replay tests/golden/traces/fifo_demo.jsonl --states every` prints the queue after each event. Both are deterministic.
-
-### Questions and answers
-
-**C++**
-
-1. *Why templates and not virtual functions?* The layout never changes during a run. A virtual call would cost an indirect jump per operation and stop inlining. The price is one program per layout.
-2. *Where is `noexcept` important here?* In `apply`. A failure is a value, not an exception, so a refused event cannot leave half a change.
-3. *What does RAII mean in this code?* The memory mapping, sockets and files belong to objects that release them when they end, also after an error.
-4. *Common mistake:* passing an element of a vector to `assign` on the same vector. It happened in a test here and showed only with another standard library.
-
-**Memory and cache**
-
-5. *Why split hot and cold fields?* A reduction needs 16 bytes of an order. Stored together, four orders fit in one line. An add writes both parts, so the gain depends on the message mix.
-6. *What do huge pages change?* One address-translation entry covers 2 MiB instead of 4 KiB, so random access misses the table less often. The code records whether it really got them. A request is not a guarantee.
-7. *Follow-up: did you prove the cache effect?* Partly. On the balanced workload the chosen layout has 1.20 branch misses per change against 1.73, and asks the last cache level 0.61 times against 1.08. It also uses huge pages and prefetching, which the hand-written book does not, so the counters do not say how much each choice contributes. [Counts](evidence/P11/book-counters/summary.md)
-
-**Allocators**
-
-8. *Why no `malloc` in the loop?* Its cost varies, and it can enter the kernel. All slots exist from the start. A full pool is a defined refusal.
-9. *How do you know nothing allocates?* The benchmark replaces the allocation functions with counting ones. The count during timed work is 0.
-
-**Algorithms**
-
-10. *Why backward-shift deletion in the hash table?* Orders come and go all day. Markers for deleted entries would lengthen every search until a rebuild, and a rebuild is a pause.
-11. *When does the direct table lose?* With sparse IDs. Its memory follows the range of IDs and not the number of orders.
-12. *Is a hash lookup O(1)?* Expected, not guaranteed. A long cluster makes it slower.
-
-**Concurrency**
-
-13. *Why is the sequence lock's data atomic?* A plain read during a write is a data race, which C++ leaves undefined.
-14. *Why release and acquire and not sequential consistency?* Only one order matters: content before index. The weaker rule states exactly that. On x86 it costs nothing extra; on ARM the stronger rule would.
-15. *Can the reader starve?* Yes, if the writer never pauses. It then gives up and tries again. The writer is never held up.
-16. *Common mistake:* "It works on x86, so the order is right." ThreadSanitizer checks the written rule and not the processor, for the ring's plain slots.
-
-**Operating system and network**
-
-17. *Why did a second active core matter?* Timer interrupts lasted longer and the clock fell slightly. An unrelated process had the same effect.
-18. *What does UDP not give you?* Delivery, order, or a sign that something is missing. Sequence numbers and heartbeats add that.
-19. *How do you tell kernel loss from network loss?* The socket reports its own drop counter. The laboratory records it beside the gaps.
-
-**Feed recovery**
-
-20. *Two copies of one message differ. Which is right?* Neither can be trusted. Before delivery both are held back and a repair is requested. After delivery the book is rebuilt.
-21. *A decision was made, the feed failed and recovered. Is the decision still valid?* No. The generation changed. Checking only the state would miss it.
-22. *Why does BETA stop when ALFA lost a message?* Nobody knows yet whose message it was.
-23. *Why is READY computed and not set?* Several paths lead to it. One function cannot contradict itself.
-
-**Market structure**
-
-24. *Why does a replacement lose its place?* In ITCH it is a new order with a new number. Other venues keep priority when size falls; that would need another profile.
-25. *Who uses queue position?* A strategy that posts orders wants to know how much must trade before its own. Totals per price cannot tell.
-
-**API and storage**
-
-26. *Why an idempotency key?* A client that lost the answer can repeat the request and gets the same job, not a second one.
-27. *What if the service dies after the work and before the database write?* The manifest is there. The next start checks and publishes it without repeating the work.
-28. *Is a service on 127.0.0.1 safe without a login?* No. Any web page in the same browser can send requests to it. Hence the token, Host and Origin checks and the CSRF token.
-
-**Scaling**
-
-29. *A hundred times the load?* This engine would fall behind. In a projection, half a millisecond at that rate leaves 447,000 messages waiting and needs 75 ms to clear. First more partitions on more cores, then batches, then kernel bypass. If one partition alone exceeds one core, its instruments must be split at the source.
-30. *What would unlimited hardware change?* An isolated core, a network card with hardware timestamps, a second host as sender, and counters. The method would stay. The numbers would not.
-
-**Performance method**
-
-31. *Why not average p99 over runs?* The average of quantiles is not the quantile of all samples. I pool the histograms or compare runs in pairs.
-32. *What is coordinated omission?* Sending the next message only after the last one is done hides waiting. Here arrivals follow a fixed schedule and latency starts at the scheduled time.
-33. *How was a counter collected?* Allocations, samples and drops are counted by the program. Cycles, branches and cache misses come from `perf`, switched on for the mutation loop only. Only `perf` had root, and an event that had to share its counter would have failed the run.
-34. *What would invalidate the result?* A timer that costs different amounts for different layouts, a candidate that skips work, test data seen during selection, or another processor.
-
-**Correctness**
-
-35. *How do you prove two layouts equal?* I do not. I compare outcome, flags and best prices after every event and the full state periodically, over many seeds, against two references written separately.
-36. *Why planted defects?* To test the tests. Three real gaps turned up that way.
-
-**Security**
-
-37. *Largest attack surface?* Parsers: packets, journals, archives. They check sizes before use, and they are fuzzed.
-38. *Can a user run a command through the API?* No. A request can name a registered dataset, layout or scenario, never a path or flag.
-
-**Failure**
-
-39. *The disk is full. What happens?* The journal writer stops and says so. The service refuses changes and stays readable. Neither claims to have stored something it has not.
-40. *What do you do first when an alert fires?* Read its line in the runbook. Each alert has one.
-
-**The page**
-
-41. *Why does the page not show browser timings as results?* Coarse clock, other compiler, no huge pages or prefetch. It would look like evidence and be none.
-42. *Why keep only the newest position while dragging?* Queued positions would make the view lag more with each movement.
-
-**Design**
-
-43. *What was hardest to get right?* Recovery after an outage longer than the window. New messages were dropped until the snapshot came, so a second repair was needed. The merger now follows the live stream.
-44. *What would you do differently?* Put the machine's stated limits into the selection from the start. And test in a clean checkout from the first day.
-45. *What would a trading firm still need?* Real data and its licences, certification with a venue, redundancy across hosts, hardware timestamps, risk checks, monitoring around the clock and people on call.
-
-**Ownership**
-
-46. *What did you do yourself?* Answer truthfully about your own part, including the tools that helped, and be ready to change any file on request. A good way to prepare is the drills below.
-
-### Teach-back
-
-Explain each in two minutes without notes, then check it against the code.
-
-1. Why 25% load can have a worse p99 than 50% load.
-2. Why a snapshot is not enough for a trade counter.
-3. Why the reader of `Published` checks the version twice.
-4. Why validation results look better than test results.
-5. Why two disk syncs per commit.
-
-### Debugging drills
-
-Do them on a branch and undo the change afterwards. The merger, recovery, journal and ring drills are planted defects from `configs/mutants.json`, where the exact edit and the test that finds it are listed.
-
-| Subsystem | Break this | Predict, then run |
-|---|---|---|
-| Book | In `ChunkedQueue::unlink`, do not clear the hole | `tools/bf test unit` |
-| Merger | `ring-alias-taken-for-a-duplicate` | `tools/bf test mutants` |
-| Recovery | `old-snapshot-accepted` | `tools/bf test mutants` |
-| Journal | `failed-writer-goes-on` | `tools/bf test mutants` |
-| Concurrency | `full-ring-overwrites` | `tools/bf test mutants` |
-| Service | Skip the digest check before publishing | `tools/bf test api` |
-| Page | Let a slow answer replace a newer one | `tools/bf test browser` |
-| Delivery | Change one byte in an installed release | `tools/bf release rollback` refuses it |
+- [The layout search](docs/case-studies/layout-search.md), [a lost message](docs/case-studies/lost-message.md) and [the observer](docs/case-studies/observer.md): three problems from question to answer
+- [Decisions](docs/README.md#decisions) with what was rejected and what would change them
+- [Remaining limitations](docs/reports/BOOKFORGE-REMAINING-LIMITATIONS.md) and what each would need
+- [Reproduction](docs/reports/BOOKFORGE-REPRODUCTION-GUIDE.md) of a figure or of everything

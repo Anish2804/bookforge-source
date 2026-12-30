@@ -6,13 +6,13 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-30T07:36:31Z",
-  "elapsed_s": 218.2,
+  "recorded_utc": "2026-12-30T16:02:19Z",
+  "elapsed_s": 195.16,
   "source": {
-    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
+    "commit": "71601310cb36f0892907907783f2cd90de35ca7b",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "53c595922977d05d8d63e1886b0630e9587b5311522b65125de0725e3decf814"
+    "diff_sha256": "05cea121f01c9e281abe451d3667e394d2a963c22b14ab86d8463cc8548b26f3"
   },
   "steps": [
     "uv sync --locked",
@@ -21,7 +21,7 @@
   "output": [
     "build release: ok",
     "build debug: ok",
-    "pytest: 140 passed",
+    "pytest: 148 passed",
     "ctest debug /^unit_/: {'binaries': 24, 'tests': 197, 'failed': 0, 'checks': 2568705}",
     "build debug: ok",
     "golden: 3 traces, 23 transitions, both implementations match",
@@ -33,12 +33,12 @@
     "build debug: ok",
     "ctest debug /^unit_replay$/: {'binaries': 1, 'tests': 21, 'failed': 0, 'checks': 14670}",
     "build release: ok",
-    "journal-faults: 192 kills, 43133 acknowledged inputs all intact, full disk: cannot append to segment-00000000.bfj: File too large",
+    "journal-faults: 192 kills, 55766 acknowledged inputs all intact, full disk: cannot append to segment-00000000.bfj: File too large",
     "build release: ok",
-    "api: store: 21 passed in 16.51s in 16.8 s",
-    "api: api: 41 passed, 1 warning in 11.15s in 11.5 s",
-    "api: jobs: 16 passed in 40.73s in 41.0 s",
-    "api: streams: 26 passed in 48.55s in 48.8 s",
+    "api: store: 21 passed in 16.72s in 17.0 s",
+    "api: api: 41 passed, 1 warning in 16.31s in 16.7 s",
+    "api: jobs: 16 passed in 40.05s in 40.3 s",
+    "api: streams: 26 passed in 45.92s in 46.2 s",
     "trace: 24 requirements {'NOT_STARTED': 0, 'IMPLEMENTED': 0, 'PARTIAL': 2, 'VERIFIED': 22, 'FAILED': 0, 'BLOCKED': 0}",
     "ci: passed"
   ],

@@ -1,6 +1,6 @@
 [project]
 name = "bookforge-tools"
-version = "0.2.1"
+version = "0.2.2"
 description = "BookForge reference oracle, data tooling, layout search controller and local service"
 license = "MIT"
 requires-python = ">=3.12"

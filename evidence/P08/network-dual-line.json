@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:14:51Z",
-  "elapsed_s": 48.88,
+  "recorded_utc": "2026-12-30T12:44:03Z",
+  "elapsed_s": 48.89,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "49648e8b9c01aff68fe4cdb9763950985ed32c38a9b73c34f993443aa8beaa84"
+    "diff_sha256": "90e9f0981ab6b9ec78572a5b0bb1863a34168f41e61d893e835ff0840a03120a"
   },
   "scenario": "dual-line",
   "dataset": {
@@ -261,8 +261,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 50888,
-          "duplicates": 49114,
+          "first_copies": 53661,
+          "duplicates": 46341,
           "expired": 0,
           "beyond_window": 0
         },
@@ -280,8 +280,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 49114,
-          "duplicates": 50888,
+          "first_copies": 46341,
+          "duplicates": 53661,
           "expired": 0,
           "beyond_window": 0
         }
@@ -307,11 +307,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 100002,
-        "p50": 81333,
-        "p99": 281411,
-        "max": 393341
+        "p50": 82645,
+        "p99": 283196,
+        "max": 384548
       },
-      "elapsed_s": 0.781023
+      "elapsed_s": 0.78101
     },
     {
       "case": "clean",
@@ -334,8 +334,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 50537,
-          "duplicates": 49465,
+          "first_copies": 43354,
+          "duplicates": 56648,
           "expired": 0,
           "beyond_window": 0
         },
@@ -353,8 +353,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 49465,
-          "duplicates": 50537,
+          "first_copies": 56648,
+          "duplicates": 43354,
           "expired": 0,
           "beyond_window": 0
         }
@@ -380,11 +380,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 100002,
-        "p50": 105219,
-        "p99": 274318,
-        "max": 429982
+        "p50": 75519,
+        "p99": 282476,
+        "max": 374891
       },
-      "elapsed_s": 0.780911
+      "elapsed_s": 0.781004
     },
     {
       "case": "clean",
@@ -407,8 +407,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 51625,
-          "duplicates": 48377,
+          "first_copies": 50580,
+          "duplicates": 49422,
           "expired": 0,
           "beyond_window": 0
         },
@@ -426,8 +426,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 48377,
-          "duplicates": 51625,
+          "first_copies": 49422,
+          "duplicates": 50580,
           "expired": 0,
           "beyond_window": 0
         }
@@ -453,11 +453,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 100002,
-        "p50": 94403,
-        "p99": 275812,
-        "max": 379995
+        "p50": 98030,
+        "p99": 280228,
+        "max": 396604
       },
-      "elapsed_s": 0.780912
+      "elapsed_s": 0.780963
     },
     {
       "case": "clean",
@@ -480,8 +480,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 52902,
-          "duplicates": 47100,
+          "first_copies": 47654,
+          "duplicates": 52348,
           "expired": 0,
           "beyond_window": 0
         },
@@ -499,7 +499,2270 @@
           "truncated": 0,
           "malformed": {},
           "messages": 100002,
-          "first_copies": 47100,
+          "first_copies": 52348,
+          "duplicates": 47654,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 89180,
+        "p99": 282438,
+        "max": 393544
+      },
+      "elapsed_s": 0.780942
+    },
+    {
+      "case": "clean",
+      "seed": 5,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6439,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6444,
+          "send_failures": 0,
+          "received": 6444,
+          "kernel_drops": 0,
+          "bytes": 3619353,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 51518,
+          "duplicates": 48484,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 48484,
+          "duplicates": 51518,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 101147,
+        "p99": 276760,
+        "max": 378020
+      },
+      "elapsed_s": 0.781015
+    },
+    {
+      "case": "clean",
+      "seed": 1,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6495,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6500,
+          "send_failures": 0,
+          "received": 6500,
+          "kernel_drops": 0,
+          "bytes": 3620473,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 48206,
+          "duplicates": 51796,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6482,
+          "send_failures": 0,
+          "received": 6482,
+          "kernel_drops": 0,
+          "bytes": 3620113,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 51796,
+          "duplicates": 48206,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 86481,
+        "p99": 284526,
+        "max": 383138
+      },
+      "elapsed_s": 0.780992
+    },
+    {
+      "case": "clean",
+      "seed": 2,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6503,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6508,
+          "send_failures": 0,
+          "received": 6508,
+          "kernel_drops": 0,
+          "bytes": 3620633,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 47811,
+          "duplicates": 52191,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6472,
+          "send_failures": 0,
+          "received": 6472,
+          "kernel_drops": 0,
+          "bytes": 3619913,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 52191,
+          "duplicates": 47811,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 95726,
+        "p99": 277457,
+        "max": 398702
+      },
+      "elapsed_s": 0.780938
+    },
+    {
+      "case": "clean",
+      "seed": 3,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6445,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6450,
+          "send_failures": 0,
+          "received": 6450,
+          "kernel_drops": 0,
+          "bytes": 3619473,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 50815,
+          "duplicates": 49187,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6505,
+          "send_failures": 0,
+          "received": 6505,
+          "kernel_drops": 0,
+          "bytes": 3620573,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 49187,
+          "duplicates": 50815,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 89648,
+        "p99": 277211,
+        "max": 413575
+      },
+      "elapsed_s": 0.781042
+    },
+    {
+      "case": "clean",
+      "seed": 4,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6440,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6445,
+          "send_failures": 0,
+          "received": 6445,
+          "kernel_drops": 0,
+          "bytes": 3619373,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 49570,
+          "duplicates": 50432,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6476,
+          "send_failures": 0,
+          "received": 6476,
+          "kernel_drops": 0,
+          "bytes": 3619993,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 50432,
+          "duplicates": 49570,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 77574,
+        "p99": 286282,
+        "max": 379475
+      },
+      "elapsed_s": 0.781051
+    },
+    {
+      "case": "clean",
+      "seed": 5,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6439,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6444,
+          "send_failures": 0,
+          "received": 6444,
+          "kernel_drops": 0,
+          "bytes": 3619353,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 46684,
+          "duplicates": 53318,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 53318,
+          "duplicates": 46684,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 100002,
+        "p50": 95290,
+        "p99": 279731,
+        "max": 447304
+      },
+      "elapsed_s": 0.780866
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 1,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6494,
+          "lost_by_schedule": 321,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6178,
+          "send_failures": 0,
+          "received": 6178,
+          "kernel_drops": 0,
+          "bytes": 3441491,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95053,
+          "first_copies": 48609,
+          "duplicates": 46444,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6482,
+          "send_failures": 0,
+          "received": 6482,
+          "kernel_drops": 0,
+          "bytes": 3620113,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 51393,
+          "duplicates": 48609,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95053,
+        "p50": 87838,
+        "p99": 283588,
+        "max": 430469
+      },
+      "elapsed_s": 0.78099
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 2,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6444,
+          "lost_by_schedule": 313,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6136,
+          "send_failures": 0,
+          "received": 6136,
+          "kernel_drops": 0,
+          "bytes": 3437087,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94930,
+          "first_copies": 44792,
+          "duplicates": 50138,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6472,
+          "send_failures": 0,
+          "received": 6472,
+          "kernel_drops": 0,
+          "bytes": 3619913,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 55210,
+          "duplicates": 44792,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 94930,
+        "p50": 90995,
+        "p99": 282425,
+        "max": 371880
+      },
+      "elapsed_s": 0.780971
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 3,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6399,
+          "lost_by_schedule": 305,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6099,
+          "send_failures": 0,
+          "received": 6099,
+          "kernel_drops": 0,
+          "bytes": 3443961,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95166,
+          "first_copies": 43784,
+          "duplicates": 51382,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6505,
+          "send_failures": 0,
+          "received": 6505,
+          "kernel_drops": 0,
+          "bytes": 3620573,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 56218,
+          "duplicates": 43784,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95166,
+        "p50": 83271,
+        "p99": 282617,
+        "max": 388134
+      },
+      "elapsed_s": 0.780752
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 4,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6457,
+          "lost_by_schedule": 312,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6150,
+          "send_failures": 0,
+          "received": 6150,
+          "kernel_drops": 0,
+          "bytes": 3453372,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95424,
+          "first_copies": 47075,
+          "duplicates": 48349,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6476,
+          "send_failures": 0,
+          "received": 6476,
+          "kernel_drops": 0,
+          "bytes": 3619993,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 52927,
+          "duplicates": 47075,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95424,
+        "p50": 93936,
+        "p99": 279798,
+        "max": 387735
+      },
+      "elapsed_s": 0.780966
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 5,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6458,
+          "lost_by_schedule": 316,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6147,
+          "send_failures": 0,
+          "received": 6147,
+          "kernel_drops": 0,
+          "bytes": 3430266,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94774,
+          "first_copies": 48703,
+          "duplicates": 46071,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 51299,
+          "duplicates": 48703,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 94774,
+        "p50": 74546,
+        "p99": 285203,
+        "max": 498345
+      },
+      "elapsed_s": 0.780966
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 1,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6494,
+          "lost_by_schedule": 321,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6178,
+          "send_failures": 0,
+          "received": 6178,
+          "kernel_drops": 0,
+          "bytes": 3441491,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95053,
+          "first_copies": 46723,
+          "duplicates": 48330,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6482,
+          "send_failures": 0,
+          "received": 6482,
+          "kernel_drops": 0,
+          "bytes": 3620113,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 53279,
+          "duplicates": 46723,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95053,
+        "p50": 86794,
+        "p99": 289145,
+        "max": 380055
+      },
+      "elapsed_s": 0.781034
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 2,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6444,
+          "lost_by_schedule": 313,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6136,
+          "send_failures": 0,
+          "received": 6136,
+          "kernel_drops": 0,
+          "bytes": 3437087,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94930,
+          "first_copies": 45273,
+          "duplicates": 49657,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6472,
+          "send_failures": 0,
+          "received": 6472,
+          "kernel_drops": 0,
+          "bytes": 3619913,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 54729,
+          "duplicates": 45273,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 94930,
+        "p50": 87631,
+        "p99": 280291,
+        "max": 394998
+      },
+      "elapsed_s": 0.781041
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 3,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6399,
+          "lost_by_schedule": 305,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6099,
+          "send_failures": 0,
+          "received": 6099,
+          "kernel_drops": 0,
+          "bytes": 3443961,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95166,
+          "first_copies": 51653,
+          "duplicates": 43513,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6505,
+          "send_failures": 0,
+          "received": 6505,
+          "kernel_drops": 0,
+          "bytes": 3620573,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 48349,
+          "duplicates": 51653,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95166,
+        "p50": 81435,
+        "p99": 284349,
+        "max": 458053
+      },
+      "elapsed_s": 0.780935
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 4,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6457,
+          "lost_by_schedule": 312,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6150,
+          "send_failures": 0,
+          "received": 6150,
+          "kernel_drops": 0,
+          "bytes": 3453372,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95424,
+          "first_copies": 47306,
+          "duplicates": 48118,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6476,
+          "send_failures": 0,
+          "received": 6476,
+          "kernel_drops": 0,
+          "bytes": 3619993,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 52696,
+          "duplicates": 47306,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 95424,
+        "p50": 95849,
+        "p99": 278516,
+        "max": 371736
+      },
+      "elapsed_s": 0.780375
+    },
+    {
+      "case": "one-line-loss",
+      "seed": 5,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6458,
+          "lost_by_schedule": 316,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6147,
+          "send_failures": 0,
+          "received": 6147,
+          "kernel_drops": 0,
+          "bytes": 3430266,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94774,
+          "first_copies": 48669,
+          "duplicates": 46105,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 51333,
+          "duplicates": 48669,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 94774,
+        "p50": 82403,
+        "p99": 284765,
+        "max": 429586
+      },
+      "elapsed_s": 0.780791
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 1,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6431,
+          "lost_by_schedule": 6431,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6482,
+          "send_failures": 0,
+          "received": 6482,
+          "kernel_drops": 0,
+          "bytes": 3620113,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781142
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 2,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6470,
+          "lost_by_schedule": 6470,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6472,
+          "send_failures": 0,
+          "received": 6472,
+          "kernel_drops": 0,
+          "bytes": 3619913,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.78092
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 3,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6422,
+          "lost_by_schedule": 6422,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6505,
+          "send_failures": 0,
+          "received": 6505,
+          "kernel_drops": 0,
+          "bytes": 3620573,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.780858
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 4,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6450,
+          "lost_by_schedule": 6450,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6476,
+          "send_failures": 0,
+          "received": 6476,
+          "kernel_drops": 0,
+          "bytes": 3619993,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781102
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 5,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6414,
+          "lost_by_schedule": 6414,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781536
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 1,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6431,
+          "lost_by_schedule": 6431,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6482,
+          "send_failures": 0,
+          "received": 6482,
+          "kernel_drops": 0,
+          "bytes": 3620113,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.780694
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 2,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6470,
+          "lost_by_schedule": 6470,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6472,
+          "send_failures": 0,
+          "received": 6472,
+          "kernel_drops": 0,
+          "bytes": 3619913,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.780872
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 3,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6422,
+          "lost_by_schedule": 6422,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6505,
+          "send_failures": 0,
+          "received": 6505,
+          "kernel_drops": 0,
+          "bytes": 3620573,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781093
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 4,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6450,
+          "lost_by_schedule": 6450,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6476,
+          "send_failures": 0,
+          "received": 6476,
+          "kernel_drops": 0,
+          "bytes": 3619993,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781036
+    },
+    {
+      "case": "one-line-silent",
+      "seed": 5,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6414,
+          "lost_by_schedule": 6414,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 5,
+          "send_failures": 0,
+          "received": 5,
+          "kernel_drops": 0,
+          "bytes": 100,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 0,
+          "first_copies": 0,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6406,
+          "send_failures": 0,
+          "received": 6406,
+          "kernel_drops": 0,
+          "bytes": 3618593,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 100002,
+          "first_copies": 100002,
+          "duplicates": 0,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 0,
+        "p50": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "elapsed_s": 0.781182
+    },
+    {
+      "case": "reorder-and-duplicates",
+      "seed": 1,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6482,
+          "lost_by_schedule": 117,
+          "cut": 0,
+          "duplicated": 308,
+          "reordered": 324,
+          "sent": 6678,
+          "send_failures": 0,
+          "received": 6678,
+          "kernel_drops": 0,
+          "bytes": 3736826,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 103216,
+          "first_copies": 49285,
+          "duplicates": 53931,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6477,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 307,
+          "reordered": 331,
+          "sent": 6789,
+          "send_failures": 0,
+          "received": 6789,
+          "kernel_drops": 0,
+          "bytes": 3797832,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 104912,
+          "first_copies": 50717,
+          "duplicates": 54195,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 98280,
+        "p50": 97243,
+        "p99": 431973,
+        "max": 749597
+      },
+      "elapsed_s": 0.780768
+    },
+    {
+      "case": "reorder-and-duplicates",
+      "seed": 2,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6454,
+          "lost_by_schedule": 147,
+          "cut": 0,
+          "duplicated": 289,
+          "reordered": 306,
+          "sent": 6601,
+          "send_failures": 0,
+          "received": 6601,
+          "kernel_drops": 0,
+          "bytes": 3701513,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 102245,
+          "first_copies": 48686,
+          "duplicates": 53559,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6467,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 346,
+          "reordered": 343,
+          "sent": 6818,
+          "send_failures": 0,
+          "received": 6818,
+          "kernel_drops": 0,
+          "bytes": 3808526,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 105227,
+          "first_copies": 51316,
+          "duplicates": 53911,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 97745,
+        "p50": 84988,
+        "p99": 451301,
+        "max": 952104
+      },
+      "elapsed_s": 0.780951
+    },
+    {
+      "case": "reorder-and-duplicates",
+      "seed": 3,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6382,
+          "lost_by_schedule": 125,
+          "cut": 0,
+          "duplicated": 306,
+          "reordered": 320,
+          "sent": 6568,
+          "send_failures": 0,
+          "received": 6568,
+          "kernel_drops": 0,
+          "bytes": 3732240,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 103121,
+          "first_copies": 47575,
+          "duplicates": 55546,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6500,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 319,
+          "reordered": 348,
+          "sent": 6824,
+          "send_failures": 0,
+          "received": 6824,
+          "kernel_drops": 0,
+          "bytes": 3797041,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 104842,
+          "first_copies": 52427,
+          "duplicates": 52415,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 98137,
+        "p50": 109821,
+        "p99": 461653,
+        "max": 851278
+      },
+      "elapsed_s": 0.781131
+    },
+    {
+      "case": "reorder-and-duplicates",
+      "seed": 4,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6444,
+          "lost_by_schedule": 120,
+          "cut": 0,
+          "duplicated": 325,
+          "reordered": 328,
+          "sent": 6654,
+          "send_failures": 0,
+          "received": 6654,
+          "kernel_drops": 0,
+          "bytes": 3727349,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 102979,
+          "first_copies": 43662,
+          "duplicates": 59317,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6471,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 319,
+          "reordered": 367,
+          "sent": 6795,
+          "send_failures": 0,
+          "received": 6795,
+          "kernel_drops": 0,
+          "bytes": 3804707,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 105078,
+          "first_copies": 56340,
+          "duplicates": 48738,
+          "expired": 0,
+          "beyond_window": 0
+        }
+      ],
+      "delivered": 100002,
+      "next": 100003,
+      "announced": 100003,
+      "complete": true,
+      "gap": {
+        "first": 100003,
+        "count": 0
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 0,
+        "first": 0
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 98250,
+        "p50": 100896,
+        "p99": 439541,
+        "max": 865911
+      },
+      "elapsed_s": 0.780845
+    },
+    {
+      "case": "reorder-and-duplicates",
+      "seed": 5,
+      "problems": [],
+      "transport": "unicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6440,
+          "lost_by_schedule": 124,
+          "cut": 0,
+          "duplicated": 297,
+          "reordered": 320,
+          "sent": 6618,
+          "send_failures": 0,
+          "received": 6618,
+          "kernel_drops": 0,
+          "bytes": 3702096,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 102295,
+          "first_copies": 48008,
+          "duplicates": 54287,
+          "expired": 0,
+          "beyond_window": 0
+        },
+        {
+          "datagrams_built": 6401,
+          "lost_by_schedule": 0,
+          "cut": 0,
+          "duplicated": 315,
+          "reordered": 339,
+          "sent": 6721,
+          "send_failures": 0,
+          "received": 6721,
+          "kernel_drops": 0,
+          "bytes": 3796103,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 104896,
+          "first_copies": 51994,
           "duplicates": 52902,
           "expired": 0,
           "beyond_window": 0
@@ -525,1916 +2788,18 @@
       "reconciled": true,
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
-        "samples": 100002,
-        "p50": 77135,
-        "p99": 289588,
-        "max": 400870
-      },
-      "elapsed_s": 0.781114
-    },
-    {
-      "case": "clean",
-      "seed": 5,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6439,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6444,
-          "send_failures": 0,
-          "received": 6444,
-          "kernel_drops": 0,
-          "bytes": 3619353,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 46739,
-          "duplicates": 53263,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 53263,
-          "duplicates": 46739,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 88206,
-        "p99": 277587,
-        "max": 397126
-      },
-      "elapsed_s": 0.781049
-    },
-    {
-      "case": "clean",
-      "seed": 1,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6495,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6500,
-          "send_failures": 0,
-          "received": 6500,
-          "kernel_drops": 0,
-          "bytes": 3620473,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 49060,
-          "duplicates": 50942,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6482,
-          "send_failures": 0,
-          "received": 6482,
-          "kernel_drops": 0,
-          "bytes": 3620113,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 50942,
-          "duplicates": 49060,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 99560,
-        "p99": 278474,
-        "max": 400967
-      },
-      "elapsed_s": 0.780962
-    },
-    {
-      "case": "clean",
-      "seed": 2,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6503,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6508,
-          "send_failures": 0,
-          "received": 6508,
-          "kernel_drops": 0,
-          "bytes": 3620633,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 52148,
-          "duplicates": 47854,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6472,
-          "send_failures": 0,
-          "received": 6472,
-          "kernel_drops": 0,
-          "bytes": 3619913,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 47854,
-          "duplicates": 52148,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 88807,
-        "p99": 279892,
-        "max": 376396
-      },
-      "elapsed_s": 0.780918
-    },
-    {
-      "case": "clean",
-      "seed": 3,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6445,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6450,
-          "send_failures": 0,
-          "received": 6450,
-          "kernel_drops": 0,
-          "bytes": 3619473,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 51076,
-          "duplicates": 48926,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6505,
-          "send_failures": 0,
-          "received": 6505,
-          "kernel_drops": 0,
-          "bytes": 3620573,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 48926,
-          "duplicates": 51076,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 86183,
-        "p99": 280456,
-        "max": 374713
-      },
-      "elapsed_s": 0.781152
-    },
-    {
-      "case": "clean",
-      "seed": 4,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6440,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6445,
-          "send_failures": 0,
-          "received": 6445,
-          "kernel_drops": 0,
-          "bytes": 3619373,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 47461,
-          "duplicates": 52541,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6476,
-          "send_failures": 0,
-          "received": 6476,
-          "kernel_drops": 0,
-          "bytes": 3619993,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 52541,
-          "duplicates": 47461,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 92610,
-        "p99": 280777,
-        "max": 381798
-      },
-      "elapsed_s": 0.780972
-    },
-    {
-      "case": "clean",
-      "seed": 5,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6439,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6444,
-          "send_failures": 0,
-          "received": 6444,
-          "kernel_drops": 0,
-          "bytes": 3619353,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 48277,
-          "duplicates": 51725,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 51725,
-          "duplicates": 48277,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 100002,
-        "p50": 98224,
-        "p99": 273575,
-        "max": 441827
-      },
-      "elapsed_s": 0.780924
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 1,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6494,
-          "lost_by_schedule": 321,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6178,
-          "send_failures": 0,
-          "received": 6178,
-          "kernel_drops": 0,
-          "bytes": 3441491,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95053,
-          "first_copies": 48465,
-          "duplicates": 46588,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6482,
-          "send_failures": 0,
-          "received": 6482,
-          "kernel_drops": 0,
-          "bytes": 3620113,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 51537,
-          "duplicates": 48465,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95053,
-        "p50": 95869,
-        "p99": 279696,
-        "max": 416837
-      },
-      "elapsed_s": 0.781058
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 2,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6444,
-          "lost_by_schedule": 313,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6136,
-          "send_failures": 0,
-          "received": 6136,
-          "kernel_drops": 0,
-          "bytes": 3437087,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94930,
-          "first_copies": 47971,
-          "duplicates": 46959,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6472,
-          "send_failures": 0,
-          "received": 6472,
-          "kernel_drops": 0,
-          "bytes": 3619913,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 52031,
-          "duplicates": 47971,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 94930,
-        "p50": 86558,
-        "p99": 280059,
-        "max": 381022
-      },
-      "elapsed_s": 0.781012
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 3,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6399,
-          "lost_by_schedule": 305,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6099,
-          "send_failures": 0,
-          "received": 6099,
-          "kernel_drops": 0,
-          "bytes": 3443961,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95166,
-          "first_copies": 44524,
-          "duplicates": 50642,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6505,
-          "send_failures": 0,
-          "received": 6505,
-          "kernel_drops": 0,
-          "bytes": 3620573,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 55478,
-          "duplicates": 44524,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95166,
-        "p50": 102480,
-        "p99": 272600,
-        "max": 381766
-      },
-      "elapsed_s": 0.781044
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 4,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6457,
-          "lost_by_schedule": 312,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6150,
-          "send_failures": 0,
-          "received": 6150,
-          "kernel_drops": 0,
-          "bytes": 3453372,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95424,
-          "first_copies": 48635,
-          "duplicates": 46789,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6476,
-          "send_failures": 0,
-          "received": 6476,
-          "kernel_drops": 0,
-          "bytes": 3619993,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 51367,
-          "duplicates": 48635,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95424,
-        "p50": 85758,
-        "p99": 279165,
-        "max": 430238
-      },
-      "elapsed_s": 0.780959
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 5,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6458,
-          "lost_by_schedule": 316,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6147,
-          "send_failures": 0,
-          "received": 6147,
-          "kernel_drops": 0,
-          "bytes": 3430266,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94774,
-          "first_copies": 46346,
-          "duplicates": 48428,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 53656,
-          "duplicates": 46346,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 94774,
-        "p50": 86598,
-        "p99": 280565,
-        "max": 430610
-      },
-      "elapsed_s": 0.781037
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 1,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6494,
-          "lost_by_schedule": 321,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6178,
-          "send_failures": 0,
-          "received": 6178,
-          "kernel_drops": 0,
-          "bytes": 3441491,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95053,
-          "first_copies": 46359,
-          "duplicates": 48694,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6482,
-          "send_failures": 0,
-          "received": 6482,
-          "kernel_drops": 0,
-          "bytes": 3620113,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 53643,
-          "duplicates": 46359,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95053,
-        "p50": 91958,
-        "p99": 279377,
-        "max": 374939
-      },
-      "elapsed_s": 0.780963
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 2,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6444,
-          "lost_by_schedule": 313,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6136,
-          "send_failures": 0,
-          "received": 6136,
-          "kernel_drops": 0,
-          "bytes": 3437087,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94930,
-          "first_copies": 49042,
-          "duplicates": 45888,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6472,
-          "send_failures": 0,
-          "received": 6472,
-          "kernel_drops": 0,
-          "bytes": 3619913,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 50960,
-          "duplicates": 49042,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 94930,
-        "p50": 87182,
-        "p99": 278819,
-        "max": 375844
-      },
-      "elapsed_s": 0.780775
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 3,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6399,
-          "lost_by_schedule": 305,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6099,
-          "send_failures": 0,
-          "received": 6099,
-          "kernel_drops": 0,
-          "bytes": 3443961,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95166,
-          "first_copies": 46887,
-          "duplicates": 48279,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6505,
-          "send_failures": 0,
-          "received": 6505,
-          "kernel_drops": 0,
-          "bytes": 3620573,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 53115,
-          "duplicates": 46887,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95166,
-        "p50": 92702,
-        "p99": 286830,
-        "max": 419077
-      },
-      "elapsed_s": 0.780947
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 4,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6457,
-          "lost_by_schedule": 312,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6150,
-          "send_failures": 0,
-          "received": 6150,
-          "kernel_drops": 0,
-          "bytes": 3453372,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95424,
-          "first_copies": 47268,
-          "duplicates": 48156,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6476,
-          "send_failures": 0,
-          "received": 6476,
-          "kernel_drops": 0,
-          "bytes": 3619993,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 52734,
-          "duplicates": 47268,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 95424,
-        "p50": 87569,
-        "p99": 279163,
-        "max": 451091
-      },
-      "elapsed_s": 0.780991
-    },
-    {
-      "case": "one-line-loss",
-      "seed": 5,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6458,
-          "lost_by_schedule": 316,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6147,
-          "send_failures": 0,
-          "received": 6147,
-          "kernel_drops": 0,
-          "bytes": 3430266,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94774,
-          "first_copies": 51375,
-          "duplicates": 43399,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 48627,
-          "duplicates": 51375,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 94774,
-        "p50": 67589,
-        "p99": 286114,
-        "max": 405924
-      },
-      "elapsed_s": 0.78099
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 1,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6431,
-          "lost_by_schedule": 6431,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6482,
-          "send_failures": 0,
-          "received": 6482,
-          "kernel_drops": 0,
-          "bytes": 3620113,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781129
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 2,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6470,
-          "lost_by_schedule": 6470,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6472,
-          "send_failures": 0,
-          "received": 6472,
-          "kernel_drops": 0,
-          "bytes": 3619913,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781074
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 3,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6422,
-          "lost_by_schedule": 6422,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6505,
-          "send_failures": 0,
-          "received": 6505,
-          "kernel_drops": 0,
-          "bytes": 3620573,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781201
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 4,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6450,
-          "lost_by_schedule": 6450,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6476,
-          "send_failures": 0,
-          "received": 6476,
-          "kernel_drops": 0,
-          "bytes": 3619993,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.780831
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 5,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6414,
-          "lost_by_schedule": 6414,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781024
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 1,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6431,
-          "lost_by_schedule": 6431,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6482,
-          "send_failures": 0,
-          "received": 6482,
-          "kernel_drops": 0,
-          "bytes": 3620113,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781187
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 2,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6470,
-          "lost_by_schedule": 6470,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6472,
-          "send_failures": 0,
-          "received": 6472,
-          "kernel_drops": 0,
-          "bytes": 3619913,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.780744
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 3,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6422,
-          "lost_by_schedule": 6422,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6505,
-          "send_failures": 0,
-          "received": 6505,
-          "kernel_drops": 0,
-          "bytes": 3620573,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781231
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 4,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6450,
-          "lost_by_schedule": 6450,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6476,
-          "send_failures": 0,
-          "received": 6476,
-          "kernel_drops": 0,
-          "bytes": 3619993,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.781149
-    },
-    {
-      "case": "one-line-silent",
-      "seed": 5,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6414,
-          "lost_by_schedule": 6414,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 5,
-          "send_failures": 0,
-          "received": 5,
-          "kernel_drops": 0,
-          "bytes": 100,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 0,
-          "first_copies": 0,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6406,
-          "send_failures": 0,
-          "received": 6406,
-          "kernel_drops": 0,
-          "bytes": 3618593,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 100002,
-          "first_copies": 100002,
-          "duplicates": 0,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 0,
-        "p50": 0,
-        "p99": 0,
-        "max": 0
-      },
-      "elapsed_s": 0.780937
+        "samples": 97919,
+        "p50": 107832,
+        "p99": 459123,
+        "max": 769797
+      },
+      "elapsed_s": 0.780666
     },
     {
       "case": "reorder-and-duplicates",
       "seed": 1,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
@@ -2451,8 +2816,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 103216,
-          "first_copies": 48080,
-          "duplicates": 55136,
+          "first_copies": 47855,
+          "duplicates": 55361,
           "expired": 0,
           "beyond_window": 0
         },
@@ -2470,8 +2835,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 104912,
-          "first_copies": 51922,
-          "duplicates": 52990,
+          "first_copies": 52147,
+          "duplicates": 52765,
           "expired": 0,
           "beyond_window": 0
         }
@@ -2497,17 +2862,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 98280,
-        "p50": 105851,
-        "p99": 446646,
-        "max": 807193
+        "p50": 108929,
+        "p99": 439411,
+        "max": 758551
       },
-      "elapsed_s": 0.781036
+      "elapsed_s": 0.780914
     },
     {
       "case": "reorder-and-duplicates",
       "seed": 2,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
@@ -2524,8 +2889,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 102245,
-          "first_copies": 47123,
-          "duplicates": 55122,
+          "first_copies": 50549,
+          "duplicates": 51696,
           "expired": 0,
           "beyond_window": 0
         },
@@ -2543,8 +2908,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 105227,
-          "first_copies": 52879,
-          "duplicates": 52348,
+          "first_copies": 49453,
+          "duplicates": 55774,
           "expired": 0,
           "beyond_window": 0
         }
@@ -2570,17 +2935,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 97745,
-        "p50": 102829,
-        "p99": 468042,
-        "max": 1098345
+        "p50": 103492,
+        "p99": 477624,
+        "max": 840477
       },
-      "elapsed_s": 0.781009
+      "elapsed_s": 0.781029
     },
     {
       "case": "reorder-and-duplicates",
       "seed": 3,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
@@ -2597,8 +2962,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 103121,
-          "first_copies": 48449,
-          "duplicates": 54672,
+          "first_copies": 47624,
+          "duplicates": 55497,
           "expired": 0,
           "beyond_window": 0
         },
@@ -2616,8 +2981,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 104842,
-          "first_copies": 51553,
-          "duplicates": 53289,
+          "first_copies": 52378,
+          "duplicates": 52464,
           "expired": 0,
           "beyond_window": 0
         }
@@ -2643,17 +3008,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 98137,
-        "p50": 97025,
-        "p99": 455224,
-        "max": 830400
+        "p50": 105756,
+        "p99": 460542,
+        "max": 817147
       },
-      "elapsed_s": 0.781014
+      "elapsed_s": 0.780782
     },
     {
       "case": "reorder-and-duplicates",
       "seed": 4,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
@@ -2670,8 +3035,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 102979,
-          "first_copies": 51496,
-          "duplicates": 51483,
+          "first_copies": 48078,
+          "duplicates": 54901,
           "expired": 0,
           "beyond_window": 0
         },
@@ -2689,8 +3054,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 105078,
-          "first_copies": 48506,
-          "duplicates": 56572,
+          "first_copies": 51924,
+          "duplicates": 53154,
           "expired": 0,
           "beyond_window": 0
         }
@@ -2716,17 +3081,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 98250,
-        "p50": 91965,
-        "p99": 441052,
-        "max": 840979
+        "p50": 98546,
+        "p99": 461954,
+        "max": 935823
       },
-      "elapsed_s": 0.781034
+      "elapsed_s": 0.780908
     },
     {
       "case": "reorder-and-duplicates",
       "seed": 5,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
@@ -2743,8 +3108,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 102295,
-          "first_copies": 48803,
-          "duplicates": 53492,
+          "first_copies": 47733,
+          "duplicates": 54562,
           "expired": 0,
           "beyond_window": 0
         },
@@ -2762,8 +3127,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 104896,
-          "first_copies": 51199,
-          "duplicates": 53697,
+          "first_copies": 52269,
+          "duplicates": 52627,
           "expired": 0,
           "beyond_window": 0
         }
@@ -2789,376 +3154,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 97919,
-        "p50": 90509,
-        "p99": 451469,
-        "max": 740622
+        "p50": 88759,
+        "p99": 444437,
+        "max": 883009
       },
-      "elapsed_s": 0.780896
-    },
-    {
-      "case": "reorder-and-duplicates",
-      "seed": 1,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6482,
-          "lost_by_schedule": 117,
-          "cut": 0,
-          "duplicated": 308,
-          "reordered": 324,
-          "sent": 6678,
-          "send_failures": 0,
-          "received": 6678,
-          "kernel_drops": 0,
-          "bytes": 3736826,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 103216,
-          "first_copies": 50696,
-          "duplicates": 52520,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6477,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 307,
-          "reordered": 331,
-          "sent": 6789,
-          "send_failures": 0,
-          "received": 6789,
-          "kernel_drops": 0,
-          "bytes": 3797832,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 104912,
-          "first_copies": 49306,
-          "duplicates": 55606,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 98280,
-        "p50": 102008,
-        "p99": 449006,
-        "max": 776393
-      },
-      "elapsed_s": 0.780929
-    },
-    {
-      "case": "reorder-and-duplicates",
-      "seed": 2,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6454,
-          "lost_by_schedule": 147,
-          "cut": 0,
-          "duplicated": 289,
-          "reordered": 306,
-          "sent": 6601,
-          "send_failures": 0,
-          "received": 6601,
-          "kernel_drops": 0,
-          "bytes": 3701513,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 102245,
-          "first_copies": 50154,
-          "duplicates": 52091,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6467,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 346,
-          "reordered": 343,
-          "sent": 6818,
-          "send_failures": 0,
-          "received": 6818,
-          "kernel_drops": 0,
-          "bytes": 3808526,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 105227,
-          "first_copies": 49848,
-          "duplicates": 55379,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 97745,
-        "p50": 98400,
-        "p99": 452170,
-        "max": 862873
-      },
-      "elapsed_s": 0.780975
-    },
-    {
-      "case": "reorder-and-duplicates",
-      "seed": 3,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6382,
-          "lost_by_schedule": 125,
-          "cut": 0,
-          "duplicated": 306,
-          "reordered": 320,
-          "sent": 6568,
-          "send_failures": 0,
-          "received": 6568,
-          "kernel_drops": 0,
-          "bytes": 3732240,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 103121,
-          "first_copies": 48697,
-          "duplicates": 54424,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6500,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 319,
-          "reordered": 348,
-          "sent": 6824,
-          "send_failures": 0,
-          "received": 6824,
-          "kernel_drops": 0,
-          "bytes": 3797041,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 104842,
-          "first_copies": 51305,
-          "duplicates": 53537,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 98137,
-        "p50": 108202,
-        "p99": 461213,
-        "max": 799502
-      },
-      "elapsed_s": 0.781116
-    },
-    {
-      "case": "reorder-and-duplicates",
-      "seed": 4,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6444,
-          "lost_by_schedule": 120,
-          "cut": 0,
-          "duplicated": 325,
-          "reordered": 328,
-          "sent": 6654,
-          "send_failures": 0,
-          "received": 6654,
-          "kernel_drops": 0,
-          "bytes": 3727349,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 102979,
-          "first_copies": 51551,
-          "duplicates": 51428,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6471,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 319,
-          "reordered": 367,
-          "sent": 6795,
-          "send_failures": 0,
-          "received": 6795,
-          "kernel_drops": 0,
-          "bytes": 3804707,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 105078,
-          "first_copies": 48451,
-          "duplicates": 56627,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 98250,
-        "p50": 105193,
-        "p99": 449529,
-        "max": 759997
-      },
-      "elapsed_s": 0.780936
-    },
-    {
-      "case": "reorder-and-duplicates",
-      "seed": 5,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6440,
-          "lost_by_schedule": 124,
-          "cut": 0,
-          "duplicated": 297,
-          "reordered": 320,
-          "sent": 6618,
-          "send_failures": 0,
-          "received": 6618,
-          "kernel_drops": 0,
-          "bytes": 3702096,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 102295,
-          "first_copies": 50196,
-          "duplicates": 52099,
-          "expired": 0,
-          "beyond_window": 0
-        },
-        {
-          "datagrams_built": 6401,
-          "lost_by_schedule": 0,
-          "cut": 0,
-          "duplicated": 315,
-          "reordered": 339,
-          "sent": 6721,
-          "send_failures": 0,
-          "received": 6721,
-          "kernel_drops": 0,
-          "bytes": 3796103,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 104896,
-          "first_copies": 49806,
-          "duplicates": 55090,
-          "expired": 0,
-          "beyond_window": 0
-        }
-      ],
-      "delivered": 100002,
-      "next": 100003,
-      "announced": 100003,
-      "complete": true,
-      "gap": {
-        "first": 100003,
-        "count": 0
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 0,
-        "first": 0
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 97919,
-        "p50": 103352,
-        "p99": 445202,
-        "max": 775110
-      },
-      "elapsed_s": 0.781171
+      "elapsed_s": 0.781043
     },
     {
       "case": "both-lines-lose",
@@ -3181,8 +3181,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95053,
-          "first_copies": 4629,
-          "duplicates": 4208,
+          "first_copies": 4166,
+          "duplicates": 4671,
           "expired": 0,
           "beyond_window": 86216
         },
@@ -3200,8 +3200,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95120,
-          "first_copies": 4665,
-          "duplicates": 4164,
+          "first_copies": 5128,
+          "duplicates": 3701,
           "expired": 0,
           "beyond_window": 86291
         }
@@ -3227,11 +3227,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 8372,
-        "p50": 47022,
-        "p99": 379216,
-        "max": 645165
+        "p50": 50725,
+        "p99": 348302,
+        "max": 548971
       },
-      "elapsed_s": 0.780886
+      "elapsed_s": 0.781015
     },
     {
       "case": "both-lines-lose",
@@ -3254,8 +3254,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 94930,
-          "first_copies": 3952,
-          "duplicates": 4472,
+          "first_copies": 4358,
+          "duplicates": 4066,
           "expired": 0,
           "beyond_window": 86506
         },
@@ -3273,8 +3273,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95004,
-          "first_copies": 5008,
-          "duplicates": 3517,
+          "first_copies": 4602,
+          "duplicates": 3923,
           "expired": 0,
           "beyond_window": 86479
         }
@@ -3300,11 +3300,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 7989,
-        "p50": 61112,
-        "p99": 325385,
-        "max": 495436
+        "p50": 112403,
+        "p99": 368463,
+        "max": 543738
       },
-      "elapsed_s": 0.780852
+      "elapsed_s": 0.780933
     },
     {
       "case": "both-lines-lose",
@@ -3327,8 +3327,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95166,
-          "first_copies": 5436,
-          "duplicates": 6529,
+          "first_copies": 7035,
+          "duplicates": 4930,
           "expired": 0,
           "beyond_window": 83201
         },
@@ -3346,8 +3346,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95211,
-          "first_copies": 7228,
-          "duplicates": 4953,
+          "first_copies": 5629,
+          "duplicates": 6552,
           "expired": 0,
           "beyond_window": 83030
         }
@@ -3373,11 +3373,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 11482,
-        "p50": 79219,
-        "p99": 352630,
-        "max": 756901
+        "p50": 91710,
+        "p99": 418415,
+        "max": 605852
       },
-      "elapsed_s": 0.781049
+      "elapsed_s": 0.780916
     },
     {
       "case": "both-lines-lose",
@@ -3400,8 +3400,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95424,
-          "first_copies": 4908,
-          "duplicates": 5246,
+          "first_copies": 5913,
+          "duplicates": 4241,
           "expired": 0,
           "beyond_window": 85270
         },
@@ -3419,8 +3419,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95895,
-          "first_copies": 5551,
-          "duplicates": 4496,
+          "first_copies": 4546,
+          "duplicates": 5501,
           "expired": 0,
           "beyond_window": 85848
         }
@@ -3446,11 +3446,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 9742,
-        "p50": 56006,
-        "p99": 341086,
-        "max": 600444
+        "p50": 107829,
+        "p99": 442309,
+        "max": 516262
       },
-      "elapsed_s": 0.780886
+      "elapsed_s": 0.780877
     },
     {
       "case": "both-lines-lose",
@@ -3473,8 +3473,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 94774,
-          "first_copies": 5119,
-          "duplicates": 4317,
+          "first_copies": 4258,
+          "duplicates": 5178,
           "expired": 0,
           "beyond_window": 85338
         },
@@ -3492,8 +3492,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 94649,
-          "first_copies": 4824,
-          "duplicates": 4634,
+          "first_copies": 5685,
+          "duplicates": 3773,
           "expired": 0,
           "beyond_window": 85191
         }
@@ -3519,11 +3519,11 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 8951,
-        "p50": 89207,
-        "p99": 426692,
-        "max": 690018
+        "p50": 115385,
+        "p99": 479813,
+        "max": 744383
       },
-      "elapsed_s": 0.780949
+      "elapsed_s": 0.780848
     },
     {
       "case": "both-lines-lose",
@@ -3546,8 +3546,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95053,
-          "first_copies": 4920,
-          "duplicates": 3917,
+          "first_copies": 3801,
+          "duplicates": 5036,
           "expired": 0,
           "beyond_window": 86216
         },
@@ -3565,8 +3565,8 @@
           "truncated": 0,
           "malformed": {},
           "messages": 95120,
-          "first_copies": 4374,
-          "duplicates": 4455,
+          "first_copies": 5493,
+          "duplicates": 3336,
           "expired": 0,
           "beyond_window": 86291
         }
@@ -3592,604 +3592,69 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 8372,
-        "p50": 65703,
-        "p99": 366958,
-        "max": 481147
-      },
-      "elapsed_s": 0.780966
-    },
-    {
-      "case": "both-lines-lose",
-      "seed": 2,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6444,
-          "lost_by_schedule": 313,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 99,
-          "sent": 6136,
-          "send_failures": 0,
-          "received": 6136,
-          "kernel_drops": 0,
-          "bytes": 3437087,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94930,
-          "first_copies": 4104,
-          "duplicates": 4320,
-          "expired": 0,
-          "beyond_window": 86506
-        },
-        {
-          "datagrams_built": 6498,
-          "lost_by_schedule": 318,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 106,
-          "sent": 6185,
-          "send_failures": 0,
-          "received": 6185,
-          "kernel_drops": 0,
-          "bytes": 3439619,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95004,
-          "first_copies": 4856,
-          "duplicates": 3669,
-          "expired": 0,
-          "beyond_window": 86479
-        }
-      ],
-      "delivered": 801,
-      "next": 802,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 802,
-        "count": 7
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 269,
-        "first": 802
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 7989,
-        "p50": 46228,
-        "p99": 358475,
-        "max": 615055
-      },
-      "elapsed_s": 0.780924
-    },
-    {
-      "case": "both-lines-lose",
-      "seed": 3,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6399,
-          "lost_by_schedule": 305,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 116,
-          "sent": 6099,
-          "send_failures": 0,
-          "received": 6099,
-          "kernel_drops": 0,
-          "bytes": 3443961,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95166,
-          "first_copies": 7356,
-          "duplicates": 4609,
-          "expired": 0,
-          "beyond_window": 83201
-        },
-        {
-          "datagrams_built": 6484,
-          "lost_by_schedule": 306,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 104,
-          "sent": 6183,
-          "send_failures": 0,
-          "received": 6183,
-          "kernel_drops": 0,
-          "bytes": 3447235,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95211,
-          "first_copies": 5308,
-          "duplicates": 6873,
-          "expired": 0,
-          "beyond_window": 83030
-        }
-      ],
-      "delivered": 4488,
-      "next": 4489,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 4489,
-        "count": 9
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 260,
-        "first": 4489
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 11482,
-        "p50": 54056,
-        "p99": 410790,
-        "max": 735891
-      },
-      "elapsed_s": 0.781037
-    },
-    {
-      "case": "both-lines-lose",
-      "seed": 4,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6457,
-          "lost_by_schedule": 312,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 132,
-          "sent": 6150,
-          "send_failures": 0,
-          "received": 6150,
-          "kernel_drops": 0,
-          "bytes": 3453372,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95424,
-          "first_copies": 5695,
-          "duplicates": 4459,
-          "expired": 0,
-          "beyond_window": 85270
-        },
-        {
-          "datagrams_built": 6457,
-          "lost_by_schedule": 274,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 133,
-          "sent": 6188,
-          "send_failures": 0,
-          "received": 6188,
-          "kernel_drops": 0,
-          "bytes": 3469909,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 95895,
-          "first_copies": 4764,
-          "duplicates": 5283,
-          "expired": 0,
-          "beyond_window": 85848
-        }
-      ],
-      "delivered": 2307,
-      "next": 2308,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 2308,
-        "count": 15
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 301,
-        "first": 2308
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 9742,
-        "p50": 106467,
-        "p99": 365375,
-        "max": 474232
-      },
-      "elapsed_s": 0.780945
-    },
-    {
-      "case": "both-lines-lose",
-      "seed": 5,
-      "problems": [],
-      "transport": "multicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6458,
-          "lost_by_schedule": 316,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 115,
-          "sent": 6147,
-          "send_failures": 0,
-          "received": 6147,
-          "kernel_drops": 0,
-          "bytes": 3430266,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94774,
-          "first_copies": 4786,
-          "duplicates": 4650,
-          "expired": 0,
-          "beyond_window": 85338
-        },
-        {
-          "datagrams_built": 6441,
-          "lost_by_schedule": 324,
-          "cut": 0,
-          "duplicated": 0,
-          "reordered": 133,
-          "sent": 6122,
-          "send_failures": 0,
-          "received": 6122,
-          "kernel_drops": 0,
-          "bytes": 3426115,
-          "truncated": 0,
-          "malformed": {},
-          "messages": 94649,
-          "first_copies": 5157,
-          "duplicates": 4301,
-          "expired": 0,
-          "beyond_window": 85191
-        }
-      ],
-      "delivered": 1765,
-      "next": 1766,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 1766,
-        "count": 8
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 315,
-        "first": 1766
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 8951,
-        "p50": 95677,
-        "p99": 411281,
-        "max": 662286
-      },
-      "elapsed_s": 0.780999
-    },
-    {
-      "case": "cut-datagrams",
-      "seed": 1,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6541,
-          "lost_by_schedule": 0,
-          "cut": 323,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6546,
-          "send_failures": 0,
-          "received": 6546,
-          "kernel_drops": 0,
-          "bytes": 3522265,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 23,
-            "truncated_block": 300
-          },
-          "messages": 94997,
-          "first_copies": 5801,
-          "duplicates": 4010,
-          "expired": 0,
-          "beyond_window": 85186
-        },
-        {
-          "datagrams_built": 6399,
-          "lost_by_schedule": 0,
-          "cut": 320,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6404,
-          "send_failures": 0,
-          "received": 6404,
-          "kernel_drops": 0,
-          "bytes": 3522477,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 25,
-            "truncated_block": 295
-          },
-          "messages": 94960,
-          "first_copies": 4832,
-          "duplicates": 5278,
-          "expired": 0,
-          "beyond_window": 84850
-        }
-      ],
-      "delivered": 2487,
-      "next": 2488,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 2488,
-        "count": 1
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 282,
-        "first": 2488
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 9288,
-        "p50": 40027,
-        "p99": 345137,
-        "max": 416154
-      },
-      "elapsed_s": 0.781163
-    },
-    {
-      "case": "cut-datagrams",
-      "seed": 2,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6521,
-          "lost_by_schedule": 0,
-          "cut": 321,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6526,
-          "send_failures": 0,
-          "received": 6526,
-          "kernel_drops": 0,
-          "bytes": 3521653,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 24,
-            "truncated_block": 297
-          },
-          "messages": 94903,
-          "first_copies": 3960,
-          "duplicates": 5374,
-          "expired": 0,
-          "beyond_window": 85569
-        },
-        {
-          "datagrams_built": 6369,
-          "lost_by_schedule": 0,
-          "cut": 291,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6374,
-          "send_failures": 0,
-          "received": 6374,
-          "kernel_drops": 0,
-          "bytes": 3540802,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 15,
-            "truncated_block": 276
-          },
-          "messages": 95526,
-          "first_copies": 5575,
-          "duplicates": 3648,
-          "expired": 0,
-          "beyond_window": 86303
-        }
-      ],
-      "delivered": 1385,
-      "next": 1386,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 1386,
-        "count": 15
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 243,
-        "first": 1386
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 9022,
-        "p50": 99412,
-        "p99": 283068,
-        "max": 327839
-      },
-      "elapsed_s": 0.780841
-    },
-    {
-      "case": "cut-datagrams",
-      "seed": 3,
-      "problems": [],
-      "transport": "unicast",
-      "messages": 100002,
-      "lines": [
-        {
-          "datagrams_built": 6464,
-          "lost_by_schedule": 0,
-          "cut": 328,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6469,
-          "send_failures": 0,
-          "received": 6469,
-          "kernel_drops": 0,
-          "bytes": 3528483,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 20,
-            "truncated_block": 308
-          },
-          "messages": 95233,
-          "first_copies": 7866,
-          "duplicates": 5904,
-          "expired": 0,
-          "beyond_window": 81463
-        },
-        {
-          "datagrams_built": 6425,
-          "lost_by_schedule": 0,
-          "cut": 318,
-          "duplicated": 0,
-          "reordered": 0,
-          "sent": 6430,
-          "send_failures": 0,
-          "received": 6430,
-          "kernel_drops": 0,
-          "bytes": 3522022,
-          "truncated": 0,
-          "malformed": {
-            "short_header": 18,
-            "truncated_block": 300
-          },
-          "messages": 94893,
-          "first_copies": 6623,
-          "duplicates": 7063,
-          "expired": 0,
-          "beyond_window": 81207
-        }
-      ],
-      "delivered": 6355,
-      "next": 6356,
-      "announced": 100003,
-      "complete": false,
-      "gap": {
-        "first": 6356,
-        "count": 4
-      },
-      "hidden_truth": {
-        "lost_on_both_lines": 182,
-        "first": 6356
-      },
-      "conflicts": 0,
-      "decode_errors": 0,
-      "directory_errors": 0,
-      "rejected": 0,
-      "kernel_drops": 0,
-      "reconciled": true,
-      "state_matches_clean_prefix": true,
-      "line_delay_ns": {
-        "samples": 12967,
-        "p50": 74055,
-        "p99": 304139,
-        "max": 378623
+        "p50": 47337,
+        "p99": 350323,
+        "max": 614839
       },
       "elapsed_s": 0.780935
     },
     {
-      "case": "cut-datagrams",
-      "seed": 4,
+      "case": "both-lines-lose",
+      "seed": 2,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
-          "datagrams_built": 6466,
-          "lost_by_schedule": 0,
-          "cut": 319,
+          "datagrams_built": 6444,
+          "lost_by_schedule": 313,
+          "cut": 0,
           "duplicated": 0,
-          "reordered": 0,
-          "sent": 6471,
+          "reordered": 99,
+          "sent": 6136,
           "send_failures": 0,
-          "received": 6471,
+          "received": 6136,
           "kernel_drops": 0,
-          "bytes": 3533630,
+          "bytes": 3437087,
           "truncated": 0,
-          "malformed": {
-            "short_header": 16,
-            "truncated_block": 303
-          },
-          "messages": 94882,
-          "first_copies": 4515,
-          "duplicates": 3660,
+          "malformed": {},
+          "messages": 94930,
+          "first_copies": 4252,
+          "duplicates": 4172,
           "expired": 0,
-          "beyond_window": 86707
+          "beyond_window": 86506
         },
         {
-          "datagrams_built": 6424,
-          "lost_by_schedule": 0,
-          "cut": 324,
+          "datagrams_built": 6498,
+          "lost_by_schedule": 318,
+          "cut": 0,
           "duplicated": 0,
-          "reordered": 0,
-          "sent": 6429,
+          "reordered": 106,
+          "sent": 6185,
           "send_failures": 0,
-          "received": 6429,
+          "received": 6185,
           "kernel_drops": 0,
-          "bytes": 3529202,
+          "bytes": 3439619,
           "truncated": 0,
-          "malformed": {
-            "short_header": 24,
-            "truncated_block": 300
-          },
-          "messages": 95204,
-          "first_copies": 4117,
-          "duplicates": 4194,
+          "malformed": {},
+          "messages": 95004,
+          "first_copies": 4708,
+          "duplicates": 3817,
           "expired": 0,
-          "beyond_window": 86893
+          "beyond_window": 86479
         }
       ],
-      "delivered": 455,
-      "next": 456,
+      "delivered": 801,
+      "next": 802,
       "announced": 100003,
       "complete": false,
       "gap": {
-        "first": 456,
-        "count": 15
+        "first": 802,
+        "count": 7
       },
       "hidden_truth": {
-        "lost_on_both_lines": 197,
-        "first": 456
+        "lost_on_both_lines": 269,
+        "first": 802
       },
       "conflicts": 0,
       "decode_errors": 0,
@@ -4199,76 +3664,70 @@
       "reconciled": true,
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
-        "samples": 7854,
-        "p50": 77444,
-        "p99": 305421,
-        "max": 364964
+        "samples": 7989,
+        "p50": 56869,
+        "p99": 330800,
+        "max": 411620
       },
-      "elapsed_s": 0.78101
+      "elapsed_s": 0.780977
     },
     {
-      "case": "cut-datagrams",
-      "seed": 5,
+      "case": "both-lines-lose",
+      "seed": 3,
       "problems": [],
-      "transport": "unicast",
+      "transport": "multicast",
       "messages": 100002,
       "lines": [
         {
-          "datagrams_built": 6391,
-          "lost_by_schedule": 0,
-          "cut": 354,
+          "datagrams_built": 6399,
+          "lost_by_schedule": 305,
+          "cut": 0,
           "duplicated": 0,
-          "reordered": 0,
-          "sent": 6396,
+          "reordered": 116,
+          "sent": 6099,
           "send_failures": 0,
-          "received": 6396,
+          "received": 6099,
           "kernel_drops": 0,
-          "bytes": 3518118,
+          "bytes": 3443961,
           "truncated": 0,
-          "malformed": {
-            "short_header": 24,
-            "truncated_block": 330
-          },
-          "messages": 94483,
-          "first_copies": 4763,
-          "duplicates": 4699,
+          "malformed": {},
+          "messages": 95166,
+          "first_copies": 5457,
+          "duplicates": 6508,
           "expired": 0,
-          "beyond_window": 85021
+          "beyond_window": 83201
         },
         {
-          "datagrams_built": 6405,
-          "lost_by_schedule": 0,
-          "cut": 307,
+          "datagrams_built": 6484,
+          "lost_by_schedule": 306,
+          "cut": 0,
           "duplicated": 0,
-          "reordered": 0,
-          "sent": 6410,
+          "reordered": 104,
+          "sent": 6183,
           "send_failures": 0,
-          "received": 6410,
+          "received": 6183,
           "kernel_drops": 0,
-          "bytes": 3529505,
+          "bytes": 3447235,
           "truncated": 0,
-          "malformed": {
-            "short_header": 19,
-            "truncated_block": 288
-          },
-          "messages": 95237,
-          "first_copies": 5368,
-          "duplicates": 4405,
+          "malformed": {},
+          "messages": 95211,
+          "first_copies": 7207,
+          "duplicates": 4974,
           "expired": 0,
-          "beyond_window": 85464
+          "beyond_window": 83030
         }
       ],
-      "delivered": 1957,
-      "next": 1958,
+      "delivered": 4488,
+      "next": 4489,
       "announced": 100003,
       "complete": false,
       "gap": {
-        "first": 1958,
-        "count": 6
+        "first": 4489,
+        "count": 9
       },
       "hidden_truth": {
         "lost_on_both_lines": 260,
-        "first": 1958
+        "first": 4489
       },
       "conflicts": 0,
       "decode_errors": 0,
@@ -4278,18 +3737,164 @@
       "reconciled": true,
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
-        "samples": 9104,
-        "p50": 72723,
-        "p99": 292969,
-        "max": 332950
+        "samples": 11482,
+        "p50": 93806,
+        "p99": 472654,
+        "max": 650666
       },
-      "elapsed_s": 0.781012
+      "elapsed_s": 0.780933
+    },
+    {
+      "case": "both-lines-lose",
+      "seed": 4,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6457,
+          "lost_by_schedule": 312,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 132,
+          "sent": 6150,
+          "send_failures": 0,
+          "received": 6150,
+          "kernel_drops": 0,
+          "bytes": 3453372,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95424,
+          "first_copies": 5369,
+          "duplicates": 4785,
+          "expired": 0,
+          "beyond_window": 85270
+        },
+        {
+          "datagrams_built": 6457,
+          "lost_by_schedule": 274,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 133,
+          "sent": 6188,
+          "send_failures": 0,
+          "received": 6188,
+          "kernel_drops": 0,
+          "bytes": 3469909,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 95895,
+          "first_copies": 5090,
+          "duplicates": 4957,
+          "expired": 0,
+          "beyond_window": 85848
+        }
+      ],
+      "delivered": 2307,
+      "next": 2308,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 2308,
+        "count": 15
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 301,
+        "first": 2308
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 9742,
+        "p50": 58976,
+        "p99": 323688,
+        "max": 514370
+      },
+      "elapsed_s": 0.7811
+    },
+    {
+      "case": "both-lines-lose",
+      "seed": 5,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6458,
+          "lost_by_schedule": 316,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 115,
+          "sent": 6147,
+          "send_failures": 0,
+          "received": 6147,
+          "kernel_drops": 0,
+          "bytes": 3430266,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94774,
+          "first_copies": 4878,
+          "duplicates": 4558,
+          "expired": 0,
+          "beyond_window": 85338
+        },
+        {
+          "datagrams_built": 6441,
+          "lost_by_schedule": 324,
+          "cut": 0,
+          "duplicated": 0,
+          "reordered": 133,
+          "sent": 6122,
+          "send_failures": 0,
+          "received": 6122,
+          "kernel_drops": 0,
+          "bytes": 3426115,
+          "truncated": 0,
+          "malformed": {},
+          "messages": 94649,
+          "first_copies": 5065,
+          "duplicates": 4393,
+          "expired": 0,
+          "beyond_window": 85191
+        }
+      ],
+      "delivered": 1765,
+      "next": 1766,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 1766,
+        "count": 8
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 315,
+        "first": 1766
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 8951,
+        "p50": 87441,
+        "p99": 389429,
+        "max": 627370
+      },
+      "elapsed_s": 0.781015
     },
     {
       "case": "cut-datagrams",
       "seed": 1,
       "problems": [],
-      "transport": "multicast",
+      "transport": "unicast",
       "messages": 100002,
       "lines": [
         {
@@ -4309,8 +3914,8 @@
             "truncated_block": 300
           },
           "messages": 94997,
-          "first_copies": 5859,
-          "duplicates": 3952,
+          "first_copies": 5374,
+          "duplicates": 4437,
           "expired": 0,
           "beyond_window": 85186
         },
@@ -4331,8 +3936,8 @@
             "truncated_block": 295
           },
           "messages": 94960,
-          "first_copies": 4774,
-          "duplicates": 5336,
+          "first_copies": 5259,
+          "duplicates": 4851,
           "expired": 0,
           "beyond_window": 84850
         }
@@ -4358,17 +3963,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 9288,
-        "p50": 43609,
-        "p99": 321938,
-        "max": 358055
+        "p50": 73852,
+        "p99": 287638,
+        "max": 357277
       },
-      "elapsed_s": 0.781005
+      "elapsed_s": 0.781055
     },
     {
       "case": "cut-datagrams",
       "seed": 2,
       "problems": [],
-      "transport": "multicast",
+      "transport": "unicast",
       "messages": 100002,
       "lines": [
         {
@@ -4388,8 +3993,8 @@
             "truncated_block": 297
           },
           "messages": 94903,
-          "first_copies": 5349,
-          "duplicates": 3985,
+          "first_copies": 5525,
+          "duplicates": 3809,
           "expired": 0,
           "beyond_window": 85569
         },
@@ -4410,8 +4015,8 @@
             "truncated_block": 276
           },
           "messages": 95526,
-          "first_copies": 4186,
-          "duplicates": 5037,
+          "first_copies": 4010,
+          "duplicates": 5213,
           "expired": 0,
           "beyond_window": 86303
         }
@@ -4437,17 +4042,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 9022,
-        "p50": 85904,
-        "p99": 299014,
-        "max": 360998
+        "p50": 89388,
+        "p99": 291700,
+        "max": 358600
       },
-      "elapsed_s": 0.780922
+      "elapsed_s": 0.781066
     },
     {
       "case": "cut-datagrams",
       "seed": 3,
       "problems": [],
-      "transport": "multicast",
+      "transport": "unicast",
       "messages": 100002,
       "lines": [
         {
@@ -4467,8 +4072,8 @@
             "truncated_block": 308
           },
           "messages": 95233,
-          "first_copies": 6636,
-          "duplicates": 7134,
+          "first_copies": 7038,
+          "duplicates": 6732,
           "expired": 0,
           "beyond_window": 81463
         },
@@ -4489,8 +4094,8 @@
             "truncated_block": 300
           },
           "messages": 94893,
-          "first_copies": 7853,
-          "duplicates": 5833,
+          "first_copies": 7451,
+          "duplicates": 6235,
           "expired": 0,
           "beyond_window": 81207
         }
@@ -4516,17 +4121,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 12967,
-        "p50": 56560,
-        "p99": 334100,
-        "max": 383417
+        "p50": 64848,
+        "p99": 308861,
+        "max": 419197
       },
-      "elapsed_s": 0.780808
+      "elapsed_s": 0.781044
     },
     {
       "case": "cut-datagrams",
       "seed": 4,
       "problems": [],
-      "transport": "multicast",
+      "transport": "unicast",
       "messages": 100002,
       "lines": [
         {
@@ -4546,8 +4151,8 @@
             "truncated_block": 303
           },
           "messages": 94882,
-          "first_copies": 5470,
-          "duplicates": 2705,
+          "first_copies": 4138,
+          "duplicates": 4037,
           "expired": 0,
           "beyond_window": 86707
         },
@@ -4568,8 +4173,8 @@
             "truncated_block": 300
           },
           "messages": 95204,
-          "first_copies": 3162,
-          "duplicates": 5149,
+          "first_copies": 4494,
+          "duplicates": 3817,
           "expired": 0,
           "beyond_window": 86893
         }
@@ -4595,17 +4200,17 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 7854,
-        "p50": 81417,
-        "p99": 289984,
-        "max": 353709
+        "p50": 92328,
+        "p99": 289382,
+        "max": 384079
       },
-      "elapsed_s": 0.78095
+      "elapsed_s": 0.78091
     },
     {
       "case": "cut-datagrams",
       "seed": 5,
       "problems": [],
-      "transport": "multicast",
+      "transport": "unicast",
       "messages": 100002,
       "lines": [
         {
@@ -4625,8 +4230,8 @@
             "truncated_block": 330
           },
           "messages": 94483,
-          "first_copies": 5202,
-          "duplicates": 4260,
+          "first_copies": 4714,
+          "duplicates": 4748,
           "expired": 0,
           "beyond_window": 85021
         },
@@ -4647,8 +4252,8 @@
             "truncated_block": 288
           },
           "messages": 95237,
-          "first_copies": 4929,
-          "duplicates": 4844,
+          "first_copies": 5417,
+          "duplicates": 4356,
           "expired": 0,
           "beyond_window": 85464
         }
@@ -4674,11 +4279,406 @@
       "state_matches_clean_prefix": true,
       "line_delay_ns": {
         "samples": 9104,
-        "p50": 71089,
-        "p99": 313766,
-        "max": 333802
+        "p50": 54212,
+        "p99": 321677,
+        "max": 389787
       },
-      "elapsed_s": 0.781
+      "elapsed_s": 0.780882
+    },
+    {
+      "case": "cut-datagrams",
+      "seed": 1,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6541,
+          "lost_by_schedule": 0,
+          "cut": 323,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6546,
+          "send_failures": 0,
+          "received": 6546,
+          "kernel_drops": 0,
+          "bytes": 3522265,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 23,
+            "truncated_block": 300
+          },
+          "messages": 94997,
+          "first_copies": 5565,
+          "duplicates": 4246,
+          "expired": 0,
+          "beyond_window": 85186
+        },
+        {
+          "datagrams_built": 6399,
+          "lost_by_schedule": 0,
+          "cut": 320,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6404,
+          "send_failures": 0,
+          "received": 6404,
+          "kernel_drops": 0,
+          "bytes": 3522477,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 25,
+            "truncated_block": 295
+          },
+          "messages": 94960,
+          "first_copies": 5068,
+          "duplicates": 5042,
+          "expired": 0,
+          "beyond_window": 84850
+        }
+      ],
+      "delivered": 2487,
+      "next": 2488,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 2488,
+        "count": 1
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 282,
+        "first": 2488
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 9288,
+        "p50": 90104,
+        "p99": 285684,
+        "max": 397091
+      },
+      "elapsed_s": 0.780767
+    },
+    {
+      "case": "cut-datagrams",
+      "seed": 2,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6521,
+          "lost_by_schedule": 0,
+          "cut": 321,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6526,
+          "send_failures": 0,
+          "received": 6526,
+          "kernel_drops": 0,
+          "bytes": 3521653,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 24,
+            "truncated_block": 297
+          },
+          "messages": 94903,
+          "first_copies": 4755,
+          "duplicates": 4579,
+          "expired": 0,
+          "beyond_window": 85569
+        },
+        {
+          "datagrams_built": 6369,
+          "lost_by_schedule": 0,
+          "cut": 291,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6374,
+          "send_failures": 0,
+          "received": 6374,
+          "kernel_drops": 0,
+          "bytes": 3540802,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 15,
+            "truncated_block": 276
+          },
+          "messages": 95526,
+          "first_copies": 4780,
+          "duplicates": 4443,
+          "expired": 0,
+          "beyond_window": 86303
+        }
+      ],
+      "delivered": 1385,
+      "next": 1386,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 1386,
+        "count": 15
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 243,
+        "first": 1386
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 9022,
+        "p50": 80003,
+        "p99": 296471,
+        "max": 408200
+      },
+      "elapsed_s": 0.781049
+    },
+    {
+      "case": "cut-datagrams",
+      "seed": 3,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6464,
+          "lost_by_schedule": 0,
+          "cut": 328,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6469,
+          "send_failures": 0,
+          "received": 6469,
+          "kernel_drops": 0,
+          "bytes": 3528483,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 20,
+            "truncated_block": 308
+          },
+          "messages": 95233,
+          "first_copies": 7255,
+          "duplicates": 6515,
+          "expired": 0,
+          "beyond_window": 81463
+        },
+        {
+          "datagrams_built": 6425,
+          "lost_by_schedule": 0,
+          "cut": 318,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6430,
+          "send_failures": 0,
+          "received": 6430,
+          "kernel_drops": 0,
+          "bytes": 3522022,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 18,
+            "truncated_block": 300
+          },
+          "messages": 94893,
+          "first_copies": 7234,
+          "duplicates": 6452,
+          "expired": 0,
+          "beyond_window": 81207
+        }
+      ],
+      "delivered": 6355,
+      "next": 6356,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 6356,
+        "count": 4
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 182,
+        "first": 6356
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 12967,
+        "p50": 63505,
+        "p99": 318212,
+        "max": 413676
+      },
+      "elapsed_s": 0.781042
+    },
+    {
+      "case": "cut-datagrams",
+      "seed": 4,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6466,
+          "lost_by_schedule": 0,
+          "cut": 319,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6471,
+          "send_failures": 0,
+          "received": 6471,
+          "kernel_drops": 0,
+          "bytes": 3533630,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 16,
+            "truncated_block": 303
+          },
+          "messages": 94882,
+          "first_copies": 3648,
+          "duplicates": 4527,
+          "expired": 0,
+          "beyond_window": 86707
+        },
+        {
+          "datagrams_built": 6424,
+          "lost_by_schedule": 0,
+          "cut": 324,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6429,
+          "send_failures": 0,
+          "received": 6429,
+          "kernel_drops": 0,
+          "bytes": 3529202,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 24,
+            "truncated_block": 300
+          },
+          "messages": 95204,
+          "first_copies": 4984,
+          "duplicates": 3327,
+          "expired": 0,
+          "beyond_window": 86893
+        }
+      ],
+      "delivered": 455,
+      "next": 456,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 456,
+        "count": 15
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 197,
+        "first": 456
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 7854,
+        "p50": 72199,
+        "p99": 333632,
+        "max": 424227
+      },
+      "elapsed_s": 0.781002
+    },
+    {
+      "case": "cut-datagrams",
+      "seed": 5,
+      "problems": [],
+      "transport": "multicast",
+      "messages": 100002,
+      "lines": [
+        {
+          "datagrams_built": 6391,
+          "lost_by_schedule": 0,
+          "cut": 354,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6396,
+          "send_failures": 0,
+          "received": 6396,
+          "kernel_drops": 0,
+          "bytes": 3518118,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 24,
+            "truncated_block": 330
+          },
+          "messages": 94483,
+          "first_copies": 5277,
+          "duplicates": 4185,
+          "expired": 0,
+          "beyond_window": 85021
+        },
+        {
+          "datagrams_built": 6405,
+          "lost_by_schedule": 0,
+          "cut": 307,
+          "duplicated": 0,
+          "reordered": 0,
+          "sent": 6410,
+          "send_failures": 0,
+          "received": 6410,
+          "kernel_drops": 0,
+          "bytes": 3529505,
+          "truncated": 0,
+          "malformed": {
+            "short_header": 19,
+            "truncated_block": 288
+          },
+          "messages": 95237,
+          "first_copies": 4854,
+          "duplicates": 4919,
+          "expired": 0,
+          "beyond_window": 85464
+        }
+      ],
+      "delivered": 1957,
+      "next": 1958,
+      "announced": 100003,
+      "complete": false,
+      "gap": {
+        "first": 1958,
+        "count": 6
+      },
+      "hidden_truth": {
+        "lost_on_both_lines": 260,
+        "first": 1958
+      },
+      "conflicts": 0,
+      "decode_errors": 0,
+      "directory_errors": 0,
+      "rejected": 0,
+      "kernel_drops": 0,
+      "reconciled": true,
+      "state_matches_clean_prefix": true,
+      "line_delay_ns": {
+        "samples": 9104,
+        "p50": 82914,
+        "p99": 292723,
+        "max": 364602
+      },
+      "elapsed_s": 0.780885
     }
   ]
 }

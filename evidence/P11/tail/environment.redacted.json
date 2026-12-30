@@ -9,27 +9,27 @@
       "scan": [
         {
           "cpu": 0,
-          "stalls": 8,
-          "stolen_us": 328.4,
-          "longest_us": 219.9
+          "stalls": 5,
+          "stolen_us": 155.9,
+          "longest_us": 118.0
         },
         {
           "cpu": 1,
-          "stalls": 4,
-          "stolen_us": 23.5,
-          "longest_us": 6.2
+          "stalls": 6,
+          "stolen_us": 52.0,
+          "longest_us": 12.7
         },
         {
           "cpu": 2,
-          "stalls": 10,
-          "stolen_us": 198.8,
-          "longest_us": 123.7
+          "stalls": 11,
+          "stolen_us": 499.3,
+          "longest_us": 119.1
         },
         {
           "cpu": 3,
-          "stalls": 5,
-          "stolen_us": 351.9,
-          "longest_us": 213.4
+          "stalls": 6,
+          "stolen_us": 217.3,
+          "longest_us": 180.6
         }
       ]
     },
@@ -49,17 +49,17 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 64.0,
-      "SEN5": 41.05,
-      "SEN3": 78.05,
-      "SEN1": 53.05,
-      "TCPU": 65.05,
+      "x86_pkg_temp": 71.0,
+      "SEN5": 49.05,
+      "SEN3": 86.05,
+      "SEN1": 57.05,
+      "TCPU": 71.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      1.3193359375,
-      1.64306640625,
-      1.62255859375
+      1.24072265625,
+      1.80126953125,
+      1.70263671875
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   },
@@ -73,27 +73,27 @@
       "scan": [
         {
           "cpu": 0,
-          "stalls": 8,
-          "stolen_us": 328.4,
-          "longest_us": 219.9
+          "stalls": 5,
+          "stolen_us": 155.9,
+          "longest_us": 118.0
         },
         {
           "cpu": 1,
-          "stalls": 4,
-          "stolen_us": 23.5,
-          "longest_us": 6.2
+          "stalls": 6,
+          "stolen_us": 52.0,
+          "longest_us": 12.7
         },
         {
           "cpu": 2,
-          "stalls": 10,
-          "stolen_us": 198.8,
-          "longest_us": 123.7
+          "stalls": 11,
+          "stolen_us": 499.3,
+          "longest_us": 119.1
         },
         {
           "cpu": 3,
-          "stalls": 5,
-          "stolen_us": 351.9,
-          "longest_us": 213.4
+          "stalls": 6,
+          "stolen_us": 217.3,
+          "longest_us": 180.6
         }
       ]
     },
@@ -113,17 +113,17 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 78.0,
-      "SEN5": 42.05,
-      "SEN3": 72.05,
-      "SEN1": 52.05,
-      "TCPU": 78.05,
+      "x86_pkg_temp": 84.0,
+      "SEN5": 48.05,
+      "SEN3": 81.05,
+      "SEN1": 56.05,
+      "TCPU": 84.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      1.12890625,
-      1.3271484375,
-      1.49072265625
+      1.02734375,
+      1.38232421875,
+      1.54638671875
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   }

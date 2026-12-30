@@ -44,7 +44,7 @@ def parser() -> argparse.ArgumentParser:
     w.add_argument("action", choices=("network", "compare-pause"))
     w.add_argument("--scenario", choices=("dual-line",), default="dual-line")
     n = sub.add_parser("bench", help="native measurement under a frozen protocol")
-    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "tail", "io", "page", "page-live", "counters", "service", "overload", "stream", "builds"))
+    n.add_argument("action", choices=("calibrate", "baseline", "matrix", "tail", "io", "page", "page-live", "counters", "engine-counters", "service", "overload", "stream", "builds"))
     n.add_argument("--workload", default="W2")
     n.add_argument("--profile", choices=("native",), default="native")
     n.add_argument("--resume", action="store_true", help="matrix: reuse groups an interrupted run completed on the same source")
@@ -119,6 +119,9 @@ def dispatch(args: argparse.Namespace) -> int:
         elif args.action == "counters":
             from .counters import bench_counters
             bench_counters()
+        elif args.action == "engine-counters":
+            from .counters import bench_engine_counters
+            bench_engine_counters()
         elif args.action in ("overload", "stream"):
             from . import overload
             overload.bench_overload() if args.action == "overload" else overload.bench_stream()

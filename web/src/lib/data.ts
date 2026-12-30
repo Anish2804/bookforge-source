@@ -77,8 +77,10 @@ export interface Summary {
     idle: { cpu_percent: number[]; verdict: string };
   };
   tail: { source: Source; rate: number; verdict: string; limit_ns: Record<'p50' | 'p95' | 'p99' | 'p99.9', number>; subjects: Record<'engine' | 'hand' | 'control', Quantiles & { p75: number; p90: number; mean: number }>; causes: Record<'start' | 'outside' | 'inside' | 'slow', number> };
-  io: { source: Source; journal: { verdict: string; append_max_ns: Record<'direct' | 'ring', number>; durable_p50_ns: Record<'direct' | 'ring', number> }; receive: { verdict: string; batch_over_single: Record<string, Ratio>; ns_per_datagram: Record<string, { single: number; batch: number }> } };
+  drive_verdict: string;
+  io: { source: Source; journal: { append_max_ns: Record<'direct' | 'ring', number>; durable_p50_ns: Record<'direct' | 'ring', number> }; receive: { verdict: string; batch_over_single: Record<string, Ratio>; ns_per_datagram: Record<string, { single: number; batch: number }> } };
   generalization: { source: Source; targets: Record<Objective, Record<'safe' | 'useful' | 'better_than_before' | 'regret', string>>; regimes: Record<string, { group: 'within' | 'beyond' | 'known'; objectives: Record<Objective, { layout: string; opponent: string; ratio: Ratio }> }> };
+  engine_counters: { source: Source; cycles_engine_vs_hand: Record<string, Ratio>; per_message: Record<'engine' | 'hand', Record<string, Record<string, number>>> };
   counters: { source: Source; regimes: Record<string, { layout: string; cycles: Ratio; events: Record<string, Record<string, number>> }> };
   service: { source: Source; target: { readers: number; p95_ms: number; p99_ms: number; status: string } };
   browser: { source: Source; parity: Record<string, number>; browsers: { browser: string; status: string; latency_ms: Record<string, unknown> | null }[] };

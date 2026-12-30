@@ -3,16 +3,16 @@
   "check": "audit",
   "command": [
     "tools/bf",
-    "verify",
-    "P18"
+    "evidence",
+    "audit"
   ],
-  "recorded_utc": "2026-12-30T07:45:18Z",
-  "elapsed_s": 12.27,
+  "recorded_utc": "2026-12-30T16:58:10Z",
+  "elapsed_s": 24.15,
   "source": {
-    "commit": "659621ef1dcde54c8e9048eb0548485e33fd151f",
+    "commit": "a9114b2a4b84e9903b8926c2ee988d64113f4e69",
     "branch": "feature/bookforge-core",
-    "dirty": false,
-    "diff_sha256": null
+    "dirty": true,
+    "diff_sha256": "eeb2b7c9c4bf7c48c31c50a63b55f7cf13cbde3a6cf6f94f21fb267918173f36"
   },
   "checks": {
     "gates": {
@@ -41,6 +41,10 @@
     },
     "counters": {
       "question": "Counted events belong to the programs that exist now, and the verdict follows from the raw trials.",
+      "problems": []
+    },
+    "engine_counters": {
+      "question": "The counts of the engine belong to the program that exists now, and its ratios follow from the raw trials.",
       "problems": []
     },
     "fixtures": {

@@ -1,4 +1,4 @@
-# Final audit, release 0.2.1
+# Final audit, release 0.2.2
 
 30 December 2026. This is a review by the project of itself, on the machine that produced the evidence. It is not a certification by anyone else.
 
@@ -11,9 +11,9 @@ All nineteen gates pass on the released source. 22 of 24 requirements are verifi
 | Area | Check | Result |
 |---|---|---|
 | Release | `tools/bf verify P18` | Passes. It recomputes percentiles from raw histograms and ratios from raw trials |
-| Clean start | Two offline builds from fresh clones | 379 files identical |
+| Clean start | Two offline builds from fresh clones | 393 files identical |
 | Correctness | Two independent references, 40,000 transitions in the gate run | No mismatch |
-| Endurance | Two hours with faults | 738 million messages, every checked state correct |
+| Endurance | Two hours with faults | 737 million messages, every checked state correct |
 | Security | Secrets, dependencies, sources, service access | No problem found |
 | Page | Three browser engines | 1,594 checks, none failed |
 
@@ -23,15 +23,17 @@ All nineteen gates pass on the released source. 22 of 24 requirements are verifi
 |---|---|
 | The page said that recording holds the engine up for a fraction of a millisecond "at most". On a tired drive it was 61 ms | Page and documents state the condition, the drain target changed to missed ([a tired drive](../results/journal-drive.md)) |
 | The README still counted three missed targets | The audit gate refused it. Now four |
-| After a failure the audit reads its own failed record and can never pass again | Not corrected in 0.2.1, because a change to the tools makes every gate run again. The record of the release before was put back in place of the failed one (kept in commit `3f3aa1e`), as it stood when the audit first ran, and all twelve checks ran again |
+| After a failure the audit read its own failed record and could never pass again. In 0.2.1 the record before it was put back by hand | It leaves its own record out, with a test that failed first |
+| The page took its verdicts on the drive from the last run alone and showed the drain target as met | It shows the verdict over all gate runs |
+| The limit of 1 ms for recording an input was met at first and broken by a gate run of 0.2.2, with 62 ms | Counted as missed, although the next run kept it. It is a limit of the project's own protocol and not one of the sixteen targets |
 | `service restore` could report success and leave an empty catalog | Refused before anything is made, with tests |
 | The page reported a changed best price for the wrong events | Corrected in 0.2.0, with a test that failed first |
 | No planted defect covered the packed id table or the journal's ring | Two added, 30 of 30 caught |
-| Figures written by hand had gone stale | Replaced. 65 figures are tied to evidence by `tools/bf docs verify` |
+| Figures written by hand had gone stale | Replaced. 67 figures are tied to evidence by `tools/bf docs verify` |
 
 ## Scorecard
 
-Each category has a few yes-or-no criteria. The score is the number that hold. The project chose the criteria, so the scores show where the gaps are. They do not compare BookForge with other projects.
+Each category has a few yes-or-no criteria. The score is the number that hold. The project chose the criteria, so the scores show where the gaps are. They do not compare BookForge with other projects. Two categories about the owner's application material are not part of this copy.
 
 | Category | Criteria | Holds | Gap |
 |---|---|---:|---|
@@ -49,11 +51,9 @@ Each category has a few yes-or-no criteria. The score is the number that hold. T
 | Security | Scans clean, fuzzing clean, least privilege, outside test | 3 of 4 | No outside test |
 | Tests | Line coverage above 90%, planted defects caught, sanitizers clean, branch coverage above 90% | 3 of 4 | Branches at 89.6% |
 | Documentation | Links, commands and figures checked; decisions recorded; limits stated | 3 of 3 | |
-| Recruiter presentation | Demo, short texts, career map, tried on readers | 3 of 4 | Not tried |
 | Reproducibility | Identical builds, commands per figure, locked tools, repeated elsewhere | 3 of 4 | One machine |
 | Maintainability | One gate per phase, changes tested in a clean clone, hosted runs | 2 of 3 | The hosted workflow never ran |
 | Accessibility | Automated rules, keyboard, contrast, screen reader user | 3 of 4 | No screen reader was used |
 | Deployment | Identical public files, rollback tried, free hosting, own security headers | 3 of 4 | The host sends none |
-| Interview demonstrability | Scripts, questions with answers, drills, rehearsed by the owner | 3 of 4 | The owner has to rehearse |
 
 What each gap needs, and whether it is free, is in [the limitations](BOOKFORGE-REMAINING-LIMITATIONS.md).

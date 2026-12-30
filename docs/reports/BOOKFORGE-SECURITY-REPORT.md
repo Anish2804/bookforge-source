@@ -6,7 +6,7 @@ A review by the project itself. Nobody outside has tested it.
 
 | Check | Result |
 |---|---|
-| Secrets in the history | None in 88 commits |
+| Secrets in the history | None in 100 commits |
 | Known vulnerabilities | None in 27 Python and 146 JavaScript packages on 30 December 2026 |
 | Sources and workflow | 631 files, no finding |
 | Service access and faults | 83 tests pass |

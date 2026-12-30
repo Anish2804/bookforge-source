@@ -6,17 +6,17 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T07:10:43Z",
-  "elapsed_s": 69.14,
+  "recorded_utc": "2026-12-30T15:39:25Z",
+  "elapsed_s": 69.32,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "3dc7967e3a047c8c90fa0d6ff08730c33d37c635be5cccbf62aae5a1873af675"
+    "diff_sha256": "0c5402f493819db2ca82d3e283591e19a9b0b647166ebebaa16028b5a9a4337a"
   },
   "checks": {
     "secrets in history": {
-      "commits": 88,
+      "commits": 100,
       "problems": []
     },
     "python packages": {
@@ -29,7 +29,7 @@
       "problems": []
     },
     "source and workflows": {
-      "files": 631,
+      "files": 659,
       "problems": []
     },
     "service access and faults": {
@@ -37,20 +37,20 @@
         {
           "suite": "api",
           "exit_code": 0,
-          "result": "41 passed, 1 warning in 2.63s",
-          "elapsed_s": 3.1
+          "result": "41 passed, 1 warning in 2.82s",
+          "elapsed_s": 3.2
         },
         {
           "suite": "streams",
           "exit_code": 0,
-          "result": "26 passed in 35.23s",
-          "elapsed_s": 35.5
+          "result": "26 passed in 35.41s",
+          "elapsed_s": 35.6
         },
         {
           "suite": "jobs",
           "exit_code": 0,
-          "result": "16 passed in 30.28s",
-          "elapsed_s": 30.5
+          "result": "16 passed in 30.11s",
+          "elapsed_s": 30.3
         }
       ],
       "problems": []

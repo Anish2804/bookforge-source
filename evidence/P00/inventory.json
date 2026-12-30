@@ -6,10 +6,10 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:12:18Z",
-  "elapsed_s": 1.02,
+  "recorded_utc": "2026-12-30T12:41:28Z",
+  "elapsed_s": 0.52,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": false,
     "diff_sha256": null
@@ -41,11 +41,11 @@
     "governor": "powersave"
   },
   "memory": {
-    "available_gib": 5.2,
+    "available_gib": 6.21,
     "thp": "always [madvise] never"
   },
   "disk": {
-    "root_free_gib": 25.5,
+    "root_free_gib": 24.8,
     "repo_free_gib": 118.7,
     "reserves_ok": true
   },

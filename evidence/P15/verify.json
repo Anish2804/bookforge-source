@@ -6,16 +6,16 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T07:10:43Z",
-  "elapsed_s": 7746.96,
+  "recorded_utc": "2026-12-30T15:39:25Z",
+  "elapsed_s": 7727.88,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "83c9cf6a751ccb34dc289463077e8aa47b89de503a6935d0b63038a5211960a2"
+    "diff_sha256": "70fc1ea7c65a960381b8527ffebbcee6de971647337c8669ca6fa783dcb7276d"
   },
   "profile": "local",
-  "source_digest": "38c16f54687e909bf33b30d7bfcbbeffa4b3fd9b2b9e7a9ad78bf1f1af2875dd",
+  "source_digest": "53402547ff2c60354cc80981e8507221938764a1fe43b22ed6743cb9b3ecb972",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "coverage"
       ],
       "exit_code": 0,
-      "elapsed_s": 68.91
+      "elapsed_s": 64.3
     },
     {
       "command": [
@@ -33,7 +33,7 @@
         "mutants"
       ],
       "exit_code": 0,
-      "elapsed_s": 156.81
+      "elapsed_s": 148.16
     },
     {
       "command": [
@@ -42,7 +42,7 @@
         "overload"
       ],
       "exit_code": 0,
-      "elapsed_s": 31.09
+      "elapsed_s": 31.14
     },
     {
       "command": [
@@ -51,7 +51,7 @@
         "stream"
       ],
       "exit_code": 0,
-      "elapsed_s": 69.52
+      "elapsed_s": 69.54
     },
     {
       "command": [
@@ -60,7 +60,7 @@
         "sanitizers"
       ],
       "exit_code": 0,
-      "elapsed_s": 140.59
+      "elapsed_s": 134.76
     },
     {
       "command": [
@@ -72,7 +72,7 @@
         "--resume"
       ],
       "exit_code": 0,
-      "elapsed_s": 8.99
+      "elapsed_s": 9.52
     },
     {
       "command": [
@@ -83,7 +83,7 @@
         "2h"
       ],
       "exit_code": 0,
-      "elapsed_s": 7201.66
+      "elapsed_s": 7200.88
     },
     {
       "command": [
@@ -92,7 +92,7 @@
         "security"
       ],
       "exit_code": 0,
-      "elapsed_s": 69.39
+      "elapsed_s": 69.57
     }
   ],
   "verdict": "PASS"

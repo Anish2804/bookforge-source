@@ -93,7 +93,7 @@ Native measurement under a frozen protocol.
 
 | Argument | |
 |---|---|
-| `action` | `calibrate` or `baseline` or `matrix` or `tail` or `io` or `page` or `page-live` or `counters` or `service` or `overload` or `stream` or `builds` |
+| `action` | `calibrate` or `baseline` or `matrix` or `tail` or `io` or `page` or `page-live` or `counters` or `engine-counters` or `service` or `overload` or `stream` or `builds` |
 | `--workload` | default `W2` |
 | `--profile` | `native`; default `native` |
 | `--resume` | matrix: reuse groups an interrupted run completed on the same source |

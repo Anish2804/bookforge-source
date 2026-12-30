@@ -1,0 +1,27 @@
+{
+  "schema": "bf.protocol.v1",
+  "name": "engine-counters-v1",
+  "frozen": "2026-12-30",
+  "question": "What does the processor do for one message of the complete engine, with its own book and with the hand-written one, and what does publishing once per message add?",
+  "workload": "balanced",
+  "seed": 73,
+  "events": 1000000,
+  "books": ["engine", "hand"],
+  "batches": [1, 16],
+  "blocks": 10,
+  "order_seed": 20261232,
+  "order": "independent random permutation of the books and batches within each block and pass; one process each",
+  "subjects": "the release build of bf_enginebench, one datagram after another as fast as the engine takes them, without a clock per message",
+  "passes": {
+    "work": ["cycles", "instructions", "branches", "branch-misses", "task-clock", "context-switches", "cpu-migrations", "page-faults"],
+    "first level": ["cycles", "L1-dcache-loads", "L1-dcache-load-misses"],
+    "instructions fetched": ["cycles", "L1-icache-load-misses", "iTLB-load-misses"],
+    "last level": ["cycles", "LLC-loads", "LLC-load-misses"],
+    "translation": ["cycles", "dTLB-loads", "dTLB-load-misses"]
+  },
+  "scope": "user and kernel events from the first datagram to the last published view, switched on after the opening state is built and off before the final state is checked",
+  "rule": "described, not judged: no target was set for these counts. Ratios carry paired 95% intervals over the blocks",
+  "exclusions": "none; an event that had to share its counter fails the campaign, an event the processor lacks is reported as unavailable",
+  "privilege": "only perf runs as root. It starts the measured program as the user, with no way to gain privileges. No system setting changes",
+  "power": "mains only, checked before and after"
+}

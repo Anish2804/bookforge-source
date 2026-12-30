@@ -10,6 +10,8 @@ The kernel refuses hardware counters to ordinary users on this machine. Lowering
 
 The counted loop is the one of `bench/kernel.hpp`, in a program of its own. Changing the kernel would have changed all binaries the search was judged with.
 
+`tools/bf bench engine-counters` does the same for the complete engine, in a mode of the released `bf_enginebench`: the same calls as the closed loop, without a clock per message. The audit accepts counts only from the program that exists now, so a change to the engine asks for a new run by the owner.
+
 The [result](../../evidence/P11/book-counters/summary.md) compares complete designs. The layouts of the search run with the huge pages and prefetching they were frozen with, B2 with neither, so a difference belongs to the design as a whole.
 
 Rejected: a lower setting, even for a short time; running the benchmark as root; a privileged container, which goes around the setting; sampling with a timer, which gives no cycles.

@@ -6,58 +6,58 @@
     "bench",
     "counters"
   ],
-  "recorded_utc": "2026-12-29T16:11:31Z",
-  "elapsed_s": 182.68,
+  "recorded_utc": "2026-12-30T08:31:07Z",
+  "elapsed_s": 182.57,
   "source": {
-    "commit": "7da2eff8f1d6c3f54ff5234223cf0af76802bcff",
+    "commit": "ee218e3333cd2327fb84ed0fb05184121936f1e6",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "51b59204c04bf595cc8db2153695b35da75fbfa0446b71a6287b88babecfb0bf"
+    "diff_sha256": "f3ddf5d551a994fbbe85cce94fadbd961984f89553f3a4fc03fe32f8abd9c95d"
   },
-  "campaign": "book-counters-20261229T160829Z",
+  "campaign": "book-counters-20261230T082805Z",
   "report": "evidence/P11/book-counters/summary.md",
   "regimes": {
     "balanced": {
       "layout": "L167",
       "per_mutation": {
         "B2": {
-          "cycles": 138.6748,
-          "instructions": 174.1784,
-          "branches": 25.1462,
-          "branch-misses": 1.7317,
+          "cycles": 139.0706,
+          "instructions": 174.1732,
+          "branches": 25.1451,
+          "branch-misses": 1.7405,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 50.0488,
-          "L1-dcache-load-misses": 6.4318,
+          "L1-dcache-loads": 50.0484,
+          "L1-dcache-load-misses": 6.4195,
           "LLC-loads": 1.0775,
-          "LLC-load-misses": 0.0073,
-          "dTLB-loads": 50.053,
+          "LLC-load-misses": 0.0072,
+          "dTLB-loads": 50.0495,
           "dTLB-load-misses": 0.0024
         },
         "L167": {
-          "cycles": 89.7436,
-          "instructions": 157.5527,
-          "branches": 19.9366,
-          "branch-misses": 1.2002,
+          "cycles": 90.8001,
+          "instructions": 158.5428,
+          "branches": 19.9349,
+          "branch-misses": 1.2017,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 49.3221,
-          "L1-dcache-load-misses": 5.6191,
-          "LLC-loads": 0.6079,
+          "L1-dcache-loads": 50.3242,
+          "L1-dcache-load-misses": 5.6222,
+          "LLC-loads": 0.6076,
           "LLC-load-misses": 0.0056,
-          "dTLB-loads": 49.3245,
+          "dTLB-loads": 50.327,
           "dTLB-load-misses": 0.0015
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.6476,
+        "ratio": 0.6514,
         "ci95": [
-          0.6435,
-          0.6519
+          0.6471,
+          0.6558
         ],
         "n": 10
       }
@@ -66,43 +66,43 @@
       "layout": "L455",
       "per_mutation": {
         "B2": {
-          "cycles": 171.7056,
-          "instructions": 184.8834,
-          "branches": 27.0643,
-          "branch-misses": 2.5713,
+          "cycles": 172.4446,
+          "instructions": 184.8896,
+          "branches": 27.0653,
+          "branch-misses": 2.6037,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 52.6424,
-          "L1-dcache-load-misses": 6.963,
-          "LLC-loads": 0.9394,
-          "LLC-load-misses": 0.0071,
-          "dTLB-loads": 52.6353,
-          "dTLB-load-misses": 0.0027
+          "L1-dcache-loads": 52.6479,
+          "L1-dcache-load-misses": 6.9603,
+          "LLC-loads": 0.9404,
+          "LLC-load-misses": 0.0083,
+          "dTLB-loads": 52.6341,
+          "dTLB-load-misses": 0.0028
         },
         "L455": {
-          "cycles": 145.6475,
-          "instructions": 203.1312,
-          "branches": 25.0807,
-          "branch-misses": 2.5337,
+          "cycles": 145.0047,
+          "instructions": 203.1284,
+          "branches": 25.0801,
+          "branch-misses": 2.5316,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 54.9948,
-          "L1-dcache-load-misses": 7.6662,
-          "LLC-loads": 0.8366,
-          "LLC-load-misses": 0.0109,
-          "dTLB-loads": 54.9945,
-          "dTLB-load-misses": 0.0029
+          "L1-dcache-loads": 54.9946,
+          "L1-dcache-load-misses": 7.6581,
+          "LLC-loads": 0.8352,
+          "LLC-load-misses": 0.0098,
+          "dTLB-loads": 54.9929,
+          "dTLB-load-misses": 0.003
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.8487,
+        "ratio": 0.8407,
         "ci95": [
-          0.8465,
-          0.8509
+          0.839,
+          0.8425
         ],
         "n": 10
       }
@@ -111,43 +111,43 @@
       "layout": "L167",
       "per_mutation": {
         "B2": {
-          "cycles": 128.6266,
-          "instructions": 170.2631,
-          "branches": 24.6671,
-          "branch-misses": 1.5442,
+          "cycles": 129.6017,
+          "instructions": 170.2678,
+          "branches": 24.6679,
+          "branch-misses": 1.5517,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 49.1349,
-          "L1-dcache-load-misses": 5.0096,
-          "LLC-loads": 1.0655,
-          "LLC-load-misses": 0.0063,
-          "dTLB-loads": 49.1356,
+          "L1-dcache-loads": 49.1363,
+          "L1-dcache-load-misses": 4.9914,
+          "LLC-loads": 1.0689,
+          "LLC-load-misses": 0.0062,
+          "dTLB-loads": 49.136,
           "dTLB-load-misses": 0.0023
         },
         "L167": {
-          "cycles": 81.6509,
-          "instructions": 154.7541,
-          "branches": 19.2548,
-          "branch-misses": 1.022,
+          "cycles": 82.4047,
+          "instructions": 155.7551,
+          "branches": 19.255,
+          "branch-misses": 1.0236,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 48.7957,
-          "L1-dcache-load-misses": 4.1334,
-          "LLC-loads": 0.6171,
+          "L1-dcache-loads": 49.7938,
+          "L1-dcache-load-misses": 4.1388,
+          "LLC-loads": 0.6168,
           "LLC-load-misses": 0.0049,
-          "dTLB-loads": 48.7953,
-          "dTLB-load-misses": 0.0013
+          "dTLB-loads": 49.7943,
+          "dTLB-load-misses": 0.0014
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.64,
+        "ratio": 0.6364,
         "ci95": [
-          0.6305,
-          0.6496
+          0.6336,
+          0.6392
         ],
         "n": 10
       }
@@ -156,43 +156,43 @@
       "layout": "L239",
       "per_mutation": {
         "B2": {
-          "cycles": 149.8254,
-          "instructions": 172.9008,
-          "branches": 25.0074,
-          "branch-misses": 1.7058,
+          "cycles": 150.3482,
+          "instructions": 172.8844,
+          "branches": 25.0045,
+          "branch-misses": 1.7118,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 49.7414,
-          "L1-dcache-load-misses": 5.4016,
-          "LLC-loads": 1.2139,
-          "LLC-load-misses": 0.0494,
-          "dTLB-loads": 49.7404,
-          "dTLB-load-misses": 0.0262
+          "L1-dcache-loads": 49.7398,
+          "L1-dcache-load-misses": 5.3946,
+          "LLC-loads": 1.2131,
+          "LLC-load-misses": 0.048,
+          "dTLB-loads": 49.7427,
+          "dTLB-load-misses": 0.0259
         },
         "L239": {
-          "cycles": 126.2011,
-          "instructions": 224.5111,
-          "branches": 30.7353,
-          "branch-misses": 1.9589,
+          "cycles": 125.7946,
+          "instructions": 225.5027,
+          "branches": 30.7336,
+          "branch-misses": 1.955,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 67.6232,
-          "L1-dcache-load-misses": 5.9401,
-          "LLC-loads": 0.6655,
-          "LLC-load-misses": 0.0055,
-          "dTLB-loads": 67.6223,
+          "L1-dcache-loads": 68.6209,
+          "L1-dcache-load-misses": 5.9976,
+          "LLC-loads": 0.666,
+          "LLC-load-misses": 0.0067,
+          "dTLB-loads": 68.6218,
           "dTLB-load-misses": 0.0017
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.8413,
+        "ratio": 0.8391,
         "ci95": [
-          0.8359,
-          0.8467
+          0.8296,
+          0.8486
         ],
         "n": 10
       }
@@ -201,42 +201,42 @@
       "layout": "L167",
       "per_mutation": {
         "B2": {
-          "cycles": 157.9595,
-          "instructions": 179.9862,
-          "branches": 26.1062,
-          "branch-misses": 2.1238,
+          "cycles": 158.3645,
+          "instructions": 179.9809,
+          "branches": 26.1052,
+          "branch-misses": 2.1448,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 51.2207,
-          "L1-dcache-load-misses": 6.8425,
-          "LLC-loads": 1.0822,
-          "LLC-load-misses": 0.0102,
-          "dTLB-loads": 51.2208,
-          "dTLB-load-misses": 0.0028
+          "L1-dcache-loads": 51.2199,
+          "L1-dcache-load-misses": 6.8286,
+          "LLC-loads": 1.082,
+          "LLC-load-misses": 0.0104,
+          "dTLB-loads": 51.222,
+          "dTLB-load-misses": 0.0029
         },
         "L167": {
-          "cycles": 91.9533,
-          "instructions": 157.3896,
-          "branches": 19.8957,
-          "branch-misses": 1.1862,
+          "cycles": 92.8922,
+          "instructions": 158.3889,
+          "branches": 19.8956,
+          "branch-misses": 1.1889,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 49.2938,
-          "L1-dcache-load-misses": 5.6559,
-          "LLC-loads": 0.6863,
-          "LLC-load-misses": 0.0067,
-          "dTLB-loads": 49.2921,
-          "dTLB-load-misses": 0.0014
+          "L1-dcache-loads": 50.2922,
+          "L1-dcache-load-misses": 5.6586,
+          "LLC-loads": 0.6876,
+          "LLC-load-misses": 0.0069,
+          "dTLB-loads": 50.2932,
+          "dTLB-load-misses": 0.0015
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.5837,
+        "ratio": 0.5871,
         "ci95": [
-          0.578,
+          0.5848,
           0.5894
         ],
         "n": 10
@@ -246,42 +246,42 @@
       "layout": "L023",
       "per_mutation": {
         "B2": {
-          "cycles": 120.2875,
-          "instructions": 165.2366,
-          "branches": 23.7806,
-          "branch-misses": 1.2699,
+          "cycles": 120.6114,
+          "instructions": 165.2361,
+          "branches": 23.7805,
+          "branch-misses": 1.2701,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 47.7948,
-          "L1-dcache-load-misses": 6.768,
-          "LLC-loads": 1.1056,
-          "LLC-load-misses": 0.0068,
-          "dTLB-loads": 47.7944,
-          "dTLB-load-misses": 0.002
+          "L1-dcache-loads": 47.7943,
+          "L1-dcache-load-misses": 6.7575,
+          "LLC-loads": 1.106,
+          "LLC-load-misses": 0.0065,
+          "dTLB-loads": 47.794,
+          "dTLB-load-misses": 0.0021
         },
         "L023": {
-          "cycles": 76.7887,
-          "instructions": 149.0283,
-          "branches": 18.7182,
-          "branch-misses": 0.8023,
+          "cycles": 77.5776,
+          "instructions": 150.0264,
+          "branches": 18.7178,
+          "branch-misses": 0.7923,
           "task-clock": 0.0,
           "context-switches": 0.0,
           "cpu-migrations": 0.0,
           "page-faults": 0.0,
-          "L1-dcache-loads": 48.5333,
-          "L1-dcache-load-misses": 5.8887,
-          "LLC-loads": 0.622,
+          "L1-dcache-loads": 49.5325,
+          "L1-dcache-load-misses": 5.8915,
+          "LLC-loads": 0.6222,
           "LLC-load-misses": 0.0054,
-          "dTLB-loads": 48.5332,
-          "dTLB-load-misses": 0.0012
+          "dTLB-loads": 49.5326,
+          "dTLB-load-misses": 0.001
         }
       },
       "cycles_vs_B2": {
-        "ratio": 0.6364,
+        "ratio": 0.6428,
         "ci95": [
-          0.6274,
+          0.64,
           0.6455
         ],
         "n": 10
@@ -290,6 +290,6 @@
   },
   "declared_regime": "balanced",
   "verdict": "MET",
-  "program_sha256": "d087f889c35382360ca0615a5c9ccc92271fbf6c3c5df20d72fb7cc15aba6111",
+  "program_sha256": "b0717e3112ae983ba2adde99db404c1c4ebd7770afd1bae95b4e3a85e1675c36",
   "B2_sha256": "94bdecb66c9f0f8977530074afd009482df09be6c2b0dc0b30ac87af813723ed"
 }

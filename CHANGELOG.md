@@ -1,5 +1,13 @@
 # Changes
 
+## 0.2.2, 30 December 2026
+
+See [the release notes](docs/releases/0.2.2.md).
+
+- Hardware counters for the complete engine, from datagram to published view.
+- Fixed: a failed final audit kept every later audit from passing, because it read its own result.
+- Corrected: the limit of 1 ms for recording an input is missed when the drive falls behind. The page took the verdicts on the drive from the last run alone and showed the drain target as met.
+
 ## 0.2.1, 30 December 2026
 
 See [the release notes](docs/releases/0.2.1.md).

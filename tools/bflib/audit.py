@@ -80,7 +80,7 @@ def verdicts(root: Path) -> Findings:
         yield f"only {len(files)} records"
     for f in files:
         record = _json(f)
-        if f.name in ("compare-pause.json", "registry.json", "frozen.json"):
+        if f.name in ("compare-pause.json", "registry.json", "frozen.json") or f.parent.name == "P18":  # P18 is what this audit writes: one failure would keep every later run from passing
             continue
         # The subset judge reports refusals as data there: a layout that does not fit is not a failed check.
         yield from walk({k: v for k, v in record.items() if k not in ("source", "command", "faults", "targets") or f.parent.name == "P15"}, f"{f.parent.name}/{f.name}")
@@ -214,6 +214,25 @@ def counters(root: Path) -> Findings:
         yield "the verdict on cycles does not follow from its interval"
 
 
+def engine_counters(root: Path) -> Findings:
+    """The counts of the engine belong to the program that exists now, and its ratios follow from the raw trials."""
+    file = root / "evidence/P11/engine-counters.json"
+    if not file.is_file():
+        return  # optional, like the counts of the books
+    record, program = _json(file), ROOT / "build/release/bf_enginebench"
+    if not program.is_file() or _sha(program) != record["program_sha256"]:
+        yield "the counters were taken with another bf_enginebench"
+    rows = [r for r in csv.DictReader((root / "evidence/P11/engine-counters/outcomes.csv").open()) if r["pass"] == "work"]
+    cycles = {(r["block"], r["book"], r["batch"]): json.loads(r["per_event"])["cycles"] for r in rows}
+    blocks = {b for b, _, _ in cycles}
+    if len(blocks) != _json(root / "evidence/P11/engine-counters/protocol.json")["blocks"]:
+        yield f"the engine was counted in {len(blocks)} blocks"
+    for batch, published in record["cycles_engine_vs_hand"].items():
+        again = math.exp(statistics.fmean(math.log(cycles[b, "engine", batch] / cycles[b, "hand", batch]) for b in blocks))
+        if abs(again - published["ratio"]) > 0.001:
+            yield f"engine cycle ratio {published['ratio']} published, {again:.4f} from the trials"
+
+
 def fixtures(root: Path) -> Findings:
     """Hand-made and pinned inputs are the ones that were committed."""
     if changed := git("diff", "--name-only", "HEAD", "--", "tests/golden", "tests/wasm", "configs"):
@@ -308,7 +327,7 @@ def online(root: Path) -> Findings:
                 yield f"{u} is gone"
 
 
-CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, generalization, counters, fixtures, statements, privacy, release, online)}
+CHECKS: dict[str, Callable[[Path], Findings]] = {f.__name__: f for f in (gates, verdicts, files_intact, numbers, selection, generalization, counters, engine_counters, fixtures, statements, privacy, release, online)}
 
 
 def audit() -> dict:

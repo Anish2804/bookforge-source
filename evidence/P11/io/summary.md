@@ -1,4 +1,4 @@
-# io-20261230T042510Z
+# io-20261230T125413Z
 
 Synthetic workload `balanced`, seed 73, 2,000,000 messages per run, one per datagram, 12 blocks on a 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, governor powersave, mains power.
 
@@ -8,11 +8,11 @@ Synthetic workload `balanced`, seed 73, 2,000,000 messages per run, one per data
 
 | Time of | p50 | p95 | p99 | p99.9 | p99.99 | max | longest |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| append, direct | 0.1 | 0.1 | 0.2 | 25.8 | 43.3 | 8,952.0 | 26,007.3 |
-| append, background | 0.0 | 0.1 | 0.1 | 1.9 | 4.6 | 17.7 | 42.4 |
-| commit, direct | 3,738.4 | 4,652.7 | 5,187.7 | 6,381.5 | 6,381.5 | 6,381.5 | 44,057.7 |
-| asking for a commit, background | 1.4 | 2.5 | 4.4 | 6.6 | 6.6 | 6.6 | 7.5 |
-| until that commit is durable | 5,539.9 | 12,407.2 | 14,522.6 | 14,522.6 | 14,522.6 | 14,522.6 | 33,129.1 |
+| append, direct | 0.1 | 0.1 | 0.2 | 25.6 | 40.7 | 8,827.9 | 27,031.2 |
+| append, background | 0.0 | 0.1 | 0.1 | 1.4 | 4.3 | 17.1 | 143.3 |
+| commit, direct | 3,785.8 | 4,632.4 | 4,998.1 | 11,388.5 | 11,388.5 | 11,388.5 | 42,223.3 |
+| asking for a commit, background | 1.3 | 2.5 | 4.5 | 6.3 | 6.3 | 6.3 | 15.2 |
+| until that commit is durable | 5,384.1 | 12,678.1 | 14,491.6 | 14,491.6 | 14,491.6 | 14,491.6 | 58,541.1 |
 
 ## Receiving
 
@@ -20,6 +20,6 @@ Synthetic workload `balanced`, seed 73, 2,000,000 messages per run, one per data
 
 | Backlog | One per call | Batch | Batch over single |
 |---:|---:|---:|---:|
-| 1 | 382.0 | 588.5 | 1.539 (1.530–1.548) |
-| 32 | 338.1 | 302.8 | 0.898 (0.891–0.906) |
-| 256 | 333.9 | 304.5 | 0.910 (0.905–0.914) |
+| 1 | 387.4 | 589.0 | 1.514 (1.505–1.524) |
+| 32 | 333.9 | 302.8 | 0.906 (0.901–0.912) |
+| 256 | 337.0 | 307.2 | 0.914 (0.911–0.917) |

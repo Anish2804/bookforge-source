@@ -38,6 +38,10 @@ The gate run with protocol v2 reproduced the main effect: the control alone rais
 
 The next gate run, on 29 December 2026, gave 3.96 (2.13–7.36) for the control and 3.88 (2.12–7.11) for the sampling observer against an idle machine. Against the control the sampling observer had 0.98 (0.87–1.11) at p99 and 0.93 (0.69–1.24) at p99.9, so the possible cost at p99.9 did not reappear.
 
+## Ten gate runs
+
+Sampling observer against the control at half load, p99.9, from 28 to 30 December: 1.64, 0.93, 1.00, 1.13, 0.77, 1.23, 1.15, 1.11, 1.23 and 1.45. The interval lies above one in the first run (1.05–2.56) and in the last (1.02–2.07), below one in none. A small cost of the observer's own work at p99.9 is therefore likely, and its size is not settled. At p99 the ten ratios lie between 0.92 and 1.26.
+
 ## Consequences
 
 - The target compares with an idle machine and stays missed: with an observer running, updates really are slower on this laptop.

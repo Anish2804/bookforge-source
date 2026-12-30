@@ -29,8 +29,20 @@ The background journal at a fixed rate, 1 M messages per run.
 
 Three runs at the higher rate, two at the lower one. The ring holds 16 MiB. Once the disk has fallen behind by that much, `append` waits, because a journal that may lose nothing has no other choice.
 
+## The benchmark meets it as well
+
+The gate of the afternoon of 30 December, on the source of 0.2.2, met the drain target with 1.92 times and missed the limit for appends. The background journal of `bench io`, 12 blocks of 2 M messages each:
+
+| Blocks | Appends that waited | Longest append | Until a commit is safe, median |
+|---|---:|---:|---:|
+| First | 15,193 | 54 ms | 55 ms |
+| Second | 26,627 | 62 ms | 354 ms |
+| Other ten | 0 | 0.01 to 0.05 ms | 4.7 to 5.9 ms |
+
+The two slow runs follow each other with no other journal run between them, and the second has the commit time of the tired drive above. This fits one slow period of the drive. Its state was not recorded, so this is an inference. The next gate, three hours later, had no append above 0.14 ms in any block. The limit stays missed, because the feed does not choose the state of the drive.
+
 ## What this means
 
 - The drain target is **missed**. It holds only while the drive is rested.
-- The result of the background journal, no append above 1 ms, was measured on a rested drive and holds under the same condition.
+- The limit of the background journal, no append above 1 ms, is **missed** for the same reason. It was met on a rested drive and not in the gate described above.
 - A larger ring delays the wait and does not remove it. A feed of 1 M messages/s for more than a few gigabytes needs a drive with that write rate at all times.

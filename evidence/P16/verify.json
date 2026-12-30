@@ -6,16 +6,16 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-30T07:36:31Z",
-  "elapsed_s": 1498.13,
+  "recorded_utc": "2026-12-30T16:02:19Z",
+  "elapsed_s": 1300.9,
   "source": {
-    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
+    "commit": "71601310cb36f0892907907783f2cd90de35ca7b",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "35c303c2332bcd3ca177e31ec089631cf37a31b3348a9652fc1e9644b44f5f89"
+    "diff_sha256": "8e8dc40782ee170de876e44eadec520d13faead060c05c6a0e0f43b9bb895bc5"
   },
   "profile": "local",
-  "source_digest": "38c16f54687e909bf33b30d7bfcbbeffa4b3fd9b2b9e7a9ad78bf1f1af2875dd",
+  "source_digest": "53402547ff2c60354cc80981e8507221938764a1fe43b22ed6743cb9b3ecb972",
   "steps": [
     {
       "command": [
@@ -24,7 +24,7 @@
         "builds"
       ],
       "exit_code": 0,
-      "elapsed_s": 470.93
+      "elapsed_s": 341.02
     },
     {
       "command": [
@@ -33,7 +33,7 @@
         "--offline"
       ],
       "exit_code": 0,
-      "elapsed_s": 628.74
+      "elapsed_s": 583.49
     },
     {
       "command": [
@@ -42,7 +42,7 @@
         "deploy-local"
       ],
       "exit_code": 0,
-      "elapsed_s": 148.18
+      "elapsed_s": 149.24
     },
     {
       "command": [
@@ -51,7 +51,7 @@
         "rollback"
       ],
       "exit_code": 0,
-      "elapsed_s": 32.06
+      "elapsed_s": 31.98
     },
     {
       "command": [
@@ -60,7 +60,7 @@
         "clean-ci"
       ],
       "exit_code": 0,
-      "elapsed_s": 218.21
+      "elapsed_s": 195.17
     }
   ],
   "verdict": "PASS"

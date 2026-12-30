@@ -63,11 +63,11 @@ $REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a751
 $REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 1000000000
 $REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 1000000000
 $REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 1000000000
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 1710230 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 4275577 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 8551154 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 12826731 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 15392077 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 17102308 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 20522770 --reps 5
-$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 25653462 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 1714547 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 4286367 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 8572735 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 12859103 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 15430923 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 17145470 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 20574564 --reps 5
+$REPO/build/forge/b2_hand_ladder run $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev --mode openloop --cpu 1 --rate 25718206 --reps 5

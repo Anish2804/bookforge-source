@@ -32,7 +32,7 @@ A rollback checks the earlier release again and lets it open the catalog. If the
 ## Containers
 
 ```bash
-export BF_VERSION=0.2.1
+export BF_VERSION=0.2.2
 docker compose -f deploy/compose.yaml --profile service up -d --wait      # http://127.0.0.1:8733
 docker compose -f deploy/compose.yaml --profile viewer up -d --wait       # http://127.0.0.1:8734, static page only
 docker compose -f deploy/compose.yaml --profile monitoring up -d --wait   # service and Prometheus on http://127.0.0.1:9090

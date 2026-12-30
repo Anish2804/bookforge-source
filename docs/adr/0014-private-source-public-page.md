@@ -1,10 +1,10 @@
-# 14. Private sources, public page
+# 14. Private development, public page
 
 Status: accepted
 
 ## Decision
 
-1. The public site is a separate repository that holds the built page and nothing else. The source repository stays private.
+1. The public site is a separate repository that holds the built page and nothing else. The repository used for development stays private. A copy of its sources is published with the history up to 0.2.1 and snapshots after it.
 2. Only files of a checked package are published. The publisher unpacks that archive, verifies its digest, scans every file for paths, names, addresses and keys, and refuses source and data files.
 3. Each release carries `release.json` with the SHA-256 of every file. The public check downloads every file and compares.
 4. Publishing needs the name of the target typed by a person. The phase gate rehearses and checks, but never publishes.

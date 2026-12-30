@@ -20,15 +20,15 @@ PARTIAL 2 · VERIFIED 22
 | NET-01 | 05, P08 | Checked ITCH subset over MoldUDP64, UDP unicast and multicast, A/B line merge | VERIFIED | `evidence/P08/verify.json` | Loopback only; ITCH subset in docs/wire-profile.md |  |
 | REC-01 | 05, P09 | Recovery state machine, snapshots, history-aware readiness, three pause policies | VERIFIED | `evidence/P09/verify.json` | Fault timing is simulated; trade history is not repaired from late originals |  |
 | RPL-01 | 05, P10 | Journal, checkpoints, seek and rewind verified against full replay | VERIFIED | `evidence/P10/verify.json` | Process kills and simulated torn writes only; power loss was not tested |  |
-| PRF-01 | 08, P11 | Integrated selected layout, bounded queues, observer isolation | PARTIAL | `evidence/P11/verify.json` | Observer isolation and the view tail miss their targets: an active second core raises p99 at half load 4 to 11 times, a page showing the running engine 12 to 36 times. No counter profile of the engine | Find what makes the holes of 5 µs and more inside messages, starting with the timer interrupt |
-| PRF-02 | 08 | Hardware counter evidence (cycles, misses, branches) | VERIFIED | `evidence/P11/counters.json` | Books only, six known workloads. The searched layouts use huge pages and prefetching, B2 neither. perf needs the password of the owner, so the gate cannot repeat the run |  |
+| PRF-01 | 08, P11 | Integrated selected layout, bounded queues, observer isolation | PARTIAL | `evidence/P11/verify.json` | Observer isolation and the view tail miss their targets: an active second core raises p99 at half load 4 to 11 times, a page showing the running engine 12 to 36 times | Find what makes the holes of 5 µs and more inside messages, starting with the timer interrupt |
+| PRF-02 | 08 | Hardware counter evidence (cycles, misses, branches) | VERIFIED | `evidence/P11/counters.json` | Books on six known workloads, the engine on one. The searched layouts use huge pages and prefetching, B2 neither. perf needs the password of the owner, so the gate cannot repeat the run |  |
 | API-01 | 06, P12 | SQLite catalog, job runner, REST, SSE, WebSocket, authorization | VERIFIED | `evidence/P12/verify.json` | One local user without roles; the restore drill deletes the database and does not simulate loss of the disk or of power; backups are started by hand |  |
 | WEB-01 | 04, P13 | WASM kernels with native parity | VERIFIED | `evidence/P13/verify.json` | Huge-page, prefetching and AVX2 variants cannot run in a browser and are marked so; three headless desktop engines on one laptop, no phone |  |
 | WEB-02 | 07, P14 | Evidence-first product UI with accessibility gates | VERIFIED | `evidence/P14/verify.json` | Headless desktop engines only: no screen reader and no phone was used. Desktop frame time p95 was 16.8 ms in the first gate run and 16.7 in the second against a target of 16.7, with no missed frame; the audit accepts 16.8 |  |
 | HRD-01 | 09, P15 | Sanitizers, fuzzing, soak, fault and security campaigns | VERIFIED | `evidence/P15/verify.json` | One x86-64 Linux machine; ARM, macOS and Windows were not run |  |
 | DEL-01 | 09, P16 | Packages, Compose, SBOM, offline export, rollback | VERIFIED | `evidence/P16/verify.json` | One machine and architecture. Images are not in a registry. The hosted workflow has not run; its steps pass in a fresh clone |  |
 | PUB-01 | 09, P17 | Authorized public static deployment | VERIFIED | `evidence/P17/public.json` | Authorized by the owner on 2026-12-29 for the static page only. The host sends no custom headers |  |
-| DOC-01 | 11 | Handbook, ADRs, case studies, interview section, career map | VERIFIED | `evidence/P17/docs.json` | The interview answers and the career texts describe the project; the owner has to check them against their own part in it |  |
+| DOC-01 | 11 | Handbook, ADRs, case studies, interview section, career map | VERIFIED | `evidence/P17/docs.json` | The interview section and the career map are not part of the public copy |  |
 | AUD-01 | P18 | Independent release audit | VERIFIED | `evidence/P18/audit.json` | Runs on the machine that produced the evidence. It finds mistakes and changed files, not a consistent forgery of raw data |  |
 
 ## Performance targets
@@ -37,19 +37,19 @@ Aspirations are tracked separately from requirements. A miss is a finding, not a
 
 | Scope | Target | Result | Measured | Evidence |
 |---|---|---|---|---|
-| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.2, p95 75.6, p99 113.7, p99.9 287.3, p99.99 519.2 ns, 10M samples | evidence/P04/baseline.json |
-| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 32.08M/s | evidence/P04/baseline.json |
-| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 115 ns, p95 152 ns, p99 0.6 µs, p99.9 12.7 µs against a 10 µs limit, at 50% of 9.0 M messages/s; in eight gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 115 ns, p99 0.4 µs, p99.9 23.7 µs over runs of 10 M messages | evidence/P11/matrix.json |
-| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 3.8 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
+| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.2, p95 75.6, p99 113.3, p99.9 287.3, p99.99 515.9 ns, 10M samples | evidence/P04/baseline.json |
+| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 31.08M/s | evidence/P04/baseline.json |
+| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 115 ns, p95 153 ns, p99 0.7 µs, p99.9 14.5 µs against a 10 µs limit, at 50% of 8.9 M messages/s; in ten gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 115 ns, p99 0.8 µs, p99.9 25.7 µs over runs of 10 M messages | evidence/P11/matrix.json |
+| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 4.8 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
 | Selection quality | held-out p99 within 5% of best eligible baseline; median regret ≤5% | MISSED | p99 within 5% in 6 of 10 held-out regimes; median regret 3.6% time per update, 18.1% p99. The second rule on 24 new regimes: 18 of 24, median regret 0.5% for both | evidence/P07/holdout.json |
 | Hot-loop allocations | 0 after warm-up | MET | 0 for B1, B2 and all 108 candidate binaries | evidence/P05/verify-all.json |
 | Incremental bytes per live order | ≤128 | MET | 125.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders | evidence/P11/matrix.json |
-| Cycles per mutation vs B2 | ≥10% fewer in a declared regime | MET | 35% fewer in the declared balanced regime, 15% to 42% in all six | evidence/P11/counters.json |
-| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.84x on two cores, 2.80x on four | evidence/P11/matrix.json |
-| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 12.93x (95% interval 8.87 to 18.86), playing page 44.4x (23.5 to 83.9); sampled observer against a thread that only wakes up 1.17x (0.85 to 1.60) | evidence/P11/matrix.json |
-| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 63.6 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms | evidence/P09/recovery.json |
+| Cycles per mutation vs B2 | ≥10% fewer in a declared regime | MET | 35% fewer in the declared balanced regime, 16% to 41% in all six | evidence/P11/counters.json |
+| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.84x on two cores, 2.77x on four | evidence/P11/matrix.json |
+| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 15.01x (95% interval 11.86 to 18.99), playing page 48.0x (20.0 to 115.2); sampled observer against a thread that only wakes up 1.10x (0.96 to 1.27) | evidence/P11/matrix.json |
+| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 68.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.2 ms | evidence/P09/recovery.json |
 | Seek | p95 <100 ms on the 100k trace | MET | p99 6.1 ms over 1,000 seeks on the 100,008-message trace, checkpoint every 2,000 inputs, files in the page cache | evidence/P10/verify-seeks.json |
-| Journal drain | ≥1.25x input rate | MISSED | worst run 1.99x a configured 1 M messages/s (51.8 MB/s). An earlier gate run on a tired drive gave 0.48, the seven before it 1.63 to 2.02 (docs/results/journal-drive.md) | evidence/P11/matrix.json |
-| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 28.9 ms, p99 42.1 ms; 20 readers at 10 requests/s each: p95 14.7 ms, p99 21.7 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
+| Journal drain | ≥1.25x input rate | MISSED | worst run 2.02x a configured 1 M messages/s (51.8 MB/s). One gate run on a tired drive gave 0.48, the others 1.63 to 2.02 (docs/results/journal-drive.md) | evidence/P11/matrix.json |
+| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 27.9 ms, p99 31.9 ms; 20 readers at 10 requests/s each: p95 12.0 ms, p99 16.9 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
 | Browser | LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop | MET | LCP 2.17 s at most (simulated mobile), CLS 0.000, 60 FPS, no missed frame | evidence/P14/audit.json |
-| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 738M messages, memory +0.90%, every checked state equal to the reference | evidence/P15/soak-2h.json |
+| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 737M messages, memory +0.50%, every checked state equal to the reference | evidence/P15/soak-2h.json |

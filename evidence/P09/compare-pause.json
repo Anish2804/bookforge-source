@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:15:27Z",
-  "elapsed_s": 9.05,
+  "recorded_utc": "2026-12-30T12:44:35Z",
+  "elapsed_s": 7.67,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "84d6c965c3700eab0f1d492e060253fdd60713979e5a81fd39f0e5a453951c51"
+    "diff_sha256": "994041874c8fe5cef5574393c0334b99969d27dc9a282b4f3ce7613b08dea66a"
   },
   "strategies": [
     "alfa_top",

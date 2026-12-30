@@ -156,8 +156,10 @@ function SecondRule({ data }: { data: Summary }) {
 }
 
 const COUNTED = [['cycles', 'Cycles'], ['instructions', 'Instructions'], ['branch-misses', 'Branch misses'], ['L1-dcache-load-misses', 'L1 misses'], ['LLC-load-misses', 'Last-level misses']] as const;
+const COUNTED_WHOLE = [...COUNTED, ['L1-icache-load-misses', 'Instruction misses']] as const;
 function Counters({ data }: { data: Summary }) {
   const count = (n: number): string => (n >= 100 ? fixed(n, 0) : n >= 0.1 ? fixed(n, 2) : fixed(n, 4));
+  const complete = data.engine_counters;
   return (
     <section aria-labelledby="counters">
       <h2 id="counters">What the processor counted</h2>
@@ -169,6 +171,15 @@ function Counters({ data }: { data: Summary }) {
         </table>
       </Scroll>
       <Provenance source={data.counters.source}>Medians over ten blocks. The searched layouts use huge pages and prefetching, the ladder neither.</Provenance>
+      <h3>One message through the whole engine</h3>
+      <p>From datagram to published view. A datagram with several messages publishes the view once for all of them.</p>
+      <Scroll label="Hardware counters per message">
+        <table>
+          <thead><tr><th scope="col">Book</th><th scope="col" className="num">Per datagram</th>{COUNTED_WHOLE.map(([k, name]) => <th key={k} scope="col" className="num">{name}</th>)}</tr></thead>
+          <tbody>{(['engine', 'hand'] as const).flatMap((b) => Object.entries(complete.per_message[b]).map(([n, events]) => <tr key={b + n}><th scope="row">{b === 'engine' ? 'Engine' : 'Hand-written'}</th><td className="num">{n}</td>{COUNTED_WHOLE.map(([e]) => <td key={e} className="num">{count(events[e]!)}</td>)}</tr>))}</tbody>
+        </table>
+      </Scroll>
+      <Provenance source={complete.source}>Medians over ten blocks. Cycles of the engine against the hand-written book: {ratio(complete.cycles_engine_vs_hand['1']!)} at one message per datagram.</Provenance>
     </section>
   );
 }
@@ -282,7 +293,7 @@ export default function EvidenceLab() {
             </section>
             <Inspector>
               <h3>Test machine</h3>
-              <Facts rows={[['Processor', data.machine.cpu_model], ['Caches', Object.entries(data.machine.caches).map(([k, v]) => `${k} ${v}`).join(', ')], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Counters', 'read for whole runs of the books'], ['Data', 'synthetic']]} />
+              <Facts rows={[['Processor', data.machine.cpu_model], ['Caches', Object.entries(data.machine.caches).map(([k, v]) => `${k} ${v}`).join(', ')], ['Kernel', data.machine.kernel], ['Governor', data.machine.governor], ['Counters', 'read for whole runs of the books and the engine'], ['Data', 'synthetic']]} />
               <p className="small muted">Results of other processors are not estimated from this one.</p>
             </Inspector>
           </>

@@ -6,20 +6,20 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:51:09Z",
-  "elapsed_s": 13.38,
+  "recorded_utc": "2026-12-30T13:20:18Z",
+  "elapsed_s": 13.45,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "c6520ae53fdad9b6c3cfe985be922726feba0dba293668e128bddb06ba1b71bd"
+    "diff_sha256": "27c547f2fde3f305e0afa06f8382f76aa39f3fe599a147713204acdddda70501"
   },
   "simulated_failure": [
     "Simulated failure: the service is killed with SIGKILL and its database files are deleted.",
     "The job directories survive. Disk loss, file system damage and power failure are not simulated."
   ],
   "rto_s": 2.02,
-  "rebuild_only_s": 0.45,
+  "rebuild_only_s": 0.46,
   "backup_s": 0.47,
   "rpo": {
     "backup_age_s": 3.42,
@@ -44,10 +44,10 @@
     "incident": 45
   },
   "digests": {
-    "run": "0e07a6922c49c00e1103cd54a61f08985afd6012a7b6709af1b1f08a56ad91af",
-    "metric": "11b75d65c84c94e528b7741395f0cebd10a3f5e2501e6e2c30628541d3885e19",
-    "artifact": "df6181b10ceb1d533154843852e2dcd23393b9d35b3a18eb27a32719d3b51b62",
-    "incident": "a5fef01d74068e8bd66916c27e5a87d35a0f537893f383e091b2876ee8167ded",
+    "run": "1a7b81c36ee170b755e443f83527f5e89b97fbc44af6cde09e45d32153078a24",
+    "metric": "d678bba0b3345f51e403bea3b84243f0fb9286393e35f95eb0cceca1a38ca888",
+    "artifact": "9b714150bca91cce35b6acd579b1563a5907d366089479d3fa8b61d5af2d4429",
+    "incident": "4b3f31bc46c4d40a8cef9fff54d18ceefec3e6f1a821dc4f81d0c6a8f5ccb8bc",
     "decision": "09e90596ca4cf2c6be9f778d2f40bd4b74cab4784027b05bd1a1a0ddb7eed10a",
     "dataset": "63d002b6be808a72c6e9c8d6502576acc183ff819a5e38d371456d1cfa14db77",
     "candidate": "15458a5647ba94405b1a229159ffbf65439a433c49afd051a7ecc646da373fdc"

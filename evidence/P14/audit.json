@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T05:01:35Z",
-  "elapsed_s": 131.04,
+  "recorded_utc": "2026-12-30T13:30:37Z",
+  "elapsed_s": 132.19,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "c15260e4185c0d59af851349ba5b5660a29d1ed8cf87492d6ef3b25674928e0e"
+    "diff_sha256": "3fb1441e845f26649d1b2ae342e72ba01df9a50a994c6b035bbd1ff1d4a094a7"
   },
   "targets": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "target": "largest contentful paint, ms",
-      "measured": 2168.8,
+      "measured": 2171.2,
       "bound": "<= 2500",
       "met": true
     },
@@ -65,7 +65,7 @@
     },
     {
       "target": "view age p95, ms",
-      "measured": 17.7,
+      "measured": 17.4,
       "bound": "<= 250",
       "met": true
     }
@@ -81,11 +81,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 241.1,
+        "lcp_ms": 241.2,
         "cls": 0,
         "tbt_ms": 0,
-        "fcp_ms": 241.1,
-        "bytes": 564824
+        "fcp_ms": 241.2,
+        "bytes": 565086
       },
       "performance_each": [
         100,
@@ -110,9 +110,9 @@
         "best_practices": 100,
         "lcp_ms": 901.2,
         "cls": 0,
-        "tbt_ms": 31,
+        "tbt_ms": 32,
         "fcp_ms": 901.2,
-        "bytes": 564824
+        "bytes": 565086
       },
       "performance_each": [
         100,
@@ -135,11 +135,11 @@
         "performance": 100,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 497.3,
+        "lcp_ms": 498,
         "cls": 0,
         "tbt_ms": 0,
-        "fcp_ms": 240.9,
-        "bytes": 152459
+        "fcp_ms": 241.3,
+        "bytes": 154111
       },
       "performance_each": [
         100,
@@ -162,11 +162,11 @@
         "performance": 99,
         "accessibility": 100,
         "best_practices": 100,
-        "lcp_ms": 2168.8,
+        "lcp_ms": 2171.2,
         "cls": 0,
-        "tbt_ms": 57,
+        "tbt_ms": 59,
         "fcp_ms": 900.9,
-        "bytes": 152459
+        "bytes": 154111
       },
       "performance_each": [
         99,
@@ -191,7 +191,7 @@
       },
       "cpu_slowdown": 1,
       "seconds": 10.1,
-      "inputs_played": 10163,
+      "inputs_played": 10155,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
@@ -218,8 +218,8 @@
         "height": 844
       },
       "cpu_slowdown": 4,
-      "seconds": 10.1,
-      "inputs_played": 10139,
+      "seconds": 10.3,
+      "inputs_played": 10273,
       "frames_per_s": 60,
       "frame_ms": {
         "p50": 16.7,
@@ -233,11 +233,11 @@
       "interaction_ms": {
         "p98": 32
       },
-      "view_age_p95_ms": 17.7,
-      "position_to_view_p95_ms": 7.7,
-      "view_to_screen_p95_ms": 10,
+      "view_age_p95_ms": 17.4,
+      "position_to_view_p95_ms": 7.3,
+      "view_to_screen_p95_ms": 10.1,
       "most_requests_waiting": 4,
-      "script_heap_bytes": 11900000
+      "script_heap_bytes": 10000000
     }
   ],
   "limits": "headless Chromium with software rendering on the development laptop; mobile is simulated by throttling; no field data; the interaction value is the 98th percentile of one scripted run",

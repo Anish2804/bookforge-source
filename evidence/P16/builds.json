@@ -6,62 +6,62 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-30T07:19:24Z",
-  "elapsed_s": 30.55,
+  "recorded_utc": "2026-12-30T15:46:19Z",
+  "elapsed_s": 30.53,
   "source": {
-    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
+    "commit": "71601310cb36f0892907907783f2cd90de35ca7b",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "62ab28c22e1d4c29fcaf039c7ec1f66d26bf47aed42269888d2f1ff9581bc52c"
+    "diff_sha256": "671ef6840539d5ad516820e3e80d60c1e12d12a9add8f8f470c64a46afee71b0"
   },
-  "campaign": "builds-20261230T071854Z",
+  "campaign": "builds-20261230T154549Z",
   "report": "evidence/P16/builds/summary.md",
   "ns_per_message": {
     "balanced": {
-      "plain": 127.97,
-      "release": 111.83,
-      "pgo": 101.16
+      "plain": 127.65,
+      "release": 112.96,
+      "pgo": 101.36
     },
     "distant": {
-      "plain": 130.76,
-      "release": 115.03,
-      "pgo": 104.25
+      "plain": 130.57,
+      "release": 115.36,
+      "pgo": 104.75
     }
   },
   "reference": "plain",
   "against_reference": {
     "release": {
       "balanced": {
-        "ratio": 0.8731,
+        "ratio": 0.885,
         "ci95": [
-          0.8684,
-          0.8777
+          0.8806,
+          0.8894
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.8771,
+        "ratio": 0.8833,
         "ci95": [
-          0.8723,
-          0.882
+          0.8795,
+          0.8871
         ],
         "n": 10
       }
     },
     "pgo": {
       "balanced": {
-        "ratio": 0.7891,
+        "ratio": 0.7941,
         "ci95": [
-          0.7844,
-          0.7938
+          0.7893,
+          0.799
         ],
         "n": 10
       },
       "distant": {
-        "ratio": 0.7955,
+        "ratio": 0.8007,
         "ci95": [
-          0.7874,
-          0.8036
+          0.7957,
+          0.8057
         ],
         "n": 10
       }
@@ -72,14 +72,14 @@
     "pgo": true
   },
   "engine_text_bytes": {
-    "plain": 394175,
-    "release": 270474,
-    "pgo": 273204
+    "plain": 399334,
+    "release": 274464,
+    "pgo": 275487
   },
   "clean_build_s": {
-    "plain": 63.2,
-    "release": 68.9,
-    "pgo": 72.1
+    "plain": 52.8,
+    "release": 61.8,
+    "pgo": 64.9
   },
   "unit_tests": {
     "plain": {

@@ -38,196 +38,196 @@ $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --book hand --batch 16 --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --book engine --batch 1 --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --book engine --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --path ring --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --book hand --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --batch 16 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer stalled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer counters --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer off --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --path ring --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --book hand --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --batch 16 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer stalled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer counters --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer off --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer sampled --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --observer wake --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer counters --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer sampled --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer off --cpus 1,0,2,3
@@ -378,14 +378,14 @@ $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer stalled --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer wake --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 0 --observer sampled --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 900241 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 2250604 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4501209 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 6751813 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 8102176 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 9002418 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 10802902 --reps 3 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 13503627 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 893302 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 2233256 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 4466512 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 6699768 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 8039722 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 8933024 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 10719629 --reps 3 --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev load --rate 13399537 --reps 3 --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev scale --batch 16 --cpus 1,0
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev scale --batch 16 --cpus 1
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev scale --batch 16 --cpus 1,0,2,3
@@ -422,12 +422,12 @@ $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev udp --rate 400000 --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev udp --rate 500000 --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev udp --rate 600000 --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev udp --rate 250000 --reps 5 --histogram $REPO/artifacts/tmpcf0sqr0q/udp.csv --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpqxxy_0pt/journal --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpadj3v96e/journal --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpmetp991p/journal --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpaty6wh0p/journal --cpus 1,0,2,3
-$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpegljlq6l/journal --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev udp --rate 250000 --reps 5 --histogram $REPO/artifacts/tmplj6cdleq/udp.csv --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpt8zbbiwm/journal --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmp0p6vb6_q/journal --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmp0z6brs3r/journal --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpbjg612ge/journal --cpus 1,0,2,3
+$REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev journal --dir $REPO/artifacts/tmpvmth5v09/journal --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev memory --book engine --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev memory --book hand --cpus 1,0,2,3
 $REPO/build/release/bf_enginebench $REPO/data/balanced-s73-n1000000-e4b687a7519b810b.bfev idle --cpus 1,0,2,3

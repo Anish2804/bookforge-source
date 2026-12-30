@@ -6,13 +6,13 @@
     "verify",
     "P15"
   ],
-  "recorded_utc": "2026-12-30T04:13:00Z",
-  "elapsed_s": 1.2,
+  "recorded_utc": "2026-12-30T12:42:10Z",
+  "elapsed_s": 1.27,
   "source": {
-    "commit": "07b02be8de64bfbd3b0289ae33d8fa5ddd701c22",
+    "commit": "f63d99e5fec94d56ffb9a52ee595b7a9b017adb9",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "cdf8764ba230137390e4d0ead15330d0162fa077cd41e7d24ecc41fa6ed282d1"
+    "diff_sha256": "3bf60df5574ace889566b7a0b28965817b44fa75512a22c3ec9b79a43eef7e48"
   },
   "scenarios": {
     "normal": {
@@ -232,5 +232,5 @@
       "note": "length-prefixed messages without MoldUDP64 framing or a stock directory; at most one order is live"
     }
   },
-  "peak_rss_mib": 358.5
+  "peak_rss_mib": 358.9
 }

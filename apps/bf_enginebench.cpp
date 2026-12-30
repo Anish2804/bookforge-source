@@ -12,6 +12,7 @@
 //                                 ring leaves the disk to a second thread, on the second of --cpus
 //   bf_enginebench TRACE.bfev burst   --rate N --burst-rate N --burst-messages N --burst-every N [--virtual 1]
 //   bf_enginebench A.bfev,B.bfev,... stream [--laps N] [--rate N]   one trace in memory at a time
+//   bf_enginebench TRACE.bfev count   --control FIFO --ack FIFO   closed loop without a clock per message, for an outside `perf stat`
 //   bf_enginebench TRACE.bfev memory
 //   bf_enginebench TRACE.bfev idle                          event-driven wait with no traffic
 // Options: --book engine|hand|control, --batch MESSAGES_PER_DATAGRAM, --reps N, --cpus LIST, --histogram FILE
@@ -46,6 +47,7 @@
 #include "bookforge/engine/publisher.hpp"
 #include "bookforge/net/local_link.hpp"
 #include "bookforge/net/udp.hpp"
+#include "perf_control.hpp"
 #include "udp_batch.hpp"
 #include "bookforge/platform/delay_blame.hpp"
 #include "bookforge/platform/histogram.hpp"
@@ -69,7 +71,7 @@ constexpr wire::Symbol kSymbol{'S', 'I', 'M', 'A'};
 constexpr std::size_t kMaxDatagram = 1400;
 
 struct Options {
-    std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir, live;
+    std::string mode, path = "direct", observer = "off", book = "engine", histogram, dir, live, control, ack;
     std::optional<net::Endpoint> via, listen;
     std::uint64_t rate = 0, batch = 1, reps = 1, laps = 1, receive = 1, backlog = 0, burst_rate = 0, burst_messages = 0, burst_every = 0, start = 0, hole_ns = 0, limit_ns = 0;
     bool simulated = false;
@@ -383,6 +385,22 @@ void run_load(const Input& in, const Options& o, const TscCalibration& cal) {
     print_quantiles("latency", latency);
     if (wait.count() != 0) print_quantiles("queue_wait", wait);
     write_histogram(o, latency);
+}
+
+// Counting covers the loop alone: the opening state is built before it and the final one checked after it.
+template <class Book>
+void run_count(const Input& in, const Options& o, const TscCalibration& cal) {
+    pin(cpu_at(o, 0));
+    const bench::PerfControl perf(o.control, o.ack);
+    Engine<Book> engine(in, nullptr);
+    const std::size_t n = in.timed.count();
+    perf.enable();
+    const std::uint64_t start = tsc_begin();
+    for (std::size_t i = 0; i < n; ++i) engine.take(i + 2, in.timed[i]);
+    const std::uint64_t ticks = tsc_end() - start;
+    perf.disable();
+    engine.check(in);
+    std::printf("\"datagrams\":%zu,\"ns\":%.0f", n, static_cast<double>(ticks) * cal.ns_per_tick);
 }
 
 // How long this thread was ready but not running, and how often it was put aside, since it began.
@@ -897,6 +915,7 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
     if (o.book == "control") run_control(in, o, cal);
     else if (o.mode == "load") run_load<Book>(in, o, cal);
     else if (o.mode == "tail") run_tail<Book>(in, o, cal);
+    else if (o.mode == "count") run_count<Book>(in, o, cal);
     else if (o.mode == "udp") run_udp<Book>(in, o, cal);
     else if (o.mode == "drain") run_drain<Book>(in, o, cal);
     else if (o.mode == "burst") run_burst<Book>(in, o, cal);
@@ -907,11 +926,11 @@ void run(const std::string& trace, const Options& o, const TscCalibration& cal) 
 
 int main_checked(int argc, char** argv) {
     const auto usage = [](const char* problem) { return std::fprintf(stderr, "bf_enginebench: %s\n", problem), 2; };
-    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|tail|udp|drain|scale|burst|stream|journal|memory|idle [--option value]...");
+    if (argc < 3 || argc % 2 == 0) return usage("expected TRACE.bfev load|tail|udp|drain|scale|burst|stream|journal|count|memory|idle [--option value]...");
     Options o;
     o.mode = argv[2];
     const auto one_of = [](const std::string& v, std::initializer_list<const char*> allowed) { return std::ranges::find(allowed, v) != allowed.end(); };
-    if (!one_of(o.mode, {"load", "tail", "udp", "drain", "scale", "burst", "stream", "journal", "memory", "idle"})) return usage("unknown mode");
+    if (!one_of(o.mode, {"load", "tail", "udp", "drain", "scale", "burst", "stream", "journal", "count", "memory", "idle"})) return usage("unknown mode");
     for (int i = 3; i < argc; i += 2) {
         const std::string name = argv[i], value = argv[i + 1];
         const auto n = parse_u64(value);
@@ -934,6 +953,8 @@ int main_checked(int argc, char** argv) {
         else if (name == "--histogram") o.histogram = value;
         else if (name == "--dir") o.dir = value;
         else if (name == "--live") o.live = value;
+        else if (name == "--control") o.control = value;
+        else if (name == "--ack") o.ack = value;
         else if (name == "--via" || name == "--listen") {
             auto e = net::parse_endpoint(value);
             if (!e) return usage(e.error().detail.c_str());
@@ -949,6 +970,7 @@ int main_checked(int argc, char** argv) {
     }
     if (!o.live.empty() && (o.mode != "load" || o.observer != "sampled")) return usage("--live needs load and --observer sampled");
     if (o.via.has_value() != o.listen.has_value() || (o.via && o.mode != "udp")) return usage("--via and --listen belong together and to udp");
+    if ((o.mode == "count") != !o.control.empty() || o.control.empty() != o.ack.empty()) return usage("count needs --control and --ack, and no other mode takes them");
     if (o.book == "control" && o.mode != "tail") return usage("--book control needs tail");
     const auto cal = calibrate_tsc();
     if (!cal.usable) return usage("the time-stamp counter is not usable here");

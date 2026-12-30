@@ -13,7 +13,7 @@ Every book gives the same outcome, change flags, queries and queue order as the 
 | Do all layouts agree with them? | 756 layouts against the reference, 97 million events | No mismatch |
 | Does the decoder agree? | 20,000 random frames and 100,000 messages, two decoders | Equal |
 | Is a repaired book right? | 66 disturbed runs judged by an independent program | 11,760,640 decisions, 0 unsafe |
-| Does it stay right for long? | Two hours, 738 million messages, 16,000 recoveries, checked against the truth | No difference |
+| Does it stay right for long? | Two hours, 737 million messages, 16,000 recoveries, checked against the truth | No difference |
 | Does a journal survive a crash? | 192 process kills over both writers | No acknowledged input lost |
 | Is the browser equal? | 40,632 states, 550 kernel runs in three engines | The same bytes |
 | Would the tests notice a mistake? | 30 planted defects | 30 caught |

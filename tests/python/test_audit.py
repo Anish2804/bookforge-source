@@ -57,6 +57,19 @@ def test_an_empty_or_failed_run_is_noticed(copy):
     assert new(audit.verdicts, copy, lambda: edit(copy / "evidence/P15/soak-2h.json", lambda r: r["engine"].update(unchecked=3))) == ["P15/soak-2h.json/engine/unchecked is 3"]
 
 
+def test_the_audit_does_not_judge_its_own_last_result(copy):
+    failed = lambda phase: lambda: edit(copy / f"evidence/{phase}/verify.json", lambda r: r.update(verdict="FAIL"))
+    assert new(audit.verdicts, copy, failed("P18")) == []
+    assert new(audit.verdicts, copy, failed("P17")) == ["P17/verify.json/verdict is FAIL"]
+
+
+def test_changed_counts_of_the_engine_are_noticed(copy):
+    f = copy / "evidence/P11/engine-counters.json"
+    assert new(audit.engine_counters, copy, lambda: edit(f, lambda r: r["cycles_engine_vs_hand"]["1"].update(ratio=0.7)))[0].startswith("engine cycle ratio 0.7 published")
+    rows = copy / "evidence/P11/engine-counters/outcomes.csv"
+    assert "the engine was counted in 9 blocks" in new(audit.engine_counters, copy, lambda: rows.write_text("".join(x for x in rows.read_text().splitlines(True) if not x.startswith("9,"))))
+
+
 def test_a_swapped_selection_is_noticed(copy):
     def swap(record):
         record["selection"] = {"other": record["selection"]}

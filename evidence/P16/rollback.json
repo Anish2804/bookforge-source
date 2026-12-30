@@ -6,19 +6,19 @@
     "verify",
     "P16"
   ],
-  "recorded_utc": "2026-12-30T07:32:53Z",
-  "elapsed_s": 32.04,
+  "recorded_utc": "2026-12-30T15:59:04Z",
+  "elapsed_s": 31.97,
   "source": {
-    "commit": "c3bc1352c3384abffdd3f4161c5ecdee25c9b675",
+    "commit": "71601310cb36f0892907907783f2cd90de35ca7b",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "3c2457eb96f69157b7f51c1edb5f6afee4a293fcc250e0fa7c44e6f30e05850b"
+    "diff_sha256": "b338dea573524e64147b596c2b2a2334f9431e41c15ce96efdd0aab9dd037a3c"
   },
-  "from": "0.2.2-4dba29c32f9a",
-  "to": "0.2.1-9dc50c0ca31f",
-  "rollback_s": 5.2,
+  "from": "0.2.3-702f9a493b60",
+  "to": "0.2.2-085aedbcb6d4",
+  "rollback_s": 5.21,
   "refused": {
-    "engine does not run": "not installed, the running release is unchanged: [Errno 8] Exec format error: '$REPO/artifacts/rollback-d7tt8",
+    "engine does not run": "not installed, the running release is unchanged: [Errno 8] Exec format error: '$REPO/artifacts/rollback-mk2vr",
     "file changed after signing off": "files differ from their digest: ['build/release/bf_replay']",
     "half an archive": "truncated.tar.gz cannot be unpacked: Compressed file ended before the end-of-stream marker was reached"
   },
@@ -26,17 +26,17 @@
     {
       "action": "install",
       "from": null,
-      "to": "0.2.1-9dc50c0ca31f"
+      "to": "0.2.2-085aedbcb6d4"
     },
     {
       "action": "install",
-      "from": "0.2.1-9dc50c0ca31f",
-      "to": "0.2.2-4dba29c32f9a"
+      "from": "0.2.2-085aedbcb6d4",
+      "to": "0.2.3-702f9a493b60"
     },
     {
       "action": "rollback",
-      "from": "0.2.2-4dba29c32f9a",
-      "to": "0.2.1-9dc50c0ca31f"
+      "from": "0.2.3-702f9a493b60",
+      "to": "0.2.2-085aedbcb6d4"
     }
   ],
   "catalog": "the newer schema was refused by the earlier release; the backup of the switch returned and later results were added from manifests",

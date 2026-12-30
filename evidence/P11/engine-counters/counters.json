@@ -1,0 +1,81 @@
+{
+  "hardware": {
+    "engine": {
+      "1": {
+        "cycles": 338.9768,
+        "instructions": 817.9165,
+        "branches": 118.211,
+        "branch-misses": 1.5105,
+        "task-clock": 0.0001,
+        "context-switches": 0.0,
+        "cpu-migrations": 0.0,
+        "page-faults": 0.0,
+        "L1-dcache-loads": 223.1535,
+        "L1-dcache-load-misses": 7.4237,
+        "L1-icache-load-misses": 0.0374,
+        "iTLB-load-misses": 0.0002,
+        "LLC-loads": 0.99,
+        "LLC-load-misses": 0.0319,
+        "dTLB-loads": 223.1544,
+        "dTLB-load-misses": 0.0017
+      },
+      "16": {
+        "cycles": 248.2368,
+        "instructions": 457.7685,
+        "branches": 66.6235,
+        "branch-misses": 1.9234,
+        "task-clock": 0.0001,
+        "context-switches": 0.0,
+        "cpu-migrations": 0.0,
+        "page-faults": 0.0,
+        "L1-dcache-loads": 119.0529,
+        "L1-dcache-load-misses": 7.0549,
+        "L1-icache-load-misses": 0.0297,
+        "iTLB-load-misses": 0.0002,
+        "LLC-loads": 0.9516,
+        "LLC-load-misses": 0.0301,
+        "dTLB-loads": 119.0506,
+        "dTLB-load-misses": 0.0019
+      }
+    },
+    "hand": {
+      "1": {
+        "cycles": 385.0085,
+        "instructions": 849.5483,
+        "branches": 122.8236,
+        "branch-misses": 2.0636,
+        "task-clock": 0.0001,
+        "context-switches": 0.0,
+        "cpu-migrations": 0.0,
+        "page-faults": 0.0,
+        "L1-dcache-loads": 233.0419,
+        "L1-dcache-load-misses": 7.9484,
+        "L1-icache-load-misses": 0.0363,
+        "iTLB-load-misses": 0.0003,
+        "LLC-loads": 1.1975,
+        "LLC-load-misses": 0.0176,
+        "dTLB-loads": 233.0393,
+        "dTLB-load-misses": 0.0023
+      },
+      "16": {
+        "cycles": 298.5112,
+        "instructions": 465.9657,
+        "branches": 69.3616,
+        "branch-misses": 2.5082,
+        "task-clock": 0.0001,
+        "context-switches": 0.0,
+        "cpu-migrations": 0.0,
+        "page-faults": 0.0,
+        "L1-dcache-loads": 120.5052,
+        "L1-dcache-load-misses": 7.4864,
+        "L1-icache-load-misses": 0.0304,
+        "iTLB-load-misses": 0.0002,
+        "LLC-loads": 1.2084,
+        "LLC-load-misses": 0.0209,
+        "dTLB-loads": 120.5025,
+        "dTLB-load-misses": 0.005
+      }
+    }
+  },
+  "how": "only perf runs as root. It starts the measured program as the user, with no way to gain privileges. No system setting changes"
+}
