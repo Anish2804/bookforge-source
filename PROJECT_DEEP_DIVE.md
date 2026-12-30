@@ -363,7 +363,7 @@ N orders, L price levels, S span of prices.
 
 One bit per tick says whether the level holds orders. Prices 64 to 127 share word 1. To find the next ask after the best one empties, mask the bits below it and count trailing zeros. One instruction looks at 64 prices.
 
-A vector version that looks at 256 prices at once was built and measured. It is slower, 2.6% on the balanced workload, because the next level is usually near. It stays out of the engine.
+A vector version that looks at 256 prices at once was built and measured. It is slower, 3.0% on the balanced workload, because the next level is usually near. It stays out of the engine.
 
 ### Slots and generations
 
@@ -451,18 +451,18 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 
 | Book | Time per update | p50 | p99 | p99.9 |
 |---|---:|---:|---:|---:|
-| B0, sorted maps and lists | 152 ns | 152 ns | 400 ns | 655 ns |
-| B1, sorted arrays | 90.5 ns | 102 ns | 243 ns | 470 ns |
-| B2, hand-written bitmap ladder | 31.3 ns | 50 ns | 112 ns | 286 ns |
+| B0, sorted maps and lists | 153 ns | 153 ns | 460 ns | 779 ns |
+| B1, sorted arrays | 90.8 ns | 103 ns | 284 ns | 551 ns |
+| B2, hand-written bitmap ladder | 31.4 ns | 50 ns | 130 ns | 314 ns |
 
 10 million timed updates each, one book, already decoded events. Single times include about 12 ns for the timer.
 
 ### The engine
 
-- 8.9 million messages per second with one message per datagram, decoding and publishing included.
-- From scheduled arrival to visible view at half load: p50 115 ns, p99 0.9 µs, p99.9 102.0 µs.
-- 8% less time per message than the same engine with the hand-written book.
-- Two partitions reach 1.84 times one, four reach 2.79 times.
+- 9.0 million messages per second with one message per datagram, decoding and publishing included.
+- From scheduled arrival to visible view at half load: p50 115 ns, p99 1.0 µs, p99.9 14.1 µs.
+- 10% less time per message than the same engine with the hand-written book.
+- Two partitions reach 1.83 times one, four reach 2.78 times.
 - 100 million messages in one engine without slowing down.
 
 ### Targets
@@ -472,6 +472,7 @@ Lenovo laptop, Intel i5-1135G7, four cores, Ubuntu 24.04, GCC 13.3, powersave go
 | Target | Result |
 |---|---|
 | View tail, p99.9 at most 10 µs | Missed in every gate run |
+| Journal drain, 1.25 times 1 M messages/s | Missed once the drive has written a few gigabytes ([a tired drive](docs/results/journal-drive.md)) |
 | Observers cost at most 2% at p99 | Missed. Any second active core costs several times that. [Case study](docs/case-studies/observer.md) |
 | Selection within 5% of the best baseline at p99 | Missed in 4 of 10 regimes. [Case study](docs/case-studies/layout-search.md) |
 
@@ -522,10 +523,10 @@ Real cases from this repository, with the commit that fixed them.
 |---|---|
 | Two references | A readable C++ book and an independent Python model, compared after every event on small traces |
 | Unit tests | 171 native tests, 153 of them also as WebAssembly |
-| Coverage | 99.74% of core lines, 89.63% of branches |
-| Planted defects | 28 of 28 found |
-| Fuzzing | 861 million inputs to eight parsers, no failure |
-| Soak | Two hours with faults and restarts, 737 million messages, every checked state correct |
+| Coverage | 99.57% of core lines, 89.62% of branches |
+| Planted defects | 30 of 30 found |
+| Fuzzing | 895 million inputs to eight parsers, no failure |
+| Soak | Two hours with faults and restarts, 738 million messages, every checked state correct |
 | Sanitizers and Valgrind | Memory, undefined behaviour, races |
 | Browsers | Nine screens in Chromium, Firefox and WebKit, seven widths, keyboard, accessibility rules |
 | Security | Known vulnerabilities, secrets, workflow rules, access tests |
@@ -568,7 +569,7 @@ Real cases from this repository, with the commit that fixed them.
 
 ### Larger scale
 
-More partitions on more cores works today, to 2.79 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
+More partitions on more cores works today, to 2.78 times on four cores. For several machines: give each a set of partitions, let workers rent jobs for a limited time and check results by digest before accepting them. [Operations](docs/operations.md) sketches this. It is not built.
 
 ## L. Interview preparation
 
@@ -578,7 +579,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 **30 seconds.** An exchange feed has to be turned into an order book, fast and correctly. BookForge generates 756 memory layouts for that book, checks all of them against a reference and picks one for a workload and memory budget. It also rebuilds the book after lost messages and tells each strategy whether it may act. The most useful result is a failure: the choice did not carry over to new kinds of workload, and I can show why. A second rule repaired the average, but not the slowest 1%.
 
-**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. A second rule, tested on 24 newly drawn workloads, was faster than the best baseline in 21 on average time, and lost 10 of 24 at p99. The engine handles about 8.9 million messages per second on one laptop core.
+**60 seconds.** Add: The search freezes its choice in a commit before it sees the test data. On six known workloads the chosen layouts took 0.33 to 0.94 times as long as the best baseline. On four new ones they never won, because my fallback rule filtered by memory limits that did not apply there. A second rule, tested on 24 newly drawn workloads, was faster than the best baseline in 21 on average time, and lost 10 of 24 at p99. The engine handles about 9.0 million messages per second on one laptop core.
 
 **2 minutes.** Add recovery: Two lines carry the same messages. If one is lost on both, the partition stops, asks for it again, and after three tries loads a snapshot. The interesting part is that a snapshot repairs the book but not the history. A strategy that counts trades must wait longer. In one recorded run, ignoring this allowed 452 decisions on wrong counts.
 
@@ -655,7 +656,7 @@ Everything here can be checked in the repository. Say "in this project" and "on 
 
 **Scaling**
 
-29. *A hundred times the load?* This engine would fall behind. In a projection, half a millisecond at that rate leaves 370,000 messages waiting and needs 78 ms to clear. First more partitions on more cores, then batches, then kernel bypass. If one partition alone exceeds one core, its instruments must be split at the source.
+29. *A hundred times the load?* This engine would fall behind. In a projection, half a millisecond at that rate leaves 444,000 messages waiting and needs 75 ms to clear. First more partitions on more cores, then batches, then kernel bypass. If one partition alone exceeds one core, its instruments must be split at the source.
 30. *What would unlimited hardware change?* An isolated core, a network card with hardware timestamps, a second host as sender, and counters. The method would stay. The numbers would not.
 
 **Performance method**

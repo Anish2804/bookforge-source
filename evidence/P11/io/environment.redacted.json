@@ -2,38 +2,38 @@
   "before": {
     "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
     "microcode": "0xbe",
-    "pinned_cpu": 3,
+    "pinned_cpu": 0,
     "core_selection": {
-      "cpu": 3,
+      "cpu": 0,
       "rule": "least stolen time in an idle spin scan",
       "scan": [
         {
           "cpu": 0,
-          "stalls": 19,
-          "stolen_us": 450.7,
-          "longest_us": 205.2
+          "stalls": 14,
+          "stolen_us": 525.0,
+          "longest_us": 113.0
         },
         {
           "cpu": 1,
-          "stalls": 78,
-          "stolen_us": 973.3,
-          "longest_us": 108.9
+          "stalls": 63,
+          "stolen_us": 1853.5,
+          "longest_us": 191.7
         },
         {
           "cpu": 2,
-          "stalls": 42,
-          "stolen_us": 1456.5,
-          "longest_us": 317.8
+          "stalls": 24,
+          "stolen_us": 1533.0,
+          "longest_us": 215.9
         },
         {
           "cpu": 3,
-          "stalls": 24,
-          "stolen_us": 314.2,
-          "longest_us": 108.4
+          "stalls": 36,
+          "stolen_us": 836.8,
+          "longest_us": 116.6
         }
       ]
     },
-    "smt_siblings": "3,7",
+    "smt_siblings": "0,4",
     "caches": {
       "L1D": "48K",
       "L1I": "32K",
@@ -49,55 +49,55 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 50.0,
-      "SEN5": 40.05,
-      "SEN3": 59.05,
-      "SEN1": 38.05,
-      "TCPU": 59.05,
+      "x86_pkg_temp": 65.0,
+      "SEN5": 43.05,
+      "SEN3": 72.05,
+      "SEN1": 52.05,
+      "TCPU": 65.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      0.14697265625,
-      1.39306640625,
-      2.14501953125
+      1.099609375,
+      1.34326171875,
+      1.19873046875
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   },
   "after": {
     "cpu_model": "11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz",
     "microcode": "0xbe",
-    "pinned_cpu": 3,
+    "pinned_cpu": 0,
     "core_selection": {
-      "cpu": 3,
+      "cpu": 0,
       "rule": "least stolen time in an idle spin scan",
       "scan": [
         {
           "cpu": 0,
-          "stalls": 19,
-          "stolen_us": 450.7,
-          "longest_us": 205.2
+          "stalls": 14,
+          "stolen_us": 525.0,
+          "longest_us": 113.0
         },
         {
           "cpu": 1,
-          "stalls": 78,
-          "stolen_us": 973.3,
-          "longest_us": 108.9
+          "stalls": 63,
+          "stolen_us": 1853.5,
+          "longest_us": 191.7
         },
         {
           "cpu": 2,
-          "stalls": 42,
-          "stolen_us": 1456.5,
-          "longest_us": 317.8
+          "stalls": 24,
+          "stolen_us": 1533.0,
+          "longest_us": 215.9
         },
         {
           "cpu": 3,
-          "stalls": 24,
-          "stolen_us": 314.2,
-          "longest_us": 108.4
+          "stalls": 36,
+          "stolen_us": 836.8,
+          "longest_us": 116.6
         }
       ]
     },
-    "smt_siblings": "3,7",
+    "smt_siblings": "0,4",
     "caches": {
       "L1D": "48K",
       "L1I": "32K",
@@ -113,17 +113,17 @@
     "temperatures_c": {
       "SEN2": 0.05,
       "INT3400 Thermal": 20.0,
-      "x86_pkg_temp": 71.0,
-      "SEN5": 40.05,
+      "x86_pkg_temp": 82.0,
+      "SEN5": 43.05,
       "SEN3": 81.05,
-      "SEN1": 50.05,
-      "TCPU": 70.05,
+      "SEN1": 53.05,
+      "TCPU": 82.05,
       "SEN4": 0.05
     },
     "loadavg": [
-      1.10107421875,
-      1.142578125,
-      1.7265625
+      1.099609375,
+      1.115234375,
+      1.1318359375
     ],
     "hardware_counters": "BLOCKED (perf_event_paranoid=4)"
   }

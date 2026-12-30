@@ -37,19 +37,19 @@ Aspirations are tracked separately from requirements. A miss is a finding, not a
 
 | Scope | Target | Result | Measured | Evidence |
 |---|---|---|---|---|
-| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.6, p95 76.1, p99 111.6, p99.9 286.5, p99.99 501.4 ns, 10M samples | evidence/P04/baseline.json |
-| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 31.95M/s | evidence/P04/baseline.json |
-| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 115 ns, p95 155 ns, p99 0.9 µs, p99.9 102.0 µs against a 10 µs limit, at 50% of 8.9 M messages/s; in six gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 113 ns, p99 1.2 µs, p99.9 22.9 µs over runs of 10 M messages | evidence/P11/matrix.json |
-| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 4.1 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
+| L3 mutation latency (warm W2) | p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs | MET | B2: p50 49.6, p95 78.1, p99 130.2, p99.9 314.2, p99.99 761.8 ns, 10M samples | evidence/P04/baseline.json |
+| Sustained mutation throughput (W2) | ≥5M/s per physical core | MET | B2: 31.83M/s | evidence/P04/baseline.json |
+| Decode to published view | p50 ≤0.5 µs, p99 ≤3 µs at 50% load | MISSED | p50 115 ns, p95 155 ns, p99 1.0 µs, p99.9 14.1 µs against a 10 µs limit, at 50% of 9.0 M messages/s; in seven gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 115 ns, p99 5.8 µs, p99.9 23.8 µs over runs of 10 M messages | evidence/P11/matrix.json |
+| Local UDP end to end | p99 ≤100 µs at 50% load | MET | p99 8.6 µs at 250,000 datagrams/s, 0 of 5,000,000 lost | evidence/P11/matrix.json |
 | Selection quality | held-out p99 within 5% of best eligible baseline; median regret ≤5% | MISSED | p99 within 5% in 6 of 10 held-out regimes; median regret 3.6% time per update, 18.1% p99. The second rule on 24 new regimes: 18 of 24, median regret 0.5% for both | evidence/P07/holdout.json |
 | Hot-loop allocations | 0 after warm-up | MET | 0 for B1, B2 and all 108 candidate binaries | evidence/P05/verify-all.json |
 | Incremental bytes per live order | ≤128 | MET | 125.8 for the engine book, 83.9 for the hand-written book, at 50,000 of 65,536 orders | evidence/P11/matrix.json |
 | Cycles per mutation vs B2 | ≥10% fewer in a declared regime | MET | 35% fewer in the declared balanced regime, 15% to 42% in all six | evidence/P11/counters.json |
-| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.84x on two cores, 2.79x on four | evidence/P11/matrix.json |
-| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 6.78x (95% interval 4.47 to 10.30), playing page 46.9x (37.2 to 59.1); sampled observer against a thread that only wakes up 1.14x (1.01 to 1.28) | evidence/P11/matrix.json |
-| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 63.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms | evidence/P09/recovery.json |
+| Parallel scaling | ≥1.6x on two cores, ≥2.5x on four | MET | 1.83x on two cores, 2.78x on four | evidence/P11/matrix.json |
+| Observer isolation | ≤+2% p99, ≤+5% p99.9 | MISSED | at half load, p99 against an idle machine: sampled observer 4.19x (95% interval 3.14 to 5.59), playing page 14.0x (6.6 to 29.6); sampled observer against a thread that only wakes up 1.07x (1.00 to 1.15) | evidence/P11/matrix.json |
+| Recovery | p99 ≤1 ms after repair, gaps ≤64 | MET | p99 63.3 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms | evidence/P09/recovery.json |
 | Seek | p95 <100 ms on the 100k trace | MET | p99 6.1 ms over 1,000 seeks on the 100,008-message trace, checkpoint every 2,000 inputs, files in the page cache | evidence/P10/verify-seeks.json |
-| Journal drain | ≥1.25x input rate | MET | worst run 2.02x a configured 1 M messages/s (51.8 MB/s) | evidence/P11/matrix.json |
-| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 29.2 ms, p99 35.3 ms; 20 readers at 10 requests/s each: p95 14.0 ms, p99 21.8 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
+| Journal drain | ≥1.25x input rate | MISSED | worst run 0.48x a configured 1 M messages/s (51.8 MB/s). Seven earlier gate runs gave 1.63 to 2.02; the drive slows down after a few gigabytes of writing | evidence/P11/matrix.json |
+| API | p95 <100 ms, p99 <250 ms at 20 clients | MET | 20 saturated readers: p95 28.9 ms, p99 36.6 ms; 20 readers at 10 requests/s each: p95 13.8 ms, p99 20.8 ms; catalog of 2,000 runs, load generator on the same machine | evidence/P12/load.json |
 | Browser | LCP ≤2.5 s, CLS ≤0.1, ≥60 FPS desktop | MET | LCP 2.17 s at most (simulated mobile), CLS 0.000, 60 FPS, no missed frame | evidence/P14/audit.json |
-| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 737M messages, memory +0.90%, every checked state equal to the reference | evidence/P15/soak-2h.json |
+| Endurance | 2-hour soak, no unexplained growth | MET | 7,201 s without interruption: 738M messages, memory +1.25%, every checked state equal to the reference | evidence/P15/soak-2h.json |

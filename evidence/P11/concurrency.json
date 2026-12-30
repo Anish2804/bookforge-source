@@ -4,25 +4,32 @@
   "command": [
     "tools/bf",
     "verify",
-    "P11"
+    "P15"
   ],
-  "recorded_utc": "2026-12-29T16:19:29Z",
-  "elapsed_s": 51.86,
+  "recorded_utc": "2026-12-29T23:59:26Z",
+  "elapsed_s": 95.16,
   "source": {
-    "commit": "d27ed2207e08864c348ffbb2cfced49061000c8f",
+    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "59a6c104a55d59dae5b40c2dda60f682153eaac6780493da8c1694980f39d6a9"
+    "diff_sha256": "1a13b8e820e9d5557f762c36712981044898bceb3ceefa3ef579d46c32946d83"
   },
   "native": {
-    "binaries": 1,
-    "tests": 7,
+    "binaries": 2,
+    "tests": 12,
     "failed": 0,
-    "checks": 1685
+    "checks": 6942
   },
   "thread_sanitizer": {
-    "tests": 7,
-    "failed": 0,
-    "checks": 1685
+    "unit_concurrency": {
+      "tests": 7,
+      "failed": 0,
+      "checks": 1685
+    },
+    "unit_background_journal": {
+      "tests": 5,
+      "failed": 0,
+      "checks": 5257
+    }
   }
 }

@@ -3,16 +3,16 @@
   "check": "journal-faults",
   "command": [
     "tools/bf",
-    "test",
-    "journal-faults"
+    "verify",
+    "P15"
   ],
-  "recorded_utc": "2026-12-29T18:23:58Z",
-  "elapsed_s": 17.95,
+  "recorded_utc": "2026-12-29T23:57:38Z",
+  "elapsed_s": 20.22,
   "source": {
-    "commit": "790cf604efd386877325640c113f28c8ceee6606",
+    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "0ca6c05edcaf138482841c18ac8d11b15c2785c600d7163bc1ff9ffac6e78651"
+    "diff_sha256": "2306e398f516649515cf1f41ef094da0b7134c0e07c37d89cf01d1b055a4b1ca"
   },
   "unit": {
     "binaries": 1,
@@ -25,79 +25,85 @@
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2895,
+      "acknowledged": 2961,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2898,
+      "acknowledged": 2982,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2479,
+      "acknowledged": 2442,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2322,
+      "acknowledged": 2292,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 3168,
+      "acknowledged": 3201,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 3663,
+      "acknowledged": 3729,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2627,
-      "runs_ending_in_a_torn_record": 2
+      "acknowledged": 2849,
+      "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "direct",
       "kills": 12,
-      "acknowledged": 2220,
+      "acknowledged": 2208,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 3084,
+      "acknowledged": 3360,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 2737,
+      "acknowledged": 2907,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 3468,
+      "acknowledged": 3672,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 2052,
+      "acknowledged": 2160,
       "runs_ending_in_a_torn_record": 0
     },
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 1392,
+      "acknowledged": 1376,
+      "runs_ending_in_a_torn_record": 0
+    },
+    {
+      "writer": "background",
+      "kills": 12,
+      "acknowledged": 2516,
       "runs_ending_in_a_torn_record": 0
     },
     {
@@ -109,13 +115,7 @@
     {
       "writer": "background",
       "kills": 12,
-      "acknowledged": 2400,
-      "runs_ending_in_a_torn_record": 0
-    },
-    {
-      "writer": "background",
-      "kills": 12,
-      "acknowledged": 2060,
+      "acknowledged": 2100,
       "runs_ending_in_a_torn_record": 0
     }
   ],

@@ -4,15 +4,15 @@
   "command": [
     "tools/bf",
     "verify",
-    "P16"
+    "P15"
   ],
-  "recorded_utc": "2026-12-29T11:56:51Z",
-  "elapsed_s": 55.76,
+  "recorded_utc": "2026-12-30T00:46:59Z",
+  "elapsed_s": 108.75,
   "source": {
-    "commit": "59fe0af40b748786a9670c31b0e8d9037bc612ab",
+    "commit": "a36495fea96e21e2e19399d9d846bcbd09a5acae",
     "branch": "feature/bookforge-core",
     "dirty": true,
-    "diff_sha256": "3077848bd19ae6b082091f2c4b4034208f20e6f4478e0c31e84d81a59e2c2747"
+    "diff_sha256": "141c50fdbab1e440943c9e0c511a4146439cbec5c01682ca5bb9a68b3323c8bd"
   },
   "scope": "unit tests over src/ and include/",
   "excluded": {
@@ -26,32 +26,32 @@
   "parts": {
     "core": {
       "lines": [
-        3108,
-        3116
+        3265,
+        3279
       ],
-      "line_percent": 99.74,
+      "line_percent": 99.57,
       "branches": [
-        3015,
-        3364
+        3144,
+        3508
       ],
-      "branch_percent": 89.63
+      "branch_percent": 89.62
     },
     "book": {
       "lines": [
-        1018,
-        1020
+        1035,
+        1037
       ],
-      "line_percent": 99.8,
+      "line_percent": 99.81,
       "branches": [
-        808,
-        960
+        813,
+        966
       ],
-      "branch_percent": 84.17
+      "branch_percent": 84.16
     },
     "concurrent": {
       "lines": [
-        31,
-        31
+        32,
+        32
       ],
       "line_percent": 100.0,
       "branches": [
@@ -110,27 +110,27 @@
     },
     "replay": {
       "lines": [
-        599,
-        603
+        758,
+        768
       ],
-      "line_percent": 99.34,
+      "line_percent": 98.7,
       "branches": [
-        824,
-        927
+        971,
+        1088
       ],
-      "branch_percent": 88.89
+      "branch_percent": 89.25
     },
     "wire": {
       "lines": [
-        355,
-        355
+        335,
+        335
       ],
       "line_percent": 100.0,
       "branches": [
-        203,
-        206
+        180,
+        183
       ],
-      "branch_percent": 98.54
+      "branch_percent": 98.36
     }
   },
   "required": {
@@ -199,10 +199,15 @@
     "include/bookforge/book/layout/ids.hpp": {
       "lines": [],
       "branches_on_lines": [
+        12,
         29,
         67,
         107
       ]
+    },
+    "include/bookforge/book/layout/packed_ids.hpp": {
+      "lines": [],
+      "branches_on_lines": []
     },
     "include/bookforge/book/layout/prices.hpp": {
       "lines": [],
@@ -325,7 +330,9 @@
     },
     "include/bookforge/replay/journal.hpp": {
       "lines": [],
-      "branches_on_lines": []
+      "branches_on_lines": [
+        63
+      ]
     },
     "include/bookforge/replay/timeline.hpp": {
       "lines": [],
@@ -431,6 +438,24 @@
         121
       ]
     },
+    "src/replay/background_journal.cpp": {
+      "lines": [
+        153,
+        154,
+        155,
+        171,
+        172,
+        173
+      ],
+      "branches_on_lines": [
+        128,
+        171,
+        172,
+        178,
+        179,
+        189
+      ]
+    },
     "src/replay/journal.cpp": {
       "lines": [
         184
@@ -452,15 +477,14 @@
         251,
         253,
         279,
-        313,
-        326,
-        338,
-        341,
-        347,
-        350,
-        391,
-        399,
-        420
+        330,
+        342,
+        345,
+        351,
+        354,
+        395,
+        403,
+        424
       ]
     },
     "src/replay/timeline.cpp": {
@@ -493,8 +517,8 @@
     "src/wire/itch.cpp": {
       "lines": [],
       "branches_on_lines": [
-        88,
-        113
+        74,
+        99
       ]
     },
     "src/wire/mold.cpp": {
@@ -502,8 +526,8 @@
       "branches_on_lines": []
     }
   },
-  "binaries": 20,
-  "tests": 171,
+  "binaries": 24,
+  "tests": 197,
   "failed": 0,
-  "checks": 1939104
+  "checks": 2568705
 }

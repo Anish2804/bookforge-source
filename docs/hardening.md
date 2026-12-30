@@ -20,7 +20,7 @@ tools/bf bench stream
 | Check | What it does | What it cannot show |
 |---|---|---|
 | Coverage | Lines and branches of `src/` and `include/` reached by unit tests, merged over template instances. Limits: 90/85% for the core, 95/85% for decoder and recovery | That a reached line was checked |
-| Planted defects | 28 single defects from `configs/mutants.json`, each in a disposable copy. The named unit test must fail | Defects nobody thought of |
+| Planted defects | 30 single defects from `configs/mutants.json`, each in a disposable copy. The named unit test must fail | Defects nobody thought of |
 | Sanitizers | Unit suite under ASan and UBSan, threaded feed and soak under TSan, five unit binaries under Valgrind | Races and errors on paths that were not run |
 | Fuzzing | Eight libFuzzer targets with ASan and UBSan. They repair checksums, so inputs get past the first check, and compare with a second implementation or a round trip where one exists | Absence of defects; the evidence records executions and edges |
 | Soak | Publisher, engine and auditor threads with loss, reordering, duplicates, bursts and stale snapshots. Books are compared with a reference during the run. The service works beside it and is killed three times | Other machines, real feeds, days of uptime |
@@ -70,14 +70,14 @@ The gate run, on an i5-1135G7. Full tables: `evidence/P15/overload/summary.md` a
 
 | Check | Result |
 |---|---|
-| Coverage | Core 99.7% of 3,116 lines and 89.6% of 3,364 branches |
-| Planted defects | 28 of 28 caught |
-| Fuzzing, 30 minutes per target | 861 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
-| Soak, 2 hours | 737 million messages, 16,116 recoveries, 339 million positions and 748 whole books equal to the reference, 43 journals replayed. Memory +0.90%. Uncertain for 142 ms at most, READY 98.2% of the time |
-| Security | No secret in 82 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
-| Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 13 and 30 ms (median), 32 ms at worst |
-| 100 times capacity for 0.5 ms, projected | 370,000 messages waiting, 78 ms to drain. Draining within 10 ms would need 39 M messages/s |
-| 100 M messages in one engine | 9.4 M messages/s over 100 million. A change of session costs 3.9 ms with 50,000 open orders |
+| Coverage | Core 99.6% of 3,279 lines and 89.6% of 3,508 branches |
+| Planted defects | 30 of 30 caught |
+| Fuzzing, 30 minutes per target | 895 million executions over eight targets, no failure. New edges were still being found in the journal, command and book targets when the time ended |
+| Soak, 2 hours | 738 million messages, 15,718 recoveries, 340 million positions and 755 whole books equal to the reference, 44 journals replayed. Memory +1.25%. Uncertain for 161 ms at most, READY 98.1% of the time |
+| Security | No secret in 86 commits, no known vulnerability in 27 Python and 146 JavaScript packages on the day of the run |
+| Bursts of 2 ms at 2, 5 and 10 times capacity | Drained in 3, 12 and 29 ms (median), 30 ms at worst |
+| 100 times capacity for 0.5 ms, projected | 444,000 messages waiting, 75 ms to drain. Draining within 10 ms would need 47 M messages/s |
+| 100 M messages in one engine | 12.3 M messages/s over 100 million. A change of session costs 3.0 ms with 50,000 open orders |
 
 The two hours are uninterrupted. An earlier soak, on the source of the hardening phase, passed too, but the laptop was suspended for 81 minutes in the middle of it.
 

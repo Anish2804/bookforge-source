@@ -494,28 +494,28 @@
    "scope": "L3 mutation latency (warm W2)",
    "target": "p50 ≤100 ns, p95 ≤250 ns, p99 ≤500 ns, p99.9 ≤2 µs, p99.99 ≤10 µs",
    "result": "MET",
-   "measured": "B2: p50 49.6, p95 76.1, p99 111.6, p99.9 286.5, p99.99 501.4 ns, 10M samples",
+   "measured": "B2: p50 49.6, p95 78.1, p99 130.2, p99.9 314.2, p99.99 761.8 ns, 10M samples",
    "evidence": "evidence/P04/baseline.json"
   },
   {
    "scope": "Sustained mutation throughput (W2)",
    "target": "≥5M/s per physical core",
    "result": "MET",
-   "measured": "B2: 31.95M/s",
+   "measured": "B2: 31.83M/s",
    "evidence": "evidence/P04/baseline.json"
   },
   {
    "scope": "Decode to published view",
    "target": "p50 ≤0.5 µs, p99 ≤3 µs at 50% load",
    "result": "MISSED",
-   "measured": "p50 115 ns, p95 155 ns, p99 0.9 µs, p99.9 102.0 µs against a 10 µs limit, at 50% of 8.9 M messages/s; in six gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 113 ns, p99 1.2 µs, p99.9 22.9 µs over runs of 10 M messages",
+   "measured": "p50 115 ns, p95 155 ns, p99 1.0 µs, p99.9 14.1 µs against a 10 µs limit, at 50% of 9.0 M messages/s; in seven gate runs p99 was 0.4 to 7.3 µs and p99.9 13 to 135 µs; the tail protocol gives p50 115 ns, p99 5.8 µs, p99.9 23.8 µs over runs of 10 M messages",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Local UDP end to end",
    "target": "p99 ≤100 µs at 50% load",
    "result": "MET",
-   "measured": "p99 4.1 µs at 250,000 datagrams/s, 0 of 5,000,000 lost",
+   "measured": "p99 8.6 µs at 250,000 datagrams/s, 0 of 5,000,000 lost",
    "evidence": "evidence/P11/matrix.json"
   },
   {
@@ -550,21 +550,21 @@
    "scope": "Parallel scaling",
    "target": "≥1.6x on two cores, ≥2.5x on four",
    "result": "MET",
-   "measured": "1.84x on two cores, 2.79x on four",
+   "measured": "1.83x on two cores, 2.78x on four",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Observer isolation",
    "target": "≤+2% p99, ≤+5% p99.9",
    "result": "MISSED",
-   "measured": "at half load, p99 against an idle machine: sampled observer 6.78x (95% interval 4.47 to 10.30), playing page 46.9x (37.2 to 59.1); sampled observer against a thread that only wakes up 1.14x (1.01 to 1.28)",
+   "measured": "at half load, p99 against an idle machine: sampled observer 4.19x (95% interval 3.14 to 5.59), playing page 14.0x (6.6 to 29.6); sampled observer against a thread that only wakes up 1.07x (1.00 to 1.15)",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "Recovery",
    "target": "p99 ≤1 ms after repair, gaps ≤64",
    "result": "MET",
-   "measured": "p99 63.7 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms",
+   "measured": "p99 63.3 µs over 4,000 gaps of 1 to 64 messages; 100k-order snapshot rebuild p99 3.0 ms",
    "evidence": "evidence/P09/recovery.json"
   },
   {
@@ -577,15 +577,15 @@
   {
    "scope": "Journal drain",
    "target": "≥1.25x input rate",
-   "result": "MET",
-   "measured": "worst run 2.02x a configured 1 M messages/s (51.8 MB/s)",
+   "result": "MISSED",
+   "measured": "worst run 0.48x a configured 1 M messages/s (51.8 MB/s). Seven earlier gate runs gave 1.63 to 2.02; the drive slows down after a few gigabytes of writing",
    "evidence": "evidence/P11/matrix.json"
   },
   {
    "scope": "API",
    "target": "p95 <100 ms, p99 <250 ms at 20 clients",
    "result": "MET",
-   "measured": "20 saturated readers: p95 29.2 ms, p99 35.3 ms; 20 readers at 10 requests/s each: p95 14.0 ms, p99 21.8 ms; catalog of 2,000 runs, load generator on the same machine",
+   "measured": "20 saturated readers: p95 28.9 ms, p99 36.6 ms; 20 readers at 10 requests/s each: p95 13.8 ms, p99 20.8 ms; catalog of 2,000 runs, load generator on the same machine",
    "evidence": "evidence/P12/load.json"
   },
   {
@@ -599,7 +599,7 @@
    "scope": "Endurance",
    "target": "2-hour soak, no unexplained growth",
    "result": "MET",
-   "measured": "7,201 s without interruption: 737M messages, memory +0.90%, every checked state equal to the reference",
+   "measured": "7,201 s without interruption: 738M messages, memory +1.25%, every checked state equal to the reference",
    "evidence": "evidence/P15/soak-2h.json"
   }
  ]
